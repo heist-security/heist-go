@@ -15,7 +15,8 @@ import (
 // It requests an upload target with CreateApplicationDocumentationUploadUrl,
 // then PUTs content to the returned signed URL with its required headers. The
 // PUT goes to that URL, not the Heist API, so it is sent without the Heist
-// access token, using the HTTP client from Config.
+// access token. Clients built with New send it with the HTTP client from
+// Config; other clients use http.DefaultClient.
 func (c *ClientWithResponses) UploadApplicationDocumentation(ctx context.Context, filename string, content []byte) (string, error) {
 	res, err := c.CreateApplicationDocumentationUploadUrlWithResponse(ctx, CreateApplicationDocumentationUploadUrlJSONRequestBody{
 		Filename:      filename,
@@ -48,15 +49,14 @@ func (c *ClientWithResponses) UploadApplicationDocumentation(ctx context.Context
 	return target.FileId, nil
 }
 
-// uploadClient returns the HTTP client that sends API requests, without the
-// authentication New adds.
+// uploadClient returns the HTTP client from Config for clients built with New.
+// Other clients may authenticate in their HTTP client, so uploads from them
+// use http.DefaultClient.
 func (c *ClientWithResponses) uploadClient() HttpRequestDoer {
-	client, ok := c.ClientInterface.(*Client)
-	if !ok {
-		return http.DefaultClient
+	if client, ok := c.ClientInterface.(*Client); ok {
+		if d, ok := client.Client.(*doer); ok {
+			return d.client
+		}
 	}
-	if d, ok := client.Client.(*doer); ok {
-		return d.client
-	}
-	return client.Client
+	return http.DefaultClient
 }

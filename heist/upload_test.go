@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 )
@@ -64,5 +65,35 @@ func TestUploadApplicationDocumentationReportsUploadFailure(t *testing.T) {
 	_, err := client.UploadApplicationDocumentation(context.Background(), "api.json", []byte("{}"))
 	if err == nil || !strings.Contains(err.Error(), "403") {
 		t.Fatalf("err = %v, want HTTP 403 upload error", err)
+	}
+}
+
+// authDoer stands in for a caller's own authenticating HTTP client passed to
+// NewClientWithResponses instead of using New.
+type authDoer struct{ client *http.Client }
+
+func (d authDoer) Do(req *http.Request) (*http.Response, error) {
+	req.Header.Set("Authorization", "Bearer caller-token")
+	return d.client.Do(req)
+}
+
+func TestUploadApplicationDocumentationOmitsCallerAuth(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/storage" {
+			if got := r.Header.Get("Authorization"); got != "" {
+				t.Errorf("upload sent Authorization %q", got)
+			}
+			return
+		}
+		writeJSON(w, http.StatusOK, `{"fileId":"file-1","uploadUrl":"`+"http://"+r.Host+`/storage","expiresAt":"2026-01-01T00:00:00Z","requiredHeaders":[]}`)
+	}))
+	t.Cleanup(server.Close)
+	client, err := NewClientWithResponses(server.URL+"/external", WithHTTPClient(authDoer{server.Client()}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := client.UploadApplicationDocumentation(context.Background(), "api.json", []byte("{}")); err != nil {
+		t.Fatal(err)
 	}
 }
