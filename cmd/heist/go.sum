@@ -6,8 +6,8 @@ github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6N
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-github.com/heist-security/heist-go v0.4.0 h1:03uZf9Ev1Ym8X8/zPX0nxcQfmq2RkLdGpCYLBXUUxcM=
-github.com/heist-security/heist-go v0.4.0/go.mod h1:BkbGCG6gpzrZkyspfDgnY44POIm40ACqPvRDNSgDXBY=
+github.com/heist-security/heist-go v0.5.0 h1:V6TGsZtYEz7j5oJL8c1Cq7z2w2k7zWMU7lJ7TvOzqwY=
+github.com/heist-security/heist-go v0.5.0/go.mod h1:BkbGCG6gpzrZkyspfDgnY44POIm40ACqPvRDNSgDXBY=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/juju/gnuflag v0.0.0-20171113085948-2ce1bb71843d/go.mod h1:2PavIy+JPciBPrBUjwbNvtwB6RQlve+hkpll6QSNmOE=

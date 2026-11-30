@@ -163,6 +163,40 @@ and usage errors with 2. Generating reports and changing scopes require
 the Admin role and a plan with reports. Pass `--json` to any command that
 prints data for the API's JSON response.
 
+`heist credentials` manages the credentials Heist signs in to applications
+with. Secret values are never printed:
+
+```sh
+heist credentials list
+heist credentials get <id>                  # metadata and application links
+heist credentials options                   # Heist email and SMS numbers
+heist credentials create --type BASIC --username alice --password-file - < pw.txt
+heist credentials create --type CUSTOM --instructions "Sign in with @EMAIL" --no-applications
+heist credentials update-custom <id> --instructions "…" --secret-file TOKEN=token.txt
+heist credentials set-password <id> --password-file pw.txt
+heist credentials delete <id>
+heist credentials link <id> --application <app-id>
+heist credentials unlink <id> --application <app-id>
+heist credentials reorder --application <app-id> <id> <id>   # most privileged first
+heist credentials test <id> --application <app-id> --wait   # exit 3 if it failed
+heist credentials test-status <id> --application <app-id> --run <run-id>
+heist credentials signup --application <app-id>
+heist credentials signup-status --application <app-id> --run <run-id>
+```
+
+Secrets are read from files given to `--password-file`, `--secret-file` and the
+other `-file` flags, never from flag values; use `-` to read one secret from
+stdin. `create` links the new credential to every in-scope root application
+unless `--application` or `--no-applications` is given; `heist credentials
+create --help` lists each type's flags. A CUSTOM credential created without
+`--email` and `--phone` gets a Heist-assigned email and, while one is free, an
+SMS number. `update-custom` replaces the instructions, so `--instructions` is
+required; it keeps the existing secrets unless `--secret-file` or
+`--keep-secret` is given. `reorder` takes every credential in one of the
+application's tenant lanes. `test` and `signup` return as soon as they start;
+`test --wait` waits for the outcome. `test`, `test-status` and `signup-status`
+exit with status 3 when the test or signup failed.
+
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or
 `heist <command> --help` at any level, for every command, flag and environment
