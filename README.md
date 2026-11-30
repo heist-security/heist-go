@@ -129,6 +129,53 @@ report before closing the finding. Retesting and changing a finding's status
 require the Editor or Admin role. Pass `--json` to any findings command for
 JSON output.
 
+`heist apps` lists, shows, and adds applications, and includes them in or
+excludes them from testing:
+
+```sh
+heist apps list --in-scope --search api
+heist apps get <id>                         # details and documentation status
+heist apps security-summary <id>            # security check results by category
+heist apps create --url https://app.example.com --documentation-file openapi.yaml
+heist apps include <id> <id>                # or exclude
+heist apps scope-processing --wait <id>     # exit 3 if processing failed
+```
+
+`list` follows pagination and prints every matching application unless
+`--limit` is given. `create` adds an in-scope main target; it can link an
+existing credential (`--credential`), attach documentation from a URL or a
+local JSON or YAML file, and set domain auto-include (`--auto-include` or
+`--auto-include=false`). `include` and `exclude` update each application on
+its own; if any fails, the others are still updated and the command exits
+with 1. Including an application starts processing its discoveries;
+`scope-processing` shows the latest processing and exits with status 3 when
+it `FAILED` or `STOPPED`. With `--wait` it waits until processing is no
+longer `IN_PROGRESS`, and also exits 3 unless it `FINISHED`.
+
+`heist scope rules` manages the URL rules that allow or block testing; a
+`BLOCK` rule takes precedence:
+
+```sh
+heist scope rules list
+heist scope rules get <id>
+heist scope rules create --block 'example.com/admin/**'   # or --allow
+heist scope rules delete <id>
+```
+
+`heist routes` lists and shows the routes Heist has discovered, archives
+routes so Heist stops testing them, and deletes archived routes:
+
+```sh
+heist routes list --type rest_endpoint --severity high,critical
+heist routes list --archived
+heist routes get <id>
+heist routes archive <id> <id>
+heist routes delete-archived <id> <id>      # permanent; skips unarchived routes
+```
+
+Archiving and deleting routes require the Admin role. Pass `--json` to any
+apps, scope, or routes command that prints data for the API's JSON.
+
 `heist domains` lists domains, sets automatic inclusion, and verifies domain
 ownership with a DNS TXT record:
 
