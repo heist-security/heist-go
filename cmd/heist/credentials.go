@@ -1140,7 +1140,7 @@ Exit status:
 			if err != nil {
 				return err
 			}
-			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, res)
+			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, true, res)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` to sign in to (required)")
@@ -1199,8 +1199,10 @@ func waitForCredentialTest(ctx context.Context, client *heist.ClientWithResponse
 }
 
 // writeCredentialTestResult writes a credential test's state, and returns an
-// exitError if the test failed. res must have a 200 body.
-func writeCredentialTestResult(w io.Writer, asJSON bool, res *heist.GetCredentialTestResponse) error {
+// exitError if the test failed. If finished is set, as it is once --wait
+// stops polling, any status other than COMPLETED is also a failure. res must
+// have a 200 body.
+func writeCredentialTestResult(w io.Writer, asJSON, finished bool, res *heist.GetCredentialTestResponse) error {
 	var err error
 	if asJSON {
 		err = writeJSON(w, json.RawMessage(res.Body))
@@ -1211,7 +1213,8 @@ func writeCredentialTestResult(w io.Writer, asJSON bool, res *heist.GetCredentia
 		return err
 	}
 	r := res.JSON200
-	if slices.Contains(failedRunStatuses, string(r.Status)) || (r.Success != nil && !*r.Success) {
+	failed := slices.Contains(failedRunStatuses, string(r.Status)) || (r.Success != nil && !*r.Success)
+	if failed || (finished && r.Status != "COMPLETED") {
 		return &exitError{exitCredentialFailed, fmt.Sprintf("test %s", r.Status)}
 	}
 	return nil
@@ -1280,7 +1283,7 @@ Exit status:
 			if err != nil {
 				return err
 			}
-			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, res)
+			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, false, res)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` the test signs in to (required)")

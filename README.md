@@ -194,8 +194,8 @@ SMS number. `update-custom` replaces the instructions, so `--instructions` is
 required; it keeps the existing secrets unless `--secret-file` or
 `--keep-secret` is given. `reorder` takes every credential in one of the
 application's tenant lanes. `test` and `signup` return as soon as they start;
-`test --wait` waits for the outcome. `test`, `test-status` and `signup-status`
-exit with status 3 when the test or signup failed.
+`test --wait` waits for the outcome. `test --wait`, `test-status` and
+`signup-status` exit with status 3 when the test or signup failed.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or

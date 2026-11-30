@@ -407,6 +407,7 @@ func TestCredentialsTestWait(t *testing.T) {
 		{"COMPLETED", "true", 0, ""},
 		{"FAILED", "false", exitCredentialFailed, "heist credentials test: test FAILED\n"},
 		{"TIMED_OUT", "null", exitCredentialFailed, "heist credentials test: test TIMED_OUT\n"},
+		{"PAUSED", "null", exitCredentialFailed, "heist credentials test: test PAUSED\n"},
 	} {
 		polls := 0
 		reportsServer(t, map[string]http.HandlerFunc{
