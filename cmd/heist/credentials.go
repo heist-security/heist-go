@@ -491,13 +491,12 @@ func (in *createInput) body(cmd *cobra.Command, secrets *secretFiles) ([]byte, e
 		return nil, usageErrorf("--type: unknown type %q; want one of %s", in.typ, strings.Join(credentialTypeNames, ", "))
 	}
 	set := cmd.Flags().Changed
-	for _, name := range []string{
-		"username", "password-file", "otp-file", "email", "phone", "phone-prefix",
-		"api-key-file", "header-name", "header-prefix", "client-id", "client-secret-file",
-		"token-url", "client-auth-method", "scope", "secret-file", "cookie-name", "cookie-value-file",
-	} {
-		if set(name) && !slices.Contains(spec.required, name) && !slices.Contains(spec.optional, name) {
-			return nil, usageErrorf("--%s doesn't apply to %s credentials", name, typ)
+	for _, other := range credentialTypeNames {
+		s := credentialTypeFlags[other]
+		for _, name := range slices.Concat(s.required, s.optional) {
+			if set(name) && !slices.Contains(spec.required, name) && !slices.Contains(spec.optional, name) {
+				return nil, usageErrorf("--%s doesn't apply to %s credentials", name, typ)
+			}
 		}
 	}
 	for _, name := range spec.required {
@@ -1412,7 +1411,16 @@ Exit status:
 			if slices.Contains(failedRunStatuses, string(r.Status)) {
 				return &exitError{exitCredentialFailed, fmt.Sprintf("signup %s", r.Status)}
 			}
-			if r.Result != nil && !r.Result.Ok {
+			if r.Result == nil {
+				return nil
+			}
+			// Check each account too: a completed signup can contain failed
+			// accounts.
+			failed := !r.Result.Ok
+			for _, a := range r.Result.Accounts {
+				failed = failed || !a.Ok
+			}
+			if failed {
 				return &exitError{exitCredentialFailed, "signup failed to register an account"}
 			}
 			return nil

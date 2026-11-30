@@ -480,14 +480,17 @@ func TestCredentialsSignup(t *testing.T) {
 }
 
 func TestCredentialsSignupStatus(t *testing.T) {
+	registered := `{"lane":"PRIMARY","ok":true,"credentialId":"` + credID + `","email":"a@tester.heisthq.com"}`
+	failed := `{"lane":"SECOND_TENANT","ok":false,"credentialId":null,"email":null}`
 	for _, tt := range []struct {
 		status, result string
 		code           int
 	}{
 		{"RUNNING", "null", 0},
-		{"COMPLETED", `{"ok":true,"accounts":[{"lane":"PRIMARY","ok":true,"credentialId":"` + credID + `","email":"a@tester.heisthq.com"}]}`, 0},
-		{"COMPLETED", `{"ok":false,"accounts":[{"lane":"PRIMARY","ok":true,"credentialId":"` + credID + `","email":"a@tester.heisthq.com"},` +
-			`{"lane":"SECOND_TENANT","ok":false,"credentialId":null,"email":null}]}`, exitCredentialFailed},
+		{"COMPLETED", `{"ok":true,"accounts":[` + registered + `]}`, 0},
+		{"COMPLETED", `{"ok":false,"accounts":[` + registered + `,` + failed + `]}`, exitCredentialFailed},
+		// A failed account fails the signup even if the result is ok.
+		{"COMPLETED", `{"ok":true,"accounts":[` + registered + `,` + failed + `]}`, exitCredentialFailed},
 		{"FAILED", "null", exitCredentialFailed},
 	} {
 		reportsServer(t, map[string]http.HandlerFunc{
