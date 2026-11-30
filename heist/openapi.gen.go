@@ -827,6 +827,210 @@ func (e InboxTicketStatus) Valid() bool {
 	}
 }
 
+// Defines values for PentestCheckBucket.
+const (
+	PentestCheckBucketACCESS  PentestCheckBucket = "ACCESS"
+	PentestCheckBucketAUTH    PentestCheckBucket = "AUTH"
+	PentestCheckBucketCONFIG  PentestCheckBucket = "CONFIG"
+	PentestCheckBucketDATA    PentestCheckBucket = "DATA"
+	PentestCheckBucketINPUT   PentestCheckBucket = "INPUT"
+	PentestCheckBucketLOGGING PentestCheckBucket = "LOGGING"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckBucket enum.
+func (e PentestCheckBucket) Valid() bool {
+	switch e {
+	case PentestCheckBucketACCESS:
+		return true
+	case PentestCheckBucketAUTH:
+		return true
+	case PentestCheckBucketCONFIG:
+		return true
+	case PentestCheckBucketDATA:
+		return true
+	case PentestCheckBucketINPUT:
+		return true
+	case PentestCheckBucketLOGGING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckSkipReason.
+const (
+	PentestCheckSkipReasonBLOCKED       PentestCheckSkipReason = "BLOCKED"
+	PentestCheckSkipReasonDEFERRED      PentestCheckSkipReason = "DEFERRED"
+	PentestCheckSkipReasonNOTAPPLICABLE PentestCheckSkipReason = "NOT_APPLICABLE"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckSkipReason enum.
+func (e PentestCheckSkipReason) Valid() bool {
+	switch e {
+	case PentestCheckSkipReasonBLOCKED:
+		return true
+	case PentestCheckSkipReasonDEFERRED:
+		return true
+	case PentestCheckSkipReasonNOTAPPLICABLE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckSource.
+const (
+	PentestCheckSourceAPPLICABILITY PentestCheckSource = "APPLICABILITY"
+	PentestCheckSourceCHECK         PentestCheckSource = "CHECK"
+	PentestCheckSourcePENDING       PentestCheckSource = "PENDING"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckSource enum.
+func (e PentestCheckSource) Valid() bool {
+	switch e {
+	case PentestCheckSourceAPPLICABILITY:
+		return true
+	case PentestCheckSourceCHECK:
+		return true
+	case PentestCheckSourcePENDING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckStatus.
+const (
+	PentestCheckStatusERROR        PentestCheckStatus = "ERROR"
+	PentestCheckStatusFAILED       PentestCheckStatus = "FAILED"
+	PentestCheckStatusINCONCLUSIVE PentestCheckStatus = "INCONCLUSIVE"
+	PentestCheckStatusPASSED       PentestCheckStatus = "PASSED"
+	PentestCheckStatusPENDING      PentestCheckStatus = "PENDING"
+	PentestCheckStatusSKIPPED      PentestCheckStatus = "SKIPPED"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckStatus enum.
+func (e PentestCheckStatus) Valid() bool {
+	switch e {
+	case PentestCheckStatusERROR:
+		return true
+	case PentestCheckStatusFAILED:
+		return true
+	case PentestCheckStatusINCONCLUSIVE:
+		return true
+	case PentestCheckStatusPASSED:
+		return true
+	case PentestCheckStatusPENDING:
+		return true
+	case PentestCheckStatusSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckDetailBucket.
+const (
+	PentestCheckDetailBucketACCESS  PentestCheckDetailBucket = "ACCESS"
+	PentestCheckDetailBucketAUTH    PentestCheckDetailBucket = "AUTH"
+	PentestCheckDetailBucketCONFIG  PentestCheckDetailBucket = "CONFIG"
+	PentestCheckDetailBucketDATA    PentestCheckDetailBucket = "DATA"
+	PentestCheckDetailBucketINPUT   PentestCheckDetailBucket = "INPUT"
+	PentestCheckDetailBucketLOGGING PentestCheckDetailBucket = "LOGGING"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckDetailBucket enum.
+func (e PentestCheckDetailBucket) Valid() bool {
+	switch e {
+	case PentestCheckDetailBucketACCESS:
+		return true
+	case PentestCheckDetailBucketAUTH:
+		return true
+	case PentestCheckDetailBucketCONFIG:
+		return true
+	case PentestCheckDetailBucketDATA:
+		return true
+	case PentestCheckDetailBucketINPUT:
+		return true
+	case PentestCheckDetailBucketLOGGING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckDetailSkipReason.
+const (
+	PentestCheckDetailSkipReasonBLOCKED       PentestCheckDetailSkipReason = "BLOCKED"
+	PentestCheckDetailSkipReasonDEFERRED      PentestCheckDetailSkipReason = "DEFERRED"
+	PentestCheckDetailSkipReasonNOTAPPLICABLE PentestCheckDetailSkipReason = "NOT_APPLICABLE"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckDetailSkipReason enum.
+func (e PentestCheckDetailSkipReason) Valid() bool {
+	switch e {
+	case PentestCheckDetailSkipReasonBLOCKED:
+		return true
+	case PentestCheckDetailSkipReasonDEFERRED:
+		return true
+	case PentestCheckDetailSkipReasonNOTAPPLICABLE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckDetailSource.
+const (
+	PentestCheckDetailSourceAPPLICABILITY PentestCheckDetailSource = "APPLICABILITY"
+	PentestCheckDetailSourceCHECK         PentestCheckDetailSource = "CHECK"
+	PentestCheckDetailSourcePENDING       PentestCheckDetailSource = "PENDING"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckDetailSource enum.
+func (e PentestCheckDetailSource) Valid() bool {
+	switch e {
+	case PentestCheckDetailSourceAPPLICABILITY:
+		return true
+	case PentestCheckDetailSourceCHECK:
+		return true
+	case PentestCheckDetailSourcePENDING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestCheckDetailStatus.
+const (
+	PentestCheckDetailStatusERROR        PentestCheckDetailStatus = "ERROR"
+	PentestCheckDetailStatusFAILED       PentestCheckDetailStatus = "FAILED"
+	PentestCheckDetailStatusINCONCLUSIVE PentestCheckDetailStatus = "INCONCLUSIVE"
+	PentestCheckDetailStatusPASSED       PentestCheckDetailStatus = "PASSED"
+	PentestCheckDetailStatusPENDING      PentestCheckDetailStatus = "PENDING"
+	PentestCheckDetailStatusSKIPPED      PentestCheckDetailStatus = "SKIPPED"
+)
+
+// Valid indicates whether the value is a known member of the PentestCheckDetailStatus enum.
+func (e PentestCheckDetailStatus) Valid() bool {
+	switch e {
+	case PentestCheckDetailStatusERROR:
+		return true
+	case PentestCheckDetailStatusFAILED:
+		return true
+	case PentestCheckDetailStatusINCONCLUSIVE:
+		return true
+	case PentestCheckDetailStatusPASSED:
+		return true
+	case PentestCheckDetailStatusPENDING:
+		return true
+	case PentestCheckDetailStatusSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ProcessStatus.
 const (
 	ProcessStatusFAILED     ProcessStatus = "FAILED"
@@ -998,6 +1202,78 @@ func (e ScopeRuleAction) Valid() bool {
 	}
 }
 
+// Defines values for SecurityCheckCategorySummaryCategory.
+const (
+	SecurityCheckCategorySummaryCategoryACCESS  SecurityCheckCategorySummaryCategory = "ACCESS"
+	SecurityCheckCategorySummaryCategoryAUTH    SecurityCheckCategorySummaryCategory = "AUTH"
+	SecurityCheckCategorySummaryCategoryCONFIG  SecurityCheckCategorySummaryCategory = "CONFIG"
+	SecurityCheckCategorySummaryCategoryDATA    SecurityCheckCategorySummaryCategory = "DATA"
+	SecurityCheckCategorySummaryCategoryINPUT   SecurityCheckCategorySummaryCategory = "INPUT"
+	SecurityCheckCategorySummaryCategoryLOGGING SecurityCheckCategorySummaryCategory = "LOGGING"
+)
+
+// Valid indicates whether the value is a known member of the SecurityCheckCategorySummaryCategory enum.
+func (e SecurityCheckCategorySummaryCategory) Valid() bool {
+	switch e {
+	case SecurityCheckCategorySummaryCategoryACCESS:
+		return true
+	case SecurityCheckCategorySummaryCategoryAUTH:
+		return true
+	case SecurityCheckCategorySummaryCategoryCONFIG:
+		return true
+	case SecurityCheckCategorySummaryCategoryDATA:
+		return true
+	case SecurityCheckCategorySummaryCategoryINPUT:
+		return true
+	case SecurityCheckCategorySummaryCategoryLOGGING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SecurityCheckCategorySummaryStatus.
+const (
+	SecurityCheckCategorySummaryStatusFail    SecurityCheckCategorySummaryStatus = "fail"
+	SecurityCheckCategorySummaryStatusOk      SecurityCheckCategorySummaryStatus = "ok"
+	SecurityCheckCategorySummaryStatusUnknown SecurityCheckCategorySummaryStatus = "unknown"
+	SecurityCheckCategorySummaryStatusWarn    SecurityCheckCategorySummaryStatus = "warn"
+)
+
+// Valid indicates whether the value is a known member of the SecurityCheckCategorySummaryStatus enum.
+func (e SecurityCheckCategorySummaryStatus) Valid() bool {
+	switch e {
+	case SecurityCheckCategorySummaryStatusFail:
+		return true
+	case SecurityCheckCategorySummaryStatusOk:
+		return true
+	case SecurityCheckCategorySummaryStatusUnknown:
+		return true
+	case SecurityCheckCategorySummaryStatusWarn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TestingCoverageMode.
+const (
+	GRAYBOX  TestingCoverageMode = "GRAYBOX"
+	WHITEBOX TestingCoverageMode = "WHITEBOX"
+)
+
+// Valid indicates whether the value is a known member of the TestingCoverageMode enum.
+func (e TestingCoverageMode) Valid() bool {
+	switch e {
+	case GRAYBOX:
+		return true
+	case WHITEBOX:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListAgentTicketsParamsStatus.
 const (
 	ListAgentTicketsParamsStatusAnswered ListAgentTicketsParamsStatus = "answered"
@@ -1157,6 +1433,48 @@ func (e CreateApplicationJSONBodyDocumentationType) Valid() bool {
 	}
 }
 
+// Defines values for AddApplicationDocumentationJSONBodyDocumentationType.
+const (
+	AddApplicationDocumentationJSONBodyDocumentationTypeFile AddApplicationDocumentationJSONBodyDocumentationType = "file"
+	AddApplicationDocumentationJSONBodyDocumentationTypeUrl  AddApplicationDocumentationJSONBodyDocumentationType = "url"
+)
+
+// Valid indicates whether the value is a known member of the AddApplicationDocumentationJSONBodyDocumentationType enum.
+func (e AddApplicationDocumentationJSONBodyDocumentationType) Valid() bool {
+	switch e {
+	case AddApplicationDocumentationJSONBodyDocumentationTypeFile:
+		return true
+	case AddApplicationDocumentationJSONBodyDocumentationTypeUrl:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AttachApplicationGitRepositoryJSONBodyProvider.
+const (
+	AttachApplicationGitRepositoryJSONBodyProviderAzureDevops      AttachApplicationGitRepositoryJSONBodyProvider = "azure_devops"
+	AttachApplicationGitRepositoryJSONBodyProviderBitbucket        AttachApplicationGitRepositoryJSONBodyProvider = "bitbucket"
+	AttachApplicationGitRepositoryJSONBodyProviderGithub           AttachApplicationGitRepositoryJSONBodyProvider = "github"
+	AttachApplicationGitRepositoryJSONBodyProviderGithubEnterprise AttachApplicationGitRepositoryJSONBodyProvider = "github_enterprise"
+)
+
+// Valid indicates whether the value is a known member of the AttachApplicationGitRepositoryJSONBodyProvider enum.
+func (e AttachApplicationGitRepositoryJSONBodyProvider) Valid() bool {
+	switch e {
+	case AttachApplicationGitRepositoryJSONBodyProviderAzureDevops:
+		return true
+	case AttachApplicationGitRepositoryJSONBodyProviderBitbucket:
+		return true
+	case AttachApplicationGitRepositoryJSONBodyProviderGithub:
+		return true
+	case AttachApplicationGitRepositoryJSONBodyProviderGithubEnterprise:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApplicationScopeProcessing200JSONResponseBodyProcessStatus.
 const (
 	ApplicationScopeProcessing200JSONResponseBodyProcessStatusFAILED     ApplicationScopeProcessing200JSONResponseBodyProcessStatus = "FAILED"
@@ -1178,30 +1496,6 @@ func (e ApplicationScopeProcessing200JSONResponseBodyProcessStatus) Valid() bool
 	case ApplicationScopeProcessing200JSONResponseBodyProcessStatusSTOPPED:
 		return true
 	case ApplicationScopeProcessing200JSONResponseBodyProcessStatusUNKNOWN:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ApplicationSecuritySummary200JSONResponseBodyBucketsStatus.
-const (
-	ApplicationSecuritySummary200JSONResponseBodyBucketsStatusFail    ApplicationSecuritySummary200JSONResponseBodyBucketsStatus = "fail"
-	ApplicationSecuritySummary200JSONResponseBodyBucketsStatusOk      ApplicationSecuritySummary200JSONResponseBodyBucketsStatus = "ok"
-	ApplicationSecuritySummary200JSONResponseBodyBucketsStatusUnknown ApplicationSecuritySummary200JSONResponseBodyBucketsStatus = "unknown"
-	ApplicationSecuritySummary200JSONResponseBodyBucketsStatusWarn    ApplicationSecuritySummary200JSONResponseBodyBucketsStatus = "warn"
-)
-
-// Valid indicates whether the value is a known member of the ApplicationSecuritySummary200JSONResponseBodyBucketsStatus enum.
-func (e ApplicationSecuritySummary200JSONResponseBodyBucketsStatus) Valid() bool {
-	switch e {
-	case ApplicationSecuritySummary200JSONResponseBodyBucketsStatusFail:
-		return true
-	case ApplicationSecuritySummary200JSONResponseBodyBucketsStatusOk:
-		return true
-	case ApplicationSecuritySummary200JSONResponseBodyBucketsStatusUnknown:
-		return true
-	case ApplicationSecuritySummary200JSONResponseBodyBucketsStatusWarn:
 		return true
 	default:
 		return false
@@ -1769,6 +2063,81 @@ func (e UnsnoozeInboxItem200JSONResponseBodyOk) Valid() bool {
 	}
 }
 
+// Defines values for ListPentestChecksParamsBuckets.
+const (
+	ListPentestChecksParamsBucketsACCESS  ListPentestChecksParamsBuckets = "ACCESS"
+	ListPentestChecksParamsBucketsAUTH    ListPentestChecksParamsBuckets = "AUTH"
+	ListPentestChecksParamsBucketsCONFIG  ListPentestChecksParamsBuckets = "CONFIG"
+	ListPentestChecksParamsBucketsDATA    ListPentestChecksParamsBuckets = "DATA"
+	ListPentestChecksParamsBucketsINPUT   ListPentestChecksParamsBuckets = "INPUT"
+	ListPentestChecksParamsBucketsLOGGING ListPentestChecksParamsBuckets = "LOGGING"
+)
+
+// Valid indicates whether the value is a known member of the ListPentestChecksParamsBuckets enum.
+func (e ListPentestChecksParamsBuckets) Valid() bool {
+	switch e {
+	case ListPentestChecksParamsBucketsACCESS:
+		return true
+	case ListPentestChecksParamsBucketsAUTH:
+		return true
+	case ListPentestChecksParamsBucketsCONFIG:
+		return true
+	case ListPentestChecksParamsBucketsDATA:
+		return true
+	case ListPentestChecksParamsBucketsINPUT:
+		return true
+	case ListPentestChecksParamsBucketsLOGGING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListPentestChecksParamsStatuses.
+const (
+	ListPentestChecksParamsStatusesERROR        ListPentestChecksParamsStatuses = "ERROR"
+	ListPentestChecksParamsStatusesFAILED       ListPentestChecksParamsStatuses = "FAILED"
+	ListPentestChecksParamsStatusesINCONCLUSIVE ListPentestChecksParamsStatuses = "INCONCLUSIVE"
+	ListPentestChecksParamsStatusesPASSED       ListPentestChecksParamsStatuses = "PASSED"
+	ListPentestChecksParamsStatusesPENDING      ListPentestChecksParamsStatuses = "PENDING"
+	ListPentestChecksParamsStatusesSKIPPED      ListPentestChecksParamsStatuses = "SKIPPED"
+)
+
+// Valid indicates whether the value is a known member of the ListPentestChecksParamsStatuses enum.
+func (e ListPentestChecksParamsStatuses) Valid() bool {
+	switch e {
+	case ListPentestChecksParamsStatusesERROR:
+		return true
+	case ListPentestChecksParamsStatusesFAILED:
+		return true
+	case ListPentestChecksParamsStatusesINCONCLUSIVE:
+		return true
+	case ListPentestChecksParamsStatusesPASSED:
+		return true
+	case ListPentestChecksParamsStatusesPENDING:
+		return true
+	case ListPentestChecksParamsStatusesSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeletePentestTimeWindow200JSONResponseBodyOk.
+const (
+	DeletePentestTimeWindow200JSONResponseBodyOkTrue DeletePentestTimeWindow200JSONResponseBodyOk = true
+)
+
+// Valid indicates whether the value is a known member of the DeletePentestTimeWindow200JSONResponseBodyOk enum.
+func (e DeletePentestTimeWindow200JSONResponseBodyOk) Valid() bool {
+	switch e {
+	case DeletePentestTimeWindow200JSONResponseBodyOkTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetReportExport200JSONResponseBodyReportsReportType.
 const (
 	GetReportExport200JSONResponseBodyReportsReportTypeAttestationLetter GetReportExport200JSONResponseBodyReportsReportType = "attestation_letter"
@@ -2105,6 +2474,27 @@ const (
 func (e DeleteScopeRule200JSONResponseBodyOk) Valid() bool {
 	switch e {
 	case DeleteScopeRule200JSONResponseBodyOkTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateUsageLimitJSONBodyMetric.
+const (
+	ENDPOINTCHECKS UpdateUsageLimitJSONBodyMetric = "ENDPOINT_CHECKS"
+	FILEREVIEWS    UpdateUsageLimitJSONBodyMetric = "FILE_REVIEWS"
+	PRREVIEWS      UpdateUsageLimitJSONBodyMetric = "PR_REVIEWS"
+)
+
+// Valid indicates whether the value is a known member of the UpdateUsageLimitJSONBodyMetric enum.
+func (e UpdateUsageLimitJSONBodyMetric) Valid() bool {
+	switch e {
+	case ENDPOINTCHECKS:
+		return true
+	case FILEREVIEWS:
+		return true
+	case PRREVIEWS:
 		return true
 	default:
 		return false
@@ -2668,6 +3058,136 @@ type InboxTicketResponseMode string
 // InboxTicketStatus defines model for InboxTicket.Status.
 type InboxTicketStatus string
 
+// PentestCheck defines model for PentestCheck.
+type PentestCheck struct {
+	ApplicationId  string              `json:"applicationId"`
+	ApplicationUrl *string             `json:"applicationUrl"`
+	Bucket         *PentestCheckBucket `json:"bucket"`
+	Category       string              `json:"category"`
+
+	// CreatedAt Creation time of the result, applicability decision, or pending assessment; not test start time.
+	CreatedAt string `json:"createdAt"`
+	Id        string `json:"id"`
+	Objective string `json:"objective"`
+	Route     *struct {
+		Id  string `json:"id"`
+		Url string `json:"url"`
+	} `json:"route"`
+	RouteId    *string                 `json:"routeId"`
+	SkipReason *PentestCheckSkipReason `json:"skipReason"`
+
+	// Source CHECK for a recorded result, APPLICABILITY for a skip decision, PENDING for required coverage not yet tested.
+	Source PentestCheckSource `json:"source"`
+	Status PentestCheckStatus `json:"status"`
+
+	// UpdatedAt Latest update of the result, applicability decision, or pending assessment; not test finish time.
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// PentestCheckBucket defines model for PentestCheck.Bucket.
+type PentestCheckBucket string
+
+// PentestCheckSkipReason defines model for PentestCheck.SkipReason.
+type PentestCheckSkipReason string
+
+// PentestCheckSource CHECK for a recorded result, APPLICABILITY for a skip decision, PENDING for required coverage not yet tested.
+type PentestCheckSource string
+
+// PentestCheckStatus defines model for PentestCheck.Status.
+type PentestCheckStatus string
+
+// PentestCheckDetail defines model for PentestCheckDetail.
+type PentestCheckDetail struct {
+	ApplicationId  string                    `json:"applicationId"`
+	ApplicationUrl *string                   `json:"applicationUrl"`
+	AssessmentId   string                    `json:"assessmentId"`
+	Bucket         *PentestCheckDetailBucket `json:"bucket"`
+	Category       string                    `json:"category"`
+	CheckKey       string                    `json:"checkKey"`
+
+	// CreatedAt Creation time of the result, applicability decision, or pending assessment; not test start time.
+	CreatedAt string `json:"createdAt"`
+	Evidence  string `json:"evidence"`
+
+	// FindingIds Every finding the check references, including ones not visible to this caller.
+	FindingIds []string `json:"findingIds"`
+
+	// Findings Referenced findings visible to this caller.
+	Findings []struct {
+		Id    string `json:"id"`
+		Title string `json:"title"`
+	} `json:"findings"`
+	Id        string `json:"id"`
+	Objective string `json:"objective"`
+	Route     *struct {
+		Id  string `json:"id"`
+		Url string `json:"url"`
+	} `json:"route"`
+	RouteId    *string                       `json:"routeId"`
+	SkipReason *PentestCheckDetailSkipReason `json:"skipReason"`
+
+	// Source CHECK for a recorded result, APPLICABILITY for a skip decision, PENDING for required coverage not yet tested.
+	Source  PentestCheckDetailSource `json:"source"`
+	Status  PentestCheckDetailStatus `json:"status"`
+	Summary string                   `json:"summary"`
+
+	// TaskId The latest task to write the result or applicability decision; null for pending coverage.
+	TaskId *string `json:"taskId"`
+
+	// UpdatedAt Latest update of the result, applicability decision, or pending assessment; not test finish time.
+	UpdatedAt string   `json:"updatedAt"`
+	WstgIds   []string `json:"wstgIds"`
+}
+
+// PentestCheckDetailBucket defines model for PentestCheckDetail.Bucket.
+type PentestCheckDetailBucket string
+
+// PentestCheckDetailSkipReason defines model for PentestCheckDetail.SkipReason.
+type PentestCheckDetailSkipReason string
+
+// PentestCheckDetailSource CHECK for a recorded result, APPLICABILITY for a skip decision, PENDING for required coverage not yet tested.
+type PentestCheckDetailSource string
+
+// PentestCheckDetailStatus defines model for PentestCheckDetail.Status.
+type PentestCheckDetailStatus string
+
+// PentestRouteUsage defines model for PentestRouteUsage.
+type PentestRouteUsage struct {
+	// CheckedRouteCount Distinct routes per assessment with checks created in this UTC calendar month, regardless of outcome.
+	CheckedRouteCount int    `json:"checkedRouteCount"`
+	End               string `json:"end"`
+
+	// MonthlyRouteQuota Null when the workspace has no allowance configured.
+	MonthlyRouteQuota *int   `json:"monthlyRouteQuota"`
+	Start             string `json:"start"`
+}
+
+// PentestTimeWindow defines model for PentestTimeWindow.
+type PentestTimeWindow struct {
+	CreatedAt string `json:"createdAt"`
+	DayOfWeek int    `json:"dayOfWeek"`
+	EndHour   int    `json:"endHour"`
+	Id        string `json:"id"`
+	StartHour int    `json:"startHour"`
+	Timezone  string `json:"timezone"`
+	UpdatedAt string `json:"updatedAt"`
+}
+
+// PentestTimeWindowInput defines model for PentestTimeWindowInput.
+type PentestTimeWindowInput struct {
+	// DayOfWeek Day of the week, 0 = Sunday to 6 = Saturday.
+	DayOfWeek int `json:"dayOfWeek"`
+
+	// EndHour End hour, exclusive. 24 means end of day and is returned as 0. An end before the start runs past midnight.
+	EndHour int `json:"endHour"`
+
+	// StartHour Start hour, 0-23.
+	StartHour int `json:"startHour"`
+
+	// Timezone IANA timezone, e.g. Europe/Oslo.
+	Timezone string `json:"timezone"`
+}
+
 // Process defines model for Process.
 type Process struct {
 	ApplicationId *string `json:"applicationId"`
@@ -2777,6 +3297,88 @@ type ScopeRule struct {
 // ScopeRuleAction defines model for ScopeRule.Action.
 type ScopeRuleAction string
 
+// SecurityCheckCategorySummary defines model for SecurityCheckCategorySummary.
+type SecurityCheckCategorySummary struct {
+	BlockedCount      int                                  `json:"blockedCount"`
+	Category          SecurityCheckCategorySummaryCategory `json:"category"`
+	ErrorCount        int                                  `json:"errorCount"`
+	FailedCount       int                                  `json:"failedCount"`
+	InconclusiveCount int                                  `json:"inconclusiveCount"`
+	Label             string                               `json:"label"`
+	PassedCount       int                                  `json:"passedCount"`
+	PendingCount      int                                  `json:"pendingCount"`
+	SkippedCount      int                                  `json:"skippedCount"`
+	Status            SecurityCheckCategorySummaryStatus   `json:"status"`
+	TotalCount        int                                  `json:"totalCount"`
+}
+
+// SecurityCheckCategorySummaryCategory defines model for SecurityCheckCategorySummary.Category.
+type SecurityCheckCategorySummaryCategory string
+
+// SecurityCheckCategorySummaryStatus defines model for SecurityCheckCategorySummary.Status.
+type SecurityCheckCategorySummaryStatus string
+
+// TestingCoverage defines model for TestingCoverage.
+type TestingCoverage struct {
+	// BudgetLimited The latest attempt stopped because the testing budget ran out.
+	BudgetLimited bool `json:"budgetLimited"`
+
+	// CompletedCount Reviewed files for whitebox; resolved required checks for graybox. Resolved checks include applicability decisions and are not a claim of vulnerability-free coverage.
+	CompletedCount int                 `json:"completedCount"`
+	Id             string              `json:"id"`
+	Mode           TestingCoverageMode `json:"mode"`
+
+	// RemainingCount Files still to review for whitebox; required checks still pending for graybox.
+	RemainingCount int `json:"remainingCount"`
+
+	// TargetName Repository owner/name for whitebox, application URL for graybox.
+	TargetName string `json:"targetName"`
+
+	// UnresolvedCount Graybox investigation checks that ended without resolving required work, for example blocked or inconclusive; always 0 for whitebox.
+	UnresolvedCount int    `json:"unresolvedCount"`
+	UpdatedAt       string `json:"updatedAt"`
+}
+
+// TestingCoverageMode defines model for TestingCoverage.Mode.
+type TestingCoverageMode string
+
+// WorkspaceUsage defines model for WorkspaceUsage.
+type WorkspaceUsage struct {
+	CheckedRouteCount      int  `json:"checkedRouteCount"`
+	CheckedRoutePriceCents int  `json:"checkedRoutePriceCents"`
+	GrayboxAllowed         bool `json:"grayboxAllowed"`
+
+	// IncludedFileQuota Null when the workspace has no allowance configured.
+	IncludedFileQuota *int `json:"includedFileQuota"`
+
+	// IncludedPrReviewQuota Null when the workspace has no allowance configured.
+	IncludedPrReviewQuota *int `json:"includedPrReviewQuota"`
+
+	// IncludedRouteQuota Null when the workspace has no allowance configured.
+	IncludedRouteQuota  *int `json:"includedRouteQuota"`
+	InitialPentestBurst bool `json:"initialPentestBurst"`
+
+	// MonthlyFileQuota Null when the workspace has no allowance configured.
+	MonthlyFileQuota *int `json:"monthlyFileQuota"`
+
+	// MonthlyPrReviewQuota Null when the workspace has no allowance configured.
+	MonthlyPrReviewQuota *int `json:"monthlyPrReviewQuota"`
+
+	// MonthlyRouteQuota Null when the workspace has no allowance configured.
+	MonthlyRouteQuota *int `json:"monthlyRouteQuota"`
+
+	// OverageSpendCents Current-period overage before first-pentest credits, discounts and tax, in EUR cents. Null when allowances are not configured.
+	OverageSpendCents      *int   `json:"overageSpendCents"`
+	PeriodEnd              string `json:"periodEnd"`
+	PeriodStart            string `json:"periodStart"`
+	PrReviewCount          int    `json:"prReviewCount"`
+	PrReviewPriceCents     int    `json:"prReviewPriceCents"`
+	PrReviewsAllowed       bool   `json:"prReviewsAllowed"`
+	ReviewedFileCount      int    `json:"reviewedFileCount"`
+	ReviewedFilePriceCents int    `json:"reviewedFilePriceCents"`
+	WhiteboxAllowed        bool   `json:"whiteboxAllowed"`
+}
+
 // ListAgentTicketsParams defines parameters for ListAgentTickets.
 type ListAgentTicketsParams struct {
 	Status *ListAgentTicketsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
@@ -2851,6 +3453,31 @@ type ReorderApplicationCredentialsJSONBody struct {
 	OrderedCredentialIds []openapi_types.UUID `json:"orderedCredentialIds"`
 }
 
+// AddApplicationDocumentationJSONBody defines body for AddApplicationDocumentation for application/json ContentType.
+type AddApplicationDocumentationJSONBody struct {
+	Context             *string                                              `json:"context,omitempty"`
+	DocumentationType   AddApplicationDocumentationJSONBodyDocumentationType `json:"documentationType"`
+	FileId              *string                                              `json:"fileId,omitempty"`
+	ParentApplicationId *openapi_types.UUID                                  `json:"parentApplicationId,omitempty"`
+	Url                 *string                                              `json:"url,omitempty"`
+}
+
+// AddApplicationDocumentationJSONBodyDocumentationType defines model for AddApplicationDocumentationJSONBody.DocumentationType.
+type AddApplicationDocumentationJSONBodyDocumentationType string
+
+// AttachApplicationGitRepositoryJSONBody defines body for AttachApplicationGitRepository for application/json ContentType.
+type AttachApplicationGitRepositoryJSONBody struct {
+	DefaultBranch *string                                        `json:"defaultBranch,omitempty"`
+	Name          string                                         `json:"name"`
+	Owner         string                                         `json:"owner"`
+	Project       *string                                        `json:"project,omitempty"`
+	Provider      AttachApplicationGitRepositoryJSONBodyProvider `json:"provider"`
+	SubPath       *string                                        `json:"subPath,omitempty"`
+}
+
+// AttachApplicationGitRepositoryJSONBodyProvider defines model for AttachApplicationGitRepositoryJSONBody.Provider.
+type AttachApplicationGitRepositoryJSONBodyProvider string
+
 // UpdateApplicationScopeJSONBody defines body for UpdateApplicationScope for application/json ContentType.
 type UpdateApplicationScopeJSONBody struct {
 	InScope bool `json:"inScope"`
@@ -2858,9 +3485,6 @@ type UpdateApplicationScopeJSONBody struct {
 
 // ApplicationScopeProcessing200JSONResponseBodyProcessStatus defines model for ApplicationScopeProcessing200JSONResponseBody.Process.Status.
 type ApplicationScopeProcessing200JSONResponseBodyProcessStatus string
-
-// ApplicationSecuritySummary200JSONResponseBodyBucketsStatus defines model for ApplicationSecuritySummary200JSONResponseBody.Buckets.Status.
-type ApplicationSecuritySummary200JSONResponseBodyBucketsStatus string
 
 // ApplicationSecuritySummary200JSONResponseBodyResultsView defines model for ApplicationSecuritySummary200JSONResponseBody.ResultsView.
 type ApplicationSecuritySummary200JSONResponseBodyResultsView string
@@ -3134,6 +3758,51 @@ type SnoozeInboxItem200JSONResponseBodyOk bool
 // UnsnoozeInboxItem200JSONResponseBodyOk defines model for UnsnoozeInboxItem200JSONResponseBody.Ok.
 type UnsnoozeInboxItem200JSONResponseBodyOk bool
 
+// ListPentestChecksParams defines parameters for ListPentestChecks.
+type ListPentestChecksParams struct {
+	Page          *int                               `form:"page,omitempty" json:"page,omitempty"`
+	Size          *int                               `form:"size,omitempty" json:"size,omitempty"`
+	ApplicationId *openapi_types.UUID                `form:"applicationId,omitempty" json:"applicationId,omitempty"`
+	RouteId       *openapi_types.UUID                `form:"routeId,omitempty" json:"routeId,omitempty"`
+	Buckets       *[]ListPentestChecksParamsBuckets  `form:"buckets,omitempty" json:"buckets,omitempty"`
+	Statuses      *[]ListPentestChecksParamsStatuses `form:"statuses,omitempty" json:"statuses,omitempty"`
+}
+
+// ListPentestChecksParamsBuckets defines parameters for ListPentestChecks.
+type ListPentestChecksParamsBuckets string
+
+// ListPentestChecksParamsStatuses defines parameters for ListPentestChecks.
+type ListPentestChecksParamsStatuses string
+
+// PentestCheckSummaryParams defines parameters for PentestCheckSummary.
+type PentestCheckSummaryParams struct {
+	ApplicationId *openapi_types.UUID `form:"applicationId,omitempty" json:"applicationId,omitempty"`
+	RouteId       *openapi_types.UUID `form:"routeId,omitempty" json:"routeId,omitempty"`
+}
+
+// CreatePentestTimeWindowJSONBody defines body for CreatePentestTimeWindow for application/json ContentType.
+type CreatePentestTimeWindowJSONBody struct {
+	// DayOfWeek Day of the week, 0 = Sunday to 6 = Saturday.
+	DayOfWeek int `json:"dayOfWeek"`
+
+	// EndHour End hour, exclusive. 24 means end of day and is returned as 0. An end before the start runs past midnight.
+	EndHour int `json:"endHour"`
+
+	// StartHour Start hour, 0-23.
+	StartHour int `json:"startHour"`
+
+	// Timezone IANA timezone, e.g. Europe/Oslo.
+	Timezone string `json:"timezone"`
+}
+
+// ReplacePentestTimeWindowsJSONBody defines body for ReplacePentestTimeWindows for application/json ContentType.
+type ReplacePentestTimeWindowsJSONBody struct {
+	Windows []PentestTimeWindowInput `json:"windows"`
+}
+
+// DeletePentestTimeWindow200JSONResponseBodyOk defines model for DeletePentestTimeWindow200JSONResponseBody.Ok.
+type DeletePentestTimeWindow200JSONResponseBodyOk bool
+
 // ListPastProcessesParams defines parameters for ListPastProcesses.
 type ListPastProcessesParams struct {
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -3245,6 +3914,21 @@ type CreateScopeRuleJSONBodyAction string
 // DeleteScopeRule200JSONResponseBodyOk defines model for DeleteScopeRule200JSONResponseBody.Ok.
 type DeleteScopeRule200JSONResponseBodyOk bool
 
+// GetCodeReviewUsageParams defines parameters for GetCodeReviewUsage.
+type GetCodeReviewUsageParams struct {
+	Start string `form:"start" json:"start"`
+	End   string `form:"end" json:"end"`
+}
+
+// UpdateUsageLimitJSONBody defines body for UpdateUsageLimit for application/json ContentType.
+type UpdateUsageLimitJSONBody struct {
+	Limit  int                            `json:"limit"`
+	Metric UpdateUsageLimitJSONBodyMetric `json:"metric"`
+}
+
+// UpdateUsageLimitJSONBodyMetric defines model for UpdateUsageLimitJSONBody.Metric.
+type UpdateUsageLimitJSONBodyMetric string
+
 // AnswerAgentTicketJSONRequestBody defines body for AnswerAgentTicket for application/json ContentType.
 type AnswerAgentTicketJSONRequestBody AnswerAgentTicketJSONBody
 
@@ -3259,6 +3943,12 @@ type UpdateApplicationScopesJSONRequestBody UpdateApplicationScopesJSONBody
 
 // ReorderApplicationCredentialsJSONRequestBody defines body for ReorderApplicationCredentials for application/json ContentType.
 type ReorderApplicationCredentialsJSONRequestBody ReorderApplicationCredentialsJSONBody
+
+// AddApplicationDocumentationJSONRequestBody defines body for AddApplicationDocumentation for application/json ContentType.
+type AddApplicationDocumentationJSONRequestBody AddApplicationDocumentationJSONBody
+
+// AttachApplicationGitRepositoryJSONRequestBody defines body for AttachApplicationGitRepository for application/json ContentType.
+type AttachApplicationGitRepositoryJSONRequestBody AttachApplicationGitRepositoryJSONBody
 
 // UpdateApplicationScopeJSONRequestBody defines body for UpdateApplicationScope for application/json ContentType.
 type UpdateApplicationScopeJSONRequestBody UpdateApplicationScopeJSONBody
@@ -3308,6 +3998,12 @@ type ReportFalsePositiveJSONRequestBody ReportFalsePositiveJSONBody
 // SnoozeInboxItemJSONRequestBody defines body for SnoozeInboxItem for application/json ContentType.
 type SnoozeInboxItemJSONRequestBody SnoozeInboxItemJSONBody
 
+// CreatePentestTimeWindowJSONRequestBody defines body for CreatePentestTimeWindow for application/json ContentType.
+type CreatePentestTimeWindowJSONRequestBody CreatePentestTimeWindowJSONBody
+
+// ReplacePentestTimeWindowsJSONRequestBody defines body for ReplacePentestTimeWindows for application/json ContentType.
+type ReplacePentestTimeWindowsJSONRequestBody ReplacePentestTimeWindowsJSONBody
+
 // CreateReportScopeJSONRequestBody defines body for CreateReportScope for application/json ContentType.
 type CreateReportScopeJSONRequestBody CreateReportScopeJSONBody
 
@@ -3325,6 +4021,9 @@ type DeleteArchivedRoutesJSONRequestBody DeleteArchivedRoutesJSONBody
 
 // CreateScopeRuleJSONRequestBody defines body for CreateScopeRule for application/json ContentType.
 type CreateScopeRuleJSONRequestBody CreateScopeRuleJSONBody
+
+// UpdateUsageLimitJSONRequestBody defines body for UpdateUsageLimit for application/json ContentType.
+type UpdateUsageLimitJSONRequestBody UpdateUsageLimitJSONBody
 
 // AsInboxItem0 returns the union data inside the InboxItem as a InboxItem0
 func (t InboxItem) AsInboxItem0() (InboxItem0, error) {
@@ -3727,13 +4426,13 @@ type ClientInterface interface {
 	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateApplicationScopesWithBody performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -3764,6 +4463,45 @@ type ClientInterface interface {
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+	//
+	// Delete documentation from an application and return the application. Routes already discovered from it are kept.
+	DeleteApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryApplicationDocumentation performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+	//
+	// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+	RetryApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+	//
+	// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+	DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateApplicationScopeWithBody performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
 	// with any type of body and a specified content type.
@@ -4097,6 +4835,55 @@ type ClientInterface interface {
 	// Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
 	ExternalApiOpenapi(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPentestChecks performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+	//
+	// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+	ListPentestChecks(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PentestCheckSummary performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+	//
+	// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+	PentestCheckSummary(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPentestCheck performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+	//
+	// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+	GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+	//
+	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	ListPentestTimeWindows(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreatePentestTimeWindowWithBody performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	CreatePentestTimeWindowWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreatePentestTimeWindow performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	CreatePentestTimeWindow(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplacePentestTimeWindowsWithBody performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	ReplacePentestTimeWindowsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReplacePentestTimeWindows performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	ReplacePentestTimeWindows(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeletePentestTimeWindow performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+	//
+	// Delete a pentest time window in the active workspace.
+	DeletePentestTimeWindow(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// TriggerGrayboxPentest performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
 	//
 	// Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
@@ -4259,6 +5046,38 @@ type ClientInterface interface {
 	// Read a URL scope rule in the active workspace.
 	GetScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListTestingCoverage performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+	//
+	// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+	ListTestingCoverage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+	//
+	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+	GetWorkspaceUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCodeReviewUsage performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+	//
+	// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+	GetCodeReviewUsage(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateUsageLimitWithBody performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	UpdateUsageLimitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateUsageLimit performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPentestRouteUsage performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+	//
+	// Read pentest route usage for the current UTC calendar month and the monthly route limit.
+	GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetWorkspaceRunStatus performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
 	//
 	// Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.
@@ -4392,7 +5211,7 @@ func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJS
 // CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -4408,7 +5227,7 @@ func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Con
 // CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequest(c.Server, body)
 	if err != nil {
@@ -4490,6 +5309,115 @@ func (c *Client) ReorderApplicationCredentialsWithBody(ctx context.Context, id o
 // Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReorderApplicationCredentialsRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+//
+// Delete documentation from an application and return the application. Routes already discovered from it are kept.
+func (c *Client) DeleteApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApplicationDocumentationRequest(c.Server, id, documentationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetryApplicationDocumentation performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+//
+// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+func (c *Client) RetryApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryApplicationDocumentationRequest(c.Server, id, documentationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+//
+// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+func (c *Client) DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDetachApplicationGitRepositoryRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
+// with any type of body and a specified content type.
+//
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+func (c *Client) AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAttachApplicationGitRepositoryRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+func (c *Client) AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAttachApplicationGitRepositoryRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5432,6 +6360,145 @@ func (c *Client) ExternalApiOpenapi(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
+// ListPentestChecks performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+//
+// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+func (c *Client) ListPentestChecks(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPentestChecksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PentestCheckSummary performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+//
+// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+func (c *Client) PentestCheckSummary(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPentestCheckSummaryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPentestCheck performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+//
+// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+func (c *Client) GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPentestCheckRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+//
+// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *Client) ListPentestTimeWindows(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPentestTimeWindowsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePentestTimeWindowWithBody performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *Client) CreatePentestTimeWindowWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePentestTimeWindowRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePentestTimeWindow performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *Client) CreatePentestTimeWindow(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePentestTimeWindowRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplacePentestTimeWindowsWithBody performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *Client) ReplacePentestTimeWindowsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplacePentestTimeWindowsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReplacePentestTimeWindows performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *Client) ReplacePentestTimeWindows(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReplacePentestTimeWindowsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeletePentestTimeWindow performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+//
+// Delete a pentest time window in the active workspace.
+func (c *Client) DeletePentestTimeWindow(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePentestTimeWindowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // TriggerGrayboxPentest performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
 //
 // Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
@@ -5884,6 +6951,98 @@ func (c *Client) DeleteScopeRule(ctx context.Context, id openapi_types.UUID, req
 // Read a URL scope rule in the active workspace.
 func (c *Client) GetScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetScopeRuleRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTestingCoverage performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+//
+// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+func (c *Client) ListTestingCoverage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTestingCoverageRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+//
+// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+func (c *Client) GetWorkspaceUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceUsageRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCodeReviewUsage performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+//
+// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+func (c *Client) GetCodeReviewUsage(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCodeReviewUsageRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateUsageLimitWithBody performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+func (c *Client) UpdateUsageLimitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUsageLimitRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateUsageLimit performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+func (c *Client) UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateUsageLimitRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPentestRouteUsage performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+//
+// Read pentest route usage for the current UTC calendar month and the monthly route limit.
+func (c *Client) GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPentestRouteUsageRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -6386,6 +7545,216 @@ func NewReorderApplicationCredentialsRequestWithBody(server string, id openapi_t
 	}
 
 	operationPath := "/applications/" + pathParam0 + "/credential-order"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAddApplicationDocumentationRequest calls the generic AddApplicationDocumentation builder with application/json body
+func NewAddApplicationDocumentationRequest(server string, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddApplicationDocumentationRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAddApplicationDocumentationRequestWithBody constructs an http.Request for the AddApplicationDocumentation method, with any body, and a specified content type
+func NewAddApplicationDocumentationRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/applications/" + pathParam0 + "/documentation"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApplicationDocumentationRequest constructs an http.Request for the DeleteApplicationDocumentation method
+func NewDeleteApplicationDocumentationRequest(server string, id openapi_types.UUID, documentationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "documentationId", documentationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/applications/" + pathParam0 + "/documentation/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRetryApplicationDocumentationRequest constructs an http.Request for the RetryApplicationDocumentation method
+func NewRetryApplicationDocumentationRequest(server string, id openapi_types.UUID, documentationId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "documentationId", documentationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/applications/" + pathParam0 + "/documentation/" + pathParam1 + "/retry"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDetachApplicationGitRepositoryRequest constructs an http.Request for the DetachApplicationGitRepository method
+func NewDetachApplicationGitRepositoryRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/applications/" + pathParam0 + "/git-repository"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAttachApplicationGitRepositoryRequest calls the generic AttachApplicationGitRepository builder with application/json body
+func NewAttachApplicationGitRepositoryRequest(server string, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAttachApplicationGitRepositoryRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewAttachApplicationGitRepositoryRequestWithBody constructs an http.Request for the AttachApplicationGitRepository method, with any body, and a specified content type
+func NewAttachApplicationGitRepositoryRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/applications/" + pathParam0 + "/git-repository"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -8297,6 +9666,361 @@ func NewExternalApiOpenapiRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListPentestChecksRequest constructs an http.Request for the ListPentestChecks method
+func NewListPentestChecksRequest(server string, params *ListPentestChecksParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-checks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "applicationId", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "routeId", *params.RouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Buckets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "buckets", *params.Buckets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Statuses != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "statuses", *params.Statuses, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPentestCheckSummaryRequest constructs an http.Request for the PentestCheckSummary method
+func NewPentestCheckSummaryRequest(server string, params *PentestCheckSummaryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-checks/summary"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "applicationId", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "routeId", *params.RouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPentestCheckRequest constructs an http.Request for the GetPentestCheck method
+func NewGetPentestCheckRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-checks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListPentestTimeWindowsRequest constructs an http.Request for the ListPentestTimeWindows method
+func NewListPentestTimeWindowsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-time-windows"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreatePentestTimeWindowRequest calls the generic CreatePentestTimeWindow builder with application/json body
+func NewCreatePentestTimeWindowRequest(server string, body CreatePentestTimeWindowJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreatePentestTimeWindowRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreatePentestTimeWindowRequestWithBody constructs an http.Request for the CreatePentestTimeWindow method, with any body, and a specified content type
+func NewCreatePentestTimeWindowRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-time-windows"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReplacePentestTimeWindowsRequest calls the generic ReplacePentestTimeWindows builder with application/json body
+func NewReplacePentestTimeWindowsRequest(server string, body ReplacePentestTimeWindowsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReplacePentestTimeWindowsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewReplacePentestTimeWindowsRequestWithBody constructs an http.Request for the ReplacePentestTimeWindows method, with any body, and a specified content type
+func NewReplacePentestTimeWindowsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-time-windows"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeletePentestTimeWindowRequest constructs an http.Request for the DeletePentestTimeWindow method
+func NewDeletePentestTimeWindowRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-time-windows/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewTriggerGrayboxPentestRequest constructs an http.Request for the TriggerGrayboxPentest method
 func NewTriggerGrayboxPentestRequest(server string) (*http.Request, error) {
 	var err error
@@ -9283,6 +11007,185 @@ func NewGetScopeRuleRequest(server string, id openapi_types.UUID) (*http.Request
 	return req, nil
 }
 
+// NewListTestingCoverageRequest constructs an http.Request for the ListTestingCoverage method
+func NewListTestingCoverageRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/testing-coverage"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWorkspaceUsageRequest constructs an http.Request for the GetWorkspaceUsage method
+func NewGetWorkspaceUsageRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/usage"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetCodeReviewUsageRequest constructs an http.Request for the GetCodeReviewUsage method
+func NewGetCodeReviewUsageRequest(server string, params *GetCodeReviewUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/usage/code-review"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start", params.Start, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end", params.End, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateUsageLimitRequest calls the generic UpdateUsageLimit builder with application/json body
+func NewUpdateUsageLimitRequest(server string, body UpdateUsageLimitJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateUsageLimitRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateUsageLimitRequestWithBody constructs an http.Request for the UpdateUsageLimit method, with any body, and a specified content type
+func NewUpdateUsageLimitRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/usage/limits"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetPentestRouteUsageRequest constructs an http.Request for the GetPentestRouteUsage method
+func NewGetPentestRouteUsageRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/usage/pentest-routes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetWorkspaceRunStatusRequest constructs an http.Request for the GetWorkspaceRunStatus method
 func NewGetWorkspaceRunStatusRequest(server string) (*http.Request, error) {
 	var err error
@@ -9413,7 +11316,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
@@ -9421,7 +11324,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
 	// UpdateApplicationScopesWithBodyWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -9458,6 +11361,55 @@ type ClientWithResponsesInterface interface {
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
+
+	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
+
+	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
+
+	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+	//
+	// Delete documentation from an application and return the application. Routes already discovered from it are kept.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeleteApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApplicationDocumentationResponse, error)
+
+	// RetryApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+	//
+	// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	RetryApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryApplicationDocumentationResponse, error)
+
+	// DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+	//
+	// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error)
+
+	// AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
+
+	// AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
 
 	// UpdateApplicationScopeWithBodyWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
 	// with any type of body and a specified content type.
@@ -9879,6 +11831,69 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ExternalApiOpenapiWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExternalApiOpenapiResponse, error)
 
+	// ListPentestChecksWithResponse performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+	//
+	// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListPentestChecksWithResponse(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*ListPentestChecksResponse, error)
+
+	// PentestCheckSummaryWithResponse performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+	//
+	// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	PentestCheckSummaryWithResponse(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*PentestCheckSummaryResponse, error)
+
+	// GetPentestCheckWithResponse performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+	//
+	// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetPentestCheckWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPentestCheckResponse, error)
+
+	// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+	//
+	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListPentestTimeWindowsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestTimeWindowsResponse, error)
+
+	// CreatePentestTimeWindowWithBodyWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreatePentestTimeWindowWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error)
+
+	// CreatePentestTimeWindowWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	CreatePentestTimeWindowWithResponse(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error)
+
+	// ReplacePentestTimeWindowsWithBodyWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ReplacePentestTimeWindowsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error)
+
+	// ReplacePentestTimeWindowsWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	ReplacePentestTimeWindowsWithResponse(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error)
+
+	// DeletePentestTimeWindowWithResponse performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+	//
+	// Delete a pentest time window in the active workspace.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DeletePentestTimeWindowWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestTimeWindowResponse, error)
+
 	// TriggerGrayboxPentestWithResponse performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
 	//
 	// Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
@@ -10088,6 +12103,48 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetScopeRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetScopeRuleResponse, error)
+
+	// ListTestingCoverageWithResponse performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+	//
+	// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListTestingCoverageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTestingCoverageResponse, error)
+
+	// GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+	//
+	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetWorkspaceUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceUsageResponse, error)
+
+	// GetCodeReviewUsageWithResponse performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+	//
+	// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetCodeReviewUsageWithResponse(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*GetCodeReviewUsageResponse, error)
+
+	// UpdateUsageLimitWithBodyWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateUsageLimitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error)
+
+	// UpdateUsageLimitWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	UpdateUsageLimitWithResponse(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error)
+
+	// GetPentestRouteUsageWithResponse performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+	//
+	// Read pentest route usage for the current UTC calendar month and the monthly route limit.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetPentestRouteUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestRouteUsageResponse, error)
 
 	// GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
 	//
@@ -10945,6 +13002,398 @@ func (r ReorderApplicationCredentialsResponse) ContentType() string {
 	return ""
 }
 
+type AddApplicationDocumentationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		Documentation ApplicationDocumentation `json:"documentation"`
+		WorkflowId    string                   `json:"workflowId"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON201() *struct {
+	Documentation ApplicationDocumentation `json:"documentation"`
+	WorkflowId    string                   `json:"workflowId"`
+} {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AddApplicationDocumentationResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AddApplicationDocumentationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddApplicationDocumentationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddApplicationDocumentationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddApplicationDocumentationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApplicationDocumentationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApplicationDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON200() *ApplicationDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteApplicationDocumentationResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApplicationDocumentationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApplicationDocumentationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApplicationDocumentationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApplicationDocumentationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RetryApplicationDocumentationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Documentation ApplicationDocumentation `json:"documentation"`
+		WorkflowId    string                   `json:"workflowId"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON200() *struct {
+	Documentation ApplicationDocumentation `json:"documentation"`
+	WorkflowId    string                   `json:"workflowId"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r RetryApplicationDocumentationResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r RetryApplicationDocumentationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RetryApplicationDocumentationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RetryApplicationDocumentationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RetryApplicationDocumentationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DetachApplicationGitRepositoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApplicationDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON200() *ApplicationDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DetachApplicationGitRepositoryResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DetachApplicationGitRepositoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DetachApplicationGitRepositoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DetachApplicationGitRepositoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DetachApplicationGitRepositoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AttachApplicationGitRepositoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApplicationDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON200() *ApplicationDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AttachApplicationGitRepositoryResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AttachApplicationGitRepositoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AttachApplicationGitRepositoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AttachApplicationGitRepositoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AttachApplicationGitRepositoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UpdateApplicationScopeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11118,19 +13567,7 @@ type ApplicationSecuritySummaryResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Buckets []struct {
-			BlockedCount      int                                                        `json:"blockedCount"`
-			Category          string                                                     `json:"category"`
-			ErrorCount        int                                                        `json:"errorCount"`
-			FailedCount       int                                                        `json:"failedCount"`
-			InconclusiveCount int                                                        `json:"inconclusiveCount"`
-			Label             string                                                     `json:"label"`
-			PassedCount       int                                                        `json:"passedCount"`
-			PendingCount      int                                                        `json:"pendingCount"`
-			SkippedCount      int                                                        `json:"skippedCount"`
-			Status            ApplicationSecuritySummary200JSONResponseBodyBucketsStatus `json:"status"`
-			TotalCount        int                                                        `json:"totalCount"`
-		} `json:"buckets"`
+		Buckets     []SecurityCheckCategorySummary                           `json:"buckets"`
 		ResultsView ApplicationSecuritySummary200JSONResponseBodyResultsView `json:"resultsView"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -11147,19 +13584,7 @@ type ApplicationSecuritySummaryResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ApplicationSecuritySummaryResponse) GetJSON200() *struct {
-	Buckets []struct {
-		BlockedCount      int                                                        `json:"blockedCount"`
-		Category          string                                                     `json:"category"`
-		ErrorCount        int                                                        `json:"errorCount"`
-		FailedCount       int                                                        `json:"failedCount"`
-		InconclusiveCount int                                                        `json:"inconclusiveCount"`
-		Label             string                                                     `json:"label"`
-		PassedCount       int                                                        `json:"passedCount"`
-		PendingCount      int                                                        `json:"pendingCount"`
-		SkippedCount      int                                                        `json:"skippedCount"`
-		Status            ApplicationSecuritySummary200JSONResponseBodyBucketsStatus `json:"status"`
-		TotalCount        int                                                        `json:"totalCount"`
-	} `json:"buckets"`
+	Buckets     []SecurityCheckCategorySummary                           `json:"buckets"`
 	ResultsView ApplicationSecuritySummary200JSONResponseBodyResultsView `json:"resultsView"`
 } {
 	return r.JSON200
@@ -14508,6 +16933,556 @@ func (r ExternalApiOpenapiResponse) ContentType() string {
 	return ""
 }
 
+type ListPentestChecksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []PentestCheck `json:"items"`
+		Page  int            `json:"page"`
+		Size  int            `json:"size"`
+		Total int            `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPentestChecksResponse) GetJSON200() *struct {
+	Items []PentestCheck `json:"items"`
+	Page  int            `json:"page"`
+	Size  int            `json:"size"`
+	Total int            `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListPentestChecksResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListPentestChecksResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPentestChecksResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListPentestChecksResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListPentestChecksResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPentestChecksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPentestChecksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPentestChecksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPentestChecksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PentestCheckSummaryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Buckets []SecurityCheckCategorySummary `json:"buckets"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON200() *struct {
+	Buckets []SecurityCheckCategorySummary `json:"buckets"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r PentestCheckSummaryResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PentestCheckSummaryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PentestCheckSummaryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PentestCheckSummaryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PentestCheckSummaryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPentestCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PentestCheckDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPentestCheckResponse) GetJSON200() *PentestCheckDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPentestCheckResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPentestCheckResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetPentestCheckResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPentestCheckResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPentestCheckResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPentestCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPentestCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPentestCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPentestCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPentestTimeWindowsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PentestTimeWindow
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON200() *[]PentestTimeWindow {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListPentestTimeWindowsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPentestTimeWindowsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPentestTimeWindowsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPentestTimeWindowsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPentestTimeWindowsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreatePentestTimeWindowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *PentestTimeWindow
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON201() *PentestTimeWindow {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreatePentestTimeWindowResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreatePentestTimeWindowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreatePentestTimeWindowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreatePentestTimeWindowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreatePentestTimeWindowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplacePentestTimeWindowsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PentestTimeWindow
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON200() *[]PentestTimeWindow {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplacePentestTimeWindowsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplacePentestTimeWindowsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplacePentestTimeWindowsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplacePentestTimeWindowsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplacePentestTimeWindowsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeletePentestTimeWindowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ok DeletePentestTimeWindow200JSONResponseBodyOk `json:"ok"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON200() *struct {
+	Ok DeletePentestTimeWindow200JSONResponseBodyOk `json:"ok"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeletePentestTimeWindowResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeletePentestTimeWindowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePentestTimeWindowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePentestTimeWindowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePentestTimeWindowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type TriggerGrayboxPentestResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -16515,6 +19490,394 @@ func (r GetScopeRuleResponse) ContentType() string {
 	return ""
 }
 
+type ListTestingCoverageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TestingCoverage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON200() *[]TestingCoverage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListTestingCoverageResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTestingCoverageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTestingCoverageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTestingCoverageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTestingCoverageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceUsage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON200() *WorkspaceUsage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWorkspaceUsageResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCodeReviewUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// MonthlyFileQuota Null when the workspace has no allowance configured.
+		MonthlyFileQuota  *int `json:"monthlyFileQuota"`
+		ReviewedFileCount int  `json:"reviewedFileCount"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON200() *struct {
+	// MonthlyFileQuota Null when the workspace has no allowance configured.
+	MonthlyFileQuota  *int `json:"monthlyFileQuota"`
+	ReviewedFileCount int  `json:"reviewedFileCount"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetCodeReviewUsageResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCodeReviewUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCodeReviewUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCodeReviewUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCodeReviewUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateUsageLimitResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceUsage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON200() *WorkspaceUsage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateUsageLimitResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateUsageLimitResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateUsageLimitResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateUsageLimitResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateUsageLimitResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPentestRouteUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PentestRouteUsage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON200() *PentestRouteUsage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPentestRouteUsageResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPentestRouteUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPentestRouteUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPentestRouteUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPentestRouteUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetWorkspaceRunStatusResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -16702,7 +20065,7 @@ func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context,
 // CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
@@ -16716,7 +20079,7 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWit
 // CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId when creating an application.
+// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrl(ctx, body, reqEditors...)
 	if err != nil {
@@ -16788,6 +20151,97 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 		return nil, err
 	}
 	return ParseReorderApplicationCredentialsResponse(rsp)
+}
+
+// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
+// with any type of body and a specified content type.
+//
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
+	rsp, err := c.AddApplicationDocumentationWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddApplicationDocumentationResponse(rsp)
+}
+
+// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
+	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddApplicationDocumentationResponse(rsp)
+}
+
+// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+//
+// Delete documentation from an application and return the application. Routes already discovered from it are kept.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeleteApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApplicationDocumentationResponse, error) {
+	rsp, err := c.DeleteApplicationDocumentation(ctx, id, documentationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApplicationDocumentationResponse(rsp)
+}
+
+// RetryApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+//
+// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) RetryApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryApplicationDocumentationResponse, error) {
+	rsp, err := c.RetryApplicationDocumentation(ctx, id, documentationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryApplicationDocumentationResponse(rsp)
+}
+
+// DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+//
+// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error) {
+	rsp, err := c.DetachApplicationGitRepository(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDetachApplicationGitRepositoryResponse(rsp)
+}
+
+// AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
+// with any type of body and a specified content type.
+//
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
+	rsp, err := c.AttachApplicationGitRepositoryWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachApplicationGitRepositoryResponse(rsp)
+}
+
+// AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+func (c *ClientWithResponses) AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
+	rsp, err := c.AttachApplicationGitRepository(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachApplicationGitRepositoryResponse(rsp)
 }
 
 // UpdateApplicationScopeWithBodyWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
@@ -17570,6 +21024,123 @@ func (c *ClientWithResponses) ExternalApiOpenapiWithResponse(ctx context.Context
 	return ParseExternalApiOpenapiResponse(rsp)
 }
 
+// ListPentestChecksWithResponse performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+//
+// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListPentestChecksWithResponse(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*ListPentestChecksResponse, error) {
+	rsp, err := c.ListPentestChecks(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPentestChecksResponse(rsp)
+}
+
+// PentestCheckSummaryWithResponse performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+//
+// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) PentestCheckSummaryWithResponse(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*PentestCheckSummaryResponse, error) {
+	rsp, err := c.PentestCheckSummary(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePentestCheckSummaryResponse(rsp)
+}
+
+// GetPentestCheckWithResponse performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+//
+// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetPentestCheckWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPentestCheckResponse, error) {
+	rsp, err := c.GetPentestCheck(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPentestCheckResponse(rsp)
+}
+
+// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+//
+// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListPentestTimeWindowsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestTimeWindowsResponse, error) {
+	rsp, err := c.ListPentestTimeWindows(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPentestTimeWindowsResponse(rsp)
+}
+
+// CreatePentestTimeWindowWithBodyWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
+// with any type of body and a specified content type.
+//
+// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreatePentestTimeWindowWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error) {
+	rsp, err := c.CreatePentestTimeWindowWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePentestTimeWindowResponse(rsp)
+}
+
+// CreatePentestTimeWindowWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *ClientWithResponses) CreatePentestTimeWindowWithResponse(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error) {
+	rsp, err := c.CreatePentestTimeWindow(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePentestTimeWindowResponse(rsp)
+}
+
+// ReplacePentestTimeWindowsWithBodyWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ReplacePentestTimeWindowsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error) {
+	rsp, err := c.ReplacePentestTimeWindowsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplacePentestTimeWindowsResponse(rsp)
+}
+
+// ReplacePentestTimeWindowsWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+func (c *ClientWithResponses) ReplacePentestTimeWindowsWithResponse(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error) {
+	rsp, err := c.ReplacePentestTimeWindows(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplacePentestTimeWindowsResponse(rsp)
+}
+
+// DeletePentestTimeWindowWithResponse performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+//
+// Delete a pentest time window in the active workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DeletePentestTimeWindowWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestTimeWindowResponse, error) {
+	rsp, err := c.DeletePentestTimeWindow(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeletePentestTimeWindowResponse(rsp)
+}
+
 // TriggerGrayboxPentestWithResponse performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
 //
 // Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
@@ -17958,6 +21529,84 @@ func (c *ClientWithResponses) GetScopeRuleWithResponse(ctx context.Context, id o
 		return nil, err
 	}
 	return ParseGetScopeRuleResponse(rsp)
+}
+
+// ListTestingCoverageWithResponse performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+//
+// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListTestingCoverageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTestingCoverageResponse, error) {
+	rsp, err := c.ListTestingCoverage(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTestingCoverageResponse(rsp)
+}
+
+// GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+//
+// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetWorkspaceUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceUsageResponse, error) {
+	rsp, err := c.GetWorkspaceUsage(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceUsageResponse(rsp)
+}
+
+// GetCodeReviewUsageWithResponse performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+//
+// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetCodeReviewUsageWithResponse(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*GetCodeReviewUsageResponse, error) {
+	rsp, err := c.GetCodeReviewUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCodeReviewUsageResponse(rsp)
+}
+
+// UpdateUsageLimitWithBodyWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateUsageLimitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error) {
+	rsp, err := c.UpdateUsageLimitWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateUsageLimitResponse(rsp)
+}
+
+// UpdateUsageLimitWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+func (c *ClientWithResponses) UpdateUsageLimitWithResponse(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error) {
+	rsp, err := c.UpdateUsageLimit(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateUsageLimitResponse(rsp)
+}
+
+// GetPentestRouteUsageWithResponse performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+//
+// Read pentest route usage for the current UTC calendar month and the monthly route limit.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetPentestRouteUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestRouteUsageResponse, error) {
+	rsp, err := c.GetPentestRouteUsage(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPentestRouteUsageResponse(rsp)
 }
 
 // GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
@@ -18627,6 +22276,317 @@ func ParseReorderApplicationCredentialsResponse(rsp *http.Response) (*ReorderApp
 	return response, nil
 }
 
+// ParseAddApplicationDocumentationResponse parses an HTTP response from a AddApplicationDocumentationWithResponse call
+func ParseAddApplicationDocumentationResponse(rsp *http.Response) (*AddApplicationDocumentationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddApplicationDocumentationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			Documentation ApplicationDocumentation `json:"documentation"`
+			WorkflowId    string                   `json:"workflowId"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApplicationDocumentationResponse parses an HTTP response from a DeleteApplicationDocumentationWithResponse call
+func ParseDeleteApplicationDocumentationResponse(rsp *http.Response) (*DeleteApplicationDocumentationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApplicationDocumentationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplicationDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRetryApplicationDocumentationResponse parses an HTTP response from a RetryApplicationDocumentationWithResponse call
+func ParseRetryApplicationDocumentationResponse(rsp *http.Response) (*RetryApplicationDocumentationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RetryApplicationDocumentationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Documentation ApplicationDocumentation `json:"documentation"`
+			WorkflowId    string                   `json:"workflowId"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDetachApplicationGitRepositoryResponse parses an HTTP response from a DetachApplicationGitRepositoryWithResponse call
+func ParseDetachApplicationGitRepositoryResponse(rsp *http.Response) (*DetachApplicationGitRepositoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DetachApplicationGitRepositoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplicationDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAttachApplicationGitRepositoryResponse parses an HTTP response from a AttachApplicationGitRepositoryWithResponse call
+func ParseAttachApplicationGitRepositoryResponse(rsp *http.Response) (*AttachApplicationGitRepositoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AttachApplicationGitRepositoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ApplicationDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUpdateApplicationScopeResponse parses an HTTP response from a UpdateApplicationScopeWithResponse call
 func ParseUpdateApplicationScopeResponse(rsp *http.Response) (*UpdateApplicationScopeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18773,19 +22733,7 @@ func ParseApplicationSecuritySummaryResponse(rsp *http.Response) (*ApplicationSe
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Buckets []struct {
-				BlockedCount      int                                                        `json:"blockedCount"`
-				Category          string                                                     `json:"category"`
-				ErrorCount        int                                                        `json:"errorCount"`
-				FailedCount       int                                                        `json:"failedCount"`
-				InconclusiveCount int                                                        `json:"inconclusiveCount"`
-				Label             string                                                     `json:"label"`
-				PassedCount       int                                                        `json:"passedCount"`
-				PendingCount      int                                                        `json:"pendingCount"`
-				SkippedCount      int                                                        `json:"skippedCount"`
-				Status            ApplicationSecuritySummary200JSONResponseBodyBucketsStatus `json:"status"`
-				TotalCount        int                                                        `json:"totalCount"`
-			} `json:"buckets"`
+			Buckets     []SecurityCheckCategorySummary                           `json:"buckets"`
 			ResultsView ApplicationSecuritySummary200JSONResponseBodyResultsView `json:"resultsView"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -21431,6 +25379,442 @@ func ParseExternalApiOpenapiResponse(rsp *http.Response) (*ExternalApiOpenapiRes
 	return response, nil
 }
 
+// ParseListPentestChecksResponse parses an HTTP response from a ListPentestChecksWithResponse call
+func ParseListPentestChecksResponse(rsp *http.Response) (*ListPentestChecksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPentestChecksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []PentestCheck `json:"items"`
+			Page  int            `json:"page"`
+			Size  int            `json:"size"`
+			Total int            `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePentestCheckSummaryResponse parses an HTTP response from a PentestCheckSummaryWithResponse call
+func ParsePentestCheckSummaryResponse(rsp *http.Response) (*PentestCheckSummaryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PentestCheckSummaryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Buckets []SecurityCheckCategorySummary `json:"buckets"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPentestCheckResponse parses an HTTP response from a GetPentestCheckWithResponse call
+func ParseGetPentestCheckResponse(rsp *http.Response) (*GetPentestCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPentestCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PentestCheckDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPentestTimeWindowsResponse parses an HTTP response from a ListPentestTimeWindowsWithResponse call
+func ParseListPentestTimeWindowsResponse(rsp *http.Response) (*ListPentestTimeWindowsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPentestTimeWindowsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PentestTimeWindow
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreatePentestTimeWindowResponse parses an HTTP response from a CreatePentestTimeWindowWithResponse call
+func ParseCreatePentestTimeWindowResponse(rsp *http.Response) (*CreatePentestTimeWindowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreatePentestTimeWindowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PentestTimeWindow
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReplacePentestTimeWindowsResponse parses an HTTP response from a ReplacePentestTimeWindowsWithResponse call
+func ParseReplacePentestTimeWindowsResponse(rsp *http.Response) (*ReplacePentestTimeWindowsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplacePentestTimeWindowsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PentestTimeWindow
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletePentestTimeWindowResponse parses an HTTP response from a DeletePentestTimeWindowWithResponse call
+func ParseDeletePentestTimeWindowResponse(rsp *http.Response) (*DeletePentestTimeWindowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeletePentestTimeWindowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ok DeletePentestTimeWindow200JSONResponseBodyOk `json:"ok"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseTriggerGrayboxPentestResponse parses an HTTP response from a TriggerGrayboxPentestWithResponse call
 func ParseTriggerGrayboxPentestResponse(rsp *http.Response) (*TriggerGrayboxPentestResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -22945,6 +27329,315 @@ func ParseGetScopeRuleResponse(rsp *http.Response) (*GetScopeRuleResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ScopeRule
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTestingCoverageResponse parses an HTTP response from a ListTestingCoverageWithResponse call
+func ParseListTestingCoverageResponse(rsp *http.Response) (*ListTestingCoverageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTestingCoverageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TestingCoverage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceUsageResponse parses an HTTP response from a GetWorkspaceUsageWithResponse call
+func ParseGetWorkspaceUsageResponse(rsp *http.Response) (*GetWorkspaceUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceUsage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCodeReviewUsageResponse parses an HTTP response from a GetCodeReviewUsageWithResponse call
+func ParseGetCodeReviewUsageResponse(rsp *http.Response) (*GetCodeReviewUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCodeReviewUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// MonthlyFileQuota Null when the workspace has no allowance configured.
+			MonthlyFileQuota  *int `json:"monthlyFileQuota"`
+			ReviewedFileCount int  `json:"reviewedFileCount"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateUsageLimitResponse parses an HTTP response from a UpdateUsageLimitWithResponse call
+func ParseUpdateUsageLimitResponse(rsp *http.Response) (*UpdateUsageLimitResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateUsageLimitResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceUsage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPentestRouteUsageResponse parses an HTTP response from a GetPentestRouteUsageWithResponse call
+func ParseGetPentestRouteUsageResponse(rsp *http.Response) (*GetPentestRouteUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPentestRouteUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PentestRouteUsage
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
