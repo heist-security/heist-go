@@ -5,7 +5,7 @@ API.
 
 - `heist/`: the SDK package, `github.com/heist-security/heist-go/heist`. It
   provides the REST client and request/response types, authentication, error
-  helpers, and pagination.
+  helpers, pagination, and documentation uploads.
 - `cmd/heist/`: the CLI, built on the SDK.
 - `api/`: the published OpenAPI snapshot the SDK is generated from.
 
@@ -61,6 +61,12 @@ response is returned as `*heist.APIError` with the HTTP status and the API's
 error code and message, so a nil error means the success field (`JSON200`,
 `JSON201` or `JSON202`) is set. `heist.StatusCode(err)` and
 `heist.IsNotFound(err)` inspect errors.
+
+`client.UploadApplicationDocumentation(ctx, filename, content)` uploads a JSON
+or YAML documentation file and returns the `fileId` to pass to
+`AddApplicationDocumentation` or `CreateApplication`. It requests a signed
+upload URL from the API, then PUTs the file there with the configured HTTP
+client but without the Heist access token.
 
 `heist.ClientCredentials` exchanges the client ID and secret for an access token
 at `heist.DefaultTokenURL` with the OAuth 2.0 `client_credentials` grant, using
