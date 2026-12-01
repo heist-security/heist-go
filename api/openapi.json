@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Heist External API",
-    "version": "2.34.0",
+    "version": "2.35.0",
     "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions."
   },
   "servers": [
@@ -3527,6 +3527,13 @@
               "none"
             ]
           },
+          "responseKind": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "incorrect"
+            ]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -3610,6 +3617,7 @@
           "description",
           "requestHash",
           "responseMode",
+          "responseKind",
           "status",
           "createdAt",
           "applicationId",
@@ -4246,6 +4254,13 @@
               "none"
             ]
           },
+          "responseKind": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "incorrect"
+            ]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -4304,6 +4319,7 @@
           "description",
           "requestHash",
           "responseMode",
+          "responseKind",
           "status",
           "createdAt",
           "applicationId",
@@ -15862,7 +15878,7 @@
     "/agent-tickets": {
       "get": {
         "operationId": "list_agent_tickets",
-        "description": "List customer-visible agent tickets in the active workspace, including their full questions and response mode (text, confirmation, or none). Optionally filter by open or answered status; omitting status returns both.",
+        "description": "List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.",
         "x-required-role": "VIEWER",
         "parameters": [
           {
@@ -15950,7 +15966,7 @@
     "/agent-tickets/{id}": {
       "get": {
         "operationId": "get_agent_ticket",
-        "description": "Get a customer-visible ticket with linked findings, response mode, current request hash, and retry eligibility.",
+        "description": "Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.",
         "x-required-role": "VIEWER",
         "parameters": [
           {
@@ -16124,7 +16140,7 @@
     "/agent-tickets/{id}/answer": {
       "post": {
         "operationId": "answer_agent_ticket",
-        "description": "Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.",
+        "description": "Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.",
         "x-required-role": "EDITOR",
         "parameters": [
           {
@@ -16153,6 +16169,13 @@
                   },
                   "requestHash": {
                     "type": "string"
+                  },
+                  "responseKind": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "incorrect"
+                    ]
                   }
                 },
                 "additionalProperties": false
@@ -16204,6 +16227,13 @@
                         "text",
                         "confirmation",
                         "none"
+                      ]
+                    },
+                    "responseKind": {
+                      "type": "string",
+                      "enum": [
+                        "normal",
+                        "incorrect"
                       ]
                     },
                     "status": {
@@ -16295,6 +16325,7 @@
                     "description",
                     "requestHash",
                     "responseMode",
+                    "responseKind",
                     "status",
                     "createdAt",
                     "applicationId",
