@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"image/color"
 	"io"
@@ -68,7 +69,7 @@ func printStyled(cmd *cobra.Command, render func(w io.Writer, s styles) error) e
 	if err := render(&colorprofile.Writer{Forward: &buf, Profile: colorprofile.Detect(stdout, os.Environ())}, s); err != nil {
 		return err
 	}
-	if height > 0 && bytes.Count(buf.Bytes(), []byte("\n")) >= height {
+	if height > 0 && screenRows(buf.Bytes(), width) >= height {
 		if paged := runPager(buf.Bytes(), stdout, cmd.ErrOrStderr()); paged {
 			return nil
 		}
@@ -77,7 +78,23 @@ func printStyled(cmd *cobra.Command, render func(w io.Writer, s styles) error) e
 	return err
 }
 
-// runPager shows out in $PAGER, or less, and reports whether it ran. Like
+// screenRows is the number of terminal rows out takes, counting lines longer
+// than width as the rows they wrap onto. A width of 0 counts lines.
+func screenRows(out []byte, width int) int {
+	rows := 0
+	for line := range strings.Lines(string(out)) {
+		w := ansi.StringWidth(strings.TrimSuffix(line, "\n"))
+		if width <= 0 || w <= width {
+			rows++
+		} else {
+			rows += (w + width - 1) / width
+		}
+	}
+	return rows
+}
+
+// runPager shows out in $PAGER, or less, and reports whether the pager
+// started. A pager that exits with an error has still shown the output. Like
 // git, it sets LESS=FRX unless LESS is set, so less keeps colors and leaves
 // the output on the screen.
 func runPager(out []byte, stdout, stderr io.Writer) bool {
@@ -96,7 +113,9 @@ func runPager(out []byte, stdout, stderr io.Writer) bool {
 	// The pager handles Ctrl+C itself; don't exit underneath it.
 	signal.Ignore(os.Interrupt)
 	defer signal.Reset(os.Interrupt)
-	return c.Run() == nil
+	var exitErr *exec.ExitError
+	err := c.Run()
+	return err == nil || errors.As(err, &exitErr)
 }
 
 // palette holds the colors of the heist.security terminal mockup, in their
