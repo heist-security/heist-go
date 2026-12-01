@@ -250,6 +250,52 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `test --wait` waits for the outcome. `test --wait`, `test-status` and
 `signup-status` exit with status 3 when the test or signup failed.
 
+`heist pentests` sets how often pentests run and the weekly time windows they
+may start in:
+
+```sh
+heist pentests schedule get
+heist pentests schedule set --graybox weekly --whitebox on_demand
+heist pentests windows list
+heist pentests windows create --day mon --start 9 --end 17 --timezone Europe/Oslo
+heist pentests windows delete <id>
+heist pentests windows replace --file windows.json   # a JSON array; - for stdin
+```
+
+`schedule set` keeps the current value of a frequency that isn't given. With no
+time windows, pentests may start at any time. `replace` accepts the output of
+`windows list --json`, and an empty array removes every window.
+
+`heist workspace` manages the workspace's worker settings, and the context and
+context blocks Heist's agents use when testing it:
+
+```sh
+heist workspace config get
+heist workspace config set --rate-limit 20 --allow-reserved-email-domains=false
+heist workspace config set --rate-limit default --send-agent-header=true
+heist workspace context get > context.md
+heist workspace context set --file context.md   # or --text "…"; - for stdin
+heist workspace context-blocks list
+heist workspace context-blocks get authentication
+heist workspace context-blocks set authentication --file auth.md
+```
+
+`config set` changes only the settings given; `--rate-limit default` removes
+the rate limit override. Empty text clears the context or a context block.
+
+`heist usage` shows usage for the current billing period and sets monthly
+limits:
+
+```sh
+heist usage get
+heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_REVIEWS
+```
+
+Changing the pentest schedule, time windows, worker settings and usage limits
+requires the Admin role; setting the context and context blocks requires the
+Editor role. Pass `--json` to any pentests, workspace or usage command that
+prints data for the API's JSON response.
+
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or
 `heist <command> --help` at any level, for every command, flag and environment

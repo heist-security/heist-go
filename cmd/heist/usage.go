@@ -1,0 +1,160 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"strconv"
+	"text/tabwriter"
+
+	"github.com/heist-security/heist-go/heist"
+	"github.com/spf13/cobra"
+)
+
+func newUsageCmd() *cobra.Command {
+	cmd := groupCmd(&cobra.Command{
+		Use:   "usage",
+		Short: "Show usage and set usage limits",
+		Long:  "Show usage for the current billing period, and set monthly usage limits.\n\n" + envUsage,
+	})
+	cmd.AddCommand(newUsageGetCmd(), newUsageSetLimitCmd())
+	return cmd
+}
+
+func intOrDash(n *int) string {
+	if n == nil {
+		return "-"
+	}
+	return strconv.Itoa(*n)
+}
+
+// writeUsage writes usage for the billing period, with one table row per
+// metric that `usage set-limit` accepts.
+func writeUsage(w io.Writer, u *heist.WorkspaceUsage) error {
+	overage := "-"
+	if c := u.OverageSpendCents; c != nil {
+		overage = fmt.Sprintf("%d.%02d EUR", *c/100, *c%100)
+	}
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	fmt.Fprintf(tw, "Period:\t%s to %s\n", u.PeriodStart, u.PeriodEnd)
+	fmt.Fprintf(tw, "Overage spend:\t%s\n", overage)
+	fmt.Fprintf(tw, "Graybox allowed:\t%s\n", yesNo(u.GrayboxAllowed))
+	fmt.Fprintf(tw, "Whitebox allowed:\t%s\n", yesNo(u.WhiteboxAllowed))
+	fmt.Fprintf(tw, "PR reviews allowed:\t%s\n", yesNo(u.PrReviewsAllowed))
+	fmt.Fprintf(tw, "Initial pentest burst:\t%s\n", yesNo(u.InitialPentestBurst))
+	if err := tw.Flush(); err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintln(w); err != nil {
+		return err
+	}
+	return writeRows(w, []string{"METRIC", "USED", "LIMIT", "INCLUDED", "UNIT PRICE (CENTS)"}, [][]string{
+		{"FILE_REVIEWS", strconv.Itoa(u.ReviewedFileCount), intOrDash(u.MonthlyFileQuota), intOrDash(u.IncludedFileQuota), strconv.Itoa(u.ReviewedFilePriceCents)},
+		{"ENDPOINT_CHECKS", strconv.Itoa(u.CheckedRouteCount), intOrDash(u.MonthlyRouteQuota), intOrDash(u.IncludedRouteQuota), strconv.Itoa(u.CheckedRoutePriceCents)},
+		{"PR_REVIEWS", strconv.Itoa(u.PrReviewCount), intOrDash(u.MonthlyPrReviewQuota), intOrDash(u.IncludedPrReviewQuota), strconv.Itoa(u.PrReviewPriceCents)},
+	})
+}
+
+// writeUsageResult writes the API's JSON response body if asJSON is set, and
+// the usage otherwise.
+func writeUsageResult(w io.Writer, asJSON bool, body json.RawMessage, u *heist.WorkspaceUsage) error {
+	if asJSON {
+		return writeJSON(w, body)
+	}
+	return writeUsage(w, u)
+}
+
+func newUsageGetCmd() *cobra.Command {
+	var asJSON bool
+	cmd := &cobra.Command{
+		Use:   "get",
+		Short: "Show usage for the current billing period",
+		Long: `Show usage for the current billing period: file reviews, endpoint checks and PR
+reviews with their monthly limits, included allowances and unit prices, the
+overage spend, and whether testing is currently allowed. A dash means no
+allowance is configured.
+
+` + envUsage,
+		Args: noArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			client, err := newClient()
+			if err != nil {
+				return err
+			}
+			body, u, err := getUsage(cmd.Context(), client)
+			if err != nil {
+				return err
+			}
+			return writeUsageResult(cmd.OutOrStdout(), asJSON, body, u)
+		},
+	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
+	return cmd
+}
+
+func getUsage(ctx context.Context, client *heist.ClientWithResponses) (json.RawMessage, *heist.WorkspaceUsage, error) {
+	res, err := client.GetWorkspaceUsageWithResponse(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res.Body, res.JSON200, nil
+}
+
+func newUsageSetLimitCmd() *cobra.Command {
+	var asJSON bool
+	cmd := &cobra.Command{
+		Use:   "set-limit <metric> <limit>",
+		Short: "Set a monthly usage limit",
+		Long: `Set the monthly usage limit for one metric, and show the updated usage. The
+metric is FILE_REVIEWS, ENDPOINT_CHECKS or PR_REVIEWS. A limit above the
+included allowance needs billing to be set up, and enables overage billing.
+Requires the Admin role.
+
+  heist usage set-limit file-reviews 5000
+
+` + envUsage,
+		Args: func(_ *cobra.Command, args []string) error {
+			if len(args) != 2 {
+				return usageErrorf("expected a metric and a limit")
+			}
+			return nil
+		},
+		RunE: func(cmd *cobra.Command, args []string) error {
+			limit, err := strconv.Atoi(args[1])
+			if err != nil || limit < 0 {
+				return usageErrorf("invalid limit %q", args[1])
+			}
+			body := heist.UpdateUsageLimitJSONRequestBody{
+				Metric: heist.UpdateUsageLimitJSONBodyMetric(apiEnum(args[0])),
+				Limit:  limit,
+			}
+
+			client, err := newClient()
+			if err != nil {
+				return err
+			}
+			resBody, u, err := setUsageLimit(cmd.Context(), client, body)
+			if err != nil {
+				return err
+			}
+			return writeUsageResult(cmd.OutOrStdout(), asJSON, resBody, u)
+		},
+	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
+	return cmd
+}
+
+func setUsageLimit(ctx context.Context, client *heist.ClientWithResponses, body heist.UpdateUsageLimitJSONRequestBody) (json.RawMessage, *heist.WorkspaceUsage, error) {
+	res, err := client.UpdateUsageLimitWithResponse(ctx, body)
+	if err != nil {
+		return nil, nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res.Body, res.JSON200, nil
+}
