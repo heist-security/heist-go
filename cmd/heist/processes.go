@@ -114,35 +114,18 @@ pagination and prints every process unless --limit is given.
 // listPastProcesses follows the cursor and returns up to limit ended
 // processes, or all when limit is 0, as the API's JSON.
 func listPastProcesses(ctx context.Context, client *heist.ClientWithResponses, limit int) ([]json.RawMessage, error) {
-	var params heist.ListPastProcessesParams
-	params.Limit = pageSize(limit)
-	items := []json.RawMessage{}
-	for {
+	params := heist.ListPastProcessesParams{Limit: pageSize(limit)}
+	return listCursor(limit, func(cursor *string) ([]byte, *string, error) {
+		params.Cursor = cursor
 		res, err := client.ListPastProcessesWithResponse(ctx, &params)
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		if res.JSON200 == nil {
-			return nil, fmt.Errorf("unexpected %s response", res.Status())
+			return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
 		}
-		var page struct {
-			Items []json.RawMessage `json:"items"`
-		}
-		if err := json.Unmarshal(res.Body, &page); err != nil {
-			return nil, err
-		}
-		for _, item := range page.Items {
-			items = append(items, item)
-			if len(items) == limit {
-				return items, nil
-			}
-		}
-		next := res.JSON200.NextCursor
-		if next == nil || *next == "" {
-			return items, nil
-		}
-		params.Cursor = next
-	}
+		return res.Body, res.JSON200.NextCursor, nil
+	})
 }
 
 func writeProcesses(w io.Writer, processes []heist.Process) error {

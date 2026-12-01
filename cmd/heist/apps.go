@@ -125,6 +125,36 @@ func listRaw(ctx context.Context, limit int, fetch func(ctx context.Context, pag
 	return items, nil
 }
 
+// listCursor follows cursor pagination and returns up to limit items, or all
+// when limit is 0, as the API's JSON. fetch returns one page's response body
+// and the next cursor, which is nil or empty on the last page.
+func listCursor(limit int, fetch func(cursor *string) (body []byte, next *string, err error)) ([]json.RawMessage, error) {
+	items := []json.RawMessage{}
+	var cursor *string
+	for {
+		body, next, err := fetch(cursor)
+		if err != nil {
+			return nil, err
+		}
+		var page struct {
+			Items []json.RawMessage `json:"items"`
+		}
+		if err := json.Unmarshal(body, &page); err != nil {
+			return nil, err
+		}
+		for _, item := range page.Items {
+			items = append(items, item)
+			if len(items) == limit {
+				return items, nil
+			}
+		}
+		if next == nil || *next == "" {
+			return items, nil
+		}
+		cursor = next
+	}
+}
+
 // decodeAll decodes each raw JSON item into T.
 func decodeAll[T any](raw []json.RawMessage) ([]T, error) {
 	typed := make([]T, len(raw))
