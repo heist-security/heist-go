@@ -244,7 +244,9 @@ allowance is configured.
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
 			u := res.JSON200
-			return writeCodeReviewUsage(cmd.OutOrStdout(), u.ReviewedFileCount, u.MonthlyFileQuota)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCodeReviewUsage(w, s, u.ReviewedFileCount, u.MonthlyFileQuota)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&start, "start", "", "ISO 8601 `time` the range starts at (required)")
@@ -266,9 +268,9 @@ func getCodeReviewUsage(ctx context.Context, client *heist.ClientWithResponses, 
 	return res, nil
 }
 
-func writeCodeReviewUsage(w io.Writer, reviewed int, monthlyLimit *int) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Reviewed files:\t%d\n", reviewed)
-	fmt.Fprintf(tw, "Monthly file limit:\t%s\n", intOrDash(monthlyLimit))
-	return tw.Flush()
+func writeCodeReviewUsage(w io.Writer, s styles, reviewed int, monthlyLimit *int) error {
+	fields := fieldWriter{s: s}
+	fields.add("Reviewed files", strconv.Itoa(reviewed))
+	fields.add("Monthly file limit", intOrDash(monthlyLimit))
+	return fields.write(w)
 }
