@@ -175,6 +175,7 @@ func TestTracesUsageErrors(t *testing.T) {
 		{[]string{"traces", "list", "--lookback", "soon"}, `invalid argument "soon"`, "traces"},
 		{[]string{"traces", "events"}, "expected one thread ID", "traces"},
 		{[]string{"traces", "events", "--after", "x", "th-1"}, `--after: invalid seq "x"`, "traces"},
+		{[]string{"traces", "events", "--after=-1", "th-1"}, `--after: invalid seq "-1"`, "traces"},
 		{[]string{"traces", "events", "--limit", "-1", "th-1"}, "--limit must not be negative", "traces"},
 		{[]string{"traces", "get-event", "th-1"}, "expected a thread ID and an event ID", "traces"},
 		{[]string{"coverage", "list", "x"}, "heist coverage list: unexpected arguments", "coverage"},

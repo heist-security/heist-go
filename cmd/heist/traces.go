@@ -153,7 +153,7 @@ only newer events.
 				return usageErrorf("--limit must not be negative")
 			}
 			if after != "" {
-				if _, err := strconv.Atoi(after); err != nil {
+				if _, err := strconv.ParseUint(after, 10, 64); err != nil {
 					return usageErrorf("--after: invalid seq %q", after)
 				}
 			}
