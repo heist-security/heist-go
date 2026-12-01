@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"os"
 	"strconv"
 	"strings"
 	"text/tabwriter"
@@ -221,8 +220,8 @@ func newTicketsAnswerCmd() *cobra.Command {
 		Use:   "answer <id>",
 		Short: "Answer an agent ticket, or report its request as incorrect",
 		Long: `Answer an agent ticket, replacing any earlier response. The answer is read
-from --answer or, when stdin isn't a terminal, from stdin. Answering an open
-ticket requests retests of its findings.
+from --answer, or from stdin with --answer -. Answering an open ticket requests
+retests of its findings.
 
 Text tickets need an answer. Confirmation tickets confirm a prerequisite has
 been configured, and the answer is optional. A confirmation applies to the
@@ -253,10 +252,12 @@ Exit status:
 				return usageError{err}
 			}
 			// Read stdin completely before anything is printed.
-			if !cmd.Flags().Changed("answer") {
-				if answer, err = readStdinUnlessTerminal(cmd.InOrStdin()); err != nil {
-					return err
+			if answer == "-" {
+				b, err := io.ReadAll(cmd.InOrStdin())
+				if err != nil {
+					return fmt.Errorf("read stdin: %w", err)
 				}
+				answer = string(b)
 			}
 			answer = strings.TrimSpace(answer)
 			// Confirmations and incorrect reports use the request hash of the
@@ -305,7 +306,7 @@ Exit status:
 			return retestRequestsError(res.JSON200.RetestRequests)
 		},
 	}
-	cmd.Flags().StringVar(&answer, "answer", "", "the `text` of the answer, or the reason with --incorrect\n(default read from stdin)")
+	cmd.Flags().StringVar(&answer, "answer", "", "the `text` of the answer, or the reason with --incorrect;\n- for stdin")
 	cmd.Flags().BoolVar(&incorrect, "incorrect", false, "report the ticket's request as incorrect")
 	cmd.Flags().StringVar(&requestHash, "request-hash", "", "the request `hash` from heist tickets get\n(default the hash recorded when the ticket was viewed)")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -319,7 +320,7 @@ Exit status:
 func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewedTicket, wasViewed bool) error {
 	if incorrect {
 		if answer == "" {
-			return usageErrorf("--incorrect requires a reason in --answer or on stdin")
+			return usageErrorf("--incorrect requires a reason in --answer")
 		}
 		if n := utf8.RuneCountInString(answer); n > maxIncorrectReason {
 			return usageErrorf("the reason is %d characters; the limit is %d", n, maxIncorrectReason)
@@ -334,29 +335,14 @@ func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewed
 	}
 	switch heist.AgentTicketResponseMode(viewed.ResponseMode) {
 	case heist.AgentTicketResponseModeText:
-		return usageErrorf("this ticket needs an answer in --answer or on stdin")
+		return usageErrorf("this ticket needs an answer in --answer")
 	case heist.AgentTicketResponseModeNone:
 		return usageErrorf("this ticket can't be answered; report its request with --incorrect")
 	}
 	if wasViewed {
-		return usageErrorf("pass an answer in --answer or on stdin, or a --request-hash to confirm")
+		return usageErrorf("pass an answer in --answer, or a --request-hash to confirm")
 	}
-	return usageErrorf("pass an answer in --answer or on stdin, or view the ticket with heist tickets get first to confirm it (or pass --request-hash)")
-}
-
-// readStdinUnlessTerminal returns all of stdin, or "" when stdin is a
-// terminal, so that a command never waits for typed input.
-func readStdinUnlessTerminal(stdin io.Reader) (string, error) {
-	if f, ok := stdin.(*os.File); ok {
-		if fi, err := f.Stat(); err == nil && fi.Mode()&os.ModeCharDevice != 0 {
-			return "", nil
-		}
-	}
-	b, err := io.ReadAll(stdin)
-	if err != nil {
-		return "", fmt.Errorf("read stdin: %w", err)
-	}
-	return string(b), nil
+	return usageErrorf("pass an answer in --answer, or view the ticket with heist tickets get first to confirm it (or pass --request-hash)")
 }
 
 // answerTicket saves a ticket's response. The response has a 200 body.

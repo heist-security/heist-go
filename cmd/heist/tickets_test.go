@@ -98,8 +98,8 @@ func TestTicketsAnswer(t *testing.T) {
 		args  []string
 	}{
 		{"", []string{"--answer", "Use alice"}},
-		{"Use alice\nand her MFA app\n", nil},
-		{"", []string{"--request-hash", "hash2"}},
+		{"Use alice\nand her MFA app\n", []string{"--answer", "-"}},
+		{"ignored without --answer -", []string{"--request-hash", "hash2"}},
 	} {
 		args := append([]string{"tickets", "answer", ticket2ID}, tc.args...)
 		code, stdout, stderr := runCLIInput(t, tc.stdin, args...)
@@ -126,7 +126,7 @@ func TestTicketsAnswerIncorrect(t *testing.T) {
 		"POST /agent-tickets/{id}/answer": captureBody(&bodies, http.StatusOK,
 			strings.TrimSuffix(ticketJSON, "}")+`,"retestRequests":[]}`),
 	})
-	code, _, stderr := runCLIInput(t, "  Wrong app\n", "tickets", "answer", ticketID, "--incorrect", "--request-hash", "viewed")
+	code, _, stderr := runCLIInput(t, "  Wrong app\n", "tickets", "answer", ticketID, "--incorrect", "--answer", "-", "--request-hash", "viewed")
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr)
 	}
