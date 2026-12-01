@@ -452,7 +452,7 @@ func writeSecuritySummary(w io.Writer, s styles, view string, buckets []heist.Se
 func writeCheckBuckets(w io.Writer, s styles, buckets []heist.SecurityCheckCategorySummary) error {
 	rows := make([][]string, len(buckets))
 	for i, b := range buckets {
-		rows[i] = []string{string(b.Category), string(b.Status)}
+		rows[i] = []string{string(b.Category), s.status(string(b.Status))}
 		for _, n := range []int{b.PassedCount, b.FailedCount, b.ErrorCount, b.InconclusiveCount, b.PendingCount, b.BlockedCount, b.SkippedCount, b.TotalCount} {
 			rows[i] = append(rows[i], strconv.Itoa(n))
 		}

@@ -135,7 +135,7 @@ func listPastProcesses(ctx context.Context, client *heist.ClientWithResponses, l
 func writeProcesses(w io.Writer, s styles, processes []heist.Process) error {
 	rows := make([][]string, len(processes))
 	for i, p := range processes {
-		rows[i] = []string{p.WorkflowProcessId, string(p.Status), orDash(p.Tag), processTarget(p), s.time(orDash(p.StartedAt)), s.time(orDash(p.EndedAt))}
+		rows[i] = []string{p.WorkflowProcessId, s.status(string(p.Status)), orDash(p.Tag), processTarget(p), s.time(orDash(p.StartedAt)), s.time(orDash(p.EndedAt))}
 	}
 	return writeTable(w, s, []string{"WORKFLOW", "STATUS", "TAG", "TARGET", "STARTED", "ENDED"}, rows)
 }

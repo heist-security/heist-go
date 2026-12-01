@@ -212,12 +212,16 @@ var findingStatuses = map[string]string{
 // shows it, or nil for statuses it leaves grey.
 func (p palette) statusColor(v string) color.Color {
 	switch v {
-	case "FIXED":
+	case "FIXED", "PASSED", "FINISHED", "ok":
 		return p.success
 	case "PUBLISHED":
 		return p.high
-	case "ACCEPTED", "COMPENSATING_CONTROL":
+	case "FAILED", "fail":
+		return p.critical
+	case "ACCEPTED", "COMPENSATING_CONTROL", "ERROR", "STOPPED", "warn":
 		return p.medium
+	case "IN_PROGRESS":
+		return p.low
 	}
 	return nil
 }
