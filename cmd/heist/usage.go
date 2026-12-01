@@ -16,9 +16,9 @@ func newUsageCmd() *cobra.Command {
 	cmd := groupCmd(&cobra.Command{
 		Use:   "usage",
 		Short: "Show usage and set usage limits",
-		Long:  "Show usage for the current billing period, and set monthly usage limits.\n\n" + envUsage,
+		Long:  "Show usage for the current billing period and pentest route usage for the\ncurrent month, and set monthly usage limits.\n\n" + envUsage,
 	})
-	cmd.AddCommand(newUsageGetCmd(), newUsageSetLimitCmd())
+	cmd.AddCommand(newUsageGetCmd(), newUsagePentestRoutesCmd(), newUsageSetLimitCmd())
 	return cmd
 }
 
@@ -95,6 +95,56 @@ allowance is configured.
 
 func getUsage(ctx context.Context, client *heist.ClientWithResponses) (json.RawMessage, *heist.WorkspaceUsage, error) {
 	res, err := client.GetWorkspaceUsageWithResponse(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res.Body, res.JSON200, nil
+}
+
+// writePentestRouteUsage writes pentest route usage for the calendar month.
+func writePentestRouteUsage(w io.Writer, u *heist.PentestRouteUsage) error {
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	fmt.Fprintf(tw, "Period:\t%s to %s\n", u.Start, u.End)
+	fmt.Fprintf(tw, "Routes checked:\t%d\n", u.CheckedRouteCount)
+	fmt.Fprintf(tw, "Monthly limit:\t%s\n", intOrDash(u.MonthlyRouteQuota))
+	return tw.Flush()
+}
+
+func newUsagePentestRoutesCmd() *cobra.Command {
+	var asJSON bool
+	cmd := &cobra.Command{
+		Use:   "pentest-routes",
+		Short: "Show pentest route usage for the current month",
+		Long: `Show pentest route usage for the current UTC calendar month: the number of
+distinct routes per assessment with checks created this month, regardless of
+outcome, and the monthly route limit. A dash means no allowance is configured.
+
+` + envUsage,
+		Args: noArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			client, err := newClient()
+			if err != nil {
+				return err
+			}
+			body, u, err := getPentestRouteUsage(cmd.Context(), client)
+			if err != nil {
+				return err
+			}
+			if asJSON {
+				return writeJSON(cmd.OutOrStdout(), body)
+			}
+			return writePentestRouteUsage(cmd.OutOrStdout(), u)
+		},
+	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
+	return cmd
+}
+
+func getPentestRouteUsage(ctx context.Context, client *heist.ClientWithResponses) (json.RawMessage, *heist.PentestRouteUsage, error) {
+	res, err := client.GetPentestRouteUsageWithResponse(ctx)
 	if err != nil {
 		return nil, nil, err
 	}

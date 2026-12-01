@@ -54,6 +54,24 @@ func TestUsage(t *testing.T) {
 	}
 }
 
+func TestUsagePentestRoutes(t *testing.T) {
+	reportsServer(t, map[string]http.HandlerFunc{
+		"GET /usage/pentest-routes": respondJSON(http.StatusOK, `{"start":"2026-12-01T00:00:00Z",`+
+			`"end":"2027-01-01T00:00:00Z","checkedRouteCount":42,"monthlyRouteQuota":null,"newField":"added later"}`),
+	})
+	want := "Period:          2026-12-01T00:00:00Z to 2027-01-01T00:00:00Z\n" +
+		"Routes checked:  42\n" +
+		"Monthly limit:   -\n"
+	code, stdout, stderr := runCLI(t, "usage", "pentest-routes")
+	if code != 0 || stdout != want {
+		t.Errorf("exit %d, stderr %q, stdout =\n%s\nwant\n%s", code, stderr, stdout, want)
+	}
+	code, stdout, _ = runCLI(t, "usage", "pentest-routes", "--json")
+	if code != 0 || !strings.Contains(stdout, `"newField": "added later"`) {
+		t.Errorf("--json: exit %d, stdout:\n%s", code, stdout)
+	}
+}
+
 func TestUsageSetLimitForbidden(t *testing.T) {
 	reportsServer(t, map[string]http.HandlerFunc{
 		"POST /usage/limits": respondJSON(http.StatusForbidden, `{"error":{"code":"FORBIDDEN","message":"Admin role required"}}`),
@@ -72,6 +90,7 @@ func TestUsageUsageErrors(t *testing.T) {
 	}{
 		{[]string{"usage"}, ""},
 		{[]string{"usage", "get", "x"}, "unexpected arguments"},
+		{[]string{"usage", "pentest-routes", "x"}, "unexpected arguments"},
 		{[]string{"usage", "set-limit", "file_reviews"}, "expected a metric and a limit"},
 		{[]string{"usage", "set-limit", "--", "file_reviews", "-1"}, `invalid limit "-1"`},
 		{[]string{"usage", "set-limit", "file_reviews", "lots"}, `invalid limit "lots"`},
