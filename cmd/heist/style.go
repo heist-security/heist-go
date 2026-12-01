@@ -249,6 +249,15 @@ func (s styles) date(v string) string {
 	return v
 }
 
+// utcDate shortens an API timestamp to its UTC date in styled output, for
+// boundaries the API defines in UTC, such as usage periods.
+func (s styles) utcDate(v string) string {
+	if t, err := time.Parse(time.RFC3339, v); err == nil && s.on {
+		return t.UTC().Format("2006-01-02")
+	}
+	return v
+}
+
 // time shortens an API timestamp to local minutes in styled output.
 func (s styles) time(v string) string {
 	if t, err := time.Parse(time.RFC3339, v); err == nil && s.on {

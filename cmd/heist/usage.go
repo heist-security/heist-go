@@ -36,7 +36,7 @@ func writeUsage(w io.Writer, s styles, u *heist.WorkspaceUsage) error {
 		overage = fmt.Sprintf("%d.%02d EUR", *c/100, *c%100)
 	}
 	fields := fieldWriter{s: s}
-	fields.add("Period", s.date(u.PeriodStart)+" to "+s.date(u.PeriodEnd))
+	fields.add("Period", s.utcDate(u.PeriodStart)+" to "+s.utcDate(u.PeriodEnd))
 	fields.add("Overage spend", overage)
 	fields.add("Graybox allowed", yesNo(u.GrayboxAllowed))
 	fields.add("Whitebox allowed", yesNo(u.WhiteboxAllowed))
@@ -108,7 +108,7 @@ func getUsage(ctx context.Context, client *heist.ClientWithResponses) (json.RawM
 // writePentestRouteUsage writes pentest route usage for the calendar month.
 func writePentestRouteUsage(w io.Writer, s styles, u *heist.PentestRouteUsage) error {
 	fields := fieldWriter{s: s}
-	fields.add("Period", s.date(u.Start)+" to "+s.date(u.End))
+	fields.add("Period", s.utcDate(u.Start)+" to "+s.utcDate(u.End))
 	fields.add("Routes checked", strconv.Itoa(u.CheckedRouteCount))
 	fields.add("Monthly limit", intOrDash(u.MonthlyRouteQuota))
 	return fields.write(w)
