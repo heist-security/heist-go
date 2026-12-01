@@ -250,16 +250,16 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `test --wait` waits for the outcome. `test --wait`, `test-status` and
 `signup-status` exit with status 3 when the test or signup failed.
 
-`heist pentest` sets how often pentests run and the weekly time windows they
+`heist pentests` sets how often pentests run and the weekly time windows they
 may start in:
 
 ```sh
-heist pentest schedule get
-heist pentest schedule set --graybox weekly --whitebox on_demand
-heist pentest windows list
-heist pentest windows create --day mon --start 9 --end 17 --timezone Europe/Oslo
-heist pentest windows delete <id>
-heist pentest windows replace --file windows.json   # a JSON array; - for stdin
+heist pentests schedule get
+heist pentests schedule set --graybox weekly --whitebox on_demand
+heist pentests windows list
+heist pentests windows create --day mon --start 9 --end 17 --timezone Europe/Oslo
+heist pentests windows delete <id>
+heist pentests windows replace --file windows.json   # a JSON array; - for stdin
 ```
 
 `schedule set` keeps the current value of a frequency that isn't given. With no
@@ -293,7 +293,7 @@ heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_
 
 Changing the pentest schedule, time windows, worker settings and usage limits
 requires the Admin role; setting the context and context blocks requires the
-Editor role. Pass `--json` to any pentest, workspace or usage command that
+Editor role. Pass `--json` to any pentests, workspace or usage command that
 prints data for the API's JSON response.
 
 Flags can go before or after arguments. Long flags take two dashes
