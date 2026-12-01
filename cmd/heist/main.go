@@ -58,7 +58,7 @@ func newRootCmd() *cobra.Command {
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
 		return usageError{err}
 	})
-	root.AddCommand(newAPICmd(), newAppsCmd(), newCredentialsCmd(), newDomainsCmd(), newFindingsCmd(), newPentestsCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
+	root.AddCommand(newAPICmd(), newAppsCmd(), newCredentialsCmd(), newDomainsCmd(), newFindingsCmd(), newPentestCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
 		Use:   "version",
 		Short: "Print the CLI version and targeted API contract version",
 		Args:  noArgs,
