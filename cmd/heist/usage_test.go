@@ -72,6 +72,29 @@ func TestUsagePentestRoutes(t *testing.T) {
 	}
 }
 
+func TestUsageCodeReview(t *testing.T) {
+	var query string
+	reportsServer(t, map[string]http.HandlerFunc{
+		"GET /usage/code-review": func(w http.ResponseWriter, r *http.Request) {
+			query = r.URL.RawQuery
+			respondJSON(http.StatusOK, `{"reviewedFileCount":1200,"monthlyFileQuota":null,"newField":"added later"}`)(w, r)
+		},
+	})
+	code, stdout, stderr := runCLI(t, "usage", "code-review", "--start", "2026-11-01T00:00:00Z", "--end", "2026-12-01T00:00:00Z")
+	want := "Reviewed files:      1200\n" +
+		"Monthly file limit:  -\n"
+	if code != 0 || stdout != want {
+		t.Errorf("exit %d, stderr %q, stdout =\n%s\nwant\n%s", code, stderr, stdout, want)
+	}
+	if want := "start=2026-11-01T00%3A00%3A00Z&end=2026-12-01T00%3A00%3A00Z"; query != want {
+		t.Errorf("query = %s, want %s", query, want)
+	}
+	code, stdout, _ = runCLI(t, "usage", "code-review", "--start", "a", "--end", "b", "--json")
+	if code != 0 || !strings.Contains(stdout, `"newField": "added later"`) {
+		t.Errorf("--json: exit %d, stdout:\n%s", code, stdout)
+	}
+}
+
 func TestUsageSetLimitForbidden(t *testing.T) {
 	reportsServer(t, map[string]http.HandlerFunc{
 		"POST /usage/limits": respondJSON(http.StatusForbidden, `{"error":{"code":"FORBIDDEN","message":"Admin role required"}}`),
@@ -91,6 +114,7 @@ func TestUsageUsageErrors(t *testing.T) {
 		{[]string{"usage"}, ""},
 		{[]string{"usage", "get", "x"}, "unexpected arguments"},
 		{[]string{"usage", "pentest-routes", "x"}, "unexpected arguments"},
+		{[]string{"usage", "code-review", "--start", "2026-11-01"}, "--start and --end are required"},
 		{[]string{"usage", "set-limit", "file_reviews"}, "expected a metric and a limit"},
 		{[]string{"usage", "set-limit", "--", "file_reviews", "-1"}, `invalid limit "-1"`},
 		{[]string{"usage", "set-limit", "file_reviews", "lots"}, `invalid limit "lots"`},

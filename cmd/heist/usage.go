@@ -16,9 +16,9 @@ func newUsageCmd() *cobra.Command {
 	cmd := groupCmd(&cobra.Command{
 		Use:   "usage",
 		Short: "Show usage and set usage limits",
-		Long:  "Show usage for the current billing period and pentest route usage for the\ncurrent month, and set monthly usage limits.\n\n" + envUsage,
+		Long:  "Show usage for the current billing period, pentest route usage for the current\nmonth and code reviews in a date range, and set monthly usage limits.\n\n" + envUsage,
 	})
-	cmd.AddCommand(newUsageGetCmd(), newUsagePentestRoutesCmd(), newUsageSetLimitCmd())
+	cmd.AddCommand(newUsageGetCmd(), newUsagePentestRoutesCmd(), newUsageCodeReviewCmd(), newUsageSetLimitCmd())
 	return cmd
 }
 
@@ -207,4 +207,65 @@ func setUsageLimit(ctx context.Context, client *heist.ClientWithResponses, body 
 		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
 	return res.Body, res.JSON200, nil
+}
+
+func newUsageCodeReviewCmd() *cobra.Command {
+	var start, end string
+	var asJSON bool
+	cmd := &cobra.Command{
+		Use:   "code-review",
+		Short: "Show file reviews completed in a date range",
+		Long: `Show the file reviews completed from --start (inclusive) to --end (exclusive),
+counting a file reviewed again in another scan each time, and the monthly
+file limit. Matches the Heist dashboard for the same range. A dash means no
+allowance is configured.
+
+  heist usage code-review --start 2026-11-01T00:00:00Z --end 2026-12-01T00:00:00Z
+
+` + envUsage,
+		Args: noArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			if start == "" || end == "" {
+				return usageErrorf("--start and --end are required")
+			}
+
+			client, err := newClient()
+			if err != nil {
+				return err
+			}
+			res, err := getCodeReviewUsage(cmd.Context(), client, heist.GetCodeReviewUsageParams{Start: start, End: end})
+			if err != nil {
+				return err
+			}
+			if asJSON {
+				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
+			}
+			u := res.JSON200
+			return writeCodeReviewUsage(cmd.OutOrStdout(), u.ReviewedFileCount, u.MonthlyFileQuota)
+		},
+	}
+	cmd.Flags().StringVar(&start, "start", "", "ISO 8601 `time` the range starts at (required)")
+	cmd.Flags().StringVar(&end, "end", "", "ISO 8601 `time` the range ends before (required)")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
+	return cmd
+}
+
+// getCodeReviewUsage returns a 200 response with the file reviews completed
+// in a date range.
+func getCodeReviewUsage(ctx context.Context, client *heist.ClientWithResponses, params heist.GetCodeReviewUsageParams) (*heist.GetCodeReviewUsageResponse, error) {
+	res, err := client.GetCodeReviewUsageWithResponse(ctx, &params)
+	if err != nil {
+		return nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res, nil
+}
+
+func writeCodeReviewUsage(w io.Writer, reviewed int, monthlyLimit *int) error {
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	fmt.Fprintf(tw, "Reviewed files:\t%d\n", reviewed)
+	fmt.Fprintf(tw, "Monthly file limit:\t%s\n", intOrDash(monthlyLimit))
+	return tw.Flush()
 }
