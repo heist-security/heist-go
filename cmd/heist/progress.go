@@ -16,6 +16,10 @@ import (
 // progress, as the shell reports for a process killed by SIGINT.
 const exitInterrupted = 130
 
+// exitTerminated is the exit status after SIGTERM stops a command that shows
+// progress, as the shell reports for a process killed by SIGTERM.
+const exitTerminated = 143
+
 // progressFunc reports a step of a long-running command. When total is
 // positive, done of total is shown as a progress bar.
 type progressFunc func(status string, done, total int)
@@ -44,15 +48,21 @@ func withProgress(cmd *cobra.Command, status string, work func(ctx context.Conte
 		result <- err
 		p.Send(workDoneMsg{})
 	}()
-	if _, err := p.Run(); err != nil {
-		cancel()
-		<-result
-		if errors.Is(err, tea.ErrInterrupted) {
-			return &exitError{exitInterrupted, "interrupted"}
-		}
-		return err
+	m, err := p.Run()
+	if err == nil && m.(progressModel).finished {
+		return <-result
 	}
-	return <-result
+	// Ctrl+C, or SIGTERM, which Bubble Tea turns into a quit, stopped the
+	// program before the work finished.
+	cancel()
+	<-result
+	switch {
+	case errors.Is(err, tea.ErrInterrupted):
+		return &exitError{exitInterrupted, "interrupted"}
+	case err == nil:
+		return &exitError{exitTerminated, "terminated"}
+	}
+	return err
 }
 
 type progressMsg struct {

@@ -8,9 +8,11 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/signal"
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 	"time"
 
@@ -206,6 +208,35 @@ func TestTerminalGenerateWaitShowsProgress(t *testing.T) {
 	}
 	want := "✓ Reports generated · 0 reports\nexport " + exportID
 	term.waitFor("the result", func(screen string) bool { return strings.TrimSpace(screen) == want })
+}
+
+// TestTerminalWaitStopsOnSIGTERM checks that SIGTERM stops a command while
+// its progress is shown, as it does without progress, rather than leaving
+// it polling with nothing on screen.
+func TestTerminalWaitStopsOnSIGTERM(t *testing.T) {
+	interval := exportPollInterval
+	exportPollInterval = 10 * time.Millisecond
+	t.Cleanup(func() { exportPollInterval = interval })
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),
+		"GET /report-exports/{id}": respondJSON(http.StatusOK, `{"exportId":"`+exportID+`","workflowId":"wf","runId":null,"status":"RUNNING",`+
+			`"startedAt":null,"closedAt":null,"failure":null,"reports":[]}`),
+	})
+	// The signal goes to the whole test binary. Subscribing to it here keeps
+	// the default action, exiting, from ending the tests.
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGTERM)
+	t.Cleanup(func() { signal.Stop(sig) })
+
+	term := newTerminal(t, darkBackground)
+	code := term.start("reports", "generate", "--wait")
+	term.waitForText("Generating reports")
+	if err := syscall.Kill(os.Getpid(), syscall.SIGTERM); err != nil {
+		t.Fatal(err)
+	}
+	if c := term.exitCode(code); c != exitTerminated {
+		t.Fatalf("exit %d, want %d; screen:\n%s", c, exitTerminated, term.text())
+	}
 }
 
 // TestTerminalNoInput checks each way of turning off styled output.
