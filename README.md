@@ -449,8 +449,13 @@ progress bar on stderr. When stdout isn't a terminal, with `--json`, or when
 or JSON shown above with no animation. Exit codes are the same either way. Set
 `NO_COLOR` to turn off colors.
 
-Agents often run commands in a pseudo-terminal, which counts as a terminal,
-so they should set `HEIST_NO_INPUT=1` to get plain output.
+Run `heist` with no command in a terminal to open the interactive app, which
+is in early development. It lists findings and reports, opens their details
+and saves report PDFs. When stdin or stdout isn't a terminal, or when
+`--no-input`, `HEIST_NO_INPUT=1` or `CI` is set, `heist` prints help instead
+and exits 0. Agents often run commands in a pseudo-terminal, which counts as a
+terminal, so they should set `HEIST_NO_INPUT=1` and use `heist help` or
+`heist --help`, which always print help.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or

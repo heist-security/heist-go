@@ -122,8 +122,9 @@ func runPager(out []byte, stdout, stderr io.Writer) bool {
 // light or dark background variant.
 type palette struct {
 	critical, high, medium, low, success color.Color
-	// dim is secondary text.
-	dim color.Color
+	// dim is secondary text; selected is the background of the selected row
+	// in the interactive app.
+	dim, selected color.Color
 }
 
 func newPalette(dark bool) palette {
@@ -138,6 +139,7 @@ func newPalette(dark bool) palette {
 		low:      c("#2174de", "#599cec"),
 		success:  c("#05893e", "#42bf64"),
 		dim:      c("#898c92", "#8c8b85"),
+		selected: c("#e4e5e8", "#313130"),
 	}
 }
 
