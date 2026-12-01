@@ -232,8 +232,8 @@ func listParams(severity, status []string, search string) heist.ListFindingsPara
 }
 
 // writeFindingsTable writes findings as a table. Styled output leads with
-// severity and title, dims the status and ID, and ends with a summary of
-// total, the number of findings matching the filters.
+// severity and title, colors the status, dims the ID, and ends with a summary
+// of total, the number of findings matching the filters.
 func writeFindingsTable(w io.Writer, s styles, findings []heist.Finding, total int) error {
 	if !s.on {
 		rows := make([][]string, len(findings))
@@ -246,7 +246,7 @@ func writeFindingsTable(w io.Writer, s styles, findings []heist.Finding, total i
 	rows := make([][]string, len(findings))
 	open := 0
 	for i, f := range findings {
-		rows[i] = []string{s.severity(string(f.Severity)), oneLine(f.Title), s.dim(s.status(string(f.ValidationStatus))), s.dim(f.Id)}
+		rows[i] = []string{s.severity(string(f.Severity)), oneLine(f.Title), s.status(string(f.ValidationStatus)), s.dim(f.Id)}
 		if f.ValidationStatus == heist.FindingValidationStatusPUBLISHED {
 			open++
 		}
@@ -319,17 +319,19 @@ repository, and route.
 }
 
 // writeFindingDetail writes a finding's fields and text sections. Styled
-// output puts the severity and title first, with the status and other
-// metadata on one dim line.
+// output puts the severity and title first, then the colored status with the
+// other metadata dim on one line.
 func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 	fields := fieldWriter{s: s}
 	field := fields.add
 	if s.on {
+		meta := s.status(string(f.ValidationStatus))
+		if rest := joinDot(f.Category, f.Type, string(f.SourceKind),
+			"created "+s.date(f.CreatedAt), "updated "+s.date(f.UpdatedAt)); rest != "" {
+			meta += s.dim(" · " + rest)
+		}
 		_, err := fmt.Fprintf(w, "%s  %s\n%s\n%s\n",
-			s.severity(string(f.Severity)), s.bold(oneLine(f.Title)),
-			s.dim(joinDot(s.status(string(f.ValidationStatus)), f.Category, f.Type, string(f.SourceKind),
-				"created "+s.date(f.CreatedAt), "updated "+s.date(f.UpdatedAt))),
-			s.dim(f.Id))
+			s.severity(string(f.Severity)), s.bold(oneLine(f.Title)), meta, s.dim(f.Id))
 		if err != nil {
 			return err
 		}
@@ -367,7 +369,13 @@ func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 		field("Issue", m.Provider+" "+m.IssueUrl)
 	}
 	if f.RuntimeValidationOutcome != nil {
-		field("Runtime validation", string(*f.RuntimeValidationOutcome))
+		outcome := string(*f.RuntimeValidationOutcome)
+		if outcome == "BLOCKED" || outcome == "UNSPECIFIED" {
+			// Not confirmed in the live environment, which the web app
+			// warns about.
+			outcome = s.fg(s.palette.medium, outcome)
+		}
+		field("Runtime validation", outcome)
 	}
 	if s.on && len(fields.fields) > 0 {
 		if _, err := fmt.Fprintln(w); err != nil {
