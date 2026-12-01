@@ -7,7 +7,6 @@ import (
 	"io"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 	"time"
 
 	"github.com/heist-security/heist-go/heist"
@@ -75,7 +74,9 @@ func newTracesListCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeTraceSummaries(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTraceSummaries(w, s, *res.JSON200)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -86,16 +87,16 @@ func newTracesListCmd() *cobra.Command {
 	return cmd
 }
 
-func writeTraceSummaries(w io.Writer, traces []heist.TraceSummary) error {
+func writeTraceSummaries(w io.Writer, s styles, traces []heist.TraceSummary) error {
 	rows := make([][]string, len(traces))
 	for i, t := range traces {
 		target := t.RouteUrl
 		if target == nil {
 			target = t.ApplicationUrl
 		}
-		rows[i] = []string{t.ThreadId, t.AgentName, string(t.Status), t.LastUpdate, orDash(target), orDash(t.LastSummary)}
+		rows[i] = []string{t.ThreadId, t.AgentName, string(t.Status), s.time(t.LastUpdate), orDash(target), orDash(t.LastSummary)}
 	}
-	return writeRows(w, []string{"THREAD", "AGENT", "STATUS", "UPDATED", "TARGET", "LAST SUMMARY"}, rows)
+	return writeTable(w, s, []string{"THREAD", "AGENT", "STATUS", "UPDATED", "TARGET", "LAST SUMMARY"}, rows)
 }
 
 func newTracesAgentsCmd() *cobra.Command {
@@ -173,7 +174,9 @@ only newer events.
 			if err != nil {
 				return err
 			}
-			return writeTraceEvents(cmd.OutOrStdout(), events)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTraceEvents(w, s, events)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&after, "after", "", "only events after this `seq`")
@@ -213,12 +216,12 @@ func durationMs(ms *int) string {
 	return (time.Duration(*ms) * time.Millisecond).String()
 }
 
-func writeTraceEvents(w io.Writer, events []heist.TraceEventItem) error {
+func writeTraceEvents(w io.Writer, s styles, events []heist.TraceEventItem) error {
 	rows := make([][]string, len(events))
 	for i, e := range events {
-		rows[i] = []string{strconv.Itoa(e.Seq), e.Id, e.CreatedAt, e.EventType, orDash(e.ToolName), durationMs(e.DurationMs), orDash(e.SummaryText)}
+		rows[i] = []string{strconv.Itoa(e.Seq), e.Id, s.time(e.CreatedAt), e.EventType, orDash(e.ToolName), durationMs(e.DurationMs), orDash(e.SummaryText)}
 	}
-	return writeRows(w, []string{"SEQ", "ID", "CREATED", "TYPE", "TOOL", "DURATION", "SUMMARY"}, rows)
+	return writeTable(w, s, []string{"SEQ", "ID", "CREATED", "TYPE", "TOOL", "DURATION", "SUMMARY"}, rows)
 }
 
 func newTracesGetEventCmd() *cobra.Command {
@@ -251,18 +254,20 @@ Sensitive values were masked when the event was recorded.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeTraceEvent(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTraceEvent(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
 	return cmd
 }
 
-func writeTraceEvent(w io.Writer, e *heist.TraceEvent) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeTraceEvent(w io.Writer, s styles, e *heist.TraceEvent) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
 	seq := strconv.Itoa(e.Seq)
@@ -284,12 +289,13 @@ func writeTraceEvent(w io.Writer, e *heist.TraceEvent) error {
 	}
 	field("URL", e.Url)
 	field("Screenshot", e.ScreenshotUrl)
-	field("Created", &e.CreatedAt)
-	if err := tw.Flush(); err != nil {
+	created := s.time(e.CreatedAt)
+	field("Created", &created)
+	if err := fields.write(w); err != nil {
 		return err
 	}
 
-	for _, s := range []struct {
+	for _, sec := range []struct {
 		title string
 		text  *string
 	}{
@@ -298,10 +304,10 @@ func writeTraceEvent(w io.Writer, e *heist.TraceEvent) error {
 		{"Arguments", e.ArgsJson},
 		{"Result", e.ResultJson},
 	} {
-		if s.text == nil || strings.TrimSpace(*s.text) == "" {
+		if sec.text == nil || strings.TrimSpace(*sec.text) == "" {
 			continue
 		}
-		if _, err := fmt.Fprintf(w, "\n%s:\n%s\n", s.title, strings.TrimRight(*s.text, "\n")); err != nil {
+		if err := s.section(w, sec.title, *sec.text); err != nil {
 			return err
 		}
 	}
@@ -354,7 +360,9 @@ the newest 5,000 steps. Prints every step unless --limit is given.
 			if err != nil {
 				return err
 			}
-			return writeExplorationSteps(cmd.OutOrStdout(), steps)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeExplorationSteps(w, s, steps)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&session, "session", "", "only the run with this session `id` (default the\nwhole workspace)")
@@ -380,10 +388,10 @@ func listExplorationSteps(ctx context.Context, client *heist.ClientWithResponses
 	})
 }
 
-func writeExplorationSteps(w io.Writer, steps []heist.ExplorationStep) error {
+func writeExplorationSteps(w io.Writer, s styles, steps []heist.ExplorationStep) error {
 	rows := make([][]string, len(steps))
-	for i, s := range steps {
-		rows[i] = []string{s.CreatedAt, s.AgentName, s.ThreadId, s.Url}
+	for i, step := range steps {
+		rows[i] = []string{s.time(step.CreatedAt), step.AgentName, step.ThreadId, step.Url}
 	}
-	return writeRows(w, []string{"CREATED", "AGENT", "THREAD", "URL"}, rows)
+	return writeTable(w, s, []string{"CREATED", "AGENT", "THREAD", "URL"}, rows)
 }

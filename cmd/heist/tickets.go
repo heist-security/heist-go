@@ -7,7 +7,6 @@ import (
 	"io"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -75,7 +74,9 @@ func newTicketsListCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeTicketsTable(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTicketsTable(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&status, "status", "", "only tickets with this `status`: open or answered")
@@ -95,16 +96,16 @@ func listTickets(ctx context.Context, client *heist.ClientWithResponses, params 
 	return res, nil
 }
 
-func writeTicketsTable(w io.Writer, tickets []heist.AgentTicket) error {
+func writeTicketsTable(w io.Writer, s styles, tickets []heist.AgentTicket) error {
 	rows := make([][]string, len(tickets))
 	for i, t := range tickets {
 		response := "-"
 		if t.AnsweredAt != nil {
 			response = responseKindLabel(string(t.ResponseKind))
 		}
-		rows[i] = []string{t.Id, string(t.Status), string(t.ResponseMode), response, t.CreatedAt, oneLine(t.Title)}
+		rows[i] = []string{s.dim(t.Id), string(t.Status), string(t.ResponseMode), response, s.time(t.CreatedAt), oneLine(t.Title)}
 	}
-	return writeRows(w, []string{"ID", "STATUS", "MODE", "RESPONSE", "CREATED", "TITLE"}, rows)
+	return writeTable(w, s, []string{"ID", "STATUS", "MODE", "RESPONSE", "CREATED", "TITLE"}, rows)
 }
 
 func newTicketsGetCmd() *cobra.Command {
@@ -134,7 +135,9 @@ func newTicketsGetCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeTicketDetail(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTicketDetail(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -153,11 +156,11 @@ func getTicket(ctx context.Context, client *heist.ClientWithResponses, id openap
 	return res, nil
 }
 
-func writeTicketDetail(w io.Writer, t heist.AgentTicket) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeTicketDetail(w io.Writer, s styles, t heist.AgentTicket) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
 	str := func(s string) *string { return &s }
@@ -178,23 +181,25 @@ func writeTicketDetail(w io.Writer, t heist.AgentTicket) error {
 		field("Application", t.ApplicationId)
 	}
 	field("Route", t.RoutePath)
-	field("Created", &t.CreatedAt)
-	field("Updated", &t.UpdatedAt)
-	field("Answered", t.AnsweredAt)
+	field("Created", str(s.time(t.CreatedAt)))
+	field("Updated", str(s.time(t.UpdatedAt)))
+	if t.AnsweredAt != nil {
+		field("Answered", str(s.time(*t.AnsweredAt)))
+	}
 	field("Can retry testing", str(strconv.FormatBool(t.CanRetryTesting)))
 	field("Request hash", &t.RequestHash)
-	if err := tw.Flush(); err != nil {
+	if err := fields.write(w); err != nil {
 		return err
 	}
 
-	for _, s := range []struct {
+	for _, sec := range []struct {
 		title string
 		text  *string
 	}{{"Description", &t.Description}, {"Answer", t.Answer}} {
-		if s.text == nil || strings.TrimSpace(*s.text) == "" {
+		if sec.text == nil || strings.TrimSpace(*sec.text) == "" {
 			continue
 		}
-		if _, err := fmt.Fprintf(w, "\n%s:\n%s\n", s.title, strings.TrimRight(*s.text, "\n")); err != nil {
+		if err := s.section(w, sec.title, *sec.text); err != nil {
 			return err
 		}
 	}
@@ -204,12 +209,12 @@ func writeTicketDetail(w io.Writer, t heist.AgentTicket) error {
 	}
 	rows := make([][]string, len(t.Findings))
 	for i, f := range t.Findings {
-		rows[i] = []string{f.Id, oneLine(f.Title)}
+		rows[i] = []string{s.dim(f.Id), oneLine(f.Title)}
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRows(w, []string{"FINDING", "TITLE"}, rows)
+	return writeTable(w, s, []string{"FINDING", "TITLE"}, rows)
 }
 
 func newTicketsAnswerCmd() *cobra.Command {
@@ -297,7 +302,9 @@ Exit status:
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else if err = json.Unmarshal(res.Body, &answered); err == nil {
-				err = writeAnsweredTicket(cmd.OutOrStdout(), answered.AgentTicket, answered.RetestRequests)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeAnsweredTicket(w, s, answered.AgentTicket, answered.RetestRequests)
+				})
 			}
 			if err != nil {
 				return err
@@ -355,8 +362,8 @@ func answerTicket(ctx context.Context, client *heist.ClientWithResponses, id ope
 
 // writeAnsweredTicket writes an answered ticket and the retests answering it
 // requested.
-func writeAnsweredTicket(w io.Writer, t heist.AgentTicket, retests []heist.RetestRequest) error {
-	if err := writeTicketDetail(w, t); err != nil {
+func writeAnsweredTicket(w io.Writer, s styles, t heist.AgentTicket, retests []heist.RetestRequest) error {
+	if err := writeTicketDetail(w, s, t); err != nil {
 		return err
 	}
 	if len(retests) == 0 {
@@ -365,7 +372,7 @@ func writeAnsweredTicket(w io.Writer, t heist.AgentTicket, retests []heist.Retes
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRetestRequests(w, retests)
+	return writeRetestRequests(w, s, retests)
 }
 
 func newTicketsRetryCmd() *cobra.Command {
@@ -402,7 +409,9 @@ Exit status:
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
-				err = writeRetestRequests(cmd.OutOrStdout(), res.JSON200.RetestRequests)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeRetestRequests(w, s, res.JSON200.RetestRequests)
+				})
 			}
 			if err != nil {
 				return err
@@ -427,12 +436,18 @@ func retryTicketTesting(ctx context.Context, client *heist.ClientWithResponses, 
 	return res, nil
 }
 
-func writeRetestRequests(w io.Writer, retests []heist.RetestRequest) error {
+// writeRetestRequests writes each finding's retest request. Styled output
+// shows failed requests in red.
+func writeRetestRequests(w io.Writer, s styles, retests []heist.RetestRequest) error {
 	rows := make([][]string, len(retests))
 	for i, r := range retests {
-		rows[i] = []string{r.FindingId, string(r.Status)}
+		status := string(r.Status)
+		if r.Status == heist.RetestRequestStatusFailed {
+			status = s.fg(s.palette.critical, status)
+		}
+		rows[i] = []string{s.dim(r.FindingId), status}
 	}
-	return writeRows(w, []string{"FINDING", "RETEST"}, rows)
+	return writeTable(w, s, []string{"FINDING", "RETEST"}, rows)
 }
 
 // retestRequestsError returns an exitError if any retest couldn't be

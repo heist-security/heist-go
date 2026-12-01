@@ -53,7 +53,9 @@ mark items as read.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeInboxTable(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeInboxTable(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -90,29 +92,29 @@ func decodeInboxHeader(item heist.InboxItem) (inboxHeader, error) {
 	return h, err
 }
 
-func writeInboxTable(w io.Writer, items []heist.InboxItem) error {
+func writeInboxTable(w io.Writer, s styles, items []heist.InboxItem) error {
 	rows := make([][]string, len(items))
 	for i, item := range items {
 		h, err := decodeInboxHeader(item)
 		if err != nil {
 			return err
 		}
-		summary, err := inboxSummary(h.Kind, item)
+		summary, err := inboxSummary(s, h.Kind, item)
 		if err != nil {
 			return err
 		}
-		rows[i] = []string{h.ID, h.Kind, h.At, summary}
+		rows[i] = []string{s.dim(h.ID), h.Kind, s.time(h.At), summary}
 	}
-	return writeRows(w, []string{"ID", "KIND", "AT", "SUMMARY"}, rows)
+	return writeTable(w, s, []string{"ID", "KIND", "AT", "SUMMARY"}, rows)
 }
 
 // inboxSummary describes an inbox item in one line. Kinds added by later API
-// releases are summarized as "-".
-func inboxSummary(kind string, item heist.InboxItem) (string, error) {
+// releases are summarized as "-". Styled output colors finding severities.
+func inboxSummary(s styles, kind string, item heist.InboxItem) (string, error) {
 	switch kind {
 	case string(heist.InboxItem0KindFinding):
 		v, err := item.AsInboxItem0()
-		return string(v.Finding.Severity) + " " + oneLine(v.Finding.Title), err
+		return s.severity(string(v.Finding.Severity)) + " " + oneLine(v.Finding.Title), err
 	case string(heist.MinorFindings):
 		v, err := item.AsInboxItem1()
 		return fmt.Sprintf("%d minor findings", len(v.Findings)), err
@@ -167,6 +169,7 @@ leaving out snoozed items. This is not an unread count.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
+			// A bare number, for scripts, whether or not output is styled.
 			_, err = fmt.Fprintln(cmd.OutOrStdout(), res.JSON200.Count)
 			return err
 		},
@@ -219,8 +222,16 @@ Without --read-key, the command reads the inbox for the item's current key.
 					return err
 				}
 			}
-			_, err = snoozeInboxItem(cmd.Context(), client, args[0], heist.SnoozeInboxItemJSONRequestBody{ReadKey: readKey, Until: t})
-			return err
+			if _, err := snoozeInboxItem(cmd.Context(), client, args[0], heist.SnoozeInboxItemJSONRequestBody{ReadKey: readKey, Until: t}); err != nil {
+				return err
+			}
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				if !s.on {
+					return nil // scripts see no output, as before
+				}
+				_, err := fmt.Fprintln(w, s.ok("Snoozed inbox item "+s.dim(args[0])+" until "+s.time(t.Format(time.RFC3339))))
+				return err
+			})
 		},
 	}
 	cmd.Flags().StringVar(&until, "until", "", "snooze until this RFC 3339 `time`, or for a duration such\nas 24h (required)")
@@ -284,8 +295,16 @@ snoozed.
 			if err != nil {
 				return err
 			}
-			_, err = unsnoozeInboxItem(cmd.Context(), client, args[0])
-			return err
+			if _, err := unsnoozeInboxItem(cmd.Context(), client, args[0]); err != nil {
+				return err
+			}
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				if !s.on {
+					return nil // scripts see no output, as before
+				}
+				_, err := fmt.Fprintln(w, s.ok("Unsnoozed inbox item "+s.dim(args[0])))
+				return err
+			})
 		},
 	}
 }

@@ -123,7 +123,9 @@ Heist dashboard for GitHub Enterprise. Requires the Editor or Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCodeRepositories(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCodeRepositories(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&provider, "provider", "", "code `provider` (required)")
@@ -146,12 +148,12 @@ func listCodeRepositories(ctx context.Context, client *heist.ClientWithResponses
 	return res, nil
 }
 
-func writeCodeRepositories(w io.Writer, repos []heist.CodeRepository) error {
+func writeCodeRepositories(w io.Writer, s styles, repos []heist.CodeRepository) error {
 	rows := make([][]string, len(repos))
 	for i, r := range repos {
 		rows[i] = []string{repositoryName(r.Owner, r.Project, r.Name), string(r.Provider), r.DefaultBranch, oneLine(r.DisplayName)}
 	}
-	return writeRows(w, []string{"REPOSITORY", "PROVIDER", "DEFAULT BRANCH", "DISPLAY NAME"}, rows)
+	return writeTable(w, s, []string{"REPOSITORY", "PROVIDER", "DEFAULT BRANCH", "DISPLAY NAME"}, rows)
 }
 
 func newCodeBranchesCmd() *cobra.Command {
@@ -291,7 +293,7 @@ func createCodeConnectLink(ctx context.Context, client *heist.ClientWithResponse
 	return res, nil
 }
 
-func writeCodeReviewRepositories(w io.Writer, repos []heist.CodeReviewRepository) error {
+func writeCodeReviewRepositories(w io.Writer, s styles, repos []heist.CodeReviewRepository) error {
 	patterns := func(p []string) string {
 		if len(p) == 0 {
 			return "-"
@@ -305,7 +307,7 @@ func writeCodeReviewRepositories(w io.Writer, repos []heist.CodeReviewRepository
 			patterns(r.ReviewScope.Include), patterns(r.ReviewScope.Exclude),
 		}
 	}
-	return writeRows(w, []string{"ID", "REPOSITORY", "PROVIDER", "DEFAULT BRANCH", "INCLUDE", "EXCLUDE"}, rows)
+	return writeTable(w, s, []string{"ID", "REPOSITORY", "PROVIDER", "DEFAULT BRANCH", "INCLUDE", "EXCLUDE"}, rows)
 }
 
 func newCodeReviewListCmd() *cobra.Command {
@@ -337,7 +339,9 @@ reviews cover every file that isn't excluded.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCodeReviewRepositories(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCodeReviewRepositories(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&provider, "provider", "", "only repositories from this code `provider`")
@@ -408,7 +412,9 @@ enrolled repository updates it.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCodeReviewRepositories(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCodeReviewRepositories(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&provider, "provider", "", "code `provider` of every repository (required)")
@@ -454,7 +460,7 @@ are unlinked.
 			if err != nil {
 				return err
 			}
-			return writeCodeReviewRepositoryResult(cmd.OutOrStdout(), asJSON, res.Body, res.JSON200)
+			return printCodeReviewRepositoryResult(cmd, asJSON, res.Body, res.JSON200)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -474,13 +480,15 @@ func removeCodeReviewRepository(ctx context.Context, client *heist.ClientWithRes
 	return res, nil
 }
 
-// writeCodeReviewRepositoryResult writes the API's JSON response body if
+// printCodeReviewRepositoryResult prints the API's JSON response body if
 // asJSON is set, and the repository otherwise.
-func writeCodeReviewRepositoryResult(w io.Writer, asJSON bool, body []byte, r *heist.CodeReviewRepository) error {
+func printCodeReviewRepositoryResult(cmd *cobra.Command, asJSON bool, body []byte, r *heist.CodeReviewRepository) error {
 	if asJSON {
-		return writeJSON(w, json.RawMessage(body))
+		return writeJSON(cmd.OutOrStdout(), json.RawMessage(body))
 	}
-	return writeCodeReviewRepositories(w, []heist.CodeReviewRepository{*r})
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		return writeCodeReviewRepositories(w, s, []heist.CodeReviewRepository{*r})
+	})
 }
 
 func newCodeReviewSetScopeCmd() *cobra.Command {
@@ -523,7 +531,7 @@ matches at any depth (*.test.ts); a folder pattern covers its files
 			if err != nil {
 				return err
 			}
-			return writeCodeReviewRepositoryResult(cmd.OutOrStdout(), asJSON, res.Body, res.JSON200)
+			return printCodeReviewRepositoryResult(cmd, asJSON, res.Body, res.JSON200)
 		},
 	}
 	// StringArray rather than StringSlice: globs such as {a,b} contain commas.
