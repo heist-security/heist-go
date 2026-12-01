@@ -300,6 +300,26 @@ running agent pentests and validations; other work continues after `resume`.
 Pausing can take about a minute. If it fails, processing stays paused and
 `pause` can be run again.
 
+`heist coverage`, `heist traces` and `heist exploration` show how much Heist
+has tested and what its agents did:
+
+```sh
+heist coverage list                    # by repository and root application
+heist traces list --agent <name> --lookback 2h
+heist traces agents                    # agent names to filter on
+heist traces events <thread-id>        # what one agent run did, in order
+heist traces events --after 42 <thread-id>   # only events after seq 42
+heist traces get-event <thread-id> <event-id>  # with tool call and reasoning
+heist exploration list --session <id>  # pages agents visited, oldest first
+```
+
+`coverage list` counts files reviewed for code review repositories and required
+checks resolved for root applications; resolved checks include skip decisions.
+`traces list` returns at most 50 runs. `traces events` and `exploration list`
+follow pagination and print every item unless `--limit` is given; pass the last
+`SEQ` printed to `--after` to read only newer events from a running agent.
+Sensitive values in trace events are masked when they are recorded.
+
 `heist workspace` manages the workspace's worker settings, and the context and
 context blocks Heist's agents use when testing it:
 
@@ -328,8 +348,9 @@ heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_
 Changing the pentest schedule, time windows, worker settings and usage limits
 requires the Admin role; starting a pentest, pausing or resuming processing,
 and setting the context and context blocks require the Editor role. Pass
-`--json` to any pentests, processes, processing, workspace or usage command
-that prints data for the API's JSON response.
+`--json` to any pentests, processes, processing, coverage, traces,
+exploration, workspace or usage command that prints data for the API's JSON
+response.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or
