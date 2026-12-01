@@ -191,11 +191,11 @@ Exit status:
 // writeVerificationStatus writes the workspace verification status and the
 // unverified domain the API reported, if any.
 func writeVerificationStatus(w io.Writer, s styles, verified bool, unverified *heist.Domain) error {
-	line, heading := "Verified: "+yesNo(verified), "Unverified domain:"
+	line := "Verified: " + yesNo(verified)
 	if s.on {
-		line, heading = s.fail(line), s.bold("Unverified domain")
+		line = s.fail(line)
 		if verified {
-			line = s.ok("Verified: yes")
+			line = s.ok(line)
 		}
 	}
 	if _, err := fmt.Fprintln(w, line); err != nil {
@@ -204,10 +204,9 @@ func writeVerificationStatus(w io.Writer, s styles, verified bool, unverified *h
 	if unverified == nil {
 		return nil
 	}
-	if _, err := fmt.Fprintf(w, "\n%s\n", heading); err != nil {
-		return err
-	}
-	return writeDomainsTable(w, s, []heist.Domain{*unverified})
+	return tableSection(w, s, "Unverified domain", func(w io.Writer) error {
+		return writeDomainsTable(w, s, []heist.Domain{*unverified})
+	})
 }
 
 func newDomainsAutoIncludeCmd() *cobra.Command {
