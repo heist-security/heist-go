@@ -337,11 +337,12 @@ heist workspace context-blocks set authentication --file auth.md
 `config set` changes only the settings given; `--rate-limit default` removes
 the rate limit override. Empty text clears the context or a context block.
 
-`heist usage` shows usage for the current billing period and sets monthly
-limits:
+`heist usage` shows usage for the current billing period and pentest route
+usage for the current UTC calendar month, and sets monthly limits:
 
 ```sh
 heist usage get
+heist usage pentest-routes
 heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_REVIEWS
 ```
 
