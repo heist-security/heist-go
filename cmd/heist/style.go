@@ -264,8 +264,8 @@ func (s styles) section(w io.Writer, title, text string) error {
 const minFlexWidth = 12
 
 // writeTable writes rows under headers. Plain output is tab-aligned columns.
-// Styled output has dim headers, colored severities and human statuses, and
-// shortens the last column to fit the terminal.
+// Styled output has dim headers and shortens the last column to fit the
+// terminal. Callers style cells, for example with s.severity.
 func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error {
 	if !s.on {
 		tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
@@ -279,16 +279,7 @@ func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error 
 	for i, h := range headers {
 		styled[0][i] = s.dim(h)
 	}
-	for _, r := range rows {
-		row := make([]string, len(r))
-		for i, v := range r {
-			if s.palette.severityColor(v) != nil || v == "INFORMATIONAL" {
-				v = s.severity(v)
-			}
-			row[i] = v
-		}
-		styled = append(styled, row)
-	}
+	styled = append(styled, rows...)
 	return s.list(w, styled, len(headers)-1)
 }
 

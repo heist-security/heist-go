@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 )
 
 const (
@@ -340,8 +339,9 @@ func TestReportsHelp(t *testing.T) {
 }
 
 func TestReportsGenerateWait(t *testing.T) {
+	interval := exportPollInterval
 	exportPollInterval = 0
-	t.Cleanup(func() { exportPollInterval = 3 * time.Second })
+	t.Cleanup(func() { exportPollInterval = interval })
 	polls := 0
 	reportsServer(t, map[string]http.HandlerFunc{
 		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),

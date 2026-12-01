@@ -493,7 +493,7 @@ func writeFindingCounts(w io.Writer, s styles, res *heist.FindingCountsResponse,
 	}
 	var rows [][]string
 	for _, sev := range slices.Backward(severities) {
-		rows = append(rows, []string{string(sev), strconv.Itoa(counts.Severity[sev])})
+		rows = append(rows, []string{s.severity(string(sev)), strconv.Itoa(counts.Severity[sev])})
 	}
 	fmt.Fprintln(w)
 	return writeTable(w, s, []string{fmt.Sprintf("SEVERITY (%s)", strings.Join(scope, ",")), "COUNT"}, rows)
