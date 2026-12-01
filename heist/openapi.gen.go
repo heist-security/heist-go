@@ -47,6 +47,24 @@ func (e AgentTicketBlockerCategory) Valid() bool {
 	}
 }
 
+// Defines values for AgentTicketResponseKind.
+const (
+	AgentTicketResponseKindIncorrect AgentTicketResponseKind = "incorrect"
+	AgentTicketResponseKindNormal    AgentTicketResponseKind = "normal"
+)
+
+// Valid indicates whether the value is a known member of the AgentTicketResponseKind enum.
+func (e AgentTicketResponseKind) Valid() bool {
+	switch e {
+	case AgentTicketResponseKindIncorrect:
+		return true
+	case AgentTicketResponseKindNormal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentTicketResponseMode.
 const (
 	AgentTicketResponseModeConfirmation AgentTicketResponseMode = "confirmation"
@@ -806,6 +824,24 @@ func (e InboxTicketBlockerCategory) Valid() bool {
 	}
 }
 
+// Defines values for InboxTicketResponseKind.
+const (
+	InboxTicketResponseKindIncorrect InboxTicketResponseKind = "incorrect"
+	InboxTicketResponseKindNormal    InboxTicketResponseKind = "normal"
+)
+
+// Valid indicates whether the value is a known member of the InboxTicketResponseKind enum.
+func (e InboxTicketResponseKind) Valid() bool {
+	switch e {
+	case InboxTicketResponseKindIncorrect:
+		return true
+	case InboxTicketResponseKindNormal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InboxTicketResponseMode.
 const (
 	InboxTicketResponseModeConfirmation InboxTicketResponseMode = "confirmation"
@@ -1514,6 +1550,24 @@ func (e ListAgentTicketsParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for AnswerAgentTicketJSONBodyResponseKind.
+const (
+	AnswerAgentTicketJSONBodyResponseKindIncorrect AnswerAgentTicketJSONBodyResponseKind = "incorrect"
+	AnswerAgentTicketJSONBodyResponseKindNormal    AnswerAgentTicketJSONBodyResponseKind = "normal"
+)
+
+// Valid indicates whether the value is a known member of the AnswerAgentTicketJSONBodyResponseKind enum.
+func (e AnswerAgentTicketJSONBodyResponseKind) Valid() bool {
+	switch e {
+	case AnswerAgentTicketJSONBodyResponseKindIncorrect:
+		return true
+	case AnswerAgentTicketJSONBodyResponseKindNormal:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AnswerAgentTicket200JSONResponseBodyBlockerCategory.
 const (
 	AnswerAgentTicket200JSONResponseBodyBlockerCategoryApplicationMissingOrOutOfScope AnswerAgentTicket200JSONResponseBodyBlockerCategory = "application_missing_or_out_of_scope"
@@ -1538,6 +1592,24 @@ func (e AnswerAgentTicket200JSONResponseBodyBlockerCategory) Valid() bool {
 	case AnswerAgentTicket200JSONResponseBodyBlockerCategoryNotNetworkTestable:
 		return true
 	case AnswerAgentTicket200JSONResponseBodyBlockerCategoryOther:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AnswerAgentTicket200JSONResponseBodyResponseKind.
+const (
+	AnswerAgentTicket200JSONResponseBodyResponseKindIncorrect AnswerAgentTicket200JSONResponseBodyResponseKind = "incorrect"
+	AnswerAgentTicket200JSONResponseBodyResponseKindNormal    AnswerAgentTicket200JSONResponseBodyResponseKind = "normal"
+)
+
+// Valid indicates whether the value is a known member of the AnswerAgentTicket200JSONResponseBodyResponseKind enum.
+func (e AnswerAgentTicket200JSONResponseBodyResponseKind) Valid() bool {
+	switch e {
+	case AnswerAgentTicket200JSONResponseBodyResponseKindIncorrect:
+		return true
+	case AnswerAgentTicket200JSONResponseBodyResponseKindNormal:
 		return true
 	default:
 		return false
@@ -2888,6 +2960,7 @@ type AgentTicket struct {
 	Id            string                  `json:"id"`
 	RelationCount int                     `json:"relationCount"`
 	RequestHash   string                  `json:"requestHash"`
+	ResponseKind  AgentTicketResponseKind `json:"responseKind"`
 	ResponseMode  AgentTicketResponseMode `json:"responseMode"`
 	RoutePath     *string                 `json:"routePath"`
 	Status        AgentTicketStatus       `json:"status"`
@@ -2897,6 +2970,9 @@ type AgentTicket struct {
 
 // AgentTicketBlockerCategory defines model for AgentTicket.BlockerCategory.
 type AgentTicketBlockerCategory string
+
+// AgentTicketResponseKind defines model for AgentTicket.ResponseKind.
+type AgentTicketResponseKind string
 
 // AgentTicketResponseMode defines model for AgentTicket.ResponseMode.
 type AgentTicketResponseMode string
@@ -3432,6 +3508,7 @@ type InboxTicket struct {
 	Id              string                      `json:"id"`
 	RelationCount   int                         `json:"relationCount"`
 	RequestHash     string                      `json:"requestHash"`
+	ResponseKind    InboxTicketResponseKind     `json:"responseKind"`
 	ResponseMode    InboxTicketResponseMode     `json:"responseMode"`
 	RoutePath       *string                     `json:"routePath"`
 	Status          InboxTicketStatus           `json:"status"`
@@ -3440,6 +3517,9 @@ type InboxTicket struct {
 
 // InboxTicketBlockerCategory defines model for InboxTicket.BlockerCategory.
 type InboxTicketBlockerCategory string
+
+// InboxTicketResponseKind defines model for InboxTicket.ResponseKind.
+type InboxTicketResponseKind string
 
 // InboxTicketResponseMode defines model for InboxTicket.ResponseMode.
 type InboxTicketResponseMode string
@@ -4024,12 +4104,19 @@ type ListAgentTicketsParamsStatus string
 
 // AnswerAgentTicketJSONBody defines body for AnswerAgentTicket for application/json ContentType.
 type AnswerAgentTicketJSONBody struct {
-	Answer      *string `json:"answer"`
-	RequestHash *string `json:"requestHash,omitempty"`
+	Answer       *string                                `json:"answer"`
+	RequestHash  *string                                `json:"requestHash,omitempty"`
+	ResponseKind *AnswerAgentTicketJSONBodyResponseKind `json:"responseKind,omitempty"`
 }
+
+// AnswerAgentTicketJSONBodyResponseKind defines model for AnswerAgentTicketJSONBody.ResponseKind.
+type AnswerAgentTicketJSONBodyResponseKind string
 
 // AnswerAgentTicket200JSONResponseBodyBlockerCategory defines model for AnswerAgentTicket200JSONResponseBody.BlockerCategory.
 type AnswerAgentTicket200JSONResponseBodyBlockerCategory string
+
+// AnswerAgentTicket200JSONResponseBodyResponseKind defines model for AnswerAgentTicket200JSONResponseBody.ResponseKind.
+type AnswerAgentTicket200JSONResponseBodyResponseKind string
 
 // AnswerAgentTicket200JSONResponseBodyResponseMode defines model for AnswerAgentTicket200JSONResponseBody.ResponseMode.
 type AnswerAgentTicket200JSONResponseBodyResponseMode string
@@ -5148,24 +5235,24 @@ type ClientInterface interface {
 
 	// ListAgentTickets performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
 	//
-	// List customer-visible agent tickets in the active workspace, including their full questions and response mode (text, confirmation, or none). Optionally filter by open or answered status; omitting status returns both.
+	// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 	ListAgentTickets(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAgentTicket performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
 	//
-	// Get a customer-visible ticket with linked findings, response mode, current request hash, and retry eligibility.
+	// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 	GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AnswerAgentTicketWithBody performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 	AnswerAgentTicketWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AnswerAgentTicket performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 	AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RetryAgentTicketTesting performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
@@ -5998,7 +6085,7 @@ type ClientInterface interface {
 
 // ListAgentTickets performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
 //
-// List customer-visible agent tickets in the active workspace, including their full questions and response mode (text, confirmation, or none). Optionally filter by open or answered status; omitting status returns both.
+// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 func (c *Client) ListAgentTickets(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAgentTicketsRequest(c.Server, params)
 	if err != nil {
@@ -6013,7 +6100,7 @@ func (c *Client) ListAgentTickets(ctx context.Context, params *ListAgentTicketsP
 
 // GetAgentTicket performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
 //
-// Get a customer-visible ticket with linked findings, response mode, current request hash, and retry eligibility.
+// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 func (c *Client) GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAgentTicketRequest(c.Server, id)
 	if err != nil {
@@ -6029,7 +6116,7 @@ func (c *Client) GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqE
 // AnswerAgentTicketWithBody performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
 // with any type of body and a specified content type.
 //
-// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 func (c *Client) AnswerAgentTicketWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAnswerAgentTicketRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -6045,7 +6132,7 @@ func (c *Client) AnswerAgentTicketWithBody(ctx context.Context, id openapi_types
 // AnswerAgentTicket performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 func (c *Client) AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAnswerAgentTicketRequest(c.Server, id, body)
 	if err != nil {
@@ -13771,14 +13858,14 @@ type ClientWithResponsesInterface interface {
 
 	// ListAgentTicketsWithResponse performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
 	//
-	// List customer-visible agent tickets in the active workspace, including their full questions and response mode (text, confirmation, or none). Optionally filter by open or answered status; omitting status returns both.
+	// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListAgentTicketsWithResponse(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*ListAgentTicketsResponse, error)
 
 	// GetAgentTicketWithResponse performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
 	//
-	// Get a customer-visible ticket with linked findings, response mode, current request hash, and retry eligibility.
+	// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentTicketResponse, error)
@@ -13786,7 +13873,7 @@ type ClientWithResponsesInterface interface {
 	// AnswerAgentTicketWithBodyWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AnswerAgentTicketWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error)
@@ -13794,7 +13881,7 @@ type ClientWithResponsesInterface interface {
 	// AnswerAgentTicketWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 	AnswerAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error)
 
 	// RetryAgentTicketTestingWithResponse performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
@@ -15028,6 +15115,7 @@ type AnswerAgentTicketResponse struct {
 		Id             string                                           `json:"id"`
 		RelationCount  int                                              `json:"relationCount"`
 		RequestHash    string                                           `json:"requestHash"`
+		ResponseKind   AnswerAgentTicket200JSONResponseBodyResponseKind `json:"responseKind"`
 		ResponseMode   AnswerAgentTicket200JSONResponseBodyResponseMode `json:"responseMode"`
 		RetestRequests []RetestRequest                                  `json:"retestRequests"`
 		RoutePath      *string                                          `json:"routePath"`
@@ -15065,6 +15153,7 @@ func (r AnswerAgentTicketResponse) GetJSON200() *struct {
 	Id             string                                           `json:"id"`
 	RelationCount  int                                              `json:"relationCount"`
 	RequestHash    string                                           `json:"requestHash"`
+	ResponseKind   AnswerAgentTicket200JSONResponseBodyResponseKind `json:"responseKind"`
 	ResponseMode   AnswerAgentTicket200JSONResponseBodyResponseMode `json:"responseMode"`
 	RetestRequests []RetestRequest                                  `json:"retestRequests"`
 	RoutePath      *string                                          `json:"routePath"`
@@ -24405,7 +24494,7 @@ func (r GetWorkspaceRunStatusResponse) ContentType() string {
 
 // ListAgentTicketsWithResponse performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
 //
-// List customer-visible agent tickets in the active workspace, including their full questions and response mode (text, confirmation, or none). Optionally filter by open or answered status; omitting status returns both.
+// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListAgentTicketsWithResponse(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*ListAgentTicketsResponse, error) {
@@ -24418,7 +24507,7 @@ func (c *ClientWithResponses) ListAgentTicketsWithResponse(ctx context.Context, 
 
 // GetAgentTicketWithResponse performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
 //
-// Get a customer-visible ticket with linked findings, response mode, current request hash, and retry eligibility.
+// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) GetAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentTicketResponse, error) {
@@ -24432,7 +24521,7 @@ func (c *ClientWithResponses) GetAgentTicketWithResponse(ctx context.Context, id
 // AnswerAgentTicketWithBodyWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
 // with any type of body and a specified content type.
 //
-// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AnswerAgentTicketWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error) {
@@ -24446,7 +24535,7 @@ func (c *ClientWithResponses) AnswerAgentTicketWithBodyWithResponse(ctx context.
 // AnswerAgentTicketWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Answer an agent ticket or confirm a prerequisite has been configured. Requires Editor or Admin. Text tickets require a nonblank answer. Confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer; changed wording must be reviewed before confirming again. Tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests.
+// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 func (c *ClientWithResponses) AnswerAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error) {
 	rsp, err := c.AnswerAgentTicket(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -26572,6 +26661,7 @@ func ParseAnswerAgentTicketResponse(rsp *http.Response) (*AnswerAgentTicketRespo
 			Id             string                                           `json:"id"`
 			RelationCount  int                                              `json:"relationCount"`
 			RequestHash    string                                           `json:"requestHash"`
+			ResponseKind   AnswerAgentTicket200JSONResponseBodyResponseKind `json:"responseKind"`
 			ResponseMode   AnswerAgentTicket200JSONResponseBodyResponseMode `json:"responseMode"`
 			RetestRequests []RetestRequest                                  `json:"retestRequests"`
 			RoutePath      *string                                          `json:"routePath"`
