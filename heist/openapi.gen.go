@@ -278,6 +278,24 @@ func (e CodeReviewRepositoryProvider) Valid() bool {
 	}
 }
 
+// Defines values for ContextBlockType.
+const (
+	ContextBlockTypeAUTHENTICATION        ContextBlockType = "AUTHENTICATION"
+	ContextBlockTypeCROSSWORKSPACETESTING ContextBlockType = "CROSS_WORKSPACE_TESTING"
+)
+
+// Valid indicates whether the value is a known member of the ContextBlockType enum.
+func (e ContextBlockType) Valid() bool {
+	switch e {
+	case ContextBlockTypeAUTHENTICATION:
+		return true
+	case ContextBlockTypeCROSSWORKSPACETESTING:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CredentialType.
 const (
 	CredentialTypeANON                    CredentialType = "ANON"
@@ -827,6 +845,63 @@ func (e InboxTicketStatus) Valid() bool {
 	}
 }
 
+// Defines values for OnboardingStepKey.
+const (
+	BILLING     OnboardingStepKey = "BILLING"
+	CODE        OnboardingStepKey = "CODE"
+	CREDENTIALS OnboardingStepKey = "CREDENTIALS"
+	DOMAIN      OnboardingStepKey = "DOMAIN"
+	TARGET      OnboardingStepKey = "TARGET"
+	WORKSPACE   OnboardingStepKey = "WORKSPACE"
+)
+
+// Valid indicates whether the value is a known member of the OnboardingStepKey enum.
+func (e OnboardingStepKey) Valid() bool {
+	switch e {
+	case BILLING:
+		return true
+	case CODE:
+		return true
+	case CREDENTIALS:
+		return true
+	case DOMAIN:
+		return true
+	case TARGET:
+		return true
+	case WORKSPACE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnboardingStepStatus.
+const (
+	OnboardingStepStatusCOMPLETE OnboardingStepStatus = "COMPLETE"
+	OnboardingStepStatusPENDING  OnboardingStepStatus = "PENDING"
+	OnboardingStepStatusSKIPPED  OnboardingStepStatus = "SKIPPED"
+	OnboardingStepStatusWAITING  OnboardingStepStatus = "WAITING"
+	OnboardingStepStatusWORKING  OnboardingStepStatus = "WORKING"
+)
+
+// Valid indicates whether the value is a known member of the OnboardingStepStatus enum.
+func (e OnboardingStepStatus) Valid() bool {
+	switch e {
+	case OnboardingStepStatusCOMPLETE:
+		return true
+	case OnboardingStepStatusPENDING:
+		return true
+	case OnboardingStepStatusSKIPPED:
+		return true
+	case OnboardingStepStatusWAITING:
+		return true
+	case OnboardingStepStatusWORKING:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PentestCheckBucket.
 const (
 	PentestCheckBucketACCESS  PentestCheckBucket = "ACCESS"
@@ -1025,6 +1100,60 @@ func (e PentestCheckDetailStatus) Valid() bool {
 	case PentestCheckDetailStatusPENDING:
 		return true
 	case PentestCheckDetailStatusSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestScheduleGrayboxFrequency.
+const (
+	PentestScheduleGrayboxFrequencyDAILY     PentestScheduleGrayboxFrequency = "DAILY"
+	PentestScheduleGrayboxFrequencyMONTHLY   PentestScheduleGrayboxFrequency = "MONTHLY"
+	PentestScheduleGrayboxFrequencyONDEMAND  PentestScheduleGrayboxFrequency = "ON_DEMAND"
+	PentestScheduleGrayboxFrequencyQUARTERLY PentestScheduleGrayboxFrequency = "QUARTERLY"
+	PentestScheduleGrayboxFrequencyWEEKLY    PentestScheduleGrayboxFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the PentestScheduleGrayboxFrequency enum.
+func (e PentestScheduleGrayboxFrequency) Valid() bool {
+	switch e {
+	case PentestScheduleGrayboxFrequencyDAILY:
+		return true
+	case PentestScheduleGrayboxFrequencyMONTHLY:
+		return true
+	case PentestScheduleGrayboxFrequencyONDEMAND:
+		return true
+	case PentestScheduleGrayboxFrequencyQUARTERLY:
+		return true
+	case PentestScheduleGrayboxFrequencyWEEKLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PentestScheduleWhiteboxFrequency.
+const (
+	PentestScheduleWhiteboxFrequencyDAILY     PentestScheduleWhiteboxFrequency = "DAILY"
+	PentestScheduleWhiteboxFrequencyMONTHLY   PentestScheduleWhiteboxFrequency = "MONTHLY"
+	PentestScheduleWhiteboxFrequencyONDEMAND  PentestScheduleWhiteboxFrequency = "ON_DEMAND"
+	PentestScheduleWhiteboxFrequencyQUARTERLY PentestScheduleWhiteboxFrequency = "QUARTERLY"
+	PentestScheduleWhiteboxFrequencyWEEKLY    PentestScheduleWhiteboxFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the PentestScheduleWhiteboxFrequency enum.
+func (e PentestScheduleWhiteboxFrequency) Valid() bool {
+	switch e {
+	case PentestScheduleWhiteboxFrequencyDAILY:
+		return true
+	case PentestScheduleWhiteboxFrequencyMONTHLY:
+		return true
+	case PentestScheduleWhiteboxFrequencyONDEMAND:
+		return true
+	case PentestScheduleWhiteboxFrequencyQUARTERLY:
+		return true
+	case PentestScheduleWhiteboxFrequencyWEEKLY:
 		return true
 	default:
 		return false
@@ -1268,6 +1397,99 @@ func (e TestingCoverageMode) Valid() bool {
 	case GRAYBOX:
 		return true
 	case WHITEBOX:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TraceSummaryStatus.
+const (
+	TraceSummaryStatusDONE    TraceSummaryStatus = "DONE"
+	TraceSummaryStatusERROR   TraceSummaryStatus = "ERROR"
+	TraceSummaryStatusPENDING TraceSummaryStatus = "PENDING"
+)
+
+// Valid indicates whether the value is a known member of the TraceSummaryStatus enum.
+func (e TraceSummaryStatus) Valid() bool {
+	switch e {
+	case TraceSummaryStatusDONE:
+		return true
+	case TraceSummaryStatusERROR:
+		return true
+	case TraceSummaryStatusPENDING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebSocketMessageDirection.
+const (
+	WebSocketMessageDirectionIncoming WebSocketMessageDirection = "incoming"
+	WebSocketMessageDirectionOutgoing WebSocketMessageDirection = "outgoing"
+)
+
+// Valid indicates whether the value is a known member of the WebSocketMessageDirection enum.
+func (e WebSocketMessageDirection) Valid() bool {
+	switch e {
+	case WebSocketMessageDirectionIncoming:
+		return true
+	case WebSocketMessageDirectionOutgoing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebSocketMessageEncoding.
+const (
+	WebSocketMessageEncodingBase64 WebSocketMessageEncoding = "base64"
+	WebSocketMessageEncodingUtf8   WebSocketMessageEncoding = "utf-8"
+)
+
+// Valid indicates whether the value is a known member of the WebSocketMessageEncoding enum.
+func (e WebSocketMessageEncoding) Valid() bool {
+	switch e {
+	case WebSocketMessageEncodingBase64:
+		return true
+	case WebSocketMessageEncodingUtf8:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebSocketMessageItemDirection.
+const (
+	WebSocketMessageItemDirectionIncoming WebSocketMessageItemDirection = "incoming"
+	WebSocketMessageItemDirectionOutgoing WebSocketMessageItemDirection = "outgoing"
+)
+
+// Valid indicates whether the value is a known member of the WebSocketMessageItemDirection enum.
+func (e WebSocketMessageItemDirection) Valid() bool {
+	switch e {
+	case WebSocketMessageItemDirectionIncoming:
+		return true
+	case WebSocketMessageItemDirectionOutgoing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebSocketMessageItemEncoding.
+const (
+	WebSocketMessageItemEncodingBase64 WebSocketMessageItemEncoding = "base64"
+	WebSocketMessageItemEncodingUtf8   WebSocketMessageItemEncoding = "utf-8"
+)
+
+// Valid indicates whether the value is a known member of the WebSocketMessageItemEncoding enum.
+func (e WebSocketMessageItemEncoding) Valid() bool {
+	switch e {
+	case WebSocketMessageItemEncodingBase64:
+		return true
+	case WebSocketMessageItemEncodingUtf8:
 		return true
 	default:
 		return false
@@ -1721,6 +1943,24 @@ func (e AddCodeReviewRepositoriesJSONBodyRepositoriesProvider) Valid() bool {
 	}
 }
 
+// Defines values for SetContextBlockParamsType.
+const (
+	SetContextBlockParamsTypeAUTHENTICATION        SetContextBlockParamsType = "AUTHENTICATION"
+	SetContextBlockParamsTypeCROSSWORKSPACETESTING SetContextBlockParamsType = "CROSS_WORKSPACE_TESTING"
+)
+
+// Valid indicates whether the value is a known member of the SetContextBlockParamsType enum.
+func (e SetContextBlockParamsType) Valid() bool {
+	switch e {
+	case SetContextBlockParamsTypeAUTHENTICATION:
+		return true
+	case SetContextBlockParamsTypeCROSSWORKSPACETESTING:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateCredentialJSONBodyOauth2ClientAuthMethod.
 const (
 	CreateCredentialJSONBodyOauth2ClientAuthMethodBASIC CreateCredentialJSONBodyOauth2ClientAuthMethod = "BASIC"
@@ -2063,6 +2303,63 @@ func (e UnsnoozeInboxItem200JSONResponseBodyOk) Valid() bool {
 	}
 }
 
+// Defines values for ListNetworkEventsParamsInScope.
+const (
+	ListNetworkEventsParamsInScopeFalse ListNetworkEventsParamsInScope = "false"
+	ListNetworkEventsParamsInScopeTrue  ListNetworkEventsParamsInScope = "true"
+)
+
+// Valid indicates whether the value is a known member of the ListNetworkEventsParamsInScope enum.
+func (e ListNetworkEventsParamsInScope) Valid() bool {
+	switch e {
+	case ListNetworkEventsParamsInScopeFalse:
+		return true
+	case ListNetworkEventsParamsInScopeTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetOnboardingStatus200JSONResponseBodyPlan.
+const (
+	Free GetOnboardingStatus200JSONResponseBodyPlan = "free"
+	Pro  GetOnboardingStatus200JSONResponseBodyPlan = "pro"
+)
+
+// Valid indicates whether the value is a known member of the GetOnboardingStatus200JSONResponseBodyPlan enum.
+func (e GetOnboardingStatus200JSONResponseBodyPlan) Valid() bool {
+	switch e {
+	case Free:
+		return true
+	case Pro:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetOnboardingStatus200JSONResponseBodyStatus.
+const (
+	GetOnboardingStatus200JSONResponseBodyStatusCOMPLETED     GetOnboardingStatus200JSONResponseBodyStatus = "COMPLETED"
+	GetOnboardingStatus200JSONResponseBodyStatusINPROGRESS    GetOnboardingStatus200JSONResponseBodyStatus = "IN_PROGRESS"
+	GetOnboardingStatus200JSONResponseBodyStatusNOTAPPLICABLE GetOnboardingStatus200JSONResponseBodyStatus = "NOT_APPLICABLE"
+)
+
+// Valid indicates whether the value is a known member of the GetOnboardingStatus200JSONResponseBodyStatus enum.
+func (e GetOnboardingStatus200JSONResponseBodyStatus) Valid() bool {
+	switch e {
+	case GetOnboardingStatus200JSONResponseBodyStatusCOMPLETED:
+		return true
+	case GetOnboardingStatus200JSONResponseBodyStatusINPROGRESS:
+		return true
+	case GetOnboardingStatus200JSONResponseBodyStatusNOTAPPLICABLE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListPentestChecksParamsBuckets.
 const (
 	ListPentestChecksParamsBucketsACCESS  ListPentestChecksParamsBuckets = "ACCESS"
@@ -2117,6 +2414,60 @@ func (e ListPentestChecksParamsStatuses) Valid() bool {
 	case ListPentestChecksParamsStatusesPENDING:
 		return true
 	case ListPentestChecksParamsStatusesSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdatePentestScheduleJSONBodyGrayboxFrequency.
+const (
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyDAILY     UpdatePentestScheduleJSONBodyGrayboxFrequency = "DAILY"
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyMONTHLY   UpdatePentestScheduleJSONBodyGrayboxFrequency = "MONTHLY"
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyONDEMAND  UpdatePentestScheduleJSONBodyGrayboxFrequency = "ON_DEMAND"
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyQUARTERLY UpdatePentestScheduleJSONBodyGrayboxFrequency = "QUARTERLY"
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyWEEKLY    UpdatePentestScheduleJSONBodyGrayboxFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyGrayboxFrequency enum.
+func (e UpdatePentestScheduleJSONBodyGrayboxFrequency) Valid() bool {
+	switch e {
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyDAILY:
+		return true
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyMONTHLY:
+		return true
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyONDEMAND:
+		return true
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyQUARTERLY:
+		return true
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyWEEKLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdatePentestScheduleJSONBodyWhiteboxFrequency.
+const (
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyDAILY     UpdatePentestScheduleJSONBodyWhiteboxFrequency = "DAILY"
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyMONTHLY   UpdatePentestScheduleJSONBodyWhiteboxFrequency = "MONTHLY"
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyONDEMAND  UpdatePentestScheduleJSONBodyWhiteboxFrequency = "ON_DEMAND"
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyQUARTERLY UpdatePentestScheduleJSONBodyWhiteboxFrequency = "QUARTERLY"
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyWEEKLY    UpdatePentestScheduleJSONBodyWhiteboxFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyWhiteboxFrequency enum.
+func (e UpdatePentestScheduleJSONBodyWhiteboxFrequency) Valid() bool {
+	switch e {
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyDAILY:
+		return true
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyMONTHLY:
+		return true
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyONDEMAND:
+		return true
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyQUARTERLY:
+		return true
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyWEEKLY:
 		return true
 	default:
 		return false
@@ -2501,6 +2852,24 @@ func (e UpdateUsageLimitJSONBodyMetric) Valid() bool {
 	}
 }
 
+// Defines values for ListWebsocketMessagesParamsDirection.
+const (
+	ListWebsocketMessagesParamsDirectionIncoming ListWebsocketMessagesParamsDirection = "incoming"
+	ListWebsocketMessagesParamsDirectionOutgoing ListWebsocketMessagesParamsDirection = "outgoing"
+)
+
+// Valid indicates whether the value is a known member of the ListWebsocketMessagesParamsDirection enum.
+func (e ListWebsocketMessagesParamsDirection) Valid() bool {
+	switch e {
+	case ListWebsocketMessagesParamsDirectionIncoming:
+		return true
+	case ListWebsocketMessagesParamsDirectionOutgoing:
+		return true
+	default:
+		return false
+	}
+}
+
 // AgentTicket defines model for AgentTicket.
 type AgentTicket struct {
 	AgentName       *string                     `json:"agentName"`
@@ -2685,6 +3054,15 @@ type CodeReviewRepository struct {
 // CodeReviewRepositoryProvider defines model for CodeReviewRepository.Provider.
 type CodeReviewRepositoryProvider string
 
+// ContextBlock defines model for ContextBlock.
+type ContextBlock struct {
+	Instructions string           `json:"instructions"`
+	Type         ContextBlockType `json:"type"`
+}
+
+// ContextBlockType defines model for ContextBlock.Type.
+type ContextBlockType string
+
 // Credential defines model for Credential.
 type Credential struct {
 	AcceptedInvite bool `json:"acceptedInvite"`
@@ -2755,6 +3133,17 @@ type Error struct {
 		Code    string `json:"code"`
 		Message string `json:"message"`
 	} `json:"error"`
+}
+
+// ExplorationStep defines model for ExplorationStep.
+type ExplorationStep struct {
+	AgentName string `json:"agentName"`
+	CreatedAt string `json:"createdAt"`
+
+	// ScreenshotUrl Set only on the newest step with a screenshot for each URL.
+	ScreenshotUrl *string `json:"screenshotUrl"`
+	ThreadId      string  `json:"threadId"`
+	Url           string  `json:"url"`
 }
 
 // Finding defines model for Finding.
@@ -3058,6 +3447,70 @@ type InboxTicketResponseMode string
 // InboxTicketStatus defines model for InboxTicket.Status.
 type InboxTicketStatus string
 
+// InjectionPoint defines model for InjectionPoint.
+type InjectionPoint struct {
+	CreatedAt      string  `json:"createdAt"`
+	Description    *string `json:"description"`
+	ElementLocator *string `json:"elementLocator"`
+	HttpMethod     *string `json:"httpMethod"`
+	Id             string  `json:"id"`
+	NetworkEventId *string `json:"networkEventId"`
+	OperationKey   *string `json:"operationKey"`
+	RouteId        string  `json:"routeId"`
+	Type           string  `json:"type"`
+}
+
+// NetworkEvent defines model for NetworkEvent.
+type NetworkEvent struct {
+	ApplicationId string  `json:"applicationId"`
+	Body          *string `json:"body"`
+	BodyHash      *string `json:"bodyHash"`
+	CreatedAt     string  `json:"createdAt"`
+	FailureReason *string `json:"failureReason"`
+
+	// Headers JSON-encoded request headers.
+	Headers          *string `json:"headers"`
+	HeadersHash      string  `json:"headersHash"`
+	Id               string  `json:"id"`
+	Method           *string `json:"method"`
+	PageUrl          *string `json:"pageUrl"`
+	ResourceType     *string `json:"resourceType"`
+	ResponseBody     *string `json:"responseBody"`
+	ResponseBodyHash *string `json:"responseBodyHash"`
+
+	// ResponseHeaders JSON-encoded response headers.
+	ResponseHeaders     *string `json:"responseHeaders"`
+	ResponseHeadersHash *string `json:"responseHeadersHash"`
+	ResponseStatusCode  *string `json:"responseStatusCode"`
+	RouteId             *string `json:"routeId"`
+	Url                 string  `json:"url"`
+}
+
+// NetworkEventItem defines model for NetworkEventItem.
+type NetworkEventItem struct {
+	ApplicationId      string  `json:"applicationId"`
+	CreatedAt          string  `json:"createdAt"`
+	Id                 string  `json:"id"`
+	Method             *string `json:"method"`
+	PageUrl            *string `json:"pageUrl"`
+	ResourceType       *string `json:"resourceType"`
+	ResponseStatusCode *string `json:"responseStatusCode"`
+	Url                string  `json:"url"`
+}
+
+// OnboardingStep defines model for OnboardingStep.
+type OnboardingStep struct {
+	Detail *string              `json:"detail"`
+	Key    OnboardingStepKey    `json:"key"`
+	Status OnboardingStepStatus `json:"status"`
+}
+
+// OnboardingStepKey defines model for OnboardingStep.Key.
+type OnboardingStepKey string
+
+// OnboardingStepStatus defines model for OnboardingStep.Status.
+type OnboardingStepStatus string
+
 // PentestCheck defines model for PentestCheck.
 type PentestCheck struct {
 	ApplicationId  string              `json:"applicationId"`
@@ -3162,6 +3615,27 @@ type PentestRouteUsage struct {
 	Start             string `json:"start"`
 }
 
+// PentestSchedule defines model for PentestSchedule.
+type PentestSchedule struct {
+	// GrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+	GrayboxFrequency PentestScheduleGrayboxFrequency `json:"grayboxFrequency"`
+
+	// LastGrayboxPentest When the last graybox pentest completed, or null.
+	LastGrayboxPentest *string `json:"lastGrayboxPentest"`
+
+	// LastWhiteboxPentest When the last whitebox pentest completed, or null.
+	LastWhiteboxPentest *string `json:"lastWhiteboxPentest"`
+
+	// WhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+	WhiteboxFrequency PentestScheduleWhiteboxFrequency `json:"whiteboxFrequency"`
+}
+
+// PentestScheduleGrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+type PentestScheduleGrayboxFrequency string
+
+// PentestScheduleWhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+type PentestScheduleWhiteboxFrequency string
+
 // PentestTimeWindow defines model for PentestTimeWindow.
 type PentestTimeWindow struct {
 	CreatedAt string `json:"createdAt"`
@@ -3227,6 +3701,46 @@ type ReportScope struct {
 	CreatedAt      string   `json:"createdAt"`
 	Id             string   `json:"id"`
 	Name           string   `json:"name"`
+}
+
+// RequestLogEntry defines model for RequestLogEntry.
+type RequestLogEntry struct {
+	ApplicationId    string  `json:"applicationId"`
+	CreatedAt        string  `json:"createdAt"`
+	CredentialId     *string `json:"credentialId"`
+	DurationMs       *int    `json:"durationMs"`
+	FailureReason    *string `json:"failureReason"`
+	Id               string  `json:"id"`
+	InjectionPointId *string `json:"injectionPointId"`
+	Method           string  `json:"method"`
+	NetworkEventId   *string `json:"networkEventId"`
+
+	// RequestBody Stored truncated to 10,000 characters.
+	RequestBody *string `json:"requestBody"`
+
+	// ResponseBody Stored truncated to 10,000 characters.
+	ResponseBody       *string `json:"responseBody"`
+	ResponseStatusCode *int    `json:"responseStatusCode"`
+	RouteId            *string `json:"routeId"`
+	SessionId          string  `json:"sessionId"`
+	Source             string  `json:"source"`
+	ThreadId           *string `json:"threadId"`
+	ToolCallId         *string `json:"toolCallId"`
+	Url                string  `json:"url"`
+}
+
+// RequestLogItem defines model for RequestLogItem.
+type RequestLogItem struct {
+	ApplicationId      string  `json:"applicationId"`
+	CreatedAt          string  `json:"createdAt"`
+	DurationMs         *int    `json:"durationMs"`
+	FailureReason      *string `json:"failureReason"`
+	Id                 string  `json:"id"`
+	Method             string  `json:"method"`
+	ResponseStatusCode *int    `json:"responseStatusCode"`
+	Source             string  `json:"source"`
+	ThreadId           *string `json:"threadId"`
+	Url                string  `json:"url"`
 }
 
 // RetestRequest defines model for RetestRequest.
@@ -3341,6 +3855,127 @@ type TestingCoverage struct {
 
 // TestingCoverageMode defines model for TestingCoverage.Mode.
 type TestingCoverageMode string
+
+// TraceEvent defines model for TraceEvent.
+type TraceEvent struct {
+	AgentName     string  `json:"agentName"`
+	ArgsJson      *string `json:"argsJson"`
+	CreatedAt     string  `json:"createdAt"`
+	DurationMs    *int    `json:"durationMs"`
+	EventType     string  `json:"eventType"`
+	Id            string  `json:"id"`
+	ReasoningText *string `json:"reasoningText"`
+	ResultJson    *string `json:"resultJson"`
+
+	// ScreenshotUrl Short-lived signed URL; read it again for a fresh one.
+	ScreenshotUrl *string `json:"screenshotUrl"`
+	Seq           int     `json:"seq"`
+	SessionId     string  `json:"sessionId"`
+	StepNumber    *int    `json:"stepNumber"`
+	SummaryText   *string `json:"summaryText"`
+	ThreadId      string  `json:"threadId"`
+	ToolCallId    *string `json:"toolCallId"`
+	ToolName      *string `json:"toolName"`
+	Url           *string `json:"url"`
+}
+
+// TraceEventItem defines model for TraceEventItem.
+type TraceEventItem struct {
+	AgentName  string `json:"agentName"`
+	CreatedAt  string `json:"createdAt"`
+	DurationMs *int   `json:"durationMs"`
+	EventType  string `json:"eventType"`
+	Id         string `json:"id"`
+
+	// ScreenshotUrl Short-lived signed URL; read it again for a fresh one.
+	ScreenshotUrl *string `json:"screenshotUrl"`
+	Seq           int     `json:"seq"`
+	SessionId     string  `json:"sessionId"`
+	StepNumber    *int    `json:"stepNumber"`
+	SummaryText   *string `json:"summaryText"`
+	ThreadId      string  `json:"threadId"`
+	ToolCallId    *string `json:"toolCallId"`
+	ToolName      *string `json:"toolName"`
+	Url           *string `json:"url"`
+}
+
+// TraceSummary defines model for TraceSummary.
+type TraceSummary struct {
+	AgentName      string  `json:"agentName"`
+	ApplicationUrl *string `json:"applicationUrl"`
+	FirstUpdate    string  `json:"firstUpdate"`
+
+	// LastScreenshotUrl Short-lived signed URL; read it again for a fresh one.
+	LastScreenshotUrl *string            `json:"lastScreenshotUrl"`
+	LastSummary       *string            `json:"lastSummary"`
+	LastUpdate        string             `json:"lastUpdate"`
+	RouteUrl          *string            `json:"routeUrl"`
+	Status            TraceSummaryStatus `json:"status"`
+	ThreadId          string             `json:"threadId"`
+}
+
+// TraceSummaryStatus defines model for TraceSummary.Status.
+type TraceSummaryStatus string
+
+// WebSocketMessage defines model for WebSocketMessage.
+type WebSocketMessage struct {
+	ApplicationId string                    `json:"applicationId"`
+	CapturedAt    string                    `json:"capturedAt"`
+	Direction     WebSocketMessageDirection `json:"direction"`
+	Encoding      WebSocketMessageEncoding  `json:"encoding"`
+	Id            string                    `json:"id"`
+	PageUrl       *string                   `json:"pageUrl"`
+	Payload       string                    `json:"payload"`
+	SessionId     *string                   `json:"sessionId"`
+	Url           string                    `json:"url"`
+}
+
+// WebSocketMessageDirection defines model for WebSocketMessage.Direction.
+type WebSocketMessageDirection string
+
+// WebSocketMessageEncoding defines model for WebSocketMessage.Encoding.
+type WebSocketMessageEncoding string
+
+// WebSocketMessageItem defines model for WebSocketMessageItem.
+type WebSocketMessageItem struct {
+	ApplicationId string                        `json:"applicationId"`
+	CapturedAt    string                        `json:"capturedAt"`
+	Direction     WebSocketMessageItemDirection `json:"direction"`
+	Encoding      WebSocketMessageItemEncoding  `json:"encoding"`
+	Id            string                        `json:"id"`
+	PageUrl       *string                       `json:"pageUrl"`
+	SessionId     *string                       `json:"sessionId"`
+	Url           string                        `json:"url"`
+}
+
+// WebSocketMessageItemDirection defines model for WebSocketMessageItem.Direction.
+type WebSocketMessageItemDirection string
+
+// WebSocketMessageItemEncoding defines model for WebSocketMessageItem.Encoding.
+type WebSocketMessageItemEncoding string
+
+// WorkspaceConfig defines model for WorkspaceConfig.
+type WorkspaceConfig struct {
+	// AllowReservedEmailDomains When false, agents may only fill in email addresses that exactly match a credential's email; RFC 2606/6761 reserved test domains (example.com, *.test, *.invalid, *.localhost, *.example) are also blocked. Defaults to true.
+	AllowReservedEmailDomains bool   `json:"allowReservedEmailDomains"`
+	CreatedAt                 string `json:"createdAt"`
+	Id                        string `json:"id"`
+
+	// RateLimitRps Cap on outbound requests per second. Null means no override, so the service default applies.
+	RateLimitRps *int `json:"rateLimitRps"`
+
+	// SendHeistAgentHeader Send the X-Heist-Agent header on outbound target requests. Defaults to true.
+	SendHeistAgentHeader bool   `json:"sendHeistAgentHeader"`
+	UpdatedAt            string `json:"updatedAt"`
+	WorkspaceId          string `json:"workspaceId"`
+}
+
+// WorkspaceContext defines model for WorkspaceContext.
+type WorkspaceContext struct {
+	ContextText *string `json:"contextText"`
+	CreatedAt   string  `json:"createdAt"`
+	UpdatedAt   string  `json:"updatedAt"`
+}
 
 // WorkspaceUsage defines model for WorkspaceUsage.
 type WorkspaceUsage struct {
@@ -3569,6 +4204,14 @@ type UpdateCodeReviewRepositoryScopeJSONBody struct {
 	Include []string `json:"include"`
 }
 
+// SetContextBlockJSONBody defines body for SetContextBlock for application/json ContentType.
+type SetContextBlockJSONBody struct {
+	Instructions string `json:"instructions"`
+}
+
+// SetContextBlockParamsType defines parameters for SetContextBlock.
+type SetContextBlockParamsType string
+
 // CreateCredentialJSONBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONBody struct {
 	Anon *struct {
@@ -3704,6 +4347,13 @@ type UpdateDomainAutoIncludeJSONBody struct {
 	AutoInclude bool `json:"autoInclude"`
 }
 
+// ListExplorationStepsParams defines parameters for ListExplorationSteps.
+type ListExplorationStepsParams struct {
+	SessionId *string `form:"sessionId,omitempty" json:"sessionId,omitempty"`
+	Cursor    *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit     *int    `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // ListFindingsParams defines parameters for ListFindings.
 type ListFindingsParams struct {
 	Page     *int                          `form:"page,omitempty" json:"page,omitempty"`
@@ -3758,6 +4408,39 @@ type SnoozeInboxItem200JSONResponseBodyOk bool
 // UnsnoozeInboxItem200JSONResponseBodyOk defines model for UnsnoozeInboxItem200JSONResponseBody.Ok.
 type UnsnoozeInboxItem200JSONResponseBodyOk bool
 
+// ListInjectionPointsParams defines parameters for ListInjectionPoints.
+type ListInjectionPointsParams struct {
+	RouteId        *openapi_types.UUID `form:"routeId,omitempty" json:"routeId,omitempty"`
+	NetworkEventId *openapi_types.UUID `form:"networkEventId,omitempty" json:"networkEventId,omitempty"`
+}
+
+// ListNetworkEventsParams defines parameters for ListNetworkEvents.
+type ListNetworkEventsParams struct {
+	Page                *int                            `form:"page,omitempty" json:"page,omitempty"`
+	Size                *int                            `form:"size,omitempty" json:"size,omitempty"`
+	ResourceTypes       *[]string                       `form:"resourceTypes,omitempty" json:"resourceTypes,omitempty"`
+	Methods             *[]string                       `form:"methods,omitempty" json:"methods,omitempty"`
+	ResponseStatusCodes *[]int                          `form:"responseStatusCodes,omitempty" json:"responseStatusCodes,omitempty"`
+	InScope             *ListNetworkEventsParamsInScope `form:"inScope,omitempty" json:"inScope,omitempty"`
+	Search              *string                         `form:"search,omitempty" json:"search,omitempty"`
+	RouteId             *openapi_types.UUID             `form:"routeId,omitempty" json:"routeId,omitempty"`
+}
+
+// ListNetworkEventsParamsInScope defines parameters for ListNetworkEvents.
+type ListNetworkEventsParamsInScope string
+
+// GetOnboardingStatus200JSONResponseBodyPlan defines model for GetOnboardingStatus200JSONResponseBody.Plan.
+type GetOnboardingStatus200JSONResponseBodyPlan string
+
+// GetOnboardingStatus200JSONResponseBodyStatus defines model for GetOnboardingStatus200JSONResponseBody.Status.
+type GetOnboardingStatus200JSONResponseBodyStatus string
+
+// CompleteOnboardingJSONBody defines body for CompleteOnboarding for application/json ContentType.
+type CompleteOnboardingJSONBody struct {
+	InvitedApplicationIds *[]openapi_types.UUID `json:"invitedApplicationIds,omitempty"`
+	SkipCodeReview        *bool                 `json:"skipCodeReview,omitempty"`
+}
+
 // ListPentestChecksParams defines parameters for ListPentestChecks.
 type ListPentestChecksParams struct {
 	Page          *int                               `form:"page,omitempty" json:"page,omitempty"`
@@ -3779,6 +4462,21 @@ type PentestCheckSummaryParams struct {
 	ApplicationId *openapi_types.UUID `form:"applicationId,omitempty" json:"applicationId,omitempty"`
 	RouteId       *openapi_types.UUID `form:"routeId,omitempty" json:"routeId,omitempty"`
 }
+
+// UpdatePentestScheduleJSONBody defines body for UpdatePentestSchedule for application/json ContentType.
+type UpdatePentestScheduleJSONBody struct {
+	// GrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+	GrayboxFrequency UpdatePentestScheduleJSONBodyGrayboxFrequency `json:"grayboxFrequency"`
+
+	// WhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
+	WhiteboxFrequency UpdatePentestScheduleJSONBodyWhiteboxFrequency `json:"whiteboxFrequency"`
+}
+
+// UpdatePentestScheduleJSONBodyGrayboxFrequency defines model for UpdatePentestScheduleJSONBody.GrayboxFrequency.
+type UpdatePentestScheduleJSONBodyGrayboxFrequency string
+
+// UpdatePentestScheduleJSONBodyWhiteboxFrequency defines model for UpdatePentestScheduleJSONBody.WhiteboxFrequency.
+type UpdatePentestScheduleJSONBodyWhiteboxFrequency string
 
 // CreatePentestTimeWindowJSONBody defines body for CreatePentestTimeWindow for application/json ContentType.
 type CreatePentestTimeWindowJSONBody struct {
@@ -3860,6 +4558,18 @@ type DownloadReportParams struct {
 	VersionId *openapi_types.UUID `form:"versionId,omitempty" json:"versionId,omitempty"`
 }
 
+// ListRequestLogParams defines parameters for ListRequestLog.
+type ListRequestLogParams struct {
+	Page          *int                `form:"page,omitempty" json:"page,omitempty"`
+	Size          *int                `form:"size,omitempty" json:"size,omitempty"`
+	ApplicationId *openapi_types.UUID `form:"applicationId,omitempty" json:"applicationId,omitempty"`
+	SessionId     *string             `form:"sessionId,omitempty" json:"sessionId,omitempty"`
+	ThreadId      *string             `form:"threadId,omitempty" json:"threadId,omitempty"`
+	Methods       *[]string           `form:"methods,omitempty" json:"methods,omitempty"`
+	Sources       *[]string           `form:"sources,omitempty" json:"sources,omitempty"`
+	Search        *string             `form:"search,omitempty" json:"search,omitempty"`
+}
+
 // ListRoutesParams defines parameters for ListRoutes.
 type ListRoutesParams struct {
 	Page           *int                              `form:"page,omitempty" json:"page,omitempty"`
@@ -3914,6 +4624,19 @@ type CreateScopeRuleJSONBodyAction string
 // DeleteScopeRule200JSONResponseBodyOk defines model for DeleteScopeRule200JSONResponseBody.Ok.
 type DeleteScopeRule200JSONResponseBodyOk bool
 
+// ListTraceSummariesParams defines parameters for ListTraceSummaries.
+type ListTraceSummariesParams struct {
+	LookbackMinutes *int      `form:"lookbackMinutes,omitempty" json:"lookbackMinutes,omitempty"`
+	SessionId       *string   `form:"sessionId,omitempty" json:"sessionId,omitempty"`
+	AgentNames      *[]string `form:"agentNames,omitempty" json:"agentNames,omitempty"`
+}
+
+// ListTraceEventsParams defines parameters for ListTraceEvents.
+type ListTraceEventsParams struct {
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // GetCodeReviewUsageParams defines parameters for GetCodeReviewUsage.
 type GetCodeReviewUsageParams struct {
 	Start string `form:"start" json:"start"`
@@ -3928,6 +4651,35 @@ type UpdateUsageLimitJSONBody struct {
 
 // UpdateUsageLimitJSONBodyMetric defines model for UpdateUsageLimitJSONBody.Metric.
 type UpdateUsageLimitJSONBodyMetric string
+
+// ListWebsocketMessagesParams defines parameters for ListWebsocketMessages.
+type ListWebsocketMessagesParams struct {
+	Page          *int                                  `form:"page,omitempty" json:"page,omitempty"`
+	Size          *int                                  `form:"size,omitempty" json:"size,omitempty"`
+	Direction     *ListWebsocketMessagesParamsDirection `form:"direction,omitempty" json:"direction,omitempty"`
+	ApplicationId *openapi_types.UUID                   `form:"applicationId,omitempty" json:"applicationId,omitempty"`
+	Search        *string                               `form:"search,omitempty" json:"search,omitempty"`
+}
+
+// ListWebsocketMessagesParamsDirection defines parameters for ListWebsocketMessages.
+type ListWebsocketMessagesParamsDirection string
+
+// UpdateWorkspaceConfigJSONBody defines body for UpdateWorkspaceConfig for application/json ContentType.
+type UpdateWorkspaceConfigJSONBody struct {
+	// AllowReservedEmailDomains False blocks reserved test email domains (example.com, *.test, etc.) as well as real external addresses, leaving only credential-matching emails. True or null clears the override.
+	AllowReservedEmailDomains *bool `json:"allowReservedEmailDomains"`
+
+	// RateLimitRps Requests per second cap; null clears the override.
+	RateLimitRps *int `json:"rateLimitRps"`
+
+	// SendHeistAgentHeader False omits X-Heist-Agent from outbound target requests. True or null clears the override.
+	SendHeistAgentHeader *bool `json:"sendHeistAgentHeader"`
+}
+
+// UpsertWorkspaceContextJSONBody defines body for UpsertWorkspaceContext for application/json ContentType.
+type UpsertWorkspaceContextJSONBody struct {
+	ContextText string `json:"contextText"`
+}
 
 // AnswerAgentTicketJSONRequestBody defines body for AnswerAgentTicket for application/json ContentType.
 type AnswerAgentTicketJSONRequestBody AnswerAgentTicketJSONBody
@@ -3965,6 +4717,9 @@ type AddCodeReviewRepositoriesJSONRequestBody AddCodeReviewRepositoriesJSONBody
 // UpdateCodeReviewRepositoryScopeJSONRequestBody defines body for UpdateCodeReviewRepositoryScope for application/json ContentType.
 type UpdateCodeReviewRepositoryScopeJSONRequestBody UpdateCodeReviewRepositoryScopeJSONBody
 
+// SetContextBlockJSONRequestBody defines body for SetContextBlock for application/json ContentType.
+type SetContextBlockJSONRequestBody SetContextBlockJSONBody
+
 // CreateCredentialJSONRequestBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONRequestBody CreateCredentialJSONBody
 
@@ -3998,6 +4753,12 @@ type ReportFalsePositiveJSONRequestBody ReportFalsePositiveJSONBody
 // SnoozeInboxItemJSONRequestBody defines body for SnoozeInboxItem for application/json ContentType.
 type SnoozeInboxItemJSONRequestBody SnoozeInboxItemJSONBody
 
+// CompleteOnboardingJSONRequestBody defines body for CompleteOnboarding for application/json ContentType.
+type CompleteOnboardingJSONRequestBody CompleteOnboardingJSONBody
+
+// UpdatePentestScheduleJSONRequestBody defines body for UpdatePentestSchedule for application/json ContentType.
+type UpdatePentestScheduleJSONRequestBody UpdatePentestScheduleJSONBody
+
 // CreatePentestTimeWindowJSONRequestBody defines body for CreatePentestTimeWindow for application/json ContentType.
 type CreatePentestTimeWindowJSONRequestBody CreatePentestTimeWindowJSONBody
 
@@ -4024,6 +4785,12 @@ type CreateScopeRuleJSONRequestBody CreateScopeRuleJSONBody
 
 // UpdateUsageLimitJSONRequestBody defines body for UpdateUsageLimit for application/json ContentType.
 type UpdateUsageLimitJSONRequestBody UpdateUsageLimitJSONBody
+
+// UpdateWorkspaceConfigJSONRequestBody defines body for UpdateWorkspaceConfig for application/json ContentType.
+type UpdateWorkspaceConfigJSONRequestBody UpdateWorkspaceConfigJSONBody
+
+// UpsertWorkspaceContextJSONRequestBody defines body for UpsertWorkspaceContext for application/json ContentType.
+type UpsertWorkspaceContextJSONRequestBody UpsertWorkspaceContextJSONBody
 
 // AsInboxItem0 returns the union data inside the InboxItem as a InboxItem0
 func (t InboxItem) AsInboxItem0() (InboxItem0, error) {
@@ -4598,6 +5365,23 @@ type ClientInterface interface {
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
 	UpdateCodeReviewRepositoryScope(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListContextBlocks performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+	//
+	// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+	ListContextBlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetContextBlockWithBody performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	SetContextBlockWithBody(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetContextBlock performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	SetContextBlock(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListCredentials performs a GET /credentials (the `ListCredentials` operationId) request.
 	//
 	// List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
@@ -4737,6 +5521,11 @@ type ClientInterface interface {
 	// Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.
 	VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+	//
+	// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+	ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListFindings performs a GET /findings (the `ListFindings` operationId) request.
 	//
 	// List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
@@ -4830,6 +5619,38 @@ type ClientInterface interface {
 	// Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.
 	UnsnoozeInboxItem(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListInjectionPoints performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+	//
+	// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+	ListInjectionPoints(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListNetworkEvents performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+	//
+	// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+	ListNetworkEvents(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetNetworkEvent performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+	//
+	// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	GetNetworkEvent(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetOnboardingStatus performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+	//
+	// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+	GetOnboardingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CompleteOnboardingWithBody performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	CompleteOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CompleteOnboarding performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	CompleteOnboarding(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ExternalApiOpenapi performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
 	//
 	// Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
@@ -4849,6 +5670,23 @@ type ClientInterface interface {
 	//
 	// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
 	GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+	//
+	// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+	GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
 	//
@@ -4985,6 +5823,16 @@ type ClientInterface interface {
 	// Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.
 	DownloadReport(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
+	//
+	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+	ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetRequestLogEntry performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+	//
+	// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+	GetRequestLogEntry(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRoutes performs a GET /routes (the `ListRoutes` operationId) request.
 	//
 	// List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
@@ -5051,6 +5899,26 @@ type ClientInterface interface {
 	// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
 	ListTestingCoverage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListTraceSummaries performs a GET /traces (the `ListTraceSummaries` operationId) request.
+	//
+	// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+	ListTraceSummaries(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTraceAgentNames performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+	//
+	// List the agent names that have at least one trace in the active workspace.
+	ListTraceAgentNames(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTraceEvents performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+	//
+	// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+	ListTraceEvents(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTraceEvent performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+	//
+	// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+	GetTraceEvent(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
 	//
 	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
@@ -5077,6 +5945,50 @@ type ClientInterface interface {
 	//
 	// Read pentest route usage for the current UTC calendar month and the monthly route limit.
 	GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWebsocketMessages performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+	//
+	// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+	ListWebsocketMessages(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWebsocketMessage performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+	//
+	// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	GetWebsocketMessage(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceConfig performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+	//
+	// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+	GetWorkspaceConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceConfigWithBody performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	UpdateWorkspaceConfigWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceConfig performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceContext performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+	//
+	// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+	GetWorkspaceContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertWorkspaceContextWithBody performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	UpsertWorkspaceContextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertWorkspaceContext performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	UpsertWorkspaceContext(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWorkspaceRunStatus performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
 	//
@@ -5693,6 +6605,53 @@ func (c *Client) UpdateCodeReviewRepositoryScope(ctx context.Context, id openapi
 	return c.Client.Do(req)
 }
 
+// ListContextBlocks performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+//
+// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+func (c *Client) ListContextBlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListContextBlocksRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetContextBlockWithBody performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+func (c *Client) SetContextBlockWithBody(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetContextBlockRequestWithBody(c.Server, pType, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetContextBlock performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+func (c *Client) SetContextBlock(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetContextBlockRequest(c.Server, pType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListCredentials performs a GET /credentials (the `ListCredentials` operationId) request.
 //
 // List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
@@ -6082,6 +7041,21 @@ func (c *Client) VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEdi
 	return c.Client.Do(req)
 }
 
+// ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+//
+// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+func (c *Client) ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListExplorationStepsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListFindings performs a GET /findings (the `ListFindings` operationId) request.
 //
 // List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
@@ -6345,6 +7319,98 @@ func (c *Client) UnsnoozeInboxItem(ctx context.Context, id string, reqEditors ..
 	return c.Client.Do(req)
 }
 
+// ListInjectionPoints performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+//
+// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+func (c *Client) ListInjectionPoints(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListInjectionPointsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListNetworkEvents performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+//
+// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+func (c *Client) ListNetworkEvents(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListNetworkEventsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetNetworkEvent performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+//
+// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+func (c *Client) GetNetworkEvent(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetNetworkEventRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetOnboardingStatus performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+//
+// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+func (c *Client) GetOnboardingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetOnboardingStatusRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CompleteOnboardingWithBody performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
+// with any type of body and a specified content type.
+//
+// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+func (c *Client) CompleteOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCompleteOnboardingRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CompleteOnboarding performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+func (c *Client) CompleteOnboarding(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCompleteOnboardingRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ExternalApiOpenapi performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
 //
 // Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
@@ -6395,6 +7461,53 @@ func (c *Client) PentestCheckSummary(ctx context.Context, params *PentestCheckSu
 // Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
 func (c *Client) GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestCheckRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+//
+// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPentestScheduleRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdatePentestScheduleRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdatePentestScheduleRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6790,6 +7903,36 @@ func (c *Client) DownloadReport(ctx context.Context, id openapi_types.UUID, para
 	return c.Client.Do(req)
 }
 
+// ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
+//
+// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+func (c *Client) ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListRequestLogRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRequestLogEntry performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+//
+// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+func (c *Client) GetRequestLogEntry(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRequestLogEntryRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListRoutes performs a GET /routes (the `ListRoutes` operationId) request.
 //
 // List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
@@ -6976,6 +8119,66 @@ func (c *Client) ListTestingCoverage(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
+// ListTraceSummaries performs a GET /traces (the `ListTraceSummaries` operationId) request.
+//
+// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+func (c *Client) ListTraceSummaries(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTraceSummariesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTraceAgentNames performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+//
+// List the agent names that have at least one trace in the active workspace.
+func (c *Client) ListTraceAgentNames(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTraceAgentNamesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTraceEvents performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+//
+// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+func (c *Client) ListTraceEvents(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTraceEventsRequest(c.Server, threadId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTraceEvent performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+//
+// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+func (c *Client) GetTraceEvent(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTraceEventRequest(c.Server, threadId, eventId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
 //
 // Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
@@ -7043,6 +8246,130 @@ func (c *Client) UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSON
 // Read pentest route usage for the current UTC calendar month and the monthly route limit.
 func (c *Client) GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestRouteUsageRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWebsocketMessages performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+//
+// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+func (c *Client) ListWebsocketMessages(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWebsocketMessagesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWebsocketMessage performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+//
+// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+func (c *Client) GetWebsocketMessage(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebsocketMessageRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspaceConfig performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+//
+// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+func (c *Client) GetWorkspaceConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceConfigRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceConfigWithBody performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
+// with any type of body and a specified content type.
+//
+// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+func (c *Client) UpdateWorkspaceConfigWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceConfigRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceConfig performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+func (c *Client) UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceConfigRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWorkspaceContext performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+//
+// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+func (c *Client) GetWorkspaceContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceContextRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpsertWorkspaceContextWithBody performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+func (c *Client) UpsertWorkspaceContextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertWorkspaceContextRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpsertWorkspaceContext performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+func (c *Client) UpsertWorkspaceContext(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpsertWorkspaceContextRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8360,6 +9687,80 @@ func NewUpdateCodeReviewRepositoryScopeRequestWithBody(server string, id openapi
 	return req, nil
 }
 
+// NewListContextBlocksRequest constructs an http.Request for the ListContextBlocks method
+func NewListContextBlocksRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/context-blocks"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSetContextBlockRequest calls the generic SetContextBlock builder with application/json body
+func NewSetContextBlockRequest(server string, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetContextBlockRequestWithBody(server, pType, "application/json", bodyReader)
+}
+
+// NewSetContextBlockRequestWithBody constructs an http.Request for the SetContextBlock method, with any body, and a specified content type
+func NewSetContextBlockRequestWithBody(server string, pType SetContextBlockParamsType, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "type", pType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/context-blocks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListCredentialsRequest constructs an http.Request for the ListCredentials method
 func NewListCredentialsRequest(server string) (*http.Request, error) {
 	var err error
@@ -9098,6 +10499,84 @@ func NewVerifyDomainRequest(server string, id openapi_types.UUID) (*http.Request
 	return req, nil
 }
 
+// NewListExplorationStepsRequest constructs an http.Request for the ListExplorationSteps method
+func NewListExplorationStepsRequest(server string, params *ListExplorationStepsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/exploration-steps"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.SessionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sessionId", *params.SessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListFindingsRequest constructs an http.Request for the ListFindings method
 func NewListFindingsRequest(server string, params *ListFindingsParams) (*http.Request, error) {
 	var err error
@@ -9639,6 +11118,311 @@ func NewUnsnoozeInboxItemRequest(server string, id string) (*http.Request, error
 	return req, nil
 }
 
+// NewListInjectionPointsRequest constructs an http.Request for the ListInjectionPoints method
+func NewListInjectionPointsRequest(server string, params *ListInjectionPointsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/injection-points"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RouteId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "routeId", *params.RouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NetworkEventId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "networkEventId", *params.NetworkEventId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListNetworkEventsRequest constructs an http.Request for the ListNetworkEvents method
+func NewListNetworkEventsRequest(server string, params *ListNetworkEventsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/network-events"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceTypes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resourceTypes", *params.ResourceTypes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Methods != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "methods", *params.Methods, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResponseStatusCodes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "responseStatusCodes", *params.ResponseStatusCodes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InScope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RouteId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "routeId", *params.RouteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetNetworkEventRequest constructs an http.Request for the GetNetworkEvent method
+func NewGetNetworkEventRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/network-events/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetOnboardingStatusRequest constructs an http.Request for the GetOnboardingStatus method
+func NewGetOnboardingStatusRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/onboarding"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCompleteOnboardingRequest calls the generic CompleteOnboarding builder with application/json body
+func NewCompleteOnboardingRequest(server string, body CompleteOnboardingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCompleteOnboardingRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCompleteOnboardingRequestWithBody constructs an http.Request for the CompleteOnboarding method, with any body, and a specified content type
+func NewCompleteOnboardingRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/onboarding/complete"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewExternalApiOpenapiRequest constructs an http.Request for the ExternalApiOpenapi method
 func NewExternalApiOpenapiRequest(server string) (*http.Request, error) {
 	var err error
@@ -9876,6 +11660,73 @@ func NewGetPentestCheckRequest(server string, id openapi_types.UUID) (*http.Requ
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetPentestScheduleRequest constructs an http.Request for the GetPentestSchedule method
+func NewGetPentestScheduleRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-schedule"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdatePentestScheduleRequest calls the generic UpdatePentestSchedule builder with application/json body
+func NewUpdatePentestScheduleRequest(server string, body UpdatePentestScheduleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdatePentestScheduleRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdatePentestScheduleRequestWithBody constructs an http.Request for the UpdatePentestSchedule method, with any body, and a specified content type
+func NewUpdatePentestScheduleRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-schedule"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -10620,6 +12471,178 @@ func NewDownloadReportRequest(server string, id openapi_types.UUID, params *Down
 	return req, nil
 }
 
+// NewListRequestLogRequest constructs an http.Request for the ListRequestLog method
+func NewListRequestLogRequest(server string, params *ListRequestLogParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/request-log"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "applicationId", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SessionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sessionId", *params.SessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ThreadId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "threadId", *params.ThreadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Methods != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "methods", *params.Methods, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sources", *params.Sources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRequestLogEntryRequest constructs an http.Request for the GetRequestLogEntry method
+func NewGetRequestLogEntryRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/request-log/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListRoutesRequest constructs an http.Request for the ListRoutes method
 func NewListRoutesRequest(server string, params *ListRoutesParams) (*http.Request, error) {
 	var err error
@@ -11034,6 +13057,225 @@ func NewListTestingCoverageRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListTraceSummariesRequest constructs an http.Request for the ListTraceSummaries method
+func NewListTraceSummariesRequest(server string, params *ListTraceSummariesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/traces"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.LookbackMinutes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lookbackMinutes", *params.LookbackMinutes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SessionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sessionId", *params.SessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AgentNames != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agentNames", *params.AgentNames, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListTraceAgentNamesRequest constructs an http.Request for the ListTraceAgentNames method
+func NewListTraceAgentNamesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/traces/agent-names"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListTraceEventsRequest constructs an http.Request for the ListTraceEvents method
+func NewListTraceEventsRequest(server string, threadId string, params *ListTraceEventsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "threadId", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/traces/" + pathParam0 + "/events"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTraceEventRequest constructs an http.Request for the GetTraceEvent method
+func NewGetTraceEventRequest(server string, threadId string, eventId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "threadId", threadId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "eventId", eventId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/traces/" + pathParam0 + "/events/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetWorkspaceUsageRequest constructs an http.Request for the GetWorkspaceUsage method
 func NewGetWorkspaceUsageRequest(server string) (*http.Request, error) {
 	var err error
@@ -11182,6 +13424,276 @@ func NewGetPentestRouteUsageRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListWebsocketMessagesRequest constructs an http.Request for the ListWebsocketMessages method
+func NewListWebsocketMessagesRequest(server string, params *ListWebsocketMessagesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/websocket-messages"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Direction != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "direction", *params.Direction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "applicationId", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWebsocketMessageRequest constructs an http.Request for the GetWebsocketMessage method
+func NewGetWebsocketMessageRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/websocket-messages/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWorkspaceConfigRequest constructs an http.Request for the GetWorkspaceConfig method
+func NewGetWorkspaceConfigRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/workspace-config"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWorkspaceConfigRequest calls the generic UpdateWorkspaceConfig builder with application/json body
+func NewUpdateWorkspaceConfigRequest(server string, body UpdateWorkspaceConfigJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkspaceConfigRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateWorkspaceConfigRequestWithBody constructs an http.Request for the UpdateWorkspaceConfig method, with any body, and a specified content type
+func NewUpdateWorkspaceConfigRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/workspace-config"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetWorkspaceContextRequest constructs an http.Request for the GetWorkspaceContext method
+func NewGetWorkspaceContextRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/workspace-context"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpsertWorkspaceContextRequest calls the generic UpsertWorkspaceContext builder with application/json body
+func NewUpsertWorkspaceContextRequest(server string, body UpsertWorkspaceContextJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpsertWorkspaceContextRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpsertWorkspaceContextRequestWithBody constructs an http.Request for the UpsertWorkspaceContext method, with any body, and a specified content type
+func NewUpsertWorkspaceContextRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/workspace-context"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -11530,6 +14042,27 @@ type ClientWithResponsesInterface interface {
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
 	UpdateCodeReviewRepositoryScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCodeReviewRepositoryScopeResponse, error)
 
+	// ListContextBlocksWithResponse performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+	//
+	// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListContextBlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContextBlocksResponse, error)
+
+	// SetContextBlockWithBodyWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SetContextBlockWithBodyWithResponse(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error)
+
+	// SetContextBlockWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	SetContextBlockWithResponse(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error)
+
 	// ListCredentialsWithResponse performs a GET /credentials (the `ListCredentials` operationId) request.
 	//
 	// List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
@@ -11705,6 +14238,13 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	VerifyDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*VerifyDomainResponse, error)
 
+	// ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+	//
+	// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error)
+
 	// ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
 	//
 	// List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
@@ -11824,6 +14364,48 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	UnsnoozeInboxItemWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnsnoozeInboxItemResponse, error)
 
+	// ListInjectionPointsWithResponse performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+	//
+	// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListInjectionPointsWithResponse(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*ListInjectionPointsResponse, error)
+
+	// ListNetworkEventsWithResponse performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+	//
+	// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListNetworkEventsWithResponse(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*ListNetworkEventsResponse, error)
+
+	// GetNetworkEventWithResponse performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+	//
+	// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetNetworkEventWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetNetworkEventResponse, error)
+
+	// GetOnboardingStatusWithResponse performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+	//
+	// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetOnboardingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOnboardingStatusResponse, error)
+
+	// CompleteOnboardingWithBodyWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CompleteOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error)
+
+	// CompleteOnboardingWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	CompleteOnboardingWithResponse(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error)
+
 	// ExternalApiOpenapiWithResponse performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
 	//
 	// Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
@@ -11851,6 +14433,27 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetPentestCheckWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPentestCheckResponse, error)
+
+	// GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+	//
+	// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error)
+
+	// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
+
+	// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
 	// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
 	//
@@ -12027,6 +14630,20 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	DownloadReportWithResponse(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*DownloadReportResponse, error)
 
+	// ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
+	//
+	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error)
+
+	// GetRequestLogEntryWithResponse performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+	//
+	// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetRequestLogEntryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRequestLogEntryResponse, error)
+
 	// ListRoutesWithResponse performs a GET /routes (the `ListRoutes` operationId) request.
 	//
 	// List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
@@ -12111,6 +14728,34 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ListTestingCoverageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTestingCoverageResponse, error)
 
+	// ListTraceSummariesWithResponse performs a GET /traces (the `ListTraceSummaries` operationId) request.
+	//
+	// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListTraceSummariesWithResponse(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*ListTraceSummariesResponse, error)
+
+	// ListTraceAgentNamesWithResponse performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+	//
+	// List the agent names that have at least one trace in the active workspace.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListTraceAgentNamesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTraceAgentNamesResponse, error)
+
+	// ListTraceEventsWithResponse performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+	//
+	// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListTraceEventsWithResponse(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*ListTraceEventsResponse, error)
+
+	// GetTraceEventWithResponse performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+	//
+	// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetTraceEventWithResponse(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*GetTraceEventResponse, error)
+
 	// GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
 	//
 	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
@@ -12145,6 +14790,62 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetPentestRouteUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestRouteUsageResponse, error)
+
+	// ListWebsocketMessagesWithResponse performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+	//
+	// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListWebsocketMessagesWithResponse(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*ListWebsocketMessagesResponse, error)
+
+	// GetWebsocketMessageWithResponse performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+	//
+	// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetWebsocketMessageWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebsocketMessageResponse, error)
+
+	// GetWorkspaceConfigWithResponse performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+	//
+	// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetWorkspaceConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceConfigResponse, error)
+
+	// UpdateWorkspaceConfigWithBodyWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateWorkspaceConfigWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error)
+
+	// UpdateWorkspaceConfigWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	UpdateWorkspaceConfigWithResponse(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error)
+
+	// GetWorkspaceContextWithResponse performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+	//
+	// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetWorkspaceContextWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceContextResponse, error)
+
+	// UpsertWorkspaceContextWithBodyWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpsertWorkspaceContextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error)
+
+	// UpsertWorkspaceContextWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	UpsertWorkspaceContextWithResponse(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error)
 
 	// GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
 	//
@@ -14404,6 +17105,158 @@ func (r UpdateCodeReviewRepositoryScopeResponse) ContentType() string {
 	return ""
 }
 
+type ListContextBlocksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ContextBlock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListContextBlocksResponse) GetJSON200() *[]ContextBlock {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListContextBlocksResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListContextBlocksResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListContextBlocksResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListContextBlocksResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListContextBlocksResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListContextBlocksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListContextBlocksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListContextBlocksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListContextBlocksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetContextBlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContextBlock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetContextBlockResponse) GetJSON200() *ContextBlock {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SetContextBlockResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SetContextBlockResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetContextBlockResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SetContextBlockResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SetContextBlockResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SetContextBlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetContextBlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetContextBlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetContextBlockResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListCredentialsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -15817,6 +18670,92 @@ func (r VerifyDomainResponse) ContentType() string {
 	return ""
 }
 
+type ListExplorationStepsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []ExplorationStep `json:"items"`
+
+		// NextCursor Pass back as cursor for the next page; null on the last page.
+		NextCursor *string `json:"nextCursor"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON200() *struct {
+	Items []ExplorationStep `json:"items"`
+
+	// NextCursor Pass back as cursor for the next page; null on the last page.
+	NextCursor *string `json:"nextCursor"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListExplorationStepsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListExplorationStepsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListExplorationStepsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListExplorationStepsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListExplorationStepsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListFindingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -16878,6 +19817,418 @@ func (r UnsnoozeInboxItemResponse) ContentType() string {
 	return ""
 }
 
+type ListInjectionPointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]InjectionPoint
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON200() *[]InjectionPoint {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListInjectionPointsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListInjectionPointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListInjectionPointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListInjectionPointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListInjectionPointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListNetworkEventsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []NetworkEventItem `json:"items"`
+		Page  int                `json:"page"`
+		Size  int                `json:"size"`
+		Total int                `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON200() *struct {
+	Items []NetworkEventItem `json:"items"`
+	Page  int                `json:"page"`
+	Size  int                `json:"size"`
+	Total int                `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListNetworkEventsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListNetworkEventsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListNetworkEventsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListNetworkEventsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListNetworkEventsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetNetworkEventResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *NetworkEvent
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetNetworkEventResponse) GetJSON200() *NetworkEvent {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetNetworkEventResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetNetworkEventResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetNetworkEventResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetNetworkEventResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetNetworkEventResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetNetworkEventResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetNetworkEventResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetNetworkEventResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetNetworkEventResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOnboardingStatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		DomainVerification struct {
+			UnverifiedDomain *Domain `json:"unverifiedDomain"`
+			Verified         bool    `json:"verified"`
+		} `json:"domainVerification"`
+		Plan   GetOnboardingStatus200JSONResponseBodyPlan   `json:"plan"`
+		Status GetOnboardingStatus200JSONResponseBodyStatus `json:"status"`
+		Steps  []OnboardingStep                             `json:"steps"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON200() *struct {
+	DomainVerification struct {
+		UnverifiedDomain *Domain `json:"unverifiedDomain"`
+		Verified         bool    `json:"verified"`
+	} `json:"domainVerification"`
+	Plan   GetOnboardingStatus200JSONResponseBodyPlan   `json:"plan"`
+	Status GetOnboardingStatus200JSONResponseBodyStatus `json:"status"`
+	Steps  []OnboardingStep                             `json:"steps"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetOnboardingStatusResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOnboardingStatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOnboardingStatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOnboardingStatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOnboardingStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CompleteOnboardingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Complete       bool             `json:"complete"`
+		RemainingSteps []OnboardingStep `json:"remainingSteps"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON200() *struct {
+	Complete       bool             `json:"complete"`
+	RemainingSteps []OnboardingStep `json:"remainingSteps"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CompleteOnboardingResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CompleteOnboardingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CompleteOnboardingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CompleteOnboardingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CompleteOnboardingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ExternalApiOpenapiResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -17169,6 +20520,158 @@ func (r GetPentestCheckResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPentestCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPentestScheduleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PentestSchedule
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON200() *PentestSchedule {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetPentestScheduleResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPentestScheduleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPentestScheduleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPentestScheduleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPentestScheduleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdatePentestScheduleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PentestSchedule
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON200() *PentestSchedule {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdatePentestScheduleResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdatePentestScheduleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdatePentestScheduleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdatePentestScheduleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdatePentestScheduleResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -18856,6 +22359,168 @@ func (r DownloadReportResponse) ContentType() string {
 	return ""
 }
 
+type ListRequestLogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []RequestLogItem `json:"items"`
+		Page  int              `json:"page"`
+		Size  int              `json:"size"`
+		Total int              `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListRequestLogResponse) GetJSON200() *struct {
+	Items []RequestLogItem `json:"items"`
+	Page  int              `json:"page"`
+	Size  int              `json:"size"`
+	Total int              `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListRequestLogResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListRequestLogResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListRequestLogResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListRequestLogResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListRequestLogResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListRequestLogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListRequestLogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListRequestLogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListRequestLogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRequestLogEntryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RequestLogEntry
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON200() *RequestLogEntry {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetRequestLogEntryResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRequestLogEntryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRequestLogEntryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRequestLogEntryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRequestLogEntryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListRoutesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19566,6 +23231,320 @@ func (r ListTestingCoverageResponse) ContentType() string {
 	return ""
 }
 
+type ListTraceSummariesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]TraceSummary
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON200() *[]TraceSummary {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListTraceSummariesResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTraceSummariesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTraceSummariesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTraceSummariesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTraceSummariesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTraceAgentNamesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]string
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON200() *[]string {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListTraceAgentNamesResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTraceAgentNamesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTraceAgentNamesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTraceAgentNamesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTraceAgentNamesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTraceEventsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []TraceEventItem `json:"items"`
+
+		// NextCursor Pass back as cursor for the next page; null on the last page.
+		NextCursor *string `json:"nextCursor"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTraceEventsResponse) GetJSON200() *struct {
+	Items []TraceEventItem `json:"items"`
+
+	// NextCursor Pass back as cursor for the next page; null on the last page.
+	NextCursor *string `json:"nextCursor"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListTraceEventsResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListTraceEventsResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListTraceEventsResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListTraceEventsResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListTraceEventsResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTraceEventsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTraceEventsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTraceEventsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTraceEventsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTraceEventResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TraceEvent
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTraceEventResponse) GetJSON200() *TraceEvent {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTraceEventResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTraceEventResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTraceEventResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTraceEventResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTraceEventResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTraceEventResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTraceEventResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTraceEventResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTraceEventResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetWorkspaceUsageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19872,6 +23851,472 @@ func (r GetPentestRouteUsageResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPentestRouteUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWebsocketMessagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []WebSocketMessageItem `json:"items"`
+		Page  int                    `json:"page"`
+		Size  int                    `json:"size"`
+		Total int                    `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON200() *struct {
+	Items []WebSocketMessageItem `json:"items"`
+	Page  int                    `json:"page"`
+	Size  int                    `json:"size"`
+	Total int                    `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListWebsocketMessagesResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWebsocketMessagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWebsocketMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWebsocketMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWebsocketMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWebsocketMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WebSocketMessage
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON200() *WebSocketMessage {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWebsocketMessageResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWebsocketMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWebsocketMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWebsocketMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWebsocketMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceConfig
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON200() *WorkspaceConfig {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWorkspaceConfigResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWorkspaceConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceConfig
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON200() *WorkspaceConfig {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateWorkspaceConfigResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWorkspaceConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkspaceConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkspaceConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkspaceConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceContextResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceContext
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON200() *WorkspaceContext {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetWorkspaceContextResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceContextResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceContextResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceContextResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceContextResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpsertWorkspaceContextResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WorkspaceContext
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON200() *WorkspaceContext {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpsertWorkspaceContextResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpsertWorkspaceContextResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpsertWorkspaceContextResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpsertWorkspaceContextResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpsertWorkspaceContextResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -20465,6 +24910,45 @@ func (c *ClientWithResponses) UpdateCodeReviewRepositoryScopeWithResponse(ctx co
 	return ParseUpdateCodeReviewRepositoryScopeResponse(rsp)
 }
 
+// ListContextBlocksWithResponse performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+//
+// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListContextBlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContextBlocksResponse, error) {
+	rsp, err := c.ListContextBlocks(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListContextBlocksResponse(rsp)
+}
+
+// SetContextBlockWithBodyWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SetContextBlockWithBodyWithResponse(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error) {
+	rsp, err := c.SetContextBlockWithBody(ctx, pType, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetContextBlockResponse(rsp)
+}
+
+// SetContextBlockWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+func (c *ClientWithResponses) SetContextBlockWithResponse(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error) {
+	rsp, err := c.SetContextBlock(ctx, pType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetContextBlockResponse(rsp)
+}
+
 // ListCredentialsWithResponse performs a GET /credentials (the `ListCredentials` operationId) request.
 //
 // List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
@@ -20790,6 +25274,19 @@ func (c *ClientWithResponses) VerifyDomainWithResponse(ctx context.Context, id o
 	return ParseVerifyDomainResponse(rsp)
 }
 
+// ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+//
+// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error) {
+	rsp, err := c.ListExplorationSteps(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListExplorationStepsResponse(rsp)
+}
+
 // ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
 //
 // List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
@@ -21011,6 +25508,84 @@ func (c *ClientWithResponses) UnsnoozeInboxItemWithResponse(ctx context.Context,
 	return ParseUnsnoozeInboxItemResponse(rsp)
 }
 
+// ListInjectionPointsWithResponse performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+//
+// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListInjectionPointsWithResponse(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*ListInjectionPointsResponse, error) {
+	rsp, err := c.ListInjectionPoints(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListInjectionPointsResponse(rsp)
+}
+
+// ListNetworkEventsWithResponse performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+//
+// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListNetworkEventsWithResponse(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*ListNetworkEventsResponse, error) {
+	rsp, err := c.ListNetworkEvents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListNetworkEventsResponse(rsp)
+}
+
+// GetNetworkEventWithResponse performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+//
+// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetNetworkEventWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetNetworkEventResponse, error) {
+	rsp, err := c.GetNetworkEvent(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetNetworkEventResponse(rsp)
+}
+
+// GetOnboardingStatusWithResponse performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+//
+// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetOnboardingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOnboardingStatusResponse, error) {
+	rsp, err := c.GetOnboardingStatus(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOnboardingStatusResponse(rsp)
+}
+
+// CompleteOnboardingWithBodyWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
+// with any type of body and a specified content type.
+//
+// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CompleteOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error) {
+	rsp, err := c.CompleteOnboardingWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCompleteOnboardingResponse(rsp)
+}
+
+// CompleteOnboardingWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+func (c *ClientWithResponses) CompleteOnboardingWithResponse(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error) {
+	rsp, err := c.CompleteOnboarding(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCompleteOnboardingResponse(rsp)
+}
+
 // ExternalApiOpenapiWithResponse performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
 //
 // Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
@@ -21061,6 +25636,45 @@ func (c *ClientWithResponses) GetPentestCheckWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseGetPentestCheckResponse(rsp)
+}
+
+// GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+//
+// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error) {
+	rsp, err := c.GetPentestSchedule(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPentestScheduleResponse(rsp)
+}
+
+// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
+// with any type of body and a specified content type.
+//
+// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
+	rsp, err := c.UpdatePentestScheduleWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdatePentestScheduleResponse(rsp)
+}
+
+// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
+	rsp, err := c.UpdatePentestSchedule(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdatePentestScheduleResponse(rsp)
 }
 
 // ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
@@ -21388,6 +26002,32 @@ func (c *ClientWithResponses) DownloadReportWithResponse(ctx context.Context, id
 	return ParseDownloadReportResponse(rsp)
 }
 
+// ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
+//
+// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error) {
+	rsp, err := c.ListRequestLog(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListRequestLogResponse(rsp)
+}
+
+// GetRequestLogEntryWithResponse performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+//
+// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetRequestLogEntryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRequestLogEntryResponse, error) {
+	rsp, err := c.GetRequestLogEntry(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRequestLogEntryResponse(rsp)
+}
+
 // ListRoutesWithResponse performs a GET /routes (the `ListRoutes` operationId) request.
 //
 // List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
@@ -21544,6 +26184,58 @@ func (c *ClientWithResponses) ListTestingCoverageWithResponse(ctx context.Contex
 	return ParseListTestingCoverageResponse(rsp)
 }
 
+// ListTraceSummariesWithResponse performs a GET /traces (the `ListTraceSummaries` operationId) request.
+//
+// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListTraceSummariesWithResponse(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*ListTraceSummariesResponse, error) {
+	rsp, err := c.ListTraceSummaries(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTraceSummariesResponse(rsp)
+}
+
+// ListTraceAgentNamesWithResponse performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+//
+// List the agent names that have at least one trace in the active workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListTraceAgentNamesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTraceAgentNamesResponse, error) {
+	rsp, err := c.ListTraceAgentNames(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTraceAgentNamesResponse(rsp)
+}
+
+// ListTraceEventsWithResponse performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+//
+// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListTraceEventsWithResponse(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*ListTraceEventsResponse, error) {
+	rsp, err := c.ListTraceEvents(ctx, threadId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTraceEventsResponse(rsp)
+}
+
+// GetTraceEventWithResponse performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+//
+// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetTraceEventWithResponse(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*GetTraceEventResponse, error) {
+	rsp, err := c.GetTraceEvent(ctx, threadId, eventId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTraceEventResponse(rsp)
+}
+
 // GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
 //
 // Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
@@ -21607,6 +26299,110 @@ func (c *ClientWithResponses) GetPentestRouteUsageWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseGetPentestRouteUsageResponse(rsp)
+}
+
+// ListWebsocketMessagesWithResponse performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+//
+// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListWebsocketMessagesWithResponse(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*ListWebsocketMessagesResponse, error) {
+	rsp, err := c.ListWebsocketMessages(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWebsocketMessagesResponse(rsp)
+}
+
+// GetWebsocketMessageWithResponse performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+//
+// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetWebsocketMessageWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebsocketMessageResponse, error) {
+	rsp, err := c.GetWebsocketMessage(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWebsocketMessageResponse(rsp)
+}
+
+// GetWorkspaceConfigWithResponse performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+//
+// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetWorkspaceConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceConfigResponse, error) {
+	rsp, err := c.GetWorkspaceConfig(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceConfigResponse(rsp)
+}
+
+// UpdateWorkspaceConfigWithBodyWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
+// with any type of body and a specified content type.
+//
+// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateWorkspaceConfigWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error) {
+	rsp, err := c.UpdateWorkspaceConfigWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceConfigResponse(rsp)
+}
+
+// UpdateWorkspaceConfigWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+func (c *ClientWithResponses) UpdateWorkspaceConfigWithResponse(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error) {
+	rsp, err := c.UpdateWorkspaceConfig(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceConfigResponse(rsp)
+}
+
+// GetWorkspaceContextWithResponse performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+//
+// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetWorkspaceContextWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceContextResponse, error) {
+	rsp, err := c.GetWorkspaceContext(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceContextResponse(rsp)
+}
+
+// UpsertWorkspaceContextWithBodyWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
+// with any type of body and a specified content type.
+//
+// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpsertWorkspaceContextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error) {
+	rsp, err := c.UpsertWorkspaceContextWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertWorkspaceContextResponse(rsp)
+}
+
+// UpsertWorkspaceContextWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+func (c *ClientWithResponses) UpsertWorkspaceContextWithResponse(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error) {
+	rsp, err := c.UpsertWorkspaceContext(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpsertWorkspaceContextResponse(rsp)
 }
 
 // GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
@@ -23382,6 +28178,128 @@ func ParseUpdateCodeReviewRepositoryScopeResponse(rsp *http.Response) (*UpdateCo
 	return response, nil
 }
 
+// ParseListContextBlocksResponse parses an HTTP response from a ListContextBlocksWithResponse call
+func ParseListContextBlocksResponse(rsp *http.Response) (*ListContextBlocksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListContextBlocksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ContextBlock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetContextBlockResponse parses an HTTP response from a SetContextBlockWithResponse call
+func ParseSetContextBlockResponse(rsp *http.Response) (*SetContextBlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetContextBlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContextBlock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListCredentialsResponse parses an HTTP response from a ListCredentialsWithResponse call
 func ParseListCredentialsResponse(rsp *http.Response) (*ListCredentialsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -24506,6 +29424,72 @@ func ParseVerifyDomainResponse(rsp *http.Response) (*VerifyDomainResponse, error
 	return response, nil
 }
 
+// ParseListExplorationStepsResponse parses an HTTP response from a ListExplorationStepsWithResponse call
+func ParseListExplorationStepsResponse(rsp *http.Response) (*ListExplorationStepsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListExplorationStepsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []ExplorationStep `json:"items"`
+
+			// NextCursor Pass back as cursor for the next page; null on the last page.
+			NextCursor *string `json:"nextCursor"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListFindingsResponse parses an HTTP response from a ListFindingsWithResponse call
 func ParseListFindingsResponse(rsp *http.Response) (*ListFindingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -25339,6 +30323,327 @@ func ParseUnsnoozeInboxItemResponse(rsp *http.Response) (*UnsnoozeInboxItemRespo
 	return response, nil
 }
 
+// ParseListInjectionPointsResponse parses an HTTP response from a ListInjectionPointsWithResponse call
+func ParseListInjectionPointsResponse(rsp *http.Response) (*ListInjectionPointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListInjectionPointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []InjectionPoint
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListNetworkEventsResponse parses an HTTP response from a ListNetworkEventsWithResponse call
+func ParseListNetworkEventsResponse(rsp *http.Response) (*ListNetworkEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListNetworkEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []NetworkEventItem `json:"items"`
+			Page  int                `json:"page"`
+			Size  int                `json:"size"`
+			Total int                `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetNetworkEventResponse parses an HTTP response from a GetNetworkEventWithResponse call
+func ParseGetNetworkEventResponse(rsp *http.Response) (*GetNetworkEventResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetNetworkEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest NetworkEvent
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetOnboardingStatusResponse parses an HTTP response from a GetOnboardingStatusWithResponse call
+func ParseGetOnboardingStatusResponse(rsp *http.Response) (*GetOnboardingStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetOnboardingStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			DomainVerification struct {
+				UnverifiedDomain *Domain `json:"unverifiedDomain"`
+				Verified         bool    `json:"verified"`
+			} `json:"domainVerification"`
+			Plan   GetOnboardingStatus200JSONResponseBodyPlan   `json:"plan"`
+			Status GetOnboardingStatus200JSONResponseBodyStatus `json:"status"`
+			Steps  []OnboardingStep                             `json:"steps"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCompleteOnboardingResponse parses an HTTP response from a CompleteOnboardingWithResponse call
+func ParseCompleteOnboardingResponse(rsp *http.Response) (*CompleteOnboardingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CompleteOnboardingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Complete       bool             `json:"complete"`
+			RemainingSteps []OnboardingStep `json:"remainingSteps"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseExternalApiOpenapiResponse parses an HTTP response from a ExternalApiOpenapiWithResponse call
 func ParseExternalApiOpenapiResponse(rsp *http.Response) (*ExternalApiOpenapiResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -25524,6 +30829,128 @@ func ParseGetPentestCheckResponse(rsp *http.Response) (*GetPentestCheckResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PentestCheckDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPentestScheduleResponse parses an HTTP response from a GetPentestScheduleWithResponse call
+func ParseGetPentestScheduleResponse(rsp *http.Response) (*GetPentestScheduleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPentestScheduleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PentestSchedule
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdatePentestScheduleResponse parses an HTTP response from a UpdatePentestScheduleWithResponse call
+func ParseUpdatePentestScheduleResponse(rsp *http.Response) (*UpdatePentestScheduleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdatePentestScheduleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PentestSchedule
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -26873,6 +32300,133 @@ func ParseDownloadReportResponse(rsp *http.Response) (*DownloadReportResponse, e
 	return response, nil
 }
 
+// ParseListRequestLogResponse parses an HTTP response from a ListRequestLogWithResponse call
+func ParseListRequestLogResponse(rsp *http.Response) (*ListRequestLogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListRequestLogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []RequestLogItem `json:"items"`
+			Page  int              `json:"page"`
+			Size  int              `json:"size"`
+			Total int              `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRequestLogEntryResponse parses an HTTP response from a GetRequestLogEntryWithResponse call
+func ParseGetRequestLogEntryResponse(rsp *http.Response) (*GetRequestLogEntryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRequestLogEntryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RequestLogEntry
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListRoutesResponse parses an HTTP response from a ListRoutesWithResponse call
 func ParseListRoutesResponse(rsp *http.Response) (*ListRoutesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -27435,6 +32989,255 @@ func ParseListTestingCoverageResponse(rsp *http.Response) (*ListTestingCoverageR
 	return response, nil
 }
 
+// ParseListTraceSummariesResponse parses an HTTP response from a ListTraceSummariesWithResponse call
+func ParseListTraceSummariesResponse(rsp *http.Response) (*ListTraceSummariesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTraceSummariesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []TraceSummary
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTraceAgentNamesResponse parses an HTTP response from a ListTraceAgentNamesWithResponse call
+func ParseListTraceAgentNamesResponse(rsp *http.Response) (*ListTraceAgentNamesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTraceAgentNamesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []string
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTraceEventsResponse parses an HTTP response from a ListTraceEventsWithResponse call
+func ParseListTraceEventsResponse(rsp *http.Response) (*ListTraceEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTraceEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []TraceEventItem `json:"items"`
+
+			// NextCursor Pass back as cursor for the next page; null on the last page.
+			NextCursor *string `json:"nextCursor"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTraceEventResponse parses an HTTP response from a GetTraceEventWithResponse call
+func ParseGetTraceEventResponse(rsp *http.Response) (*GetTraceEventResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTraceEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TraceEvent
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetWorkspaceUsageResponse parses an HTTP response from a GetWorkspaceUsageWithResponse call
 func ParseGetWorkspaceUsageResponse(rsp *http.Response) (*GetWorkspaceUsageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -27638,6 +33441,377 @@ func ParseGetPentestRouteUsageResponse(rsp *http.Response) (*GetPentestRouteUsag
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PentestRouteUsage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWebsocketMessagesResponse parses an HTTP response from a ListWebsocketMessagesWithResponse call
+func ParseListWebsocketMessagesResponse(rsp *http.Response) (*ListWebsocketMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWebsocketMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []WebSocketMessageItem `json:"items"`
+			Page  int                    `json:"page"`
+			Size  int                    `json:"size"`
+			Total int                    `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWebsocketMessageResponse parses an HTTP response from a GetWebsocketMessageWithResponse call
+func ParseGetWebsocketMessageResponse(rsp *http.Response) (*GetWebsocketMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWebsocketMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WebSocketMessage
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceConfigResponse parses an HTTP response from a GetWorkspaceConfigWithResponse call
+func ParseGetWorkspaceConfigResponse(rsp *http.Response) (*GetWorkspaceConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceConfig
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWorkspaceConfigResponse parses an HTTP response from a UpdateWorkspaceConfigWithResponse call
+func ParseUpdateWorkspaceConfigResponse(rsp *http.Response) (*UpdateWorkspaceConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkspaceConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceConfig
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceContextResponse parses an HTTP response from a GetWorkspaceContextWithResponse call
+func ParseGetWorkspaceContextResponse(rsp *http.Response) (*GetWorkspaceContextResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceContextResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceContext
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpsertWorkspaceContextResponse parses an HTTP response from a UpsertWorkspaceContextWithResponse call
+func ParseUpsertWorkspaceContextResponse(rsp *http.Response) (*UpsertWorkspaceContextResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpsertWorkspaceContextResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WorkspaceContext
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
