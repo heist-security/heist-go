@@ -18,7 +18,7 @@ func TestVerificationStatusStyled(t *testing.T) {
 		"\n" +
 		"Unverified domain\n" +
 		"ID  DOMAIN       VERIFIED  IN SCOPE  AUTO-INCLUDE\n" +
-		"d1  example.com  no        yes       yes         \n"
+		"d1  example.com  no        yes       yes\n"
 	if got := ansi.Strip(b.String()); got != want {
 		t.Errorf("output =\n%s\nwant\n%s", got, want)
 	}

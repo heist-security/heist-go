@@ -11,7 +11,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 	"time"
 
 	"github.com/heist-security/heist-go/heist"
@@ -62,16 +61,6 @@ are never shown; reveal them in the Heist dashboard.
 		newCredentialsSignupStatusCmd(),
 	)
 	return cmd
-}
-
-// writeRows writes a table with a header row.
-func writeRows(w io.Writer, headers []string, rows [][]string) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, strings.Join(headers, "\t"))
-	for _, row := range rows {
-		fmt.Fprintln(tw, strings.Join(row, "\t"))
-	}
-	return tw.Flush()
 }
 
 func orDash(s *string) string {

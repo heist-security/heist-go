@@ -25,7 +25,7 @@ func TestCredentialDetailStyled(t *testing.T) {
 		"Accepted invite  no\n" +
 		"\n" +
 		"APPLICATION  URL                  PRIMARY  PRIVILEGE  LANE\n" +
-		"a1           https://app.example  yes      1          -   \n"
+		"a1           https://app.example  yes      1          -\n"
 	if got := ansi.Strip(b.String()); got != want {
 		t.Errorf("output =\n%s\nwant\n%s", got, want)
 	}

@@ -330,6 +330,12 @@ func (s styles) list(w io.Writer, rows [][]string, flex int) error {
 			t.Width(s.width)
 		}
 	}
-	_, err := fmt.Fprintln(w, t.Render())
+	// Lip Gloss pads every cell to its column's width, including the last.
+	// Trim that padding so copied lines don't end in spaces.
+	lines := strings.Split(t.Render(), "\n")
+	for i, l := range lines {
+		lines[i] = strings.TrimRight(l, " ")
+	}
+	_, err := fmt.Fprintln(w, strings.Join(lines, "\n"))
 	return err
 }

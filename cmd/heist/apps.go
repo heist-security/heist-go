@@ -445,17 +445,11 @@ func writeSecuritySummary(w io.Writer, s styles, view string, buckets []heist.Se
 	if _, err := fmt.Fprintf(w, "%s %s\n\n", label, view); err != nil {
 		return err
 	}
-	return writeCheckBucketsTable(w, s, buckets)
+	return writeCheckBuckets(w, s, buckets)
 }
 
-// writeCheckBuckets writes check counts by category bucket as plain text.
-// pentest_checks.go still calls it; new callers use writeCheckBucketsTable.
-func writeCheckBuckets(w io.Writer, buckets []heist.SecurityCheckCategorySummary) error {
-	return writeCheckBucketsTable(w, styles{}, buckets)
-}
-
-// writeCheckBucketsTable writes check counts by category bucket.
-func writeCheckBucketsTable(w io.Writer, s styles, buckets []heist.SecurityCheckCategorySummary) error {
+// writeCheckBuckets writes check counts by category bucket.
+func writeCheckBuckets(w io.Writer, s styles, buckets []heist.SecurityCheckCategorySummary) error {
 	rows := make([][]string, len(buckets))
 	for i, b := range buckets {
 		rows[i] = []string{string(b.Category), string(b.Status)}
