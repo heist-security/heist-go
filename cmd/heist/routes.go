@@ -40,7 +40,7 @@ func writeRoutesTable(w io.Writer, s styles, routes []heist.Route) error {
 		if methods == "" {
 			methods = "-"
 		}
-		rows[i] = []string{r.Id, string(r.RouteType), methods, r.Url, string(r.AccessLevel), strconv.Itoa(r.FindingsCount), enumOrDash(r.MaxFindingSeverity)}
+		rows[i] = []string{r.Id, string(r.RouteType), methods, r.Url, string(r.AccessLevel), strconv.Itoa(r.FindingsCount), s.severity(enumOrDash(r.MaxFindingSeverity))}
 	}
 	return writeTable(w, s, []string{"ID", "TYPE", "METHODS", "URL", "ACCESS", "FINDINGS", "MAX SEVERITY"}, rows)
 }

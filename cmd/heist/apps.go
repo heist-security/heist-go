@@ -178,7 +178,7 @@ func enumOrDash[T ~string](v *T) string {
 func writeAppsTable(w io.Writer, s styles, apps []heist.Application) error {
 	rows := make([][]string, len(apps))
 	for i, a := range apps {
-		rows[i] = []string{a.Id, a.Url, yesNo(a.InScope), strconv.Itoa(a.FindingsCount), enumOrDash(a.MaxFindingSeverity)}
+		rows[i] = []string{a.Id, a.Url, yesNo(a.InScope), strconv.Itoa(a.FindingsCount), s.severity(enumOrDash(a.MaxFindingSeverity))}
 	}
 	return writeTable(w, s, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows)
 }
