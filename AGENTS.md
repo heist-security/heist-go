@@ -25,14 +25,17 @@ reuse from it:
 - Keep API calls separate from output. Rendering functions take typed data, a
   `styles` value and an `io.Writer`, for example `writeFindingDetail` in
   `cmd/heist/findings.go`. Print through `printStyled`, which keeps output
-  plain for scripts.
+  plain for scripts. Write tables with `writeTable` and label/value details
+  with `fieldWriter`, and run polling such as `--wait` inside `withProgress`.
 - A command may prompt only when `promptsAllowed` in `cmd/heist/interactive.go`
   allows it: stdin and stdout are terminals, none of `--no-input`,
   `HEIST_NO_INPUT` or `CI` is set, and `--json` wasn't given. Agents often run
   in a pseudo-terminal, so they rely on the flag and variables. Plain `heist`
   uses the same check to choose between the app and help.
 - Commands only prompt for missing values, never for confirmation.
-  Confirmations before actions belong to the interactive app.
+  Confirmations before actions belong to the interactive app. Build prompts
+  and forms with Huh (`charm.land/huh/v2`), in commands and the app, rather
+  than another UI library.
 - Every command must also run from flags and arguments alone. Anything it
   prompts for needs a flag, or stdin for secrets. When prompts aren't allowed
   and a required value is missing, exit 2 with a usage error that names the
