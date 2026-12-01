@@ -211,7 +211,7 @@ var findingStatuses = map[string]string{
 }
 
 // statusColor is the color of a status from the API, as the Heist web app
-// shows it, or nil for statuses it leaves grey.
+// shows it, or dim for statuses it leaves grey.
 func (p palette) statusColor(v string) color.Color {
 	switch v {
 	case "FIXED", "PASSED", "FINISHED", "ok":
@@ -225,22 +225,23 @@ func (p palette) statusColor(v string) color.Color {
 	case "IN_PROGRESS":
 		return p.low
 	}
-	return nil
+	return p.dim
 }
 
-// status names a status for people in styled output, in its color or dim.
+// statusName names a status from the API for people.
+func statusName(v string) string {
+	if name, ok := findingStatuses[v]; ok {
+		return name
+	}
+	return strings.ToLower(strings.ReplaceAll(v, "_", " "))
+}
+
+// status names a status for people in styled output, in its color.
 func (s styles) status(v string) string {
 	if !s.on {
 		return v
 	}
-	name, ok := findingStatuses[v]
-	if !ok {
-		name = strings.ToLower(strings.ReplaceAll(v, "_", " "))
-	}
-	if c := s.palette.statusColor(v); c != nil {
-		return s.fg(c, name)
-	}
-	return s.dim(name)
+	return s.fg(s.palette.statusColor(v), statusName(v))
 }
 
 // date shortens an API timestamp to its date in styled output.

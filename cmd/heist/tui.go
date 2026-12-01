@@ -388,7 +388,7 @@ func (m appModel) listView() string {
 			lines = append(lines, m.row(selected,
 				cell{text: sev, width: 15, fg: fg, bold: true},
 				cell{text: oneLine(f.Title)},
-				cell{text: m.styles().status(string(f.ValidationStatus)), width: 22, fg: m.palette.dim},
+				cell{text: statusName(string(f.ValidationStatus)), width: 22, fg: m.palette.statusColor(string(f.ValidationStatus))},
 			))
 		} else {
 			r := m.reports[i]
