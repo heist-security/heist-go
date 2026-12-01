@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -104,7 +105,9 @@ processed in the background; check its status with heist apps get.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeDocumentationTable(cmd.OutOrStdout(), []heist.ApplicationDocumentation{res.JSON201.Documentation})
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeDocumentationTable(w, s, []heist.ApplicationDocumentation{res.JSON201.Documentation})
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -157,7 +160,9 @@ documentation is pending or processing.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeDocumentationTable(cmd.OutOrStdout(), []heist.ApplicationDocumentation{res.JSON200.Documentation})
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeDocumentationTable(w, s, []heist.ApplicationDocumentation{res.JSON200.Documentation})
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -204,7 +209,9 @@ already discovered from it are kept.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeAppDetail(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeAppDetail(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -289,7 +296,9 @@ unless it already runs combined testing.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeAppDetail(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeAppDetail(w, s, res.JSON200)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -344,7 +353,9 @@ is left unchanged.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeAppDetail(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeAppDetail(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
