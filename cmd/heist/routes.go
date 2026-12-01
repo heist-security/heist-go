@@ -7,7 +7,6 @@ import (
 	"io"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -34,7 +33,7 @@ Archiving and deleting routes require the Admin role.
 	return cmd
 }
 
-func writeRoutesTable(w io.Writer, routes []heist.Route) error {
+func writeRoutesTable(w io.Writer, s styles, routes []heist.Route) error {
 	rows := make([][]string, len(routes))
 	for i, r := range routes {
 		methods := strings.Join(r.HttpMethods, ",")
@@ -43,7 +42,7 @@ func writeRoutesTable(w io.Writer, routes []heist.Route) error {
 		}
 		rows[i] = []string{r.Id, string(r.RouteType), methods, r.Url, string(r.AccessLevel), strconv.Itoa(r.FindingsCount), enumOrDash(r.MaxFindingSeverity)}
 	}
-	return writeRows(w, []string{"ID", "TYPE", "METHODS", "URL", "ACCESS", "FINDINGS", "MAX SEVERITY"}, rows)
+	return writeTable(w, s, []string{"ID", "TYPE", "METHODS", "URL", "ACCESS", "FINDINGS", "MAX SEVERITY"}, rows)
 }
 
 func newRoutesListCmd() *cobra.Command {
@@ -114,7 +113,9 @@ table or JSON. Archived routes are listed only with --archived.
 			if err != nil {
 				return err
 			}
-			return writeRoutesTable(cmd.OutOrStdout(), typed)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeRoutesTable(w, s, typed)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -170,7 +171,9 @@ func newRoutesGetCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeRouteDetail(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeRouteDetail(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -189,12 +192,10 @@ func getRoute(ctx context.Context, client *heist.ClientWithResponses, id openapi
 	return res, nil
 }
 
-func writeRouteDetail(w io.Writer, r *heist.Route) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeRouteDetail(w io.Writer, s styles, r *heist.Route) error {
+	fields := fieldWriter{s: s}
 	field := func(label, value string) {
-		if value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(value))
-		}
+		fields.add(label, oneLine(value))
 	}
 	optional := func(label string, value *string) {
 		if value != nil {
@@ -219,11 +220,25 @@ func writeRouteDetail(w io.Writer, r *heist.Route) error {
 	field("Tags", strings.Join(r.Tags, ", "))
 	field("Findings", strconv.Itoa(r.FindingsCount))
 	if r.MaxFindingSeverity != nil {
-		field("Max severity", fmt.Sprintf("%s (%d)", *r.MaxFindingSeverity, r.MaxFindingSeverityCount))
+		field("Max severity", fmt.Sprintf("%s (%d)", s.severity(string(*r.MaxFindingSeverity)), r.MaxFindingSeverityCount))
 	}
-	field("Created", r.CreatedAt)
-	optional("Last checked", r.LastCheckedAt)
-	return tw.Flush()
+	field("Created", s.time(r.CreatedAt))
+	if r.LastCheckedAt != nil {
+		field("Last checked", s.time(*r.LastCheckedAt))
+	}
+	return fields.write(w)
+}
+
+// printCountResult prints a single-line result, such as how many routes
+// were archived, with a check mark when output is styled.
+func printCountResult(cmd *cobra.Command, text string) error {
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		if s.on {
+			text = s.ok(text)
+		}
+		_, err := fmt.Fprintln(w, text)
+		return err
+	})
 }
 
 func newRoutesArchiveCmd() *cobra.Command {
@@ -254,8 +269,7 @@ the Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Archived %d route(s).\n", res.JSON200.ArchivedCount)
-			return err
+			return printCountResult(cmd, fmt.Sprintf("Archived %d route(s).", res.JSON200.ArchivedCount))
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -301,8 +315,7 @@ archived are skipped. Requires the Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Deleted %d route(s).\n", res.JSON200.DeletedCount)
-			return err
+			return printCountResult(cmd, fmt.Sprintf("Deleted %d route(s).", res.JSON200.DeletedCount))
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")

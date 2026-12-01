@@ -36,12 +36,12 @@ testing to matching URLs.
 	return cmd
 }
 
-func writeScopeRules(w io.Writer, rules []heist.ScopeRule) error {
+func writeScopeRules(w io.Writer, s styles, rules []heist.ScopeRule) error {
 	rows := make([][]string, len(rules))
 	for i, r := range rules {
-		rows[i] = []string{r.Id, string(r.Action), r.Pattern, r.CreatedAt}
+		rows[i] = []string{r.Id, string(r.Action), r.Pattern, s.time(r.CreatedAt)}
 	}
-	return writeRows(w, []string{"ID", "ACTION", "PATTERN", "CREATED"}, rows)
+	return writeTable(w, s, []string{"ID", "ACTION", "PATTERN", "CREATED"}, rows)
 }
 
 func newScopeRulesListCmd() *cobra.Command {
@@ -63,7 +63,9 @@ func newScopeRulesListCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeScopeRules(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeScopeRules(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -104,7 +106,7 @@ func newScopeRulesGetCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return writeScopeRule(cmd.OutOrStdout(), asJSON, body, rule)
+			return printScopeRule(cmd, asJSON, body, rule)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -122,13 +124,15 @@ func getScopeRule(ctx context.Context, client *heist.ClientWithResponses, id ope
 	return res.Body, res.JSON200, nil
 }
 
-// writeScopeRule writes the API's JSON response body if asJSON is set, and
+// printScopeRule prints the API's JSON response body if asJSON is set, and
 // the rule as a table otherwise.
-func writeScopeRule(w io.Writer, asJSON bool, body json.RawMessage, rule *heist.ScopeRule) error {
+func printScopeRule(cmd *cobra.Command, asJSON bool, body json.RawMessage, rule *heist.ScopeRule) error {
 	if asJSON {
-		return writeJSON(w, body)
+		return writeJSON(cmd.OutOrStdout(), body)
 	}
-	return writeScopeRules(w, []heist.ScopeRule{*rule})
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		return writeScopeRules(w, s, []heist.ScopeRule{*rule})
+	})
 }
 
 func newScopeRulesCreateCmd() *cobra.Command {
@@ -159,7 +163,7 @@ or *.example.com/**. Omit the scheme, query string and fragment.
 			if err != nil {
 				return err
 			}
-			return writeScopeRule(cmd.OutOrStdout(), asJSON, resBody, rule)
+			return printScopeRule(cmd, asJSON, resBody, rule)
 		},
 	}
 	cmd.Flags().BoolVar(&allow, "allow", false, "allow testing matching URLs")
