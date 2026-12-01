@@ -29,8 +29,8 @@ func newAppsCmd() *cobra.Command {
 	cmd := groupCmd(&cobra.Command{
 		Use:   "apps",
 		Short: "List, add and scope applications",
-		Long: `List and show applications, add main targets, and include applications in or
-exclude them from testing.
+		Long: `List and show applications, add main targets, include applications in or
+exclude them from testing, and manage their documentation and git repository.
 
 ` + envUsage,
 	})
@@ -42,6 +42,8 @@ exclude them from testing.
 		newAppsScopeCmd("include", true),
 		newAppsScopeCmd("exclude", false),
 		newAppsScopeProcessingCmd(),
+		newAppsDocumentationCmd(),
+		newAppsRepositoryCmd(),
 	)
 	return cmd
 }
