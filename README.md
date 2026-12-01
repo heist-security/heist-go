@@ -129,8 +129,9 @@ report before closing the finding. Retesting and changing a finding's status
 require the Editor or Admin role. Pass `--json` to any findings command for
 JSON output.
 
-`heist apps` lists, shows, and adds applications, and includes them in or
-excludes them from testing:
+`heist apps` lists, shows, and adds applications, includes them in or
+excludes them from testing, and manages their documentation and git
+repository:
 
 ```sh
 heist apps list --in-scope --search api
@@ -139,6 +140,11 @@ heist apps security-summary <id>            # security check results by category
 heist apps create --url https://app.example.com --documentation-file openapi.yaml
 heist apps include <id> <id>                # or exclude
 heist apps scope-processing --wait <id>     # exit 3 if processing failed
+heist apps documentation add <id> --file openapi.yaml   # or --url
+heist apps documentation retry <id> <documentation-id>
+heist apps documentation delete <id> <documentation-id>
+heist apps repository attach <id> --provider github --owner acme --name shop
+heist apps repository detach <id>
 ```
 
 `list` follows pagination and prints every matching application unless
@@ -151,6 +157,13 @@ with 1. Including an application starts processing its discoveries;
 `scope-processing` shows the latest processing and exits with status 3 when
 it `FAILED` or `STOPPED`. With `--wait` it waits until processing is no
 longer `IN_PROGRESS`, and also exits 3 unless it `FINISHED`.
+
+`documentation add` needs the application to have credentials, directly or
+through a parent; `--parent` chooses the parent whose credentials to use.
+Documentation is processed in the background, and `retry` processes it again,
+for example after adding credentials. `repository attach` enrolls the
+repository in code review and replaces any repository already linked;
+`--project` is required for Azure DevOps.
 
 `heist scope rules` manages the URL rules that allow or block testing; a
 `BLOCK` rule takes precedence:
@@ -341,6 +354,23 @@ checks resolved for root applications; resolved checks include skip decisions.
 follow pagination and print every item unless `--limit` is given; pass the last
 `SEQ` printed to `--after` to read only newer events from a running agent.
 Sensitive values in trace events are masked when they are recorded.
+
+`heist traffic` shows the requests Heist sent while testing, the network
+traffic and WebSocket messages it captured while exploring, and the injection
+points it found:
+
+```sh
+heist traffic request-log list --application <id> --source sqli_probe
+heist traffic request-log get <id>               # with request and response bodies
+heist traffic network-events list --route <id> --status 500
+heist traffic network-events get <id>            # with headers and bodies
+heist traffic websocket-messages list --direction outgoing
+heist traffic websocket-messages get <id>        # with the payload
+heist traffic injection-points list --route <id>
+```
+
+The `list` commands for the request log, network events and WebSocket messages
+follow pagination and print every item unless `--limit` is given.
 
 `heist workspace` manages the workspace's worker settings, and the context and
 context blocks Heist's agents use when testing it:
