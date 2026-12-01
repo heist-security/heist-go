@@ -296,7 +296,7 @@ func writeCodeReviewRepositories(w io.Writer, repos []heist.CodeReviewRepository
 		if len(p) == 0 {
 			return "-"
 		}
-		return strings.Join(p, ",")
+		return strings.Join(p, " ")
 	}
 	rows := make([][]string, len(repos))
 	for i, r := range repos {

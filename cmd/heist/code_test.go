@@ -13,7 +13,7 @@ const codeReviewRepoJSON = `{"id":"` + codeRepoID + `","provider":"azure_devops"
 	`"newField":"added later"}`
 
 const codeReviewRepoTable = "ID                                    REPOSITORY         PROVIDER      DEFAULT BRANCH  INCLUDE  EXCLUDE\n" +
-	codeRepoID + "  acme/Platform/api  azure_devops  main            -        *.test.ts,src/legacy/\n"
+	codeRepoID + "  acme/Platform/api  azure_devops  main            -        *.test.ts src/legacy/\n"
 
 func TestCodeRepositories(t *testing.T) {
 	var query string
