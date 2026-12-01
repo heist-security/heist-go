@@ -8,7 +8,6 @@ import (
 	"strconv"
 	"strings"
 	"text/tabwriter"
-	"unicode/utf8"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -19,10 +18,6 @@ import (
 // `heist tickets retry` when a retest couldn't be requested. 1 and 2 are
 // errors and usage errors.
 const exitRetestRequestFailed = 3
-
-// maxIncorrectReason is the API's limit on the reason for reporting a
-// ticket's request as incorrect, in characters after trimming.
-const maxIncorrectReason = 2000
 
 func newTicketsCmd() *cobra.Command {
 	cmd := groupCmd(&cobra.Command{
@@ -103,7 +98,11 @@ func listTickets(ctx context.Context, client *heist.ClientWithResponses, params 
 func writeTicketsTable(w io.Writer, tickets []heist.AgentTicket) error {
 	rows := make([][]string, len(tickets))
 	for i, t := range tickets {
-		rows[i] = []string{t.Id, string(t.Status), string(t.ResponseMode), responseKindLabel(string(t.ResponseKind)), t.CreatedAt, oneLine(t.Title)}
+		response := "-"
+		if t.AnsweredAt != nil {
+			response = responseKindLabel(string(t.ResponseKind))
+		}
+		rows[i] = []string{t.Id, string(t.Status), string(t.ResponseMode), response, t.CreatedAt, oneLine(t.Title)}
 	}
 	return writeRows(w, []string{"ID", "STATUS", "MODE", "RESPONSE", "CREATED", "TITLE"}, rows)
 }
@@ -314,16 +313,13 @@ Exit status:
 }
 
 // checkTicketAnswer returns a usage error if an answer can't be sent: an
-// incorrect report without a valid reason or a request hash, or a normal
+// incorrect report without a reason or a request hash, or a normal
 // answer with neither text nor a request hash. viewed is what the CLI last showed of the ticket,
 // if wasViewed.
 func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewedTicket, wasViewed bool) error {
 	if incorrect {
 		if answer == "" {
 			return usageErrorf("--incorrect requires a reason in --answer")
-		}
-		if n := utf8.RuneCountInString(answer); n > maxIncorrectReason {
-			return usageErrorf("the reason is %d characters; the limit is %d", n, maxIncorrectReason)
 		}
 		if requestHash == "" {
 			return usageErrorf("--incorrect applies to the request you viewed; view the ticket with heist tickets get first, or pass --request-hash")

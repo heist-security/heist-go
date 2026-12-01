@@ -38,7 +38,7 @@ func TestTicketsList(t *testing.T) {
 	}
 	want := "ID                                    STATUS    MODE          RESPONSE               CREATED               TITLE\n" +
 		ticketID + "  answered  text          Reported as incorrect  2026-11-01T00:00:00Z  Need a login\n" +
-		ticket2ID + "  open      confirmation  normal                 2026-11-03T00:00:00Z  Confirm SSO\n"
+		ticket2ID + "  open      confirmation  -                      2026-11-03T00:00:00Z  Confirm SSO\n"
 	if stdout != want {
 		t.Errorf("stdout =\n%s\nwant\n%s", stdout, want)
 	}
@@ -146,7 +146,6 @@ func TestTicketsAnswerUsage(t *testing.T) {
 	for _, args := range [][]string{
 		{"tickets", "answer", ticketID, "--incorrect"},
 		{"tickets", "answer", ticketID, "--incorrect", "--answer", " \n"},
-		{"tickets", "answer", ticketID, "--incorrect", "--answer", strings.Repeat("é", maxIncorrectReason+1)},
 		{"tickets", "answer", "not-a-uuid", "--answer", "x"},
 	} {
 		if code, _, stderr := runCLIInput(t, "", args...); code != 2 {
