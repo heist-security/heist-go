@@ -250,12 +250,15 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `test --wait` waits for the outcome. `test --wait`, `test-status` and
 `signup-status` exit with status 3 when the test or signup failed.
 
-`heist pentests` starts on-demand pentests, and sets how often pentests run and
-the weekly time windows they may start in:
+`heist pentests` starts on-demand pentests, shows their check results, and sets
+how often pentests run and the weekly time windows they may start in:
 
 ```sh
 heist pentests graybox                 # in-scope root applications; prints the workflow ID
 heist pentests whitebox                # active code review repositories
+heist pentests checks list --status failed --bucket auth,access
+heist pentests checks get <id>         # summary, evidence and referenced findings
+heist pentests checks summary --application <id>   # counts by category bucket
 heist pentests schedule get
 heist pentests schedule set --graybox weekly --whitebox on_demand
 heist pentests windows list
@@ -265,10 +268,12 @@ heist pentests windows replace --file windows.json   # a JSON array; - for stdin
 ```
 
 `graybox` prints the running pentest's workflow ID if one is already running;
-`whitebox` fails instead. Testing budgets apply. `schedule set` keeps the
-current value of a frequency that isn't given. With no time windows, pentests
-may start at any time. `replace` accepts the output of `windows list --json`,
-and an empty array removes every window.
+`whitebox` fails instead. Testing budgets apply. `checks list` includes
+required coverage that hasn't been tested yet (`PENDING`), follows pagination,
+and prints every matching check unless `--limit` is given. `schedule set` keeps
+the current value of a frequency that isn't given. With no time windows,
+pentests may start at any time. `replace` accepts the output of `windows list
+--json`, and an empty array removes every window.
 
 `heist processes` shows what Heist is running:
 
@@ -281,6 +286,19 @@ heist processes run-status             # whether a workspace run is under way
 `list` can be empty between batches of a workspace run, so check `run-status`
 too. `past` follows pagination and prints every ended process unless `--limit`
 is given.
+
+`heist processing` pauses and resumes the workspace's testing:
+
+```sh
+heist processing status
+heist processing pause                 # returns once processing has stopped
+heist processing resume
+```
+
+While processing is paused, Heist starts no new testing work. Pausing cancels
+running agent pentests and validations; other work continues after `resume`.
+Pausing can take about a minute. If it fails, processing stays paused and
+`pause` can be run again.
 
 `heist workspace` manages the workspace's worker settings, and the context and
 context blocks Heist's agents use when testing it:
@@ -308,9 +326,10 @@ heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_
 ```
 
 Changing the pentest schedule, time windows, worker settings and usage limits
-requires the Admin role; starting a pentest and setting the context and context
-blocks require the Editor role. Pass `--json` to any pentests, processes,
-workspace or usage command that prints data for the API's JSON response.
+requires the Admin role; starting a pentest, pausing or resuming processing,
+and setting the context and context blocks require the Editor role. Pass
+`--json` to any pentests, processes, processing, workspace or usage command
+that prints data for the API's JSON response.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or

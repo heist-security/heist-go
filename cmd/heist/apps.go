@@ -388,6 +388,11 @@ func writeSecuritySummary(w io.Writer, view string, buckets []heist.SecurityChec
 	if _, err := fmt.Fprintf(w, "Results view: %s\n\n", view); err != nil {
 		return err
 	}
+	return writeCheckBuckets(w, buckets)
+}
+
+// writeCheckBuckets writes check counts by category bucket.
+func writeCheckBuckets(w io.Writer, buckets []heist.SecurityCheckCategorySummary) error {
 	rows := make([][]string, len(buckets))
 	for i, b := range buckets {
 		rows[i] = []string{string(b.Category), string(b.Status)}
