@@ -250,6 +250,28 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `test --wait` waits for the outcome. `test --wait`, `test-status` and
 `signup-status` exit with status 3 when the test or signup failed.
 
+`heist code` connects code providers, lists the repositories and branches
+they can access, and manages the repositories enrolled in code review:
+
+```sh
+heist code connect-link --provider github   # prints only the URL to open
+heist code repositories --provider github
+heist code branches --provider github --search release acme/api
+heist code review list
+heist code review add --provider github acme/api acme/web
+heist code review add --provider azure_devops acme/Platform/api   # organization/project/name
+heist code review set-scope <id> --include '*.ts' --exclude '*.test.ts'
+heist code review remove <id>
+```
+
+Providers are `github`, `github_enterprise`, `bitbucket` and `azure_devops`;
+connect GitHub Enterprise in the Heist dashboard. Open a connect link within
+10 minutes, signed in to Heist with the workspace active. `repositories` and
+`branches` fail until the provider is connected. `branches` follows pagination
+and prints every branch unless `--limit` is given. `review add` enrolls
+nothing if any repository isn't available from its provider. `set-scope`
+replaces both pattern lists, so a list that isn't given is cleared.
+
 `heist pentests` starts on-demand pentests, shows their check results, and sets
 how often pentests run and the weekly time windows they may start in:
 
@@ -337,21 +359,24 @@ heist workspace context-blocks set authentication --file auth.md
 `config set` changes only the settings given; `--rate-limit default` removes
 the rate limit override. Empty text clears the context or a context block.
 
-`heist usage` shows usage for the current billing period and pentest route
-usage for the current UTC calendar month, and sets monthly limits:
+`heist usage` shows usage for the current billing period, pentest route usage
+for the current UTC calendar month and code reviews in a date range, and sets
+monthly limits:
 
 ```sh
 heist usage get
 heist usage pentest-routes
+heist usage code-review --start 2026-11-01T00:00:00Z --end 2026-12-01T00:00:00Z
 heist usage set-limit file-reviews 5000   # FILE_REVIEWS, ENDPOINT_CHECKS or PR_REVIEWS
 ```
 
 Changing the pentest schedule, time windows, worker settings and usage limits
 requires the Admin role; starting a pentest, pausing or resuming processing,
-and setting the context and context blocks require the Editor role. Pass
-`--json` to any pentests, processes, processing, coverage, traces,
-exploration, workspace or usage command that prints data for the API's JSON
-response.
+setting the context and context blocks, connecting code providers, listing
+their repositories and branches, and changing code review repositories
+require the Editor role. Pass `--json` to any code, pentests, processes,
+processing, coverage, traces, exploration, workspace or usage command that
+prints data for the API's JSON response.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or
