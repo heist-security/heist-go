@@ -21,10 +21,18 @@ private Heist services beyond the published OpenAPI contract.
 
 A terminal UI is planned, so keep commands easy to reuse from another front end:
 
-- Keep API calls separate from output. Rendering functions take typed data and
-  an `io.Writer`, for example `writeFindingDetail` in `cmd/heist/findings.go`.
+- Keep API calls separate from output. Rendering functions take typed data, a
+  `styles` value and an `io.Writer`, for example `writeFindingDetail` in
+  `cmd/heist/findings.go`. Print through `printStyled`, which keeps output
+  plain for scripts. Write tables with `writeTable` and label/value details
+  with `fieldWriter`, and run polling such as `--wait` inside `withProgress`.
 - Commands must run from flags and arguments alone. Never prompt; scripts and
   CI rely on their output and exit codes.
+- Styling, progress and the pager follow `styledOutput` in
+  `cmd/heist/interactive.go`: stdout is a terminal, none of `--no-input`,
+  `HEIST_NO_INPUT` or `CI` is set, and `--json` wasn't given. Otherwise
+  commands print the plain text or JSON that scripts and CI rely on, with the
+  same exit codes.
 - `--json` prints the API's JSON as received, not re-encoded generated types,
   which would drop fields added by later API releases. Decode into SDK types
   only for table output.
