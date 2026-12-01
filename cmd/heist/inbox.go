@@ -50,7 +50,6 @@ mark items as read.
 			if err != nil {
 				return err
 			}
-			recordViewedTickets(cmd.ErrOrStderr(), viewedInboxTickets(*res.JSON200))
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}

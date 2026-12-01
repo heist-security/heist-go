@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/heist-security/heist-go/heist"
 )
 
 func TestMain(m *testing.M) {
@@ -31,19 +33,27 @@ func useTempCache(t *testing.T) {
 func TestTicketsAnswerUsesViewedHash(t *testing.T) {
 	var bodies []string
 	reportsServer(t, map[string]http.HandlerFunc{
-		"GET /agent-tickets": respondJSON(http.StatusOK, "["+ticketJSON+","+openTicketJSON+"]"),
+		"GET /agent-tickets/{id}": func(w http.ResponseWriter, r *http.Request) {
+			body := ticketJSON
+			if r.PathValue("id") == ticket2ID {
+				body = openTicketJSON
+			}
+			respondJSON(http.StatusOK, body)(w, r)
+		},
 		"POST /agent-tickets/{id}/answer": captureBody(&bodies, http.StatusOK,
 			strings.TrimSuffix(openTicketJSON, "}")+`,"retestRequests":[]}`),
 	})
-	if code, _, stderr := runCLI(t, "tickets", "list", "--json"); code != 0 {
-		t.Fatalf("list: exit %d, stderr %q", code, stderr)
+	for _, id := range []string{ticketID, ticket2ID} {
+		if code, _, stderr := runCLI(t, "tickets", "get", id, "--json"); code != 0 {
+			t.Fatalf("get %s: exit %d, stderr %q", id, code, stderr)
+		}
 	}
 	for _, args := range [][]string{
 		{ticket2ID},                                        // confirmation: the viewed hash
 		{ticket2ID, "--answer", "Done"},                    // confirmation with a note
 		{ticket2ID, "--request-hash", "x"},                 // the flag wins
 		{ticketID, "--answer", "Use alice"},                // text: no hash
-		{ticketID, "--incorrect", "--answer", "Wrong app"}, // the viewed hash, without fetching
+		{ticketID, "--incorrect", "--answer", "Wrong app"}, // the viewed hash
 	} {
 		if code, _, stderr := runCLIInput(t, "", append([]string{"tickets", "answer"}, args...)...); code != 0 {
 			t.Fatalf("%v: exit %d, stderr %q", args, code, stderr)
@@ -61,23 +71,21 @@ func TestTicketsAnswerUsesViewedHash(t *testing.T) {
 	}
 }
 
-func TestTicketsAnswerUsesHashViewedInInbox(t *testing.T) {
-	var bodies []string
+// Lists don't show each ticket's request, so they don't record its hash.
+func TestListsDontRecordHashes(t *testing.T) {
 	reportsServer(t, map[string]http.HandlerFunc{
+		"GET /agent-tickets": respondJSON(http.StatusOK, "["+openTicketJSON+"]"),
 		"GET /inbox": respondJSON(http.StatusOK, `[{"kind":"tickets","id":"tickets","at":"2026-11-02T00:00:00Z",`+
 			`"readKey":"rk","memberIds":["`+ticket2ID+`"],"tickets":[{"id":"`+ticket2ID+`","title":"Confirm SSO",`+
 			`"requestHash":"inbox-hash","responseMode":"confirmation"}]}]`),
-		"POST /agent-tickets/{id}/answer": captureBody(&bodies, http.StatusOK,
-			strings.TrimSuffix(openTicketJSON, "}")+`,"retestRequests":[]}`),
 	})
-	if code, _, stderr := runCLI(t, "inbox", "list"); code != 0 {
-		t.Fatalf("inbox list: exit %d, stderr %q", code, stderr)
+	for _, args := range [][]string{{"tickets", "list"}, {"inbox", "list"}} {
+		if code, _, stderr := runCLI(t, args...); code != 0 {
+			t.Fatalf("%v: exit %d, stderr %q", args, code, stderr)
+		}
 	}
-	if code, _, stderr := runCLIInput(t, "", "tickets", "answer", ticket2ID); code != 0 {
-		t.Fatalf("answer: exit %d, stderr %q", code, stderr)
-	}
-	if want := `{"answer":null,"requestHash":"inbox-hash"}`; strings.Join(bodies, "\n") != want {
-		t.Errorf("bodies = %v, want %s", bodies, want)
+	if _, ok := lookupViewedTicket(ticket2ID); ok {
+		t.Error("a list recorded the ticket's request hash")
 	}
 }
 
@@ -108,7 +116,7 @@ func TestRecordViewedTicketsFailure(t *testing.T) {
 	t.Cleanup(func() { cacheDir = prev })
 
 	var stderr strings.Builder
-	recordViewedTickets(&stderr, map[string]viewedTicket{ticketID: {RequestHash: "h", ResponseMode: "text"}})
+	recordViewedTicket(&stderr, heist.AgentTicket{Id: ticketID, RequestHash: "h", ResponseMode: "text"})
 	if !strings.HasPrefix(stderr.String(), "warning: couldn't record") {
 		t.Errorf("stderr = %q", stderr.String())
 	}
@@ -121,7 +129,7 @@ func TestViewedTicketsExpire(t *testing.T) {
 	now = func() time.Time { return clock }
 	t.Cleanup(func() { now = time.Now })
 
-	recordViewedTickets(os.Stderr, map[string]viewedTicket{ticketID: {RequestHash: "h1", ResponseMode: "text"}})
+	recordViewedTicket(os.Stderr, heist.AgentTicket{Id: ticketID, RequestHash: "h1", ResponseMode: "text"})
 	clock = start.Add(viewedTicketMaxAge)
 	if v, ok := lookupViewedTicket(ticketID); !ok || v.RequestHash != "h1" {
 		t.Errorf("at the maximum age: %+v, %v", v, ok)
@@ -131,7 +139,7 @@ func TestViewedTicketsExpire(t *testing.T) {
 	if _, ok := lookupViewedTicket(ticketID); ok {
 		t.Error("expired ticket was used")
 	}
-	recordViewedTickets(os.Stderr, map[string]viewedTicket{ticket2ID: {RequestHash: "h2", ResponseMode: "confirmation"}})
+	recordViewedTicket(os.Stderr, heist.AgentTicket{Id: ticket2ID, RequestHash: "h2", ResponseMode: "confirmation"})
 	viewed, err := loadViewedTickets()
 	if err != nil {
 		t.Fatal(err)

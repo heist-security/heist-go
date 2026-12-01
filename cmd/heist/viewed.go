@@ -77,33 +77,32 @@ func lookupViewedTicket(id string) (viewedTicket, bool) {
 	return t, true
 }
 
-// recordViewedTickets records the tickets the CLI is showing, keyed by ID. The
-// record is a convenience, so a failure is reported on stderr rather than
-// failing the command.
-func recordViewedTickets(stderr io.Writer, tickets map[string]viewedTicket) {
-	if len(tickets) == 0 {
+// recordViewedTicket records the ticket the CLI is showing. The record is a
+// convenience, so a failure is reported on stderr rather than failing the
+// command.
+func recordViewedTicket(stderr io.Writer, t heist.AgentTicket) {
+	if t.Id == "" || t.RequestHash == "" {
 		return
 	}
-	if err := saveViewedTickets(tickets); err != nil {
-		fmt.Fprintf(stderr, "warning: couldn't record the tickets' request hashes: %v\n", err)
+	v := viewedTicket{RequestHash: t.RequestHash, ResponseMode: string(t.ResponseMode)}
+	if err := saveViewedTicket(t.Id, v); err != nil {
+		fmt.Fprintf(stderr, "warning: couldn't record the ticket's request hash: %v\n", err)
 	}
 }
 
-func saveViewedTickets(tickets map[string]viewedTicket) error {
+func saveViewedTicket(id string, t viewedTicket) error {
 	viewed, err := loadViewedTickets()
 	if err != nil {
 		// Replace a damaged record.
 		viewed = map[string]viewedTicket{}
 	}
-	for id, t := range viewed {
-		if t.expired() {
-			delete(viewed, id)
+	for k, v := range viewed {
+		if v.expired() {
+			delete(viewed, k)
 		}
 	}
-	for id, t := range tickets {
-		t.ViewedAt = now().UTC()
-		viewed[id] = t
-	}
+	t.ViewedAt = now().UTC()
+	viewed[id] = t
 	b, err := json.Marshal(viewed)
 	if err != nil {
 		return err
@@ -130,35 +129,4 @@ func saveViewedTickets(tickets map[string]viewedTicket) error {
 		return err
 	}
 	return os.Rename(f.Name(), path)
-}
-
-func viewedAgentTickets(tickets ...heist.AgentTicket) map[string]viewedTicket {
-	viewed := map[string]viewedTicket{}
-	for _, t := range tickets {
-		if t.Id != "" && t.RequestHash != "" {
-			viewed[t.Id] = viewedTicket{RequestHash: t.RequestHash, ResponseMode: string(t.ResponseMode)}
-		}
-	}
-	return viewed
-}
-
-// viewedInboxTickets returns the agent tickets in inbox items.
-func viewedInboxTickets(items []heist.InboxItem) map[string]viewedTicket {
-	viewed := map[string]viewedTicket{}
-	for _, item := range items {
-		h, err := decodeInboxHeader(item)
-		if err != nil || h.Kind != string(heist.Tickets) {
-			continue
-		}
-		v, err := item.AsInboxItem4()
-		if err != nil {
-			continue
-		}
-		for _, t := range v.Tickets {
-			if t.Id != "" && t.RequestHash != "" {
-				viewed[t.Id] = viewedTicket{RequestHash: t.RequestHash, ResponseMode: string(t.ResponseMode)}
-			}
-		}
-	}
-	return viewed
 }

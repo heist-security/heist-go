@@ -78,7 +78,6 @@ func newTicketsListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			recordViewedTickets(cmd.ErrOrStderr(), viewedAgentTickets(*res.JSON200...))
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
@@ -133,7 +132,7 @@ func newTicketsGetCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			recordViewedTickets(cmd.ErrOrStderr(), viewedAgentTickets(*res.JSON200))
+			recordViewedTicket(cmd.ErrOrStderr(), *res.JSON200)
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
@@ -227,17 +226,18 @@ ticket requests retests of its findings.
 
 Text tickets need an answer. Confirmation tickets confirm a prerequisite has
 been configured, and the answer is optional. A confirmation applies to the
-request you viewed: heist tickets list, heist tickets get and heist inbox
-list record each ticket's request hash for 30 days, and answer uses the
-recorded hash unless --request-hash is given. If the request has changed since, the API
-rejects the confirmation; view the ticket again before confirming it.
-Tickets whose response mode is none can't be answered.
+request you viewed: heist tickets get records the ticket's request hash for
+30 days, and answer uses the recorded hash unless --request-hash is given. If
+the request has changed since, the API rejects the confirmation; view the
+ticket again before confirming it. Tickets whose response mode is none can't
+be answered.
 
 With --incorrect, report the agent's request as incorrect instead, for any
 response mode. The answer is the reason, 1 to 2,000 characters, which the
-Heist team reviews and retests receive as context. Without --request-hash,
-the recorded hash is used, or the ticket's current hash if it hasn't been
-viewed. A later answer without --incorrect replaces the report.
+Heist team reviews and retests receive as context. Like a confirmation, it
+applies to the request you viewed: view the ticket with heist tickets get
+first, or pass --request-hash. A later answer without --incorrect replaces
+the report.
 
 Exit status:
   0   Success
@@ -260,8 +260,8 @@ Exit status:
 			}
 			answer = strings.TrimSpace(answer)
 			// Confirmations and incorrect reports use the request hash of the
-			// ticket last shown by heist tickets list or get, or heist inbox
-			// list, unless --request-hash is given.
+			// ticket last shown by heist tickets get, unless --request-hash
+			// is given.
 			viewed, wasViewed := lookupViewedTicket(id.String())
 			if requestHash == "" && wasViewed && (incorrect || viewed.ResponseMode == string(heist.AgentTicketResponseModeConfirmation)) {
 				requestHash = viewed.RequestHash
@@ -285,13 +285,6 @@ Exit status:
 			client, err := newClient()
 			if err != nil {
 				return err
-			}
-			if incorrect && body.RequestHash == nil {
-				ticket, err := getTicket(cmd.Context(), client, id)
-				if err != nil {
-					return err
-				}
-				body.RequestHash = &ticket.JSON200.RequestHash
 			}
 			res, err := answerTicket(cmd.Context(), client, id, body)
 			if err != nil {
@@ -320,8 +313,8 @@ Exit status:
 }
 
 // checkTicketAnswer returns a usage error if an answer can't be sent: an
-// incorrect report without a valid reason, or a normal answer with neither
-// text nor a request hash. viewed is what the CLI last showed of the ticket,
+// incorrect report without a valid reason or a request hash, or a normal
+// answer with neither text nor a request hash. viewed is what the CLI last showed of the ticket,
 // if wasViewed.
 func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewedTicket, wasViewed bool) error {
 	if incorrect {
@@ -330,6 +323,9 @@ func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewed
 		}
 		if n := utf8.RuneCountInString(answer); n > maxIncorrectReason {
 			return usageErrorf("the reason is %d characters; the limit is %d", n, maxIncorrectReason)
+		}
+		if requestHash == "" {
+			return usageErrorf("--incorrect applies to the request you viewed; view the ticket with heist tickets get first, or pass --request-hash")
 		}
 		return nil
 	}

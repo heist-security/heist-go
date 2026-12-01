@@ -122,32 +122,22 @@ func TestTicketsAnswer(t *testing.T) {
 
 func TestTicketsAnswerIncorrect(t *testing.T) {
 	var bodies []string
-	gets := 0
 	reportsServer(t, map[string]http.HandlerFunc{
-		"GET /agent-tickets/{id}": func(w http.ResponseWriter, r *http.Request) {
-			gets++
-			respondJSON(http.StatusOK, ticketJSON)(w, r)
-		},
 		"POST /agent-tickets/{id}/answer": captureBody(&bodies, http.StatusOK,
 			strings.TrimSuffix(ticketJSON, "}")+`,"retestRequests":[]}`),
 	})
-	code, _, stderr := runCLIInput(t, "  Wrong app\n", "tickets", "answer", ticketID, "--incorrect")
+	code, _, stderr := runCLIInput(t, "  Wrong app\n", "tickets", "answer", ticketID, "--incorrect", "--request-hash", "viewed")
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr)
 	}
-	code, _, stderr = runCLI(t, "tickets", "answer", ticketID, "--incorrect", "--answer", "Wrong app", "--request-hash", "viewed")
-	if code != 0 {
-		t.Fatalf("exit %d, stderr %q", code, stderr)
+	if want := `{"answer":"Wrong app","requestHash":"viewed","responseKind":"incorrect"}`; strings.Join(bodies, "\n") != want {
+		t.Errorf("bodies = %v, want %s", bodies, want)
 	}
-	if gets != 1 {
-		t.Errorf("fetched the ticket %d times, want once", gets)
-	}
-	want := []string{
-		`{"answer":"Wrong app","requestHash":"hash1","responseKind":"incorrect"}`,
-		`{"answer":"Wrong app","requestHash":"viewed","responseKind":"incorrect"}`,
-	}
-	if strings.Join(bodies, "\n") != strings.Join(want, "\n") {
-		t.Errorf("bodies =\n%s\nwant\n%s", strings.Join(bodies, "\n"), strings.Join(want, "\n"))
+
+	// Not viewed and no --request-hash: no request is sent.
+	code, _, stderr = runCLI(t, "tickets", "answer", ticketID, "--incorrect", "--answer", "Wrong app")
+	if code != 2 || !strings.Contains(stderr, "heist tickets get") {
+		t.Errorf("not viewed: exit %d, stderr %q", code, stderr)
 	}
 }
 

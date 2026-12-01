@@ -142,20 +142,19 @@ heist tickets get <id>                 # question, response, findings and reques
 heist tickets answer <id> --answer "Use the alice@example.com account"
 heist tickets answer <id> < answer.txt
 heist tickets answer <id>              # confirm a prerequisite you viewed
-heist tickets answer <id> --incorrect --answer "This app isn't ours"
+heist tickets answer <id> --incorrect --answer "This app isn't ours"  # after tickets get
 heist tickets retry <id>               # retest the findings of an answered ticket
 ```
 
 Snoozes apply to the whole workspace. `answer` reads the answer from
 `--answer`, or from stdin when stdin isn't a terminal; it never waits for
-typed input. A confirmation applies to the request you viewed: `tickets
-list`, `tickets get` and `inbox list` record each ticket's request hash for 30 days,
-and `answer` sends it unless `--request-hash` is given. If the request has changed
-since, the API rejects the confirmation until you view the ticket again.
-`--incorrect` reports the agent's request as incorrect, for any response mode,
-with a reason of up to 2,000 characters; without a recorded hash or
-`--request-hash`, it uses the ticket's current request hash. A later answer without
-`--incorrect` replaces the report. `answer` and `retry` exit with status 3 when
+typed input. A confirmation applies to the request you viewed: `tickets get`
+records the ticket's request hash for 30 days, and `answer` sends it unless
+`--request-hash` is given. If the request has changed since, the API rejects the
+confirmation until you view the ticket again. `--incorrect` reports the agent's
+request as incorrect, for any response mode, with a reason of up to 2,000
+characters; it also needs a viewed ticket or `--request-hash`. A later answer
+without `--incorrect` replaces the report. `answer` and `retry` exit with status 3 when
 a retest couldn't be requested, and require the Editor or Admin role.
 
 `heist apps` lists, shows, and adds applications, includes them in or
