@@ -25,6 +25,7 @@ func apiServer(t *testing.T, handler http.HandlerFunc) {
 	t.Setenv("HEIST_CLIENT_SECRET", "secret")
 	t.Setenv("HEIST_TOKEN_URL", srv.URL+"/token")
 	t.Setenv("HEIST_SERVER_URL", srv.URL+"/external")
+	useTempCache(t)
 }
 
 func TestAPIGet(t *testing.T) {
