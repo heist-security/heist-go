@@ -30,7 +30,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	root.SetIn(stdin)
 	root.SetOut(stdout)
 	root.SetErr(stderr)
-	cmd, err := root.ExecuteContextC(context.Background())
+	cmd, err := root.ExecuteContextC(withDarkBackground(context.Background(), stdin, stdout))
 	if err == nil {
 		return 0
 	}
@@ -55,6 +55,7 @@ func newRootCmd() *cobra.Command {
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	})
+	root.PersistentFlags().Bool("no-input", false, "print plain output with no styling or progress, as "+noInputEnv+"=1 or CI does")
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
 		return usageError{err}
 	})

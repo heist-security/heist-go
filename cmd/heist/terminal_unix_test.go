@@ -1,0 +1,279 @@
+//go:build unix
+
+package main
+
+import (
+	"bytes"
+	"image/color"
+	"io"
+	"net/http"
+	"os"
+	"os/signal"
+	"strconv"
+	"strings"
+	"sync"
+	"syscall"
+	"testing"
+	"time"
+
+	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/x/ansi"
+	"github.com/charmbracelet/x/vt"
+	"github.com/creack/pty"
+)
+
+// These tests run the CLI on a pseudo-terminal, the only place styled
+// output and progress appear. The other tests write to buffers
+// and cover plain output.
+
+var (
+	darkBackground  = lipgloss.Color("#1a1a17")
+	lightBackground = lipgloss.Color("#ffffff")
+)
+
+// terminal is a pseudo-terminal whose output is drawn by a terminal emulator.
+// The emulator answers queries such as the background color, like a real
+// terminal.
+type terminal struct {
+	t      *testing.T
+	ptmx   *os.File // the terminal side: write keys here
+	tty    *os.File // the CLI's stdin, stdout and stderr
+	screen *vt.SafeEmulator
+	raw    *syncBuffer // everything the CLI wrote, escape sequences included
+}
+
+func newTerminal(t *testing.T, background color.Color) *terminal {
+	t.Helper()
+	const cols, rows = 100, 20
+	ptmx, tty, err := pty.Open()
+	if err != nil {
+		t.Skipf("no pseudo-terminal: %v", err)
+	}
+	if err := pty.Setsize(ptmx, &pty.Winsize{Cols: cols, Rows: rows}); err != nil {
+		t.Fatal(err)
+	}
+	screen := vt.NewSafeEmulator(cols, rows)
+	screen.SetBackgroundColor(background)
+	raw := new(syncBuffer)
+	go io.Copy(io.MultiWriter(screen, raw), ptmx) // the CLI's output
+	// The emulator's answers to queries. The emulator is never closed: its
+	// Close races with Read in vt v0.1.0, so this goroutine stays blocked
+	// until the test binary exits.
+	go io.Copy(ptmx, screen)
+	t.Cleanup(func() {
+		ptmx.Close()
+		tty.Close()
+	})
+	// Describe the emulator, a truecolor terminal, rather than inheriting the
+	// environment of whoever runs the tests: CI sets no TERM, which turns
+	// colors off.
+	t.Setenv("TERM", "xterm-256color")
+	t.Setenv("COLORTERM", "truecolor")
+	// CI and HEIST_NO_INPUT turn off styling, and
+	// GitHub Actions sets CI.
+	for _, v := range []string{"NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE", "CI", noInputEnv} {
+		t.Setenv(v, "")
+	}
+	t.Setenv("PAGER", "cat")
+	return &terminal{t: t, ptmx: ptmx, tty: tty, screen: screen, raw: raw}
+}
+
+// start runs the CLI on the terminal and returns its exit status when done.
+func (term *terminal) start(args ...string) <-chan int {
+	code := make(chan int, 1)
+	go func() { code <- run(args, term.tty, term.tty, term.tty) }()
+	return code
+}
+
+// exitCode waits for a run started on the terminal to end, failing the test
+// if it is still running after a few seconds.
+func (term *terminal) exitCode(code <-chan int) int {
+	term.t.Helper()
+	select {
+	case c := <-code:
+		return c
+	case <-time.After(5 * time.Second):
+		term.t.Fatalf("still running; screen:\n%s", term.text())
+		return 0
+	}
+}
+
+// text is the screen's text, with trailing spaces and blank lines removed.
+func (term *terminal) text() string {
+	lines := strings.Split(ansi.Strip(term.screen.Render()), "\n")
+	for i, l := range lines {
+		lines[i] = strings.TrimRight(l, " ")
+	}
+	return strings.TrimRight(strings.Join(lines, "\n"), "\n")
+}
+
+// waitFor waits until the screen satisfies ok, failing the test after a few
+// seconds.
+func (term *terminal) waitFor(what string, ok func(screen string) bool) {
+	term.t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for !ok(term.text()) {
+		if time.Now().After(deadline) {
+			term.t.Fatalf("timed out waiting for %s; screen:\n%s", what, term.text())
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func (term *terminal) waitForText(s string) {
+	term.t.Helper()
+	term.waitFor(strconv.Quote(s), func(screen string) bool { return strings.Contains(screen, s) })
+}
+
+// syncBuffer is a bytes.Buffer safe for one writer and concurrent readers.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
+}
+
+func sameColor(a, b color.Color) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	ar, ag, ab, _ := a.RGBA()
+	br, bg, bb, _ := b.RGBA()
+	return ar == br && ag == bg && ab == bb
+}
+
+func TestTerminalFindingsList(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		background color.Color
+		critical   string // the critical severity color for this background
+	}{
+		{"dark", darkBackground, "#e74355"},
+		{"light", lightBackground, "#d42325"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"), finding("b", "LOW", "FIXED"))
+			term := newTerminal(t, tt.background)
+			if code := term.exitCode(term.start("findings", "list")); code != 0 {
+				t.Fatalf("exit %d; screen:\n%s", code, term.text())
+			}
+			want := "CRITICAL  Finding a  open   a\n" +
+				"LOW       Finding b  fixed  b\n" +
+				"\n" +
+				"2 findings · 1 open"
+			term.waitFor("the findings list", func(screen string) bool { return strings.TrimSpace(screen) == want })
+
+			// The list starts where the progress line was, at the top.
+			if fg := term.screen.CellAt(0, 0).Style.Fg; !sameColor(fg, lipgloss.Color(tt.critical)) {
+				t.Errorf("CRITICAL color = %v, want %s", fg, tt.critical)
+			}
+		})
+	}
+}
+
+func TestTerminalGenerateWaitShowsProgress(t *testing.T) {
+	interval := exportPollInterval
+	exportPollInterval = 10 * time.Millisecond
+	t.Cleanup(func() { exportPollInterval = interval })
+	done := make(chan struct{})
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),
+		"GET /report-exports/{id}": func(w http.ResponseWriter, r *http.Request) {
+			status := "RUNNING"
+			select {
+			case <-done:
+				status = "COMPLETED"
+			default:
+			}
+			respondJSON(http.StatusOK, `{"exportId":"`+exportID+`","workflowId":"wf","runId":null,"status":"`+status+
+				`","startedAt":null,"closedAt":null,"failure":null,"reports":[]}`)(w, r)
+		},
+	})
+	term := newTerminal(t, darkBackground)
+	code := term.start("reports", "generate", "--wait")
+	term.waitForText("Generating reports · 0 reports so far")
+	close(done)
+	if c := term.exitCode(code); c != 0 {
+		t.Fatalf("exit %d; screen:\n%s", c, term.text())
+	}
+	want := "✓ Reports generated · 0 reports\nexport " + exportID
+	term.waitFor("the result", func(screen string) bool { return strings.TrimSpace(screen) == want })
+}
+
+// TestTerminalWaitStopsOnSIGTERM checks that SIGTERM stops a command while
+// its progress is shown, as it does without progress, rather than leaving
+// it polling with nothing on screen.
+func TestTerminalWaitStopsOnSIGTERM(t *testing.T) {
+	interval := exportPollInterval
+	exportPollInterval = 10 * time.Millisecond
+	t.Cleanup(func() { exportPollInterval = interval })
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),
+		"GET /report-exports/{id}": respondJSON(http.StatusOK, `{"exportId":"`+exportID+`","workflowId":"wf","runId":null,"status":"RUNNING",`+
+			`"startedAt":null,"closedAt":null,"failure":null,"reports":[]}`),
+	})
+	// The signal goes to the whole test binary. Subscribing to it here keeps
+	// the default action, exiting, from ending the tests.
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGTERM)
+	t.Cleanup(func() { signal.Stop(sig) })
+
+	term := newTerminal(t, darkBackground)
+	code := term.start("reports", "generate", "--wait")
+	term.waitForText("Generating reports")
+	if err := syscall.Kill(os.Getpid(), syscall.SIGTERM); err != nil {
+		t.Fatal(err)
+	}
+	if c := term.exitCode(code); c != exitTerminated {
+		t.Fatalf("exit %d, want %d; screen:\n%s", c, exitTerminated, term.text())
+	}
+}
+
+// TestTerminalNoInput checks each way of turning off styled output.
+func TestTerminalNoInput(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		env   map[string]string
+		flags []string
+	}{
+		{name: "--no-input", flags: []string{"--no-input"}},
+		{name: "HEIST_NO_INPUT", env: map[string]string{noInputEnv: "1"}},
+		{name: "CI", env: map[string]string{"CI": "true"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+			term := newTerminal(t, darkBackground)
+			// newTerminal clears CI and HEIST_NO_INPUT, so set them after it.
+			for k, v := range tt.env {
+				t.Setenv(k, v)
+			}
+			if code := term.exitCode(term.start(append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
+				t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
+			}
+			term.waitForText("ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a")
+		})
+	}
+}
+
+func TestTerminalJSONIsPlain(t *testing.T) {
+	newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+	term := newTerminal(t, darkBackground)
+	if code := term.exitCode(term.start("findings", "list", "--json")); code != 0 {
+		t.Fatalf("exit %d; screen:\n%s", code, term.text())
+	}
+	term.waitForText(`"severity": "CRITICAL"`)
+	// No styling, progress or cursor control, even if later erased.
+	if raw := term.raw.String(); strings.Contains(raw, "\x1b") {
+		t.Errorf("--json output has escape sequences: %q", raw)
+	}
+}

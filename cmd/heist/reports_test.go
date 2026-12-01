@@ -337,3 +337,62 @@ func TestReportsHelp(t *testing.T) {
 		}
 	}
 }
+
+func TestReportsGenerateWait(t *testing.T) {
+	interval := exportPollInterval
+	exportPollInterval = 0
+	t.Cleanup(func() { exportPollInterval = interval })
+	polls := 0
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),
+		"GET /report-exports/{id}": func(w http.ResponseWriter, r *http.Request) {
+			polls++
+			status := "RUNNING"
+			if polls == 3 {
+				status = "FAILED"
+			}
+			respondJSON(http.StatusOK, `{"exportId":"`+exportID+`","workflowId":"wf","runId":null,"status":"`+status+
+				`","startedAt":"2026-11-01T00:00:00Z","closedAt":null,"failure":null,"reports":[]}`)(w, r)
+		},
+	})
+	code, stdout, stderr := runCLI(t, "reports", "generate", "--wait")
+	if code != exitExportFailed || polls != 3 {
+		t.Fatalf("exit %d after %d polls, stderr %q", code, polls, stderr)
+	}
+	if want := "Export:   " + exportID + "\nStatus:   FAILED\n"; !strings.HasPrefix(stdout, want) {
+		t.Errorf("stdout =\n%s\nwant prefix\n%s", stdout, want)
+	}
+	if stderr != "Waiting for export "+exportID+"\nheist reports generate: export FAILED\n" {
+		t.Errorf("stderr = %q", stderr)
+	}
+}
+
+// TestReportsGenerateWaitErrorNamesExport checks that a wait that stops early
+// says which export is still running, since its ID isn't printed otherwise.
+func TestReportsGenerateWaitErrorNamesExport(t *testing.T) {
+	interval := exportPollInterval
+	exportPollInterval = 0
+	t.Cleanup(func() { exportPollInterval = interval })
+	polls := 0
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /reports": respondJSON(http.StatusAccepted, `{"workflowId":"wf","exportId":"`+exportID+`"}`),
+		"GET /report-exports/{id}": func(w http.ResponseWriter, r *http.Request) {
+			polls++
+			if polls == 2 {
+				respondJSON(http.StatusServiceUnavailable, `{"error":{"code":"UNAVAILABLE","message":"try again"}}`)(w, r)
+				return
+			}
+			respondJSON(http.StatusOK, `{"exportId":"`+exportID+`","workflowId":"wf","runId":null,"status":"RUNNING",`+
+				`"startedAt":null,"closedAt":null,"failure":null,"reports":[]}`)(w, r)
+		},
+	})
+	code, stdout, stderr := runCLI(t, "reports", "generate", "--wait")
+	if code != 1 || stdout != "" {
+		t.Fatalf("exit %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	want := "Waiting for export " + exportID + "\n" +
+		"heist reports generate: HTTP 503: UNAVAILABLE: try again; check on the export with heist reports export-status " + exportID + "\n"
+	if stderr != want {
+		t.Errorf("stderr =\n%q\nwant\n%q", stderr, want)
+	}
+}
