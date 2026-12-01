@@ -104,7 +104,7 @@ func runPager(out []byte, stdout, stderr io.Writer) bool {
 type palette struct {
 	critical, high, medium, low, success color.Color
 	// dim is secondary text; selected is the background of the selected row
-	// in heist browse.
+	// in the interactive app.
 	dim, selected color.Color
 }
 

@@ -21,7 +21,7 @@ import (
 )
 
 // These tests run the CLI on a pseudo-terminal, the only place styled
-// output, progress and heist browse appear. The other tests write to buffers
+// output, progress and the interactive app appear. The other tests write to buffers
 // and cover plain output.
 
 var (
@@ -294,7 +294,8 @@ func TestTerminalNoInput(t *testing.T) {
 			if code := term.exitCode(term.startWithInput(stdin, tt.flags...)); code != 0 {
 				t.Fatalf("plain heist: exit %d; screen:\n%s", code, term.text())
 			}
-			term.waitForText("Usage:")
+			// Help ends with this line; the top may have scrolled off the screen.
+			term.waitForText(`Use "heist [command] --help" for more information about a command.`)
 			if term.screen.IsAltScreen() {
 				t.Error("plain heist opened the interactive app")
 			}
