@@ -6,15 +6,10 @@ import (
 	"fmt"
 	"io"
 	"strings"
-	"time"
 
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
 )
-
-// runPollInterval is how often `heist pentest graybox --wait` checks whether
-// the workspace run has ended.
-var runPollInterval = 5 * time.Second
 
 func newProcessesCmd() *cobra.Command {
 	cmd := groupCmd(&cobra.Command{
@@ -218,29 +213,6 @@ func getWorkspaceRun(ctx context.Context, client *heist.ClientWithResponses) (*h
 		return nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
 	return res, nil
-}
-
-// waitForWorkspaceRun polls the workspace run status every runPollInterval
-// until no run is active, and returns the final status. If update is not nil,
-// it is called with each status read, including the last.
-func waitForWorkspaceRun(ctx context.Context, client *heist.ClientWithResponses, update func(*heist.GetWorkspaceRunStatusResponse)) (*heist.GetWorkspaceRunStatusResponse, error) {
-	for {
-		res, err := getWorkspaceRun(ctx, client)
-		if err != nil {
-			return nil, err
-		}
-		if update != nil {
-			update(res)
-		}
-		if !res.JSON200.Active {
-			return res, nil
-		}
-		select {
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		case <-time.After(runPollInterval):
-		}
-	}
 }
 
 // writeWorkspaceRun writes whether a workspace run is under way. res must

@@ -255,7 +255,6 @@ the weekly time windows they may start in:
 
 ```sh
 heist pentests graybox                 # in-scope root applications; prints the workflow ID
-heist pentests graybox --wait          # wait until the workspace run ends
 heist pentests whitebox                # active code review repositories
 heist pentests schedule get
 heist pentests schedule set --graybox weekly --whitebox on_demand
@@ -266,12 +265,10 @@ heist pentests windows replace --file windows.json   # a JSON array; - for stdin
 ```
 
 `graybox` prints the running pentest's workflow ID if one is already running;
-`whitebox` fails instead. Testing budgets apply. `graybox --wait` waits until
-no workspace-wide run is under way, including information gathering; the API
-doesn't report whether the pentest succeeded. `schedule set` keeps the current
-value of a frequency that isn't given. With no time windows, pentests may start
-at any time. `replace` accepts the output of `windows list --json`, and an
-empty array removes every window.
+`whitebox` fails instead. Testing budgets apply. `schedule set` keeps the
+current value of a frequency that isn't given. With no time windows, pentests
+may start at any time. `replace` accepts the output of `windows list --json`,
+and an empty array removes every window.
 
 `heist processes` shows what Heist is running:
 
