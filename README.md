@@ -151,9 +151,10 @@ or from stdin with `--answer -`. A confirmation applies to the request you
 viewed: `tickets get` records the ticket's request hash for 30 days, and
 `answer` sends it unless `--request-hash` is given. If the request has changed
 since, the API rejects the confirmation until you view the ticket again.
-`--incorrect` reports the agent's request as incorrect, for any response mode,
-with a reason of up to 2,000 characters; it also needs a viewed ticket or
-`--request-hash`. A later answer without `--incorrect` replaces the report.
+`--incorrect` reports the agent's request as incorrect for tickets with a
+blocker category, whatever their response mode, with a reason of up to 2,000
+characters; it also needs a viewed ticket or `--request-hash`. A later answer
+without `--incorrect` replaces the report.
 `answer` and `retry` exit with status 3 when a retest couldn't be requested, and
 require the Editor or Admin role.
 

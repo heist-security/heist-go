@@ -230,12 +230,12 @@ the request has changed since, the API rejects the confirmation; view the
 ticket again before confirming it. Tickets whose response mode is none can't
 be answered.
 
-With --incorrect, report the agent's request as incorrect instead, for any
-response mode. The answer is the reason, 1 to 2,000 characters, which the
-Heist team reviews and retests receive as context. Like a confirmation, it
-applies to the request you viewed: view the ticket with heist tickets get
-first, or pass --request-hash. A later answer without --incorrect replaces
-the report.
+With --incorrect, report the agent's request as incorrect instead. This works
+for tickets with a blocker category, whatever their response mode. The answer
+is the reason, 1 to 2,000 characters, which the Heist team reviews and retests
+receive as context. Like a confirmation, it applies to the request you viewed:
+view the ticket with heist tickets get first, or pass --request-hash. A later
+answer without --incorrect replaces the report.
 
 Exit status:
   0   Success
@@ -333,7 +333,7 @@ func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewed
 	case heist.AgentTicketResponseModeText:
 		return usageErrorf("this ticket needs an answer in --answer")
 	case heist.AgentTicketResponseModeNone:
-		return usageErrorf("this ticket can't be answered; report its request with --incorrect")
+		return usageErrorf("this ticket can't be answered; if it has a blocker category, report its request with --incorrect")
 	}
 	if wasViewed {
 		return usageErrorf("pass an answer in --answer, or a --request-hash to confirm")
