@@ -49,13 +49,14 @@ func terminalIsDark(cmd *cobra.Command) bool {
 	return !ok || isDark()
 }
 
-// printStyled writes a command's table or detail output with render. Output
-// to a terminal is styled, with colors adapted to the terminal and NO_COLOR,
-// and goes through the user's pager when it is taller than the terminal.
-// Other output, such as a pipe, is plain text.
+// printStyled writes a command's table or detail output with render. When
+// styledOutput allows it, output is styled, with colors adapted to the
+// terminal and NO_COLOR, and goes through the user's pager when it is taller
+// than the terminal. Otherwise, for example in a pipe or in CI, it is the
+// plain text scripts rely on.
 func printStyled(cmd *cobra.Command, render func(w io.Writer, s styles) error) error {
 	stdout := cmd.OutOrStdout()
-	if !isTerminal(stdout) {
+	if !styledOutput(cmd) {
 		return render(stdout, styles{})
 	}
 	width, height, err := term.GetSize(stdout.(*os.File).Fd())

@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"image/color"
 	"io"
@@ -18,42 +17,20 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func newBrowseCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "browse",
-		Short: "Browse findings and reports in a full-screen terminal UI",
-		Long: `Browse findings and reports in a full-screen terminal UI.
-
-Keys:
-  tab         switch between findings and reports
-  ↑/↓, j/k    move
-  enter       open the selected finding or report
-  esc         back to the list
-  s           save the selected report's latest PDF as <id>.pdf
-  r           reload
-  q           quit
-
-browse needs a terminal. Scripts should use heist findings and heist reports.
-
-` + envUsage,
-		Args: noArgs,
-		RunE: func(cmd *cobra.Command, _ []string) error {
-			if !isTerminal(cmd.InOrStdin()) || !isTerminal(cmd.OutOrStdout()) {
-				return errors.New("needs a terminal; use heist findings and heist reports in scripts")
-			}
-			client, err := newClient()
-			if err != nil {
-				return err
-			}
-			m := newBrowseModel(cmd.Context(), client)
-			_, err = tea.NewProgram(m,
-				tea.WithContext(cmd.Context()),
-				tea.WithInput(cmd.InOrStdin()),
-				tea.WithOutput(cmd.OutOrStdout()),
-			).Run()
-			return err
-		},
+// runTUI runs the interactive app, which plain heist opens when
+// promptsAllowed. It lists findings and reports, opens their details and saves
+// report PDFs.
+func runTUI(cmd *cobra.Command) error {
+	client, err := newClient()
+	if err != nil {
+		return err
 	}
+	_, err = tea.NewProgram(newAppModel(cmd.Context(), client),
+		tea.WithContext(cmd.Context()),
+		tea.WithInput(cmd.InOrStdin()),
+		tea.WithOutput(cmd.OutOrStdout()),
+	).Run()
+	return err
 }
 
 const (
@@ -61,9 +38,9 @@ const (
 	reportsTab
 )
 
-// browseModel is the state of `heist browse`: a list of findings and a list
-// of reports, and the detail of an opened finding or report.
-type browseModel struct {
+// appModel is the state of the interactive app: a list of findings and a
+// list of reports, and the detail of an opened finding or report.
+type appModel struct {
 	ctx    context.Context
 	client *heist.ClientWithResponses
 
@@ -111,8 +88,8 @@ type statusMsg struct {
 	err  error
 }
 
-func newBrowseModel(ctx context.Context, client *heist.ClientWithResponses) browseModel {
-	return browseModel{
+func newAppModel(ctx context.Context, client *heist.ClientWithResponses) appModel {
+	return appModel{
 		ctx:     ctx,
 		client:  client,
 		palette: newPalette(true), // until the terminal reports its background
@@ -121,16 +98,16 @@ func newBrowseModel(ctx context.Context, client *heist.ClientWithResponses) brow
 	}
 }
 
-func (m browseModel) Init() tea.Cmd {
+func (m appModel) Init() tea.Cmd {
 	return tea.Batch(tea.RequestBackgroundColor, m.spinner.Tick, m.loadFindings, m.loadReports)
 }
 
 // styles are the styles for detail views and status lines.
-func (m browseModel) styles() styles {
+func (m appModel) styles() styles {
 	return styles{on: true, width: m.width, palette: m.palette}
 }
 
-func (m browseModel) loadFindings() tea.Msg {
+func (m appModel) loadFindings() tea.Msg {
 	var findings []heist.Finding
 	for f, err := range m.client.AllFindings(m.ctx, heist.ListFindingsParams{}) {
 		if err != nil {
@@ -141,7 +118,7 @@ func (m browseModel) loadFindings() tea.Msg {
 	return findingsLoadedMsg{findings: findings}
 }
 
-func (m browseModel) loadReports() tea.Msg {
+func (m appModel) loadReports() tea.Msg {
 	res, err := m.client.ListReportsWithResponse(m.ctx, &heist.ListReportsParams{})
 	if err != nil {
 		return reportsLoadedMsg{err: err}
@@ -158,7 +135,7 @@ func (m browseModel) loadReports() tea.Msg {
 
 // openSelected fetches and renders the selected finding or report with the
 // same detail output as heist findings get and heist reports get.
-func (m browseModel) openSelected() tea.Cmd {
+func (m appModel) openSelected() tea.Cmd {
 	i := m.cursors[m.tab].pos
 	var id string
 	var render func(id openapi_types.UUID, w io.Writer) error
@@ -181,7 +158,7 @@ func (m browseModel) openSelected() tea.Cmd {
 	}
 }
 
-func (m browseModel) renderFinding(id openapi_types.UUID, w io.Writer) error {
+func (m appModel) renderFinding(id openapi_types.UUID, w io.Writer) error {
 	res, err := m.client.GetFindingWithResponse(m.ctx, id)
 	if err != nil {
 		return err
@@ -192,7 +169,7 @@ func (m browseModel) renderFinding(id openapi_types.UUID, w io.Writer) error {
 	return writeFindingDetail(w, m.styles(), res.JSON200)
 }
 
-func (m browseModel) renderReport(id openapi_types.UUID, w io.Writer) error {
+func (m appModel) renderReport(id openapi_types.UUID, w io.Writer) error {
 	res, err := m.client.GetReportWithResponse(m.ctx, id)
 	if err != nil {
 		return err
@@ -205,7 +182,7 @@ func (m browseModel) renderReport(id openapi_types.UUID, w io.Writer) error {
 
 // saveSelectedReport saves the selected report's latest PDF to the current
 // directory, like heist reports download.
-func (m browseModel) saveSelectedReport() tea.Cmd {
+func (m appModel) saveSelectedReport() tea.Cmd {
 	i := m.cursors[reportsTab].pos
 	if m.tab != reportsTab || i >= len(m.reports) {
 		return nil
@@ -229,7 +206,7 @@ func (m browseModel) saveSelectedReport() tea.Cmd {
 	}
 }
 
-func (m browseModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.BackgroundColorMsg:
 		m.palette = newPalette(msg.IsDark())
@@ -322,7 +299,7 @@ func (m browseModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 // start runs cmd as a request, showing the spinner until it returns.
-func (m browseModel) start(cmd tea.Cmd) (tea.Model, tea.Cmd) {
+func (m appModel) start(cmd tea.Cmd) (tea.Model, tea.Cmd) {
 	if cmd == nil {
 		return m, nil
 	}
@@ -331,7 +308,7 @@ func (m browseModel) start(cmd tea.Cmd) (tea.Model, tea.Cmd) {
 	return m, cmd
 }
 
-func (m *browseModel) setStatus(text string, err error) {
+func (m *appModel) setStatus(text string, err error) {
 	s := m.styles()
 	switch {
 	case err != nil:
@@ -344,7 +321,7 @@ func (m *browseModel) setStatus(text string, err error) {
 }
 
 // rows is the number of rows in a tab's list.
-func (m browseModel) rows(tab int) int {
+func (m appModel) rows(tab int) int {
 	if tab == findingsTab {
 		return len(m.findings)
 	}
@@ -353,7 +330,7 @@ func (m browseModel) rows(tab int) int {
 
 // bodyHeight is the height of the list or detail, between the tab bar and
 // the status line.
-func (m browseModel) bodyHeight() int { return max(m.height-4, 1) }
+func (m appModel) bodyHeight() int { return max(m.height-4, 1) }
 
 // cell is a column of a list row. A width of 0 takes the space the other
 // columns leave.
@@ -366,7 +343,7 @@ type cell struct {
 
 // row renders a list row in the style of the heist.security terminal
 // mockup: a pointer and a light background mark the selected row.
-func (m browseModel) row(selected bool, cells ...cell) string {
+func (m appModel) row(selected bool, cells ...cell) string {
 	pointer := "  "
 	if selected {
 		pointer = "> "
@@ -395,7 +372,7 @@ func (m browseModel) row(selected bool, cells ...cell) string {
 	return b.String()
 }
 
-func (m browseModel) listView() string {
+func (m appModel) listView() string {
 	c := m.cursors[m.tab]
 	end := min(c.offset+m.bodyHeight(), m.rows(m.tab))
 	var lines []string
@@ -432,7 +409,7 @@ func (m browseModel) listView() string {
 	return strings.Join(lines, "\n")
 }
 
-func (m browseModel) View() tea.View {
+func (m appModel) View() tea.View {
 	s := m.styles()
 	tabs := []string{
 		fmt.Sprintf("Findings %s", s.dim(fmt.Sprint(len(m.findings)))),

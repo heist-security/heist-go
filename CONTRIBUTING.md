@@ -21,7 +21,7 @@ changes to authentication, error handling, pagination and response decoding.
 Never commit access tokens, `.env` files or real customer data.
 
 CLI tests that write to a buffer see only the plain output scripts get.
-Styled output, progress, the pager and `heist browse` appear only on a
+Styled output, progress, the pager and the interactive app appear only on a
 terminal, so test them in `cmd/heist/terminal_unix_test.go`. It runs the CLI
 on a pseudo-terminal drawn by a terminal emulator, which answers background
 color queries as a real terminal does. A harness that doesn't answer them

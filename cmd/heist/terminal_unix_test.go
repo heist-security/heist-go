@@ -3,12 +3,14 @@
 package main
 
 import (
+	"bytes"
 	"image/color"
 	"io"
 	"net/http"
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -35,6 +37,7 @@ type terminal struct {
 	ptmx   *os.File // the terminal side: write keys here
 	tty    *os.File // the CLI's stdin, stdout and stderr
 	screen *vt.SafeEmulator
+	raw    *syncBuffer // everything the CLI wrote, escape sequences included
 }
 
 func newTerminal(t *testing.T, background color.Color) *terminal {
@@ -49,7 +52,8 @@ func newTerminal(t *testing.T, background color.Color) *terminal {
 	}
 	screen := vt.NewSafeEmulator(cols, rows)
 	screen.SetBackgroundColor(background)
-	go io.Copy(screen, ptmx) // the CLI's output
+	raw := new(syncBuffer)
+	go io.Copy(io.MultiWriter(screen, raw), ptmx) // the CLI's output
 	// The emulator's answers to queries. The emulator is never closed: its
 	// Close races with Read in vt v0.1.0, so this goroutine stays blocked
 	// until the test binary exits.
@@ -63,18 +67,40 @@ func newTerminal(t *testing.T, background color.Color) *terminal {
 	// colors off.
 	t.Setenv("TERM", "xterm-256color")
 	t.Setenv("COLORTERM", "truecolor")
-	for _, v := range []string{"NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE"} {
+	// CI and HEIST_NO_INPUT turn off styling and the interactive app, and
+	// GitHub Actions sets CI.
+	for _, v := range []string{"NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE", "CI", noInputEnv} {
 		t.Setenv(v, "")
 	}
 	t.Setenv("PAGER", "cat")
-	return &terminal{t: t, ptmx: ptmx, tty: tty, screen: screen}
+	return &terminal{t: t, ptmx: ptmx, tty: tty, screen: screen, raw: raw}
 }
 
 // start runs the CLI on the terminal and returns its exit status when done.
 func (term *terminal) start(args ...string) <-chan int {
+	return term.startWithInput(term.tty, args...)
+}
+
+// startWithInput runs the CLI with its output on the terminal and the given
+// stdin.
+func (term *terminal) startWithInput(stdin io.Reader, args ...string) <-chan int {
 	code := make(chan int, 1)
-	go func() { code <- run(args, term.tty, term.tty, term.tty) }()
+	go func() { code <- run(args, stdin, term.tty, term.tty) }()
 	return code
+}
+
+// exitCode waits for a run started on the terminal to end, failing the test
+// if it is still running after a few seconds, for example because it opened
+// the interactive app.
+func (term *terminal) exitCode(code <-chan int) int {
+	term.t.Helper()
+	select {
+	case c := <-code:
+		return c
+	case <-time.After(5 * time.Second):
+		term.t.Fatalf("still running; screen:\n%s", term.text())
+		return 0
+	}
 }
 
 // text is the screen's text, with trailing spaces and blank lines removed.
@@ -111,6 +137,24 @@ func (term *terminal) press(keys string) {
 	}
 }
 
+// syncBuffer is a bytes.Buffer safe for one writer and concurrent readers.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
+}
+
 func sameColor(a, b color.Color) bool {
 	if a == nil || b == nil {
 		return a == b
@@ -132,7 +176,7 @@ func TestTerminalFindingsList(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"), finding("b", "LOW", "FIXED"))
 			term := newTerminal(t, tt.background)
-			if code := <-term.start("findings", "list"); code != 0 {
+			if code := term.exitCode(term.start("findings", "list")); code != 0 {
 				t.Fatalf("exit %d; screen:\n%s", code, term.text())
 			}
 			want := "CRITICAL  Finding a  open   a\n" +
@@ -171,14 +215,14 @@ func TestTerminalGenerateWaitShowsProgress(t *testing.T) {
 	code := term.start("reports", "generate", "--wait")
 	term.waitForText("Generating reports · 0 reports so far")
 	close(done)
-	if c := <-code; c != 0 {
+	if c := term.exitCode(code); c != 0 {
 		t.Fatalf("exit %d; screen:\n%s", c, term.text())
 	}
 	want := "✓ Reports generated · 0 reports\nexport " + exportID
 	term.waitFor("the result", func(screen string) bool { return strings.TrimSpace(screen) == want })
 }
 
-func TestTerminalBrowse(t *testing.T) {
+func TestTerminalApp(t *testing.T) {
 	const otherID = "6b7c8d9e-0f1a-4b2c-8d4e-5f6a7b8c9d0e"
 	findings := `{"items":[` +
 		`{"id":"` + findingID + `","title":"Stored XSS","severity":"CRITICAL","validationStatus":"PUBLISHED"},` +
@@ -191,7 +235,7 @@ func TestTerminalBrowse(t *testing.T) {
 		"GET /reports": respondJSON(http.StatusOK, "["+reportJSON+"]"),
 	})
 	term := newTerminal(t, darkBackground)
-	code := term.start("browse")
+	code := term.start() // plain heist opens the app
 
 	term.waitForText("> CRITICAL       Stored XSS")
 	term.press("j")
@@ -208,10 +252,80 @@ func TestTerminalBrowse(t *testing.T) {
 	term.press("\t")
 	term.waitForText("> Pentest summary")
 	term.press("q")
-	if c := <-code; c != 0 {
+	if c := term.exitCode(code); c != 0 {
 		t.Fatalf("exit %d; screen:\n%s", c, term.text())
 	}
 	if term.screen.IsAltScreen() {
-		t.Error("browse left the terminal in the alternate screen")
+		t.Error("the app left the terminal in the alternate screen")
+	}
+}
+
+// TestTerminalNoInput checks each way of turning off prompts and the
+// interactive app: plain heist prints help instead, and commands print plain
+// output.
+func TestTerminalNoInput(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		env   map[string]string
+		flags []string
+		stdin bool // stdin is a pipe, not the terminal
+	}{
+		{name: "--no-input", flags: []string{"--no-input"}},
+		{name: "HEIST_NO_INPUT", env: map[string]string{noInputEnv: "1"}},
+		{name: "CI", env: map[string]string{"CI": "true"}},
+		{name: "stdin is not a terminal", stdin: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+			// newTerminal clears CI and HEIST_NO_INPUT, so set them after it.
+			terminal := func() *terminal {
+				term := newTerminal(t, darkBackground)
+				for k, v := range tt.env {
+					t.Setenv(k, v)
+				}
+				return term
+			}
+			term := terminal()
+			stdin := io.Reader(term.tty)
+			if tt.stdin {
+				stdin = strings.NewReader("")
+			}
+
+			if code := term.exitCode(term.startWithInput(stdin, tt.flags...)); code != 0 {
+				t.Fatalf("plain heist: exit %d; screen:\n%s", code, term.text())
+			}
+			term.waitForText("Usage:")
+			if term.screen.IsAltScreen() {
+				t.Error("plain heist opened the interactive app")
+			}
+
+			// Commands stay styled when only stdin isn't a terminal:
+			// styling depends on output, prompts on input too.
+			want := "ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a"
+			if tt.stdin {
+				want = "CRITICAL  Finding a  open  a"
+			}
+			term = terminal()
+			if !tt.stdin {
+				stdin = term.tty
+			}
+			if code := term.exitCode(term.startWithInput(stdin, append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
+				t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
+			}
+			term.waitForText(want)
+		})
+	}
+}
+
+func TestTerminalJSONIsPlain(t *testing.T) {
+	newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+	term := newTerminal(t, darkBackground)
+	if code := term.exitCode(term.start("findings", "list", "--json")); code != 0 {
+		t.Fatalf("exit %d; screen:\n%s", code, term.text())
+	}
+	term.waitForText(`"severity": "CRITICAL"`)
+	// No styling, progress or cursor control, even if later erased.
+	if raw := term.raw.String(); strings.Contains(raw, "\x1b") {
+		t.Errorf("--json output has escape sequences: %q", raw)
 	}
 }

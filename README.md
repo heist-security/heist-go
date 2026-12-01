@@ -443,13 +443,18 @@ In a terminal, output is formatted for reading: lists lead with severity and
 title, statuses read as `open` or `fixed`, IDs and other details are dimmed,
 and output taller than the terminal opens in `$PAGER` (default `less`; set
 `PAGER=cat` to turn it off). Commands that wait on the API show a spinner or
-progress bar on stderr. When stdout isn't a terminal, or with `--json`,
-commands print the plain text or JSON shown above with no animation, and exit
-codes are the same either way. Set `NO_COLOR` to turn off colors.
+progress bar on stderr. When stdout isn't a terminal, with `--json`, or when
+`--no-input`, `HEIST_NO_INPUT=1` or `CI` is set, commands print the plain text
+or JSON shown above with no animation. Exit codes are the same either way. Set
+`NO_COLOR` to turn off colors.
 
-`heist browse` is an experimental full-screen view for browsing findings and
-reports, opening their details and saving report PDFs. It needs a terminal;
-scripts should use `heist findings` and `heist reports`.
+Run `heist` with no command in a terminal to open the interactive app, which
+is in early development. It lists findings and reports, opens their details
+and saves report PDFs. When stdin or stdout isn't a terminal, or when
+`--no-input`, `HEIST_NO_INPUT=1` or `CI` is set, `heist` prints help instead
+and exits 0. Agents often run commands in a pseudo-terminal, which counts as a
+terminal, so they should set `HEIST_NO_INPUT=1` and use `heist help` or
+`heist --help`, which always print help.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or

@@ -50,15 +50,33 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 
 func newRootCmd() *cobra.Command {
 	root := groupCmd(&cobra.Command{
-		Use:           "heist",
-		Short:         "Heist command-line interface",
+		Use:   "heist",
+		Short: "Heist command-line interface",
+		Long: `Heist command-line interface.
+
+Run heist with no command in a terminal to open the interactive app for
+findings and reports. heist prints this help instead when stdin or stdout
+isn't a terminal, or when --no-input, ` + noInputEnv + `=1 or CI is set. Agents
+running in a pseudo-terminal should set ` + noInputEnv + `=1, or run heist help.`,
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	})
+	unknownCommand := root.RunE
+	root.RunE = func(cmd *cobra.Command, args []string) error {
+		switch {
+		case len(args) > 0:
+			return unknownCommand(cmd, args)
+		case promptsAllowed(cmd):
+			return runTUI(cmd)
+		default:
+			return cmd.Help()
+		}
+	}
+	root.PersistentFlags().Bool("no-input", false, "never prompt or open the interactive app, as "+noInputEnv+"=1 or CI does")
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
 		return usageError{err}
 	})
-	root.AddCommand(newAPICmd(), newAppsCmd(), newBrowseCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFindingsCmd(), newInboxCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
+	root.AddCommand(newAPICmd(), newAppsCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFindingsCmd(), newInboxCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
 		Use:   "version",
 		Short: "Print the CLI version and targeted API contract version",
 		Args:  noArgs,

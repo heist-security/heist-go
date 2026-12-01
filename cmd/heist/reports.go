@@ -166,7 +166,7 @@ func newReportsListCmd() *cobra.Command {
 				return err
 			}
 			var res *heist.ListReportsResponse
-			err = withProgress(cmd, asJSON, "Fetching reports", func(ctx context.Context, _ progressFunc) error {
+			err = withProgress(cmd, "Fetching reports", func(ctx context.Context, _ progressFunc) error {
 				res, err = client.ListReportsWithResponse(ctx, &params)
 				return err
 			})
@@ -211,7 +211,7 @@ func newReportsGetCmd() *cobra.Command {
 				return err
 			}
 			var res *heist.GetReportResponse
-			err = withProgress(cmd, asJSON, "Fetching report", func(ctx context.Context, _ progressFunc) error {
+			err = withProgress(cmd, "Fetching report", func(ctx context.Context, _ progressFunc) error {
 				res, err = client.GetReportWithResponse(ctx, id)
 				return err
 			})
@@ -324,7 +324,7 @@ export-status JSON.
 				return fmt.Errorf("unexpected %s response", res.Status())
 			}
 			if wait {
-				export, err := waitForExport(cmd, client, res.JSON202.ExportId, asJSON)
+				export, err := waitForExport(cmd, client, res.JSON202.ExportId)
 				if err != nil {
 					return err
 				}
@@ -352,11 +352,11 @@ export-status JSON.
 }
 
 // waitForExport polls an export until it ends, showing its progress unless
-// quiet is set. The returned response has a 200 body.
-func waitForExport(cmd *cobra.Command, client *heist.ClientWithResponses, id openapi_types.UUID, quiet bool) (*heist.GetReportExportResponse, error) {
+// output is plain. The returned response has a 200 body.
+func waitForExport(cmd *cobra.Command, client *heist.ClientWithResponses, id openapi_types.UUID) (*heist.GetReportExportResponse, error) {
 	var res *heist.GetReportExportResponse
 	status := "Generating reports · export " + id.String()
-	err := withProgress(cmd, quiet, status, func(ctx context.Context, progress progressFunc) error {
+	err := withProgress(cmd, status, func(ctx context.Context, progress progressFunc) error {
 		for {
 			var err error
 			res, err = client.GetReportExportWithResponse(ctx, id)
@@ -544,7 +544,7 @@ func newReportsDownloadCmd() *cobra.Command {
 				_, err = io.Copy(cmd.OutOrStdout(), pdf)
 				return err
 			}
-			err = withProgress(cmd, false, "Downloading report", func(ctx context.Context, _ progressFunc) error {
+			err = withProgress(cmd, "Downloading report", func(ctx context.Context, _ progressFunc) error {
 				pdf, err := openReportPDF(ctx, client, id, params)
 				if err != nil {
 					return err

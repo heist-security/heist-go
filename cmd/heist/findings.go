@@ -105,7 +105,7 @@ Exit status:
 			}
 			findings := []json.RawMessage{}
 			total := 0 // findings matching the filters, ignoring --limit
-			err = withProgress(cmd, asJSON, "Fetching findings", func(ctx context.Context, progress progressFunc) error {
+			err = withProgress(cmd, "Fetching findings", func(ctx context.Context, progress progressFunc) error {
 				track := func(status string, done, n int) {
 					total = n
 					progress(status, done, n)
@@ -296,7 +296,7 @@ repository, and route.
 				return err
 			}
 			var res *heist.GetFindingResponse
-			err = withProgress(cmd, asJSON, "Fetching finding", func(ctx context.Context, _ progressFunc) error {
+			err = withProgress(cmd, "Fetching finding", func(ctx context.Context, _ progressFunc) error {
 				res, err = client.GetFindingWithResponse(ctx, id)
 				return err
 			})
@@ -438,7 +438,7 @@ func newFindingsCountsCmd() *cobra.Command {
 				SeverityStatuses: *params.Status,
 			}
 			var res *heist.FindingCountsResponse
-			err = withProgress(cmd, asJSON, "Counting findings", func(ctx context.Context, progress progressFunc) error {
+			err = withProgress(cmd, "Counting findings", func(ctx context.Context, progress progressFunc) error {
 				res, err = client.FindingCountsWithResponse(ctx)
 				if err != nil {
 					return err

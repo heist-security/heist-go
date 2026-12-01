@@ -21,13 +21,13 @@ const exitInterrupted = 130
 type progressFunc func(status string, done, total int)
 
 // withProgress runs work, showing its progress on stderr while it runs when
-// stdout and stderr are terminals and quiet is false. Commands pass quiet for
-// --json. The progress line is removed before withProgress returns, so the
-// command's output follows directly.
-func withProgress(cmd *cobra.Command, quiet bool, status string, work func(ctx context.Context, progress progressFunc) error) error {
+// output is styled (see styledOutput) and stderr is a terminal. The progress
+// line is removed before withProgress returns, so the command's output
+// follows directly.
+func withProgress(cmd *cobra.Command, status string, work func(ctx context.Context, progress progressFunc) error) error {
 	ctx := cmd.Context()
 	stderr := cmd.ErrOrStderr()
-	if quiet || !isTerminal(cmd.OutOrStdout()) || !isTerminal(stderr) {
+	if !styledOutput(cmd) || !isTerminal(stderr) {
 		return work(ctx, func(string, int, int) {})
 	}
 

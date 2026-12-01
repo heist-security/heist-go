@@ -19,17 +19,33 @@ private Heist services beyond the published OpenAPI contract.
 
 ## CLI commands
 
-A terminal UI is planned, so keep commands easy to reuse from another front end:
+In a terminal, plain `heist` opens an interactive app, so keep commands easy to
+reuse from it:
 
-- Keep API calls separate from output. Rendering functions take typed data and
-  an `io.Writer`, for example `writeFindingDetail` in `cmd/heist/findings.go`.
-- Commands must run from flags and arguments alone. Never prompt; scripts and
-  CI rely on their output and exit codes.
+- Keep API calls separate from output. Rendering functions take typed data, a
+  `styles` value and an `io.Writer`, for example `writeFindingDetail` in
+  `cmd/heist/findings.go`. Print through `printStyled`, which keeps output
+  plain for scripts.
+- A command may prompt only when `promptsAllowed` in `cmd/heist/interactive.go`
+  allows it: stdin and stdout are terminals, none of `--no-input`,
+  `HEIST_NO_INPUT` or `CI` is set, and `--json` wasn't given. Agents often run
+  in a pseudo-terminal, so they rely on the flag and variables. Plain `heist`
+  uses the same check to choose between the app and help.
+- Commands only prompt for missing values, never for confirmation.
+  Confirmations before actions belong to the interactive app.
+- Every command must also run from flags and arguments alone. Anything it
+  prompts for needs a flag, or stdin for secrets. When prompts aren't allowed
+  and a required value is missing, exit 2 with a usage error that names the
+  flag. Never wait for input.
+- Styling, progress and the pager follow `styledOutput`, the same check
+  without stdin. Otherwise commands print the plain text or JSON that scripts
+  and CI rely on, with the same exit codes.
 - `--json` prints the API's JSON as received, not re-encoded generated types,
   which would drop fields added by later API releases. Decode into SDK types
   only for table output.
-- Keep logic in `cmd/heist/` until a second front end needs it, then move it to
-  the SDK rather than duplicating it.
+- Share code between commands and the interactive app inside `cmd/heist/`, in
+  a package of its own when that helps. Move logic to the SDK only when a front
+  end outside this module needs it, rather than duplicating it.
 
 ## Generated code
 
