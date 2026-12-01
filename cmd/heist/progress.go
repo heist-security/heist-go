@@ -30,8 +30,7 @@ type progressFunc func(status string, done, total int)
 // follows directly.
 func withProgress(cmd *cobra.Command, status string, work func(ctx context.Context, progress progressFunc) error) error {
 	ctx := cmd.Context()
-	stderr := cmd.ErrOrStderr()
-	if !styledOutput(cmd) || !isTerminal(stderr) {
+	if !showsProgress(cmd) {
 		return work(ctx, func(string, int, int) {})
 	}
 
@@ -39,7 +38,7 @@ func withProgress(cmd *cobra.Command, status string, work func(ctx context.Conte
 	defer cancel()
 	// Input is disabled: the progress line never reads the keyboard, and
 	// Bubble Tea still turns Ctrl+C into an interrupt.
-	p := tea.NewProgram(newProgressModel(status, terminalIsDark(cmd)), tea.WithInput(nil), tea.WithOutput(stderr))
+	p := tea.NewProgram(newProgressModel(status, terminalIsDark(cmd)), tea.WithInput(nil), tea.WithOutput(cmd.ErrOrStderr()))
 	result := make(chan error, 1)
 	go func() {
 		err := work(ctx, func(status string, done, total int) {
@@ -63,6 +62,12 @@ func withProgress(cmd *cobra.Command, status string, work func(ctx context.Conte
 		return &exitError{exitTerminated, "terminated"}
 	}
 	return err
+}
+
+// showsProgress reports whether withProgress shows progress for cmd: output
+// is styled and stderr is a terminal.
+func showsProgress(cmd *cobra.Command) bool {
+	return styledOutput(cmd) && isTerminal(cmd.ErrOrStderr())
 }
 
 type progressMsg struct {

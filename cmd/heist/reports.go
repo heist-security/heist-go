@@ -301,7 +301,8 @@ heist reports export-status <export-id>. Previous reports are kept.
 
 --wait waits for the export to end, then prints its state and reports, and
 exits like heist reports export-status. With --json it prints the final
-export-status JSON.
+export-status JSON. The export keeps running if the wait stops early; its
+ID is on stderr.
 
 ` + envUsage,
 		Args: noArgs,
@@ -324,9 +325,15 @@ export-status JSON.
 				return fmt.Errorf("unexpected %s response", res.Status())
 			}
 			if wait {
-				export, err := waitForExport(cmd, client, res.JSON202.ExportId)
+				id := res.JSON202.ExportId
+				if !showsProgress(cmd) {
+					// Name the export, which the progress line would show, in
+					// case the wait is stopped before it ends.
+					fmt.Fprintf(cmd.ErrOrStderr(), "Waiting for export %s\n", id)
+				}
+				export, err := waitForExport(cmd, client, id)
 				if err != nil {
-					return err
+					return fmt.Errorf("%w; check on the export with heist reports export-status %s", err, id)
 				}
 				return writeExportResult(cmd, export, asJSON)
 			}
