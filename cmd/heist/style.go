@@ -122,8 +122,9 @@ func runPager(out []byte, stdout, stderr io.Writer) bool {
 // light or dark background variant.
 type palette struct {
 	critical, high, medium, low, success color.Color
-	// dim is secondary text.
-	dim color.Color
+	// dim is secondary text; selected is the background of the selected row
+	// in the interactive app.
+	dim, selected color.Color
 }
 
 func newPalette(dark bool) palette {
@@ -138,6 +139,7 @@ func newPalette(dark bool) palette {
 		low:      c("#2174de", "#599cec"),
 		success:  c("#05893e", "#42bf64"),
 		dim:      c("#898c92", "#8c8b85"),
+		selected: c("#e4e5e8", "#313130"),
 	}
 }
 
@@ -209,7 +211,7 @@ var findingStatuses = map[string]string{
 }
 
 // statusColor is the color of a status from the API, as the Heist web app
-// shows it, or nil for statuses it leaves grey.
+// shows it, or dim for statuses it leaves grey.
 func (p palette) statusColor(v string) color.Color {
 	switch v {
 	case "FIXED", "PASSED", "FINISHED", "ok":
@@ -223,22 +225,23 @@ func (p palette) statusColor(v string) color.Color {
 	case "IN_PROGRESS":
 		return p.low
 	}
-	return nil
+	return p.dim
 }
 
-// status names a status for people in styled output, in its color or dim.
+// statusName names a status from the API for people.
+func statusName(v string) string {
+	if name, ok := findingStatuses[v]; ok {
+		return name
+	}
+	return strings.ToLower(strings.ReplaceAll(v, "_", " "))
+}
+
+// status names a status for people in styled output, in its color.
 func (s styles) status(v string) string {
 	if !s.on {
 		return v
 	}
-	name, ok := findingStatuses[v]
-	if !ok {
-		name = strings.ToLower(strings.ReplaceAll(v, "_", " "))
-	}
-	if c := s.palette.statusColor(v); c != nil {
-		return s.fg(c, name)
-	}
-	return s.dim(name)
+	return s.fg(s.palette.statusColor(v), statusName(v))
 }
 
 // date shortens an API timestamp to its date in styled output.

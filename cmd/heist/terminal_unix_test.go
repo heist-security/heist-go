@@ -23,7 +23,7 @@ import (
 )
 
 // These tests run the CLI on a pseudo-terminal, the only place styled
-// output and progress appear. The other tests write to buffers
+// output, progress and the interactive app appear. The other tests write to buffers
 // and cover plain output.
 
 var (
@@ -69,7 +69,7 @@ func newTerminal(t *testing.T, background color.Color) *terminal {
 	// colors off.
 	t.Setenv("TERM", "xterm-256color")
 	t.Setenv("COLORTERM", "truecolor")
-	// CI and HEIST_NO_INPUT turn off styling, and
+	// CI and HEIST_NO_INPUT turn off styling and the interactive app, and
 	// GitHub Actions sets CI.
 	for _, v := range []string{"NO_COLOR", "CLICOLOR", "CLICOLOR_FORCE", "CI", noInputEnv} {
 		t.Setenv(v, "")
@@ -80,13 +80,20 @@ func newTerminal(t *testing.T, background color.Color) *terminal {
 
 // start runs the CLI on the terminal and returns its exit status when done.
 func (term *terminal) start(args ...string) <-chan int {
+	return term.startWithInput(term.tty, args...)
+}
+
+// startWithInput runs the CLI with its output on the terminal and the given
+// stdin.
+func (term *terminal) startWithInput(stdin io.Reader, args ...string) <-chan int {
 	code := make(chan int, 1)
-	go func() { code <- run(args, term.tty, term.tty, term.tty) }()
+	go func() { code <- run(args, stdin, term.tty, term.tty) }()
 	return code
 }
 
 // exitCode waits for a run started on the terminal to end, failing the test
-// if it is still running after a few seconds.
+// if it is still running after a few seconds, for example because it opened
+// the interactive app.
 func (term *terminal) exitCode(code <-chan int) int {
 	term.t.Helper()
 	select {
@@ -123,6 +130,27 @@ func (term *terminal) waitFor(what string, ok func(screen string) bool) {
 func (term *terminal) waitForText(s string) {
 	term.t.Helper()
 	term.waitFor(strconv.Quote(s), func(screen string) bool { return strings.Contains(screen, s) })
+}
+
+func (term *terminal) press(keys string) {
+	term.t.Helper()
+	if _, err := io.WriteString(term.ptmx, keys); err != nil {
+		term.t.Fatal(err)
+	}
+}
+
+// waitForHelp checks that a run of plain heist printed help and exited
+// rather than opening the interactive app.
+func (term *terminal) waitForHelp(code <-chan int) {
+	term.t.Helper()
+	if c := term.exitCode(code); c != 0 {
+		term.t.Fatalf("plain heist: exit %d; screen:\n%s", c, term.text())
+	}
+	// Help ends with this line; the top may have scrolled off the screen.
+	term.waitForText(`Use "heist [command] --help" for more information about a command.`)
+	if term.screen.IsAltScreen() {
+		term.t.Error("plain heist opened the interactive app")
+	}
 }
 
 // syncBuffer is a bytes.Buffer safe for one writer and concurrent readers.
@@ -239,7 +267,47 @@ func TestTerminalWaitStopsOnSIGTERM(t *testing.T) {
 	}
 }
 
-// TestTerminalNoInput checks each way of turning off styled output.
+func TestTerminalApp(t *testing.T) {
+	const otherID = "6b7c8d9e-0f1a-4b2c-8d4e-5f6a7b8c9d0e"
+	findings := `{"items":[` +
+		`{"id":"` + findingID + `","title":"Stored XSS","severity":"CRITICAL","validationStatus":"PUBLISHED"},` +
+		`{"id":"` + otherID + `","title":"Verbose errors","severity":"LOW","validationStatus":"FIXED"}` +
+		`],"total":2,"page":1,"size":100}`
+	reportsServer(t, map[string]http.HandlerFunc{
+		"GET /findings": respondJSON(http.StatusOK, findings),
+		"GET /findings/{id}": respondJSON(http.StatusOK, `{"id":"`+otherID+`","title":"Verbose errors",`+
+			`"severity":"LOW","validationStatus":"FIXED","category":"web","type":"info","description":"Stack traces leak."}`),
+		"GET /reports": respondJSON(http.StatusOK, "["+reportJSON+"]"),
+	})
+	term := newTerminal(t, darkBackground)
+	code := term.start() // plain heist opens the app
+
+	term.waitForText("> CRITICAL       Stored XSS")
+	term.press("j")
+	term.waitForText("> LOW            Verbose errors")
+	term.press("\r")
+	term.waitForText("Stack traces leak.")
+	if !strings.Contains(term.text(), "LOW  Verbose errors\n  fixed · web · info") {
+		t.Errorf("detail heading missing; screen:\n%s", term.text())
+	}
+	term.press("\t")
+	term.waitForText("Stack traces leak.") // tab does nothing in a detail view
+	term.press("\x1b")                     // esc: back to the list
+	term.waitForText("> LOW            Verbose errors")
+	term.press("\t")
+	term.waitForText("> Pentest summary")
+	term.press("q")
+	if c := term.exitCode(code); c != 0 {
+		t.Fatalf("exit %d; screen:\n%s", c, term.text())
+	}
+	if term.screen.IsAltScreen() {
+		t.Error("the app left the terminal in the alternate screen")
+	}
+}
+
+// TestTerminalNoInput checks each way of turning off prompts and the
+// interactive app: plain heist prints help instead, and commands print plain
+// output.
 func TestTerminalNoInput(t *testing.T) {
 	for _, tt := range []struct {
 		name  string
@@ -257,12 +325,36 @@ func TestTerminalNoInput(t *testing.T) {
 			for k, v := range tt.env {
 				t.Setenv(k, v)
 			}
+			term.waitForHelp(term.start(tt.flags...))
 			if code := term.exitCode(term.start(append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
 				t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
 			}
 			term.waitForText("ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a")
 		})
 	}
+}
+
+// TestTerminalStdinNotTerminal checks that plain heist prints help when stdin
+// isn't a terminal, while commands stay styled: styling depends on output,
+// prompts on input too.
+func TestTerminalStdinNotTerminal(t *testing.T) {
+	newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+	term := newTerminal(t, darkBackground)
+	term.waitForHelp(term.startWithInput(strings.NewReader("")))
+	if code := term.exitCode(term.startWithInput(strings.NewReader(""), "findings", "list")); code != 0 {
+		t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
+	}
+	term.waitForText("CRITICAL  Finding a  open  a")
+}
+
+// TestTerminalAppNeedsCredentials checks that plain heist without
+// credentials prints help and says what the app needs, rather than failing.
+func TestTerminalAppNeedsCredentials(t *testing.T) {
+	term := newTerminal(t, darkBackground)
+	t.Setenv("HEIST_CLIENT_ID", "")
+	t.Setenv("HEIST_CLIENT_SECRET", "")
+	term.waitForHelp(term.start())
+	term.waitForText("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set")
 }
 
 func TestTerminalJSONIsPlain(t *testing.T) {
