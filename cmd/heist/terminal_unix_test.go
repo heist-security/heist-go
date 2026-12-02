@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"image/color"
 	"io"
 	"net/http"
@@ -294,19 +295,37 @@ func TestTerminalWaitStopsOnSIGTERM(t *testing.T) {
 	}
 }
 
-// appServer serves two findings, the second's detail, one report and the
-// given extra routes, for tests of the interactive app.
+// appServer serves two findings, the second's detail, one report, the
+// overview's counts and statuses, and the given extra routes, for tests of the
+// interactive app. GET /findings applies the severity and status filters.
 func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 	t.Helper()
-	findings := `{"items":[` +
-		`{"id":"` + findingID + `","title":"Stored XSS","severity":"CRITICAL","validationStatus":"PUBLISHED"},` +
-		`{"id":"` + otherFindingID + `","title":"Verbose errors","severity":"LOW","validationStatus":"FIXED"}` +
-		`],"total":2,"page":1,"size":100}`
+	findings := []string{
+		`{"id":"` + findingID + `","title":"Stored XSS","severity":"CRITICAL","validationStatus":"PUBLISHED"}`,
+		`{"id":"` + otherFindingID + `","title":"Verbose errors","severity":"LOW","validationStatus":"FIXED"}`,
+	}
 	routes := map[string]http.HandlerFunc{
-		"GET /findings": respondJSON(http.StatusOK, findings),
+		"GET /findings": func(w http.ResponseWriter, r *http.Request) {
+			var items []string
+			for _, f := range findings {
+				q := r.URL.Query()
+				if (q.Has("severity") && !strings.Contains(f, `"severity":"`+q.Get("severity")+`"`)) ||
+					(q.Has("status") && !strings.Contains(f, `"validationStatus":"`+q.Get("status")+`"`)) {
+					continue
+				}
+				items = append(items, f)
+			}
+			respondJSON(http.StatusOK, fmt.Sprintf(`{"items":[%s],"total":%d,"page":1,"size":100}`,
+				strings.Join(items, ","), len(items)))(w, r)
+		},
 		"GET /findings/{id}": respondJSON(http.StatusOK, `{"id":"`+otherFindingID+`","title":"Verbose errors",`+
 			`"severity":"LOW","validationStatus":"FIXED","category":"web","type":"info","description":"Stack traces leak."}`),
-		"GET /reports": respondJSON(http.StatusOK, "["+reportJSON+"]"),
+		"GET /reports":                     respondJSON(http.StatusOK, "["+reportJSON+"]"),
+		"GET /inbox/count":                 respondJSON(http.StatusOK, `{"count":4}`),
+		"GET /workspace-run":               respondJSON(http.StatusOK, `{"active":true}`),
+		"GET /processes":                   respondJSON(http.StatusOK, `[{"workflowProcessId":"w1","status":"RUNNING","tag":"pentest","applicationId":"app-1"}]`),
+		"GET /processing":                  respondJSON(http.StatusOK, `{"paused":true}`),
+		"GET /domains/verification-status": respondJSON(http.StatusOK, `{"verified":false,"unverifiedDomain":{"id":"d1","domain":"example.com","verified":false,"inScope":true,"autoInclude":false,"createdAt":"","updatedAt":""}}`),
 	}
 	for k, h := range extra {
 		routes[k] = h
@@ -314,15 +333,25 @@ func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 	reportsServer(t, routes)
 }
 
+// startFindings starts the app and switches from the overview to the
+// findings list.
+func startFindings(term *terminal) <-chan int {
+	code := term.start() // plain heist opens the app
+	term.waitForText("Open findings")
+	term.press("\t")
+	term.waitForText("> CRITICAL       Stored XSS")
+	return code
+}
+
 const otherFindingID = "6b7c8d9e-0f1a-4b2c-8d4e-5f6a7b8c9d0e"
 
 func TestTerminalApp(t *testing.T) {
 	appServer(t, nil)
 	term := newTerminal(t, darkBackground)
-	code := term.start() // plain heist opens the app
+	code := startFindings(term)
 
 	term.waitForText("> CRITICAL       Stored XSS")
-	term.waitForText("Findings 2   Reports 1")
+	term.waitForText("Overview   Findings 2   Reports 1")
 	term.press("j")
 	term.waitForText("> LOW            Verbose errors")
 	term.press("\r")
@@ -330,7 +359,7 @@ func TestTerminalApp(t *testing.T) {
 	if !strings.Contains(term.text(), "LOW  Verbose errors\n  fixed · web · info") {
 		t.Errorf("detail heading missing; screen:\n%s", term.text())
 	}
-	term.waitForText("Findings 2   Reports 1 › Verbose errors")
+	term.waitForText("Overview   Findings 2   Reports 1 › Verbose errors")
 	term.press("\t")
 	term.waitForText("Stack traces leak.") // tab does nothing in a detail view
 	term.press("\x1b")                     // esc: back to the list
@@ -345,7 +374,7 @@ func TestTerminalApp(t *testing.T) {
 func TestTerminalAppHelp(t *testing.T) {
 	appServer(t, nil)
 	term := newTerminal(t, darkBackground)
-	code := term.start()
+	code := startFindings(term)
 
 	term.waitForText("> CRITICAL       Stored XSS")
 	term.waitForText("↑↓ move · enter open · r reload")
@@ -379,7 +408,7 @@ func TestTerminalAppConfirm(t *testing.T) {
 		},
 	})
 	term := newTerminal(t, darkBackground)
-	code := term.start()
+	code := startFindings(term)
 
 	term.waitForText("> CRITICAL       Stored XSS")
 	term.press("j\r")
@@ -413,8 +442,12 @@ func TestTerminalAppAPIError(t *testing.T) {
 	term := newTerminal(t, darkBackground)
 	code := term.start()
 
+	// The overview shows the error, and the parts that loaded.
 	term.waitForText("✗ HTTP 403: FORBIDDEN: Reports need the Viewer role")
-	term.waitForText("> CRITICAL       Stored XSS") // the app keeps running
+	term.waitForText("example.com isn't verified")
+	term.waitForText("Latest report   –")
+	term.press("\t") // the app keeps running
+	term.waitForText("> CRITICAL       Stored XSS")
 	term.press("j")
 	term.waitForText("> LOW            Verbose errors")
 	term.quit(code)
@@ -423,7 +456,7 @@ func TestTerminalAppAPIError(t *testing.T) {
 func TestTerminalAppResize(t *testing.T) {
 	appServer(t, nil)
 	term := newTerminal(t, darkBackground)
-	code := term.start()
+	code := startFindings(term)
 
 	term.waitForText("> CRITICAL       Stored XSS")
 	// The status column ends at the right edge, and the help line is the
@@ -506,4 +539,51 @@ func TestTerminalJSONIsPlain(t *testing.T) {
 	if raw := term.raw.String(); strings.Contains(raw, "\x1b") {
 		t.Errorf("--json output has escape sequences: %q", raw)
 	}
+}
+
+func TestTerminalOverview(t *testing.T) {
+	appServer(t, map[string]http.HandlerFunc{"GET /reports/{id}": respondJSON(http.StatusOK, reportJSON)})
+	term := newTerminal(t, darkBackground)
+	code := term.start()
+
+	// Every part fits at 80×24, the smallest size the app supports.
+	for _, want := range []string{
+		"> Open findings   CRITICAL       1",
+		"LOW            0", // the LOW finding is fixed, not open
+		"Inbox           4 item(s)",
+		"Runs            Workspace run under way · 1 process(es) running",
+		"pentest · application app-1",
+		"Processing      Paused",
+		"Domains         ✗ example.com isn't verified",
+		"Latest report   Pentest summary",
+		"↑↓ move · enter open · r reload · tab switch · ? help · q quit",
+	} {
+		term.waitForText(want)
+	}
+
+	// A severity opens the findings list filtered to its open findings.
+	term.press("\r")
+	term.waitForText("Overview   Findings 2   Reports 1 › Critical findings 1")
+	term.waitForText("> CRITICAL       Stored XSS")
+	term.press("\x1b")
+	term.waitForText("> Open findings   CRITICAL       1")
+
+	// The cursor skips rows that open nothing, so the latest report follows
+	// the severities.
+	term.press("jjjjj")
+	term.waitForText("> Latest report   Pentest summary")
+	term.press("\r")
+	term.waitForText("› Pentest summary")
+	term.press("\x1b")
+	term.waitForText("> Latest report   Pentest summary")
+
+	term.press("?")
+	term.waitForText("r     reload")
+	term.press("?")
+
+	term.resize(120, 40)
+	term.waitForText("Workspace run under way · 1 process(es) running")
+	term.resize(80, 24)
+	term.waitForText("> Latest report   Pentest summary")
+	term.quit(code)
 }

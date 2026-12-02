@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -160,14 +161,11 @@ Exit status:
 			if err != nil {
 				return err
 			}
-			res, err := client.DomainVerificationStatusWithResponse(cmd.Context())
+			res, err := getDomainVerification(cmd.Context(), client)
 			if err != nil {
 				return err
 			}
 			v := res.JSON200
-			if v == nil {
-				return fmt.Errorf("unexpected %s response", res.Status())
-			}
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
@@ -186,6 +184,19 @@ Exit status:
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
 	return cmd
+}
+
+// getDomainVerification returns whether every in-scope domain is verified,
+// and one that isn't. The response has a 200 body.
+func getDomainVerification(ctx context.Context, client *heist.ClientWithResponses) (*heist.DomainVerificationStatusResponse, error) {
+	res, err := client.DomainVerificationStatusWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res, nil
 }
 
 // writeVerificationStatus writes the workspace verification status and the

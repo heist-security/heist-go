@@ -415,6 +415,24 @@ func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 	return nil
 }
 
+// countBySeverity counts the findings matching params for each severity.
+// progress, if not nil, is called before each count with the number done.
+func countBySeverity(ctx context.Context, client *heist.ClientWithResponses, params heist.ListFindingsParams, progress func(done int)) (map[heist.ListFindingsParamsSeverity]int, error) {
+	counts := map[heist.ListFindingsParamsSeverity]int{}
+	for i, s := range severities {
+		if progress != nil {
+			progress(i)
+		}
+		params.Severity = &[]heist.ListFindingsParamsSeverity{s}
+		n, err := client.CountFindings(ctx, params)
+		if err != nil {
+			return nil, err
+		}
+		counts[s] = n
+	}
+	return counts, nil
+}
+
 // findingCounts is the JSON output of `heist findings counts`.
 type findingCounts struct {
 	// Status is the API's /findings/counts response, as received.
@@ -441,10 +459,7 @@ func newFindingsCountsCmd() *cobra.Command {
 			if params.Status == nil {
 				params.Status = &openStatuses
 			}
-			counts := findingCounts{
-				Severity:         map[heist.ListFindingsParamsSeverity]int{},
-				SeverityStatuses: *params.Status,
-			}
+			counts := findingCounts{SeverityStatuses: *params.Status}
 			var res *heist.FindingCountsResponse
 			err = withProgress(cmd, "Counting findings", func(ctx context.Context, progress progressFunc) error {
 				res, err = client.FindingCountsWithResponse(ctx)
@@ -455,14 +470,10 @@ func newFindingsCountsCmd() *cobra.Command {
 					return fmt.Errorf("unexpected %s response", res.Status())
 				}
 				counts.Status = res.Body
-				for i, s := range severities {
-					progress("Counting findings", i+1, len(severities)+1)
-					params.Severity = &[]heist.ListFindingsParamsSeverity{s}
-					if counts.Severity[s], err = client.CountFindings(ctx, params); err != nil {
-						return err
-					}
-				}
-				return nil
+				counts.Severity, err = countBySeverity(ctx, client, params, func(done int) {
+					progress("Counting findings", done+1, len(severities)+1)
+				})
+				return err
 			})
 			if err != nil {
 				return err

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
 )
 
@@ -70,15 +71,25 @@ func newProcessingStatusCmd() *cobra.Command {
 			if err != nil {
 				return nil, false, err
 			}
-			res, err := client.GetProcessingStatusWithResponse(ctx)
+			res, err := getProcessingStatus(ctx, client)
 			if err != nil {
 				return nil, false, err
 			}
-			if res.JSON200 == nil {
-				return nil, false, fmt.Errorf("unexpected %s response", res.Status())
-			}
 			return res.Body, res.JSON200.Paused, nil
 		})
+}
+
+// getProcessingStatus returns whether workspace processing is paused. The
+// response has a 200 body.
+func getProcessingStatus(ctx context.Context, client *heist.ClientWithResponses) (*heist.GetProcessingStatusResponse, error) {
+	res, err := client.GetProcessingStatusWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	return res, nil
 }
 
 func newProcessingPauseCmd() *cobra.Command {
