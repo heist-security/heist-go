@@ -49,6 +49,7 @@ type appModel struct {
 	loading       int // requests in flight
 	spinner       spinner.Model
 	detail        *viewport.Model // set while a finding or report is open
+	opening       string          // the ID of the finding or report whose detail is loading
 	status        string          // the result of the last action, or an error
 }
 
@@ -74,6 +75,7 @@ type reportsLoadedMsg struct {
 
 // detailMsg is a rendered finding or report detail.
 type detailMsg struct {
+	id      string
 	content string
 	err     error
 }
@@ -130,8 +132,10 @@ func (m appModel) loadReports() tea.Msg {
 }
 
 // openSelected fetches and renders the selected finding or report with the
-// same detail output as heist findings get and heist reports get.
-func (m appModel) openSelected() tea.Cmd {
+// same detail output as heist findings get and heist reports get. It returns
+// the ID it opens and the command, or a nil command when nothing is
+// selected.
+func (m appModel) openSelected() (string, tea.Cmd) {
 	i := m.cursors[m.tab].pos
 	var id string
 	var render func(id openapi_types.UUID, w io.Writer) error
@@ -141,16 +145,16 @@ func (m appModel) openSelected() tea.Cmd {
 	case m.tab == reportsTab && i < len(m.reports):
 		id, render = m.reports[i].ID, m.renderReport
 	default:
-		return nil
+		return "", nil
 	}
-	return func() tea.Msg {
+	return id, func() tea.Msg {
 		parsed, err := parseUUID(id)
 		if err != nil {
-			return detailMsg{err: err}
+			return detailMsg{id: id, err: err}
 		}
 		var b strings.Builder
 		err = render(parsed, &b)
-		return detailMsg{content: b.String(), err: err}
+		return detailMsg{id: id, content: b.String(), err: err}
 	}
 }
 
@@ -241,6 +245,10 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case detailMsg:
 		m.loading--
+		if msg.id != m.opening {
+			return m, nil // a key was pressed in the list while it loaded
+		}
+		m.opening = ""
 		if msg.err != nil {
 			m.setStatus("", msg.err)
 			return m, nil
@@ -275,6 +283,10 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.detail = &vp
 			return m, cmd
 		}
+		// Any key in the list, such as moving or esc, cancels a detail
+		// that is still loading, so it can't open for a row no longer
+		// selected.
+		m.opening = ""
 		page := m.bodyHeight()
 		moves := map[string]int{
 			"up": -1, "k": -1, "down": 1, "j": 1,
@@ -289,7 +301,9 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case "tab", "shift+tab":
 			m.tab = 1 - m.tab
 		case "enter":
-			return m.start(m.openSelected())
+			id, cmd := m.openSelected()
+			m.opening = id
+			return m.start(cmd)
 		case "s":
 			return m.start(m.saveSelectedReport())
 		case "r":
