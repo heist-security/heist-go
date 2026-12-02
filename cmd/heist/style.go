@@ -341,6 +341,17 @@ func printResult(cmd *cobra.Command, text string) error {
 	})
 }
 
+// writeStarted writes that a background run started and the command that
+// checks on it. Plain output is one line: "<started> Check it with: <check>".
+func writeStarted(w io.Writer, s styles, started, check string) error {
+	if !s.on {
+		_, err := fmt.Fprintf(w, "%s Check it with: %s\n", started, check)
+		return err
+	}
+	_, err := fmt.Fprintf(w, "%s\n%s\n", s.ok(started), s.dim("  Check it with: "+check))
+	return err
+}
+
 // printTerminalResult prints the result text returns, with a check mark,
 // only when output is styled. Scripts see no output.
 func printTerminalResult(cmd *cobra.Command, text func(s styles) string) error {

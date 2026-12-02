@@ -1486,14 +1486,3 @@ func writeSignup(w io.Writer, s styles, res *heist.GetCredentialSignupResponse) 
 	}
 	return writeTable(w, s, []string{"LANE", "REGISTERED", "CREDENTIAL", "EMAIL"}, rows)
 }
-
-// writeStarted writes that a background run started and the command that
-// checks on it. Plain output is one line: "<started> Check it with: <check>".
-func writeStarted(w io.Writer, s styles, started, check string) error {
-	if !s.on {
-		_, err := fmt.Fprintf(w, "%s Check it with: %s\n", started, check)
-		return err
-	}
-	_, err := fmt.Fprintf(w, "%s\n%s\n", s.ok(started), s.dim("  Check it with: "+check))
-	return err
-}

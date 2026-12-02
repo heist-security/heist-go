@@ -27,6 +27,13 @@ reuse from it:
   `cmd/heist/findings.go`. Print through `printStyled`, which keeps output
   plain for scripts. Write tables with `writeTable` and label/value details
   with `fieldWriter`, and run polling such as `--wait` inside `withProgress`.
+- Every command's non-JSON output goes through `printStyled`, including
+  one-line results. For those, use the helpers in `cmd/heist/style.go`:
+  `printResult` for an outcome such as "Archived 3 route(s).",
+  `printTerminalResult` for a confirmation that only a terminal shows, and
+  `writeStarted` when an action starts a background run and another command
+  checks on it. Write to `cmd.OutOrStdout()` directly only for a bare value
+  that scripts consume, such as an ID, count or URL.
 - A command may prompt only when `promptsAllowed` in `cmd/heist/interactive.go`
   allows it: stdin and stdout are terminals, none of `--no-input`,
   `HEIST_NO_INPUT` or `CI` is set, and `--json` wasn't given. Agents often run

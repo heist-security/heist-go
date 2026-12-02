@@ -70,8 +70,9 @@ Requires the Editor or Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), body)
 			}
-			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Retest started. Check it with: heist findings retest-status %s\n", id)
-			return err
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeStarted(w, s, "Retest started.", "heist findings retest-status "+id.String())
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
