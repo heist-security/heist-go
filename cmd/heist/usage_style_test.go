@@ -9,8 +9,9 @@ import (
 	"github.com/heist-security/heist-go/heist"
 )
 
-// Usage periods are UTC calendar months, so their dates don't shift with the
-// local time zone.
+// Usage periods show the UTC dates of their first and last days: the dates
+// don't shift with the local time zone, and the API's exclusive end isn't
+// shown as a day of the period.
 func TestPentestRouteUsageStyledPeriodIsUTC(t *testing.T) {
 	newYork, err := time.LoadLocation("America/New_York")
 	if err != nil {
@@ -25,7 +26,7 @@ func TestPentestRouteUsageStyledPeriodIsUTC(t *testing.T) {
 	if err := writePentestRouteUsage(&b, styles{on: true, palette: newPalette(true)}, u); err != nil {
 		t.Fatal(err)
 	}
-	if got, want := ansi.Strip(b.String()), "Period          2026-12-01 to 2027-01-01\n"; !strings.HasPrefix(got, want) {
+	if got, want := ansi.Strip(b.String()), "Period          2026-12-01 to 2026-12-31\n"; !strings.HasPrefix(got, want) {
 		t.Errorf("output =\n%s\nwant it to start with\n%s", got, want)
 	}
 }

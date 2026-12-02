@@ -249,13 +249,19 @@ func (s styles) date(v string) string {
 	return v
 }
 
-// utcDate shortens an API timestamp to its UTC date in styled output, for
-// boundaries the API defines in UTC, such as usage periods.
-func (s styles) utcDate(v string) string {
-	if t, err := time.Parse(time.RFC3339, v); err == nil && s.on {
-		return t.UTC().Format("2006-01-02")
+// period writes a usage period as "<start> to <end>". The API's end is
+// exclusive, so styled output shows the UTC dates of the first and last days
+// in the period.
+func (s styles) period(start, end string) string {
+	if s.on {
+		from, errFrom := time.Parse(time.RFC3339, start)
+		to, errTo := time.Parse(time.RFC3339, end)
+		if errFrom == nil && errTo == nil {
+			const day = "2006-01-02"
+			return from.UTC().Format(day) + " to " + to.Add(-time.Nanosecond).UTC().Format(day)
+		}
 	}
-	return v
+	return start + " to " + end
 }
 
 // time shortens an API timestamp to local minutes in styled output.
