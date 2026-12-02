@@ -225,18 +225,20 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case findingsLoadedMsg:
 		m.loading--
-		m.findings = msg.findings
 		if msg.err != nil {
-			m.setStatus("", msg.err)
+			m.setStatus("", msg.err) // keep the last list that loaded
+		} else {
+			m.findings = msg.findings
 		}
 		m.cursors[findingsTab].move(0, len(m.findings), m.bodyHeight())
 		return m, nil
 
 	case reportsLoadedMsg:
 		m.loading--
-		m.reports = msg.reports
 		if msg.err != nil {
-			m.setStatus("", msg.err)
+			m.setStatus("", msg.err) // keep the last list that loaded
+		} else {
+			m.reports = msg.reports
 		}
 		m.cursors[reportsTab].move(0, len(m.reports), m.bodyHeight())
 		return m, nil
