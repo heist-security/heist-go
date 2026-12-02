@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "go",
+  "bump-minor-pre-major": true,
+  "draft": true,
+  "force-tag-creation": true,
+  "packages": {
+    ".": {
+      "include-component-in-tag": false,
+      "exclude-paths": ["cmd/heist"]
+    },
+    "cmd/heist": {
+      "component": "cmd/heist",
+      "tag-separator": "/"
+    }
+  }
+}
