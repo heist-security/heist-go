@@ -669,7 +669,20 @@ func TestTerminalInbox(t *testing.T) {
 	term.press("j\r")
 	term.waitForText("Inbox 2")
 	term.waitForText("until ")
+	for _, cancel := range []string{"n", "\x1b"} {
+		term.press("u")
+		term.waitForText("Unsnooze this item for the whole workspace?")
+		term.press(cancel)
+		term.waitFor("the dialog to close", func(screen string) bool {
+			return !strings.Contains(screen, "Unsnooze this item")
+		})
+	}
+	if n := unsnoozed.Load(); n != 0 {
+		t.Fatalf("%d unsnoozes after cancelling", n)
+	}
 	term.press("u")
+	term.waitForText("Unsnooze this item for the whole workspace?")
+	term.press("y")
 	term.waitForText("Inbox 3")
 	term.quit(code)
 	if n := unsnoozed.Load(); n != 1 {

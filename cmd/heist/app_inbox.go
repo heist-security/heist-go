@@ -185,13 +185,14 @@ func (m inboxScreen) snooze(item inboxRow) tea.Cmd {
 	})
 }
 
+// unsnooze asks to confirm, then removes the snooze of the item id.
 func (m inboxScreen) unsnooze(id string) tea.Cmd {
-	return tui.Request(func() (tea.Msg, error) {
+	return tui.Confirm("Unsnooze this item for the whole workspace?", tui.Request(func() (tea.Msg, error) {
 		if _, err := unsnoozeInboxItem(m.ctx, m.client, id); err != nil {
 			return nil, err
 		}
 		return inboxUnsnoozedMsg{id}, nil
-	})
+	}))
 }
 
 func (m inboxScreen) View() string {
