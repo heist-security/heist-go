@@ -29,6 +29,13 @@
       "matchPackageNames": ["github.com/oapi-codegen/**"]
     },
     {
+      "description": "The CLI builds against the SDK version in cmd/heist/go.mod. Bump it as soon as an SDK release is published, and merge on green checks: that release was already approved.",
+      "matchFileNames": ["cmd/heist/go.mod"],
+      "matchPackageNames": ["github.com/heist-security/heist-go"],
+      "minimumReleaseAge": null,
+      "automerge": true
+    },
+    {
       "groupName": "github-actions",
       "matchManagers": ["github-actions"]
     },

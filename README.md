@@ -83,10 +83,21 @@ release version is independent of it.
 
 ## Installing the CLI
 
+With Homebrew on macOS or Linux:
+
 ```sh
-go install github.com/heist-security/heist-go/cmd/heist@latest
+brew install heist-security/tap/heist
 heist version
 ```
+
+Or with Go:
+
+```sh
+go install github.com/heist-security/heist-go/cmd/heist@latest
+```
+
+Binaries for Linux, macOS and Windows are attached to each
+[CLI release](https://github.com/heist-security/heist-go/releases).
 
 `heist api` sends an authenticated request to any API path and writes the
 response body to stdout. It reads the OAuth app credentials from
@@ -519,25 +530,31 @@ Releases are Git tags on `main` using semantic versioning. SDK tags are
 SDK API is still settling, releases use `v0.x.y`, and minor versions may break
 compatibility.
 
-Don't push release tags by hand. To release, run the **Release** workflow
-(`.github/workflows/release.yml`) on `main` with the module and version:
+[release-please](https://github.com/googleapis/release-please) keeps one
+release PR open on `main` for both modules, with each one's next version and
+changelog. They come from the Conventional Commit titles of merged PRs: `feat:`
+bumps the minor version and `fix:` the patch version while releases are `v0.x`.
+A change under `cmd/heist/` counts for the CLI; any other change counts for the
+SDK. Merging the release PR releases every module it lists. The **Release**
+workflow then:
 
-```sh
-gh workflow run release.yml --ref main -f module=sdk -f version=v0.4.0
-gh workflow run release.yml --ref main -f module=cli -f version=v0.4.0
-```
+1. Creates the tags and draft GitHub releases.
+2. Runs every check. For a CLI release, it also tests and builds binaries for
+   Linux, macOS and Windows (amd64 and arm64) without build caches and without
+   the workspace, as `go install` would.
+3. Records signed build provenance for each CLI binary, uploads the binaries
+   and `SHA256SUMS`, and publishes the releases.
 
-It:
+Don't push release tags by hand. If the workflow fails after creating the
+drafts, use **Re-run failed jobs**: a full re-run finds no new release and
+skips the build.
 
-1. Runs every check. For the CLI, it also tests and builds binaries for Linux,
-   macOS and Windows (amd64 and arm64) without build caches and without the
-   workspace, as `go install` would.
-2. Waits for a second maintainer to approve the `release` environment.
-3. Records signed build provenance for each CLI binary, then creates the tag
-   and a GitHub release, with the binaries and `SHA256SUMS` for the CLI.
-
-When the CLI needs SDK changes that aren't released yet, release the SDK first,
-then update the CLI's requirement in a pull request before releasing the CLI:
+A CLI release builds against the SDK version in `cmd/heist/go.mod`, not the
+SDK released alongside it. After each SDK release, Renovate opens a PR that
+bumps that requirement and merges it when checks pass; the next release PR
+then includes a CLI release. When the CLI needs SDK changes that aren't
+released yet, release the SDK first and wait for that bump, or update the
+requirement by hand:
 
 ```sh
 cd cmd/heist
