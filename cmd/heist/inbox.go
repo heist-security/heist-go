@@ -225,12 +225,8 @@ Without --read-key, the command reads the inbox for the item's current key.
 			if _, err := snoozeInboxItem(cmd.Context(), client, args[0], heist.SnoozeInboxItemJSONRequestBody{ReadKey: readKey, Until: t}); err != nil {
 				return err
 			}
-			return printStyled(cmd, func(w io.Writer, s styles) error {
-				if !s.on {
-					return nil // scripts see no output, as before
-				}
-				_, err := fmt.Fprintln(w, s.ok("Snoozed inbox item "+s.dim(args[0])+" until "+s.time(t.Format(time.RFC3339))))
-				return err
+			return printTerminalResult(cmd, func(s styles) string {
+				return "Snoozed inbox item " + s.dim(args[0]) + " until " + s.time(t.Format(time.RFC3339))
 			})
 		},
 	}
@@ -298,12 +294,8 @@ snoozed.
 			if _, err := unsnoozeInboxItem(cmd.Context(), client, args[0]); err != nil {
 				return err
 			}
-			return printStyled(cmd, func(w io.Writer, s styles) error {
-				if !s.on {
-					return nil // scripts see no output, as before
-				}
-				_, err := fmt.Fprintln(w, s.ok("Unsnoozed inbox item "+s.dim(args[0])))
-				return err
+			return printTerminalResult(cmd, func(s styles) string {
+				return "Unsnoozed inbox item " + s.dim(args[0])
 			})
 		},
 	}

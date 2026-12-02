@@ -315,6 +315,41 @@ func (s styles) section(w io.Writer, title, text string) error {
 	return err
 }
 
+// tableSection writes a detail section whose text is the table render
+// writes. Plain output is the heading with a colon on its own line, then the
+// table.
+func tableSection(w io.Writer, s styles, title string, render func(w io.Writer) error) error {
+	var b strings.Builder
+	if err := render(&b); err != nil {
+		return err
+	}
+	return s.section(w, title, b.String())
+}
+
+// printResult prints a one-line result, such as how many routes were
+// archived, with a check mark when output is styled.
+func printResult(cmd *cobra.Command, text string) error {
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		if s.on {
+			text = s.ok(text)
+		}
+		_, err := fmt.Fprintln(w, text)
+		return err
+	})
+}
+
+// printTerminalResult prints the result text returns, with a check mark,
+// only when output is styled. Scripts see no output.
+func printTerminalResult(cmd *cobra.Command, text func(s styles) string) error {
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		if !s.on {
+			return nil
+		}
+		_, err := fmt.Fprintln(w, s.ok(text(s)))
+		return err
+	})
+}
+
 // minFlexWidth is the narrowest a list's flexible column, usually the title,
 // is shortened to before the table wraps instead.
 const minFlexWidth = 12

@@ -183,17 +183,6 @@ func writeAppsTable(w io.Writer, s styles, apps []heist.Application) error {
 	return writeTable(w, s, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows)
 }
 
-// tableSection writes a detail section whose text is the table render
-// writes. Plain output is the heading with a colon on its own line, then the
-// table.
-func tableSection(w io.Writer, s styles, title string, render func(w io.Writer) error) error {
-	var b strings.Builder
-	if err := render(&b); err != nil {
-		return err
-	}
-	return s.section(w, title, b.String())
-}
-
 func newAppsListCmd() *cobra.Command {
 	var inScope, outOfScope, rootOnly, requiresReview, asJSON bool
 	var parent, search string

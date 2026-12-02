@@ -229,18 +229,6 @@ func writeRouteDetail(w io.Writer, s styles, r *heist.Route) error {
 	return fields.write(w)
 }
 
-// printCountResult prints a single-line result, such as how many routes
-// were archived, with a check mark when output is styled.
-func printCountResult(cmd *cobra.Command, text string) error {
-	return printStyled(cmd, func(w io.Writer, s styles) error {
-		if s.on {
-			text = s.ok(text)
-		}
-		_, err := fmt.Fprintln(w, text)
-		return err
-	})
-}
-
 func newRoutesArchiveCmd() *cobra.Command {
 	var asJSON bool
 	cmd := &cobra.Command{
@@ -269,7 +257,7 @@ the Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return printCountResult(cmd, fmt.Sprintf("Archived %d route(s).", res.JSON200.ArchivedCount))
+			return printResult(cmd, fmt.Sprintf("Archived %d route(s).", res.JSON200.ArchivedCount))
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -315,7 +303,7 @@ archived are skipped. Requires the Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return printCountResult(cmd, fmt.Sprintf("Deleted %d route(s).", res.JSON200.DeletedCount))
+			return printResult(cmd, fmt.Sprintf("Deleted %d route(s).", res.JSON200.DeletedCount))
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")

@@ -562,12 +562,8 @@ func newReportsDownloadCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return printStyled(cmd, func(w io.Writer, s styles) error {
-				if !s.on {
-					return nil // scripts see no output, as before
-				}
-				_, err := fmt.Fprintln(w, s.ok("Saved "+output))
-				return err
+			return printTerminalResult(cmd, func(s styles) string {
+				return "Saved " + output
 			})
 		},
 	}
