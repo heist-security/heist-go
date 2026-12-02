@@ -212,9 +212,9 @@ func writeWorkspaceRun(w io.Writer, s styles, res *heist.GetWorkspaceRunStatusRe
 	case !s.on:
 		_, err = fmt.Fprintf(w, "Active: %s\n", yesNo(res.JSON200.Active))
 	case res.JSON200.Active:
-		_, err = fmt.Fprintln(w, s.ok("Workspace run under way"))
+		_, err = fmt.Fprintln(w, "Workspace run under way")
 	default:
-		_, err = fmt.Fprintln(w, s.ok("No workspace run under way"))
+		_, err = fmt.Fprintln(w, "No workspace run under way")
 	}
 	return err
 }

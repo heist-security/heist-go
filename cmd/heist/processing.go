@@ -28,9 +28,10 @@ Admin role.
 }
 
 // processingCmd returns a command that makes one processing request, showing
-// status while it runs, and prints the resulting paused state. call returns
-// the response body.
-func processingCmd(use, short, long, status string, call func(ctx context.Context) (body []byte, paused bool, err error)) *cobra.Command {
+// status while it runs, and prints the resulting paused state. changes
+// reports whether the request pauses or resumes processing rather than only
+// reading the state. call returns the response body.
+func processingCmd(use, short, long, status string, changes bool, call func(ctx context.Context) (body []byte, paused bool, err error)) *cobra.Command {
 	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   use,
@@ -52,7 +53,7 @@ func processingCmd(use, short, long, status string, call func(ctx context.Contex
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(body))
 			}
 			return printStyled(cmd, func(w io.Writer, s styles) error {
-				return writeProcessingState(w, s, paused)
+				return writeProcessingState(w, s, paused, changes)
 			})
 		},
 	}
@@ -63,7 +64,7 @@ func processingCmd(use, short, long, status string, call func(ctx context.Contex
 func newProcessingStatusCmd() *cobra.Command {
 	return processingCmd("status", "Show whether workspace processing is paused",
 		"Show whether workspace processing is paused.",
-		"Checking processing",
+		"Checking processing", false,
 		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
@@ -87,7 +88,7 @@ running agent pentests and validations; other work waits and continues after
 heist processing resume. Returns once processing has stopped, which can take
 about a minute. If stopping fails, processing stays paused and pause can be
 run again.`,
-		"Pausing processing",
+		"Pausing processing", true,
 		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
@@ -107,7 +108,7 @@ run again.`,
 func newProcessingResumeCmd() *cobra.Command {
 	return processingCmd("resume", "Resume workspace processing",
 		"Resume workspace processing so paused work continues.",
-		"Resuming processing",
+		"Resuming processing", true,
 		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
@@ -124,15 +125,20 @@ func newProcessingResumeCmd() *cobra.Command {
 		})
 }
 
-func writeProcessingState(w io.Writer, s styles, paused bool) error {
-	var err error
-	switch {
-	case !s.on:
-		_, err = fmt.Fprintf(w, "Paused: %s\n", yesNo(paused))
-	case paused:
-		_, err = fmt.Fprintln(w, s.ok("Processing paused"))
-	default:
-		_, err = fmt.Fprintln(w, s.ok("Processing running"))
+// writeProcessingState writes whether processing is paused. Styled output
+// marks the state with a check mark only when the command changed it.
+func writeProcessingState(w io.Writer, s styles, paused, changed bool) error {
+	if !s.on {
+		_, err := fmt.Fprintf(w, "Paused: %s\n", yesNo(paused))
+		return err
 	}
+	text := "Processing running"
+	if paused {
+		text = "Processing paused"
+	}
+	if changed {
+		text = s.ok(text)
+	}
+	_, err := fmt.Fprintln(w, text)
 	return err
 }
