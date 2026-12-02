@@ -41,7 +41,7 @@ func writeScopeRules(w io.Writer, s styles, rules []heist.ScopeRule) error {
 	for i, r := range rules {
 		rows[i] = []string{r.Id, string(r.Action), r.Pattern, s.time(r.CreatedAt)}
 	}
-	return writeTable(w, s, []string{"ID", "ACTION", "PATTERN", "CREATED"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "ACTION", "PATTERN", "CREATED"}, rows, 2)
 }
 
 func newScopeRulesListCmd() *cobra.Command {

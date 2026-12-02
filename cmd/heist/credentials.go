@@ -97,7 +97,7 @@ func writeCredentialsTable(w io.Writer, s styles, creds []heist.Credential) erro
 	for i, c := range creds {
 		rows[i] = []string{c.Id, string(c.Type), credentialLogin(c), strconv.Itoa(len(c.Applications))}
 	}
-	return writeTable(w, s, []string{"ID", "TYPE", "LOGIN", "APPLICATIONS"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "TYPE", "LOGIN", "APPLICATIONS"}, rows, 2)
 }
 
 // writeCredentialDetail writes a credential's metadata and its application
@@ -152,7 +152,7 @@ func writeCredentialDetail(w io.Writer, s styles, c *heist.Credential) error {
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeTable(w, s, []string{"APPLICATION", "URL", "PRIMARY", "PRIVILEGE", "LANE"}, rows)
+	return writeTableFlex(w, s, []string{"APPLICATION", "URL", "PRIMARY", "PRIVILEGE", "LANE"}, rows, 1)
 }
 
 func roleLevel(level *float32) string {
@@ -1079,7 +1079,7 @@ func writeLane(w io.Writer, s styles, app string, creds []heist.Credential) erro
 			}
 		}
 	}
-	return writeTable(w, s, []string{"ID", "TYPE", "LOGIN", "PRIMARY", "PRIVILEGE", "LANE"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "TYPE", "LOGIN", "PRIMARY", "PRIVILEGE", "LANE"}, rows, 2)
 }
 
 func newCredentialsTestCmd() *cobra.Command {

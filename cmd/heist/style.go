@@ -358,6 +358,12 @@ const minFlexWidth = 12
 // Styled output has dim headers and shortens the last column to fit the
 // terminal. Callers style cells, for example with s.severity.
 func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error {
+	return writeTableFlex(w, s, headers, rows, len(headers)-1)
+}
+
+// writeTableFlex is writeTable, but styled output shortens column flex, such
+// as a URL, to fit the terminal.
+func writeTableFlex(w io.Writer, s styles, headers []string, rows [][]string, flex int) error {
 	if !s.on {
 		tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 		fmt.Fprintln(tw, strings.Join(headers, "\t"))
@@ -371,7 +377,7 @@ func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error 
 		styled[0][i] = s.dim(h)
 	}
 	styled = append(styled, rows...)
-	return s.list(w, styled, len(headers)-1)
+	return s.list(w, styled, flex)
 }
 
 // list writes styled rows as aligned columns without borders, shortening

@@ -47,7 +47,7 @@ func writeDomainsTable(w io.Writer, s styles, domains []heist.Domain) error {
 	for i, d := range domains {
 		rows[i] = []string{d.Id, d.Domain, yesNo(d.Verified), yesNo(d.InScope), yesNo(d.AutoInclude)}
 	}
-	return writeTable(w, s, []string{"ID", "DOMAIN", "VERIFIED", "IN SCOPE", "AUTO-INCLUDE"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "DOMAIN", "VERIFIED", "IN SCOPE", "AUTO-INCLUDE"}, rows, 1)
 }
 
 func writeDomainDetail(w io.Writer, s styles, d heist.Domain) error {

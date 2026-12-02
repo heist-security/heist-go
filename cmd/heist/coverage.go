@@ -82,5 +82,5 @@ func writeTestingCoverage(w io.Writer, s styles, coverage []heist.TestingCoverag
 			yesNo(c.BudgetLimited), s.time(c.UpdatedAt),
 		}
 	}
-	return writeTable(w, s, []string{"MODE", "TARGET", "COMPLETED", "REMAINING", "UNRESOLVED", "BUDGET LIMITED", "UPDATED"}, rows)
+	return writeTableFlex(w, s, []string{"MODE", "TARGET", "COMPLETED", "REMAINING", "UNRESOLVED", "BUDGET LIMITED", "UPDATED"}, rows, 1)
 }

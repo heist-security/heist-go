@@ -180,7 +180,7 @@ func writeAppsTable(w io.Writer, s styles, apps []heist.Application) error {
 	for i, a := range apps {
 		rows[i] = []string{a.Id, a.Url, yesNo(a.InScope), strconv.Itoa(a.FindingsCount), s.severity(enumOrDash(a.MaxFindingSeverity))}
 	}
-	return writeTable(w, s, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows, 1)
 }
 
 func newAppsListCmd() *cobra.Command {
@@ -657,7 +657,7 @@ func writeScopeResults(w io.Writer, s styles, results []heist.ApplicationScopeRe
 	for i, r := range results {
 		rows[i] = []string{r.Application.Id, r.Application.Url, yesNo(r.Application.InScope), orDash(r.WorkflowId)}
 	}
-	return writeTable(w, s, []string{"ID", "URL", "IN SCOPE", "PROCESSING"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "URL", "IN SCOPE", "PROCESSING"}, rows, 1)
 }
 
 func newAppsScopeProcessingCmd() *cobra.Command {

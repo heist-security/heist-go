@@ -137,7 +137,7 @@ func writeProcesses(w io.Writer, s styles, processes []heist.Process) error {
 	for i, p := range processes {
 		rows[i] = []string{p.WorkflowProcessId, s.status(string(p.Status)), orDash(p.Tag), processTarget(p), s.time(orDash(p.StartedAt)), s.time(orDash(p.EndedAt))}
 	}
-	return writeTable(w, s, []string{"WORKFLOW", "STATUS", "TAG", "TARGET", "STARTED", "ENDED"}, rows)
+	return writeTableFlex(w, s, []string{"WORKFLOW", "STATUS", "TAG", "TARGET", "STARTED", "ENDED"}, rows, 3)
 }
 
 // processTarget describes what a process works on: the retested finding,
