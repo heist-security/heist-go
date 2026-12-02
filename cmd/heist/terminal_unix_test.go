@@ -139,6 +139,20 @@ func (term *terminal) press(keys string) {
 	}
 }
 
+// waitForHelp checks that a run of plain heist printed help and exited
+// rather than opening the interactive app.
+func (term *terminal) waitForHelp(code <-chan int) {
+	term.t.Helper()
+	if c := term.exitCode(code); c != 0 {
+		term.t.Fatalf("plain heist: exit %d; screen:\n%s", c, term.text())
+	}
+	// Help ends with this line; the top may have scrolled off the screen.
+	term.waitForText(`Use "heist [command] --help" for more information about a command.`)
+	if term.screen.IsAltScreen() {
+		term.t.Error("plain heist opened the interactive app")
+	}
+}
+
 // syncBuffer is a bytes.Buffer safe for one writer and concurrent readers.
 type syncBuffer struct {
 	mu  sync.Mutex
@@ -299,54 +313,38 @@ func TestTerminalNoInput(t *testing.T) {
 		name  string
 		env   map[string]string
 		flags []string
-		stdin bool // stdin is a pipe, not the terminal
 	}{
 		{name: "--no-input", flags: []string{"--no-input"}},
 		{name: "HEIST_NO_INPUT", env: map[string]string{noInputEnv: "1"}},
 		{name: "CI", env: map[string]string{"CI": "true"}},
-		{name: "stdin is not a terminal", stdin: true},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+			term := newTerminal(t, darkBackground)
 			// newTerminal clears CI and HEIST_NO_INPUT, so set them after it.
-			terminal := func() *terminal {
-				term := newTerminal(t, darkBackground)
-				for k, v := range tt.env {
-					t.Setenv(k, v)
-				}
-				return term
+			for k, v := range tt.env {
+				t.Setenv(k, v)
 			}
-			term := terminal()
-			stdin := io.Reader(term.tty)
-			if tt.stdin {
-				stdin = strings.NewReader("")
-			}
-
-			if code := term.exitCode(term.startWithInput(stdin, tt.flags...)); code != 0 {
-				t.Fatalf("plain heist: exit %d; screen:\n%s", code, term.text())
-			}
-			// Help ends with this line; the top may have scrolled off the screen.
-			term.waitForText(`Use "heist [command] --help" for more information about a command.`)
-			if term.screen.IsAltScreen() {
-				t.Error("plain heist opened the interactive app")
-			}
-
-			// Commands stay styled when only stdin isn't a terminal:
-			// styling depends on output, prompts on input too.
-			want := "ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a"
-			if tt.stdin {
-				want = "CRITICAL  Finding a  open  a"
-			}
-			term = terminal()
-			if !tt.stdin {
-				stdin = term.tty
-			}
-			if code := term.exitCode(term.startWithInput(stdin, append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
+			term.waitForHelp(term.start(tt.flags...))
+			if code := term.exitCode(term.start(append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
 				t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
 			}
-			term.waitForText(want)
+			term.waitForText("ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a")
 		})
 	}
+}
+
+// TestTerminalStdinNotTerminal checks that plain heist prints help when stdin
+// isn't a terminal, while commands stay styled: styling depends on output,
+// prompts on input too.
+func TestTerminalStdinNotTerminal(t *testing.T) {
+	newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
+	term := newTerminal(t, darkBackground)
+	term.waitForHelp(term.startWithInput(strings.NewReader("")))
+	if code := term.exitCode(term.startWithInput(strings.NewReader(""), "findings", "list")); code != 0 {
+		t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
+	}
+	term.waitForText("CRITICAL  Finding a  open  a")
 }
 
 func TestTerminalJSONIsPlain(t *testing.T) {

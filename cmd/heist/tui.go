@@ -226,14 +226,18 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case findingsLoadedMsg:
 		m.loading--
 		m.findings = msg.findings
-		m.setStatus("", msg.err)
+		if msg.err != nil {
+			m.setStatus("", msg.err)
+		}
 		m.cursors[findingsTab].move(0, len(m.findings), m.bodyHeight())
 		return m, nil
 
 	case reportsLoadedMsg:
 		m.loading--
 		m.reports = msg.reports
-		m.setStatus("", msg.err)
+		if msg.err != nil {
+			m.setStatus("", msg.err)
+		}
 		m.cursors[reportsTab].move(0, len(m.reports), m.bodyHeight())
 		return m, nil
 
@@ -292,6 +296,7 @@ func (m appModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m.start(m.saveSelectedReport())
 		case "r":
 			m.loading += 2
+			m.status = ""
 			return m, tea.Batch(m.loadFindings, m.loadReports)
 		}
 	}
@@ -426,7 +431,7 @@ func (m appModel) View() tea.View {
 	body := m.listView()
 	help := "↑↓ move · enter open · tab switch · r reload · q quit"
 	if m.tab == reportsTab {
-		help = "↑↓ move · enter open · s save PDF · tab switch · q quit"
+		help = "↑↓ move · enter open · s save PDF · tab switch · r reload · q quit"
 	}
 	if m.detail != nil {
 		body = lipgloss.NewStyle().PaddingLeft(2).Render(m.detail.View())
