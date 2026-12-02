@@ -1135,7 +1135,14 @@ Exit status:
 				})
 			}
 			params := heist.GetCredentialTestParams{ApplicationId: app, RunId: started.JSON202.RunId}
-			res, err := waitForCredentialTest(cmd, client, id, params)
+			var res *heist.GetCredentialTestResponse
+			err = withProgress(cmd, joinDot("Testing credential "+id.String(), "run "+params.RunId), func(ctx context.Context, progress progressFunc) error {
+				var err error
+				res, err = waitForCredentialTest(ctx, client, id, params, func(res *heist.GetCredentialTestResponse) {
+					progress(joinDot("Testing credential "+id.String(), string(res.JSON200.Status), "run "+params.RunId), 0, 0)
+				})
+				return err
+			})
 			if err != nil {
 				return err
 			}
@@ -1175,32 +1182,26 @@ func getCredentialTest(ctx context.Context, client *heist.ClientWithResponses, i
 }
 
 // waitForCredentialTest polls a credential test every credentialPollInterval
-// until it is no longer RUNNING, showing its progress unless output is plain,
-// and returns its final state.
-func waitForCredentialTest(cmd *cobra.Command, client *heist.ClientWithResponses, id openapi_types.UUID, params heist.GetCredentialTestParams) (*heist.GetCredentialTestResponse, error) {
-	var res *heist.GetCredentialTestResponse
-	err := withProgress(cmd, joinDot("Testing credential "+id.String(), "run "+params.RunId), func(ctx context.Context, progress progressFunc) error {
-		for {
-			var err error
-			res, err = getCredentialTest(ctx, client, id, params)
-			if err != nil {
-				return err
-			}
-			if res.JSON200.Status != "RUNNING" {
-				return nil
-			}
-			progress(joinDot("Testing credential "+id.String(), string(res.JSON200.Status), "run "+params.RunId), 0, 0)
-			select {
-			case <-ctx.Done():
-				return ctx.Err()
-			case <-time.After(credentialPollInterval):
-			}
+// until it is no longer RUNNING, and returns its final state. If update is
+// not nil, it is called with each state read, including the last.
+func waitForCredentialTest(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, params heist.GetCredentialTestParams, update func(*heist.GetCredentialTestResponse)) (*heist.GetCredentialTestResponse, error) {
+	for {
+		res, err := getCredentialTest(ctx, client, id, params)
+		if err != nil {
+			return nil, err
 		}
-	})
-	if err != nil {
-		return nil, err
+		if update != nil {
+			update(res)
+		}
+		if res.JSON200.Status != "RUNNING" {
+			return res, nil
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(credentialPollInterval):
+		}
 	}
-	return res, nil
 }
 
 // writeCredentialTestResult prints a credential test's state, and returns an
