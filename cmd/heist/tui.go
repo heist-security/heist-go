@@ -100,9 +100,10 @@ func (m appModel) Init() tea.Cmd {
 	return tea.Batch(tea.RequestBackgroundColor, m.spinner.Tick, m.loadFindings, m.loadReports)
 }
 
-// styles are the styles for detail views and status lines.
+// styles are the styles for detail views and status lines, which are
+// indented by 2 columns.
 func (m appModel) styles() styles {
-	return styles{on: true, width: m.width, palette: m.palette}
+	return styles{on: true, width: m.width - 2, palette: m.palette}
 }
 
 func (m appModel) loadFindings() tea.Msg {
@@ -428,14 +429,13 @@ func (m appModel) listView() string {
 
 func (m appModel) View() tea.View {
 	s := m.styles()
-	tabs := []string{
-		fmt.Sprintf("Findings %s", s.dim(fmt.Sprint(len(m.findings)))),
-		fmt.Sprintf("Reports %s", s.dim(fmt.Sprint(len(m.reports)))),
-	}
-	tabs[m.tab] = s.bold(tabs[m.tab])
-	for i := range tabs {
-		if i != m.tab {
-			tabs[i] = s.dim(ansi.Strip(tabs[i]))
+	// The selected tab is bold with a dim count; the other is all dim.
+	tabs := []string{"Findings", "Reports"}
+	for i, n := range []int{len(m.findings), len(m.reports)} {
+		if i == m.tab {
+			tabs[i] = s.bold(tabs[i] + " " + s.dim(fmt.Sprint(n)))
+		} else {
+			tabs[i] = s.dim(fmt.Sprintf("%s %d", tabs[i], n))
 		}
 	}
 	bar := "  " + strings.Join(tabs, "   ")
