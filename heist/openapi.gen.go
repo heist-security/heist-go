@@ -362,6 +362,153 @@ func (e CredentialType) Valid() bool {
 	}
 }
 
+// Defines values for DependencyMaxFindingSeverity.
+const (
+	DependencyMaxFindingSeverityCRITICAL      DependencyMaxFindingSeverity = "CRITICAL"
+	DependencyMaxFindingSeverityHIGH          DependencyMaxFindingSeverity = "HIGH"
+	DependencyMaxFindingSeverityINFORMATIONAL DependencyMaxFindingSeverity = "INFORMATIONAL"
+	DependencyMaxFindingSeverityLOW           DependencyMaxFindingSeverity = "LOW"
+	DependencyMaxFindingSeverityMEDIUM        DependencyMaxFindingSeverity = "MEDIUM"
+)
+
+// Valid indicates whether the value is a known member of the DependencyMaxFindingSeverity enum.
+func (e DependencyMaxFindingSeverity) Valid() bool {
+	switch e {
+	case DependencyMaxFindingSeverityCRITICAL:
+		return true
+	case DependencyMaxFindingSeverityHIGH:
+		return true
+	case DependencyMaxFindingSeverityINFORMATIONAL:
+		return true
+	case DependencyMaxFindingSeverityLOW:
+		return true
+	case DependencyMaxFindingSeverityMEDIUM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyAdvisoryOutcome.
+const (
+	Inconclusive  DependencyAdvisoryOutcome = "inconclusive"
+	NotApplicable DependencyAdvisoryOutcome = "not_applicable"
+	Reported      DependencyAdvisoryOutcome = "reported"
+)
+
+// Valid indicates whether the value is a known member of the DependencyAdvisoryOutcome enum.
+func (e DependencyAdvisoryOutcome) Valid() bool {
+	switch e {
+	case Inconclusive:
+		return true
+	case NotApplicable:
+		return true
+	case Reported:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyFindingRuntimeValidationOutcome.
+const (
+	DependencyFindingRuntimeValidationOutcomeBLOCKED       DependencyFindingRuntimeValidationOutcome = "BLOCKED"
+	DependencyFindingRuntimeValidationOutcomeNOTREPRODUCED DependencyFindingRuntimeValidationOutcome = "NOT_REPRODUCED"
+	DependencyFindingRuntimeValidationOutcomeREPRODUCED    DependencyFindingRuntimeValidationOutcome = "REPRODUCED"
+	DependencyFindingRuntimeValidationOutcomeUNSPECIFIED   DependencyFindingRuntimeValidationOutcome = "UNSPECIFIED"
+)
+
+// Valid indicates whether the value is a known member of the DependencyFindingRuntimeValidationOutcome enum.
+func (e DependencyFindingRuntimeValidationOutcome) Valid() bool {
+	switch e {
+	case DependencyFindingRuntimeValidationOutcomeBLOCKED:
+		return true
+	case DependencyFindingRuntimeValidationOutcomeNOTREPRODUCED:
+		return true
+	case DependencyFindingRuntimeValidationOutcomeREPRODUCED:
+		return true
+	case DependencyFindingRuntimeValidationOutcomeUNSPECIFIED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyFindingSeverity.
+const (
+	DependencyFindingSeverityCRITICAL      DependencyFindingSeverity = "CRITICAL"
+	DependencyFindingSeverityHIGH          DependencyFindingSeverity = "HIGH"
+	DependencyFindingSeverityINFORMATIONAL DependencyFindingSeverity = "INFORMATIONAL"
+	DependencyFindingSeverityLOW           DependencyFindingSeverity = "LOW"
+	DependencyFindingSeverityMEDIUM        DependencyFindingSeverity = "MEDIUM"
+)
+
+// Valid indicates whether the value is a known member of the DependencyFindingSeverity enum.
+func (e DependencyFindingSeverity) Valid() bool {
+	switch e {
+	case DependencyFindingSeverityCRITICAL:
+		return true
+	case DependencyFindingSeverityHIGH:
+		return true
+	case DependencyFindingSeverityINFORMATIONAL:
+		return true
+	case DependencyFindingSeverityLOW:
+		return true
+	case DependencyFindingSeverityMEDIUM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyFindingValidationStatus.
+const (
+	DependencyFindingValidationStatusACCEPTED               DependencyFindingValidationStatus = "ACCEPTED"
+	DependencyFindingValidationStatusCOMPENSATINGCONTROL    DependencyFindingValidationStatus = "COMPENSATING_CONTROL"
+	DependencyFindingValidationStatusDRAFT                  DependencyFindingValidationStatus = "DRAFT"
+	DependencyFindingValidationStatusDUPLICATE              DependencyFindingValidationStatus = "DUPLICATE"
+	DependencyFindingValidationStatusFALSEPOSITIVE          DependencyFindingValidationStatus = "FALSE_POSITIVE"
+	DependencyFindingValidationStatusFALSEPOSITIVECANDIDATE DependencyFindingValidationStatus = "FALSE_POSITIVE_CANDIDATE"
+	DependencyFindingValidationStatusFIXED                  DependencyFindingValidationStatus = "FIXED"
+	DependencyFindingValidationStatusINCONCLUSIVE           DependencyFindingValidationStatus = "INCONCLUSIVE"
+	DependencyFindingValidationStatusPENDINGREVIEW          DependencyFindingValidationStatus = "PENDING_REVIEW"
+	DependencyFindingValidationStatusPUBLISHED              DependencyFindingValidationStatus = "PUBLISHED"
+	DependencyFindingValidationStatusVALIDATED              DependencyFindingValidationStatus = "VALIDATED"
+	DependencyFindingValidationStatusVALIDATIONREJECTED     DependencyFindingValidationStatus = "VALIDATION_REJECTED"
+)
+
+// Valid indicates whether the value is a known member of the DependencyFindingValidationStatus enum.
+func (e DependencyFindingValidationStatus) Valid() bool {
+	switch e {
+	case DependencyFindingValidationStatusACCEPTED:
+		return true
+	case DependencyFindingValidationStatusCOMPENSATINGCONTROL:
+		return true
+	case DependencyFindingValidationStatusDRAFT:
+		return true
+	case DependencyFindingValidationStatusDUPLICATE:
+		return true
+	case DependencyFindingValidationStatusFALSEPOSITIVE:
+		return true
+	case DependencyFindingValidationStatusFALSEPOSITIVECANDIDATE:
+		return true
+	case DependencyFindingValidationStatusFIXED:
+		return true
+	case DependencyFindingValidationStatusINCONCLUSIVE:
+		return true
+	case DependencyFindingValidationStatusPENDINGREVIEW:
+		return true
+	case DependencyFindingValidationStatusPUBLISHED:
+		return true
+	case DependencyFindingValidationStatusVALIDATED:
+		return true
+	case DependencyFindingValidationStatusVALIDATIONREJECTED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DomainVerificationChallengeRecordType.
 const (
 	TXT DomainVerificationChallengeRecordType = "TXT"
@@ -2174,6 +2321,51 @@ func (e GetCredentialTest200JSONResponseBodyStatus) Valid() bool {
 	}
 }
 
+// Defines values for ListDependenciesParamsSeverities.
+const (
+	ListDependenciesParamsSeveritiesCRITICAL ListDependenciesParamsSeverities = "CRITICAL"
+	ListDependenciesParamsSeveritiesHIGH     ListDependenciesParamsSeverities = "HIGH"
+	ListDependenciesParamsSeveritiesLOW      ListDependenciesParamsSeverities = "LOW"
+	ListDependenciesParamsSeveritiesMEDIUM   ListDependenciesParamsSeverities = "MEDIUM"
+	ListDependenciesParamsSeveritiesUNKNOWN  ListDependenciesParamsSeverities = "UNKNOWN"
+)
+
+// Valid indicates whether the value is a known member of the ListDependenciesParamsSeverities enum.
+func (e ListDependenciesParamsSeverities) Valid() bool {
+	switch e {
+	case ListDependenciesParamsSeveritiesCRITICAL:
+		return true
+	case ListDependenciesParamsSeveritiesHIGH:
+		return true
+	case ListDependenciesParamsSeveritiesLOW:
+		return true
+	case ListDependenciesParamsSeveritiesMEDIUM:
+		return true
+	case ListDependenciesParamsSeveritiesUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListDependenciesParamsVulnerable1.
+const (
+	ListDependenciesParamsVulnerable1False ListDependenciesParamsVulnerable1 = "false"
+	ListDependenciesParamsVulnerable1True  ListDependenciesParamsVulnerable1 = "true"
+)
+
+// Valid indicates whether the value is a known member of the ListDependenciesParamsVulnerable1 enum.
+func (e ListDependenciesParamsVulnerable1) Valid() bool {
+	switch e {
+	case ListDependenciesParamsVulnerable1False:
+		return true
+	case ListDependenciesParamsVulnerable1True:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListFindingsParamsSeverity.
 const (
 	ListFindingsParamsSeverityCRITICAL      ListFindingsParamsSeverity = "CRITICAL"
@@ -3173,6 +3365,87 @@ type Credential struct {
 
 // CredentialType defines model for Credential.Type.
 type CredentialType string
+
+// Dependency defines model for Dependency.
+type Dependency struct {
+	// Advisories Advisories merged across every occurrence of this version.
+	Advisories []DependencyAdvisory `json:"advisories"`
+	Ecosystem  string               `json:"ecosystem"`
+
+	// FindingsCount Published findings attached to the dependency's advisories.
+	FindingsCount      int                           `json:"findingsCount"`
+	Id                 string                        `json:"id"`
+	IsCurrent          bool                          `json:"isCurrent"`
+	MaxFindingSeverity *DependencyMaxFindingSeverity `json:"maxFindingSeverity"`
+
+	// MaxFindingSeverityCount Number of published findings at maxFindingSeverity.
+	MaxFindingSeverityCount int                    `json:"maxFindingSeverityCount"`
+	Name                    string                 `json:"name"`
+	Occurrences             []DependencyOccurrence `json:"occurrences"`
+	Repository              string                 `json:"repository"`
+	RepositoryId            string                 `json:"repositoryId"`
+	Revision                string                 `json:"revision"`
+	ScannedAt               string                 `json:"scannedAt"`
+	Target                  string                 `json:"target"`
+	Version                 string                 `json:"version"`
+}
+
+// DependencyMaxFindingSeverity defines model for Dependency.MaxFindingSeverity.
+type DependencyMaxFindingSeverity string
+
+// DependencyAdvisory defines model for DependencyAdvisory.
+type DependencyAdvisory struct {
+	// AdvisoryId Advisory identifier, such as a CVE or GHSA ID.
+	AdvisoryId string  `json:"advisoryId"`
+	AssessedAt *string `json:"assessedAt"`
+
+	// Finding The finding raised for this advisory, when visible to the caller.
+	Finding      *DependencyFinding `json:"finding"`
+	FixedVersion *string            `json:"fixedVersion"`
+	Id           string             `json:"id"`
+
+	// Outcome Heist's assessment of whether the advisory affects the application: reported raised a finding, null while not yet assessed.
+	Outcome   *DependencyAdvisoryOutcome `json:"outcome"`
+	Reasoning *string                    `json:"reasoning"`
+	ScannedAt string                     `json:"scannedAt"`
+	Severity  string                     `json:"severity"`
+	Title     string                     `json:"title"`
+}
+
+// DependencyAdvisoryOutcome defines model for DependencyAdvisory.Outcome.
+type DependencyAdvisoryOutcome string
+
+// DependencyFinding defines model for DependencyFinding.
+type DependencyFinding struct {
+	Category                 string                                     `json:"category"`
+	CreatedAt                string                                     `json:"createdAt"`
+	Id                       string                                     `json:"id"`
+	RuntimeValidationOutcome *DependencyFindingRuntimeValidationOutcome `json:"runtimeValidationOutcome"`
+	Severity                 DependencyFindingSeverity                  `json:"severity"`
+	Title                    string                                     `json:"title"`
+	ValidationStatus         DependencyFindingValidationStatus          `json:"validationStatus"`
+}
+
+// DependencyFindingRuntimeValidationOutcome defines model for DependencyFinding.RuntimeValidationOutcome.
+type DependencyFindingRuntimeValidationOutcome string
+
+// DependencyFindingSeverity defines model for DependencyFinding.Severity.
+type DependencyFindingSeverity string
+
+// DependencyFindingValidationStatus defines model for DependencyFinding.ValidationStatus.
+type DependencyFindingValidationStatus string
+
+// DependencyOccurrence defines model for DependencyOccurrence.
+type DependencyOccurrence struct {
+	Advisories []DependencyAdvisory `json:"advisories"`
+	Ecosystem  string               `json:"ecosystem"`
+	Id         string               `json:"id"`
+	Revision   string               `json:"revision"`
+	ScannedAt  string               `json:"scannedAt"`
+
+	// Target Manifest or lockfile the dependency was found in.
+	Target string `json:"target"`
+}
 
 // Domain defines model for Domain.
 type Domain struct {
@@ -4429,6 +4702,31 @@ type UnlinkCredentialJSONBody struct {
 	ApplicationId openapi_types.UUID `json:"applicationId"`
 }
 
+// ListDependenciesParams defines parameters for ListDependencies.
+type ListDependenciesParams struct {
+	Page         *int                                `form:"page,omitempty" json:"page,omitempty"`
+	Size         *int                                `form:"size,omitempty" json:"size,omitempty"`
+	Search       *string                             `form:"search,omitempty" json:"search,omitempty"`
+	Repositories *[]string                           `form:"repositories,omitempty" json:"repositories,omitempty"`
+	Ecosystems   *[]string                           `form:"ecosystems,omitempty" json:"ecosystems,omitempty"`
+	Severities   *[]ListDependenciesParamsSeverities `form:"severities,omitempty" json:"severities,omitempty"`
+	Vulnerable   *ListDependenciesParamsVulnerable   `form:"vulnerable,omitempty" json:"vulnerable,omitempty"`
+}
+
+// ListDependenciesParamsSeverities defines parameters for ListDependencies.
+type ListDependenciesParamsSeverities string
+
+// ListDependenciesParamsVulnerable0 defines parameters for ListDependencies.
+type ListDependenciesParamsVulnerable0 = bool
+
+// ListDependenciesParamsVulnerable1 defines parameters for ListDependencies.
+type ListDependenciesParamsVulnerable1 string
+
+// ListDependenciesParamsVulnerable defines parameters for ListDependencies.
+type ListDependenciesParamsVulnerable struct {
+	union json.RawMessage
+}
+
 // UpdateDomainAutoIncludeJSONBody defines body for UpdateDomainAutoInclude for application/json ContentType.
 type UpdateDomainAutoIncludeJSONBody struct {
 	AutoInclude bool `json:"autoInclude"`
@@ -5159,6 +5457,94 @@ func (t *CredentialCreationOptionsParamsCrossWorkspace) UnmarshalJSON(b []byte) 
 	return err
 }
 
+// AsListDependenciesParamsVulnerable0 returns the union data inside the ListDependenciesParamsVulnerable as a ListDependenciesParamsVulnerable0
+func (t ListDependenciesParamsVulnerable) AsListDependenciesParamsVulnerable0() (ListDependenciesParamsVulnerable0, error) {
+	var body ListDependenciesParamsVulnerable0
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListDependenciesParamsVulnerable0 overwrites any union data inside the ListDependenciesParamsVulnerable as the provided ListDependenciesParamsVulnerable0
+func (t *ListDependenciesParamsVulnerable) FromListDependenciesParamsVulnerable0(v ListDependenciesParamsVulnerable0) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListDependenciesParamsVulnerable0 performs a merge with any union data inside the ListDependenciesParamsVulnerable, using the provided ListDependenciesParamsVulnerable0
+func (t *ListDependenciesParamsVulnerable) MergeListDependenciesParamsVulnerable0(v ListDependenciesParamsVulnerable0) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListDependenciesParamsVulnerable1 returns the union data inside the ListDependenciesParamsVulnerable as a ListDependenciesParamsVulnerable1
+func (t ListDependenciesParamsVulnerable) AsListDependenciesParamsVulnerable1() (ListDependenciesParamsVulnerable1, error) {
+	var body ListDependenciesParamsVulnerable1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListDependenciesParamsVulnerable1 overwrites any union data inside the ListDependenciesParamsVulnerable as the provided ListDependenciesParamsVulnerable1
+func (t *ListDependenciesParamsVulnerable) FromListDependenciesParamsVulnerable1(v ListDependenciesParamsVulnerable1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeListDependenciesParamsVulnerable1 performs a merge with any union data inside the ListDependenciesParamsVulnerable, using the provided ListDependenciesParamsVulnerable1
+func (t *ListDependenciesParamsVulnerable) MergeListDependenciesParamsVulnerable1(v ListDependenciesParamsVulnerable1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// UnmarshalText sets the union from the text of a path, query, header or cookie
+// parameter, which carries no JSON type.
+// Text that is exactly a JSON boolean, with nothing around it, is taken as one; anything else is a string.
+func (t *ListDependenciesParamsVulnerable) UnmarshalText(text []byte) error {
+	var value any
+	decoder := json.NewDecoder(bytes.NewReader(text))
+	decoder.UseNumber()
+	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
+		if _, ok := value.(bool); ok {
+			t.union = append(json.RawMessage(nil), text...)
+			return nil
+		}
+	}
+	b, err := runtime.JSONMarshal(string(text))
+	if err != nil {
+		return err
+	}
+	t.union = b
+	return nil
+}
+
+// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
+func (t *ListDependenciesParamsVulnerable) Bind(src string) error {
+	return t.UnmarshalText([]byte(src))
+}
+
+func (t ListDependenciesParamsVulnerable) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ListDependenciesParamsVulnerable) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -5565,6 +5951,21 @@ type ClientInterface interface {
 	//
 	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
 	UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDependencies performs a GET /dependencies (the `ListDependencies` operationId) request.
+	//
+	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDependency performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+	//
+	// Get a dependency with its advisories and every manifest it occurs in.
+	GetDependency(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HasDependencyInventory performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+	//
+	// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+	HasDependencyInventory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDomains performs a GET /domains (the `ListDomains` operationId) request.
 	//
@@ -6996,6 +7397,51 @@ func (c *Client) UnlinkCredentialWithBody(ctx context.Context, id openapi_types.
 // Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
 func (c *Client) UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkCredentialRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDependencies performs a GET /dependencies (the `ListDependencies` operationId) request.
+//
+// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDependenciesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDependency performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+//
+// Get a dependency with its advisories and every manifest it occurs in.
+func (c *Client) GetDependency(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDependencyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HasDependencyInventory performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+//
+// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+func (c *Client) HasDependencyInventory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHasDependencyInventoryRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -10345,6 +10791,193 @@ func NewUnlinkCredentialRequestWithBody(server string, id openapi_types.UUID, co
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDependenciesRequest constructs an http.Request for the ListDependencies method
+func NewListDependenciesRequest(server string, params *ListDependenciesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/dependencies"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Repositories != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "repositories", *params.Repositories, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ecosystems != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ecosystems", *params.Ecosystems, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Severities != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severities", *params.Severities, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Vulnerable != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "vulnerable", *params.Vulnerable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDependencyRequest constructs an http.Request for the GetDependency method
+func NewGetDependencyRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/dependencies/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHasDependencyInventoryRequest constructs an http.Request for the HasDependencyInventory method
+func NewHasDependencyInventoryRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/dependency-inventory"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -14268,6 +14901,27 @@ type ClientWithResponsesInterface interface {
 	//
 	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
 	UnlinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
+
+	// ListDependenciesWithResponse performs a GET /dependencies (the `ListDependencies` operationId) request.
+	//
+	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error)
+
+	// GetDependencyWithResponse performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+	//
+	// Get a dependency with its advisories and every manifest it occurs in.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	GetDependencyWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDependencyResponse, error)
+
+	// HasDependencyInventoryWithResponse performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+	//
+	// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	HasDependencyInventoryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HasDependencyInventoryResponse, error)
 
 	// ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
 	//
@@ -18215,6 +18869,252 @@ func (r UnlinkCredentialResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UnlinkCredentialResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDependenciesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ecosystems   []string     `json:"ecosystems"`
+		Items        []Dependency `json:"items"`
+		Page         int          `json:"page"`
+		Repositories []string     `json:"repositories"`
+		Size         int          `json:"size"`
+		Total        int          `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDependenciesResponse) GetJSON200() *struct {
+	Ecosystems   []string     `json:"ecosystems"`
+	Items        []Dependency `json:"items"`
+	Page         int          `json:"page"`
+	Repositories []string     `json:"repositories"`
+	Size         int          `json:"size"`
+	Total        int          `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListDependenciesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListDependenciesResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListDependenciesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListDependenciesResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListDependenciesResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDependenciesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDependenciesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDependenciesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDependenciesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDependencyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Dependency
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDependencyResponse) GetJSON200() *Dependency {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetDependencyResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetDependencyResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetDependencyResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetDependencyResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetDependencyResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDependencyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDependencyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDependencyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDependencyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HasDependencyInventoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		HasInventory bool `json:"hasInventory"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON200() *struct {
+	HasInventory bool `json:"hasInventory"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HasDependencyInventoryResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HasDependencyInventoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HasDependencyInventoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HasDependencyInventoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HasDependencyInventoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25259,6 +26159,45 @@ func (c *ClientWithResponses) UnlinkCredentialWithResponse(ctx context.Context, 
 	return ParseUnlinkCredentialResponse(rsp)
 }
 
+// ListDependenciesWithResponse performs a GET /dependencies (the `ListDependencies` operationId) request.
+//
+// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error) {
+	rsp, err := c.ListDependencies(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDependenciesResponse(rsp)
+}
+
+// GetDependencyWithResponse performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+//
+// Get a dependency with its advisories and every manifest it occurs in.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) GetDependencyWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDependencyResponse, error) {
+	rsp, err := c.GetDependency(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDependencyResponse(rsp)
+}
+
+// HasDependencyInventoryWithResponse performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+//
+// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) HasDependencyInventoryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HasDependencyInventoryResponse, error) {
+	rsp, err := c.HasDependencyInventory(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHasDependencyInventoryResponse(rsp)
+}
+
 // ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
 //
 // List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications.
@@ -29039,6 +29978,198 @@ func ParseUnlinkCredentialResponse(rsp *http.Response) (*UnlinkCredentialRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Credential
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDependenciesResponse parses an HTTP response from a ListDependenciesWithResponse call
+func ParseListDependenciesResponse(rsp *http.Response) (*ListDependenciesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDependenciesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ecosystems   []string     `json:"ecosystems"`
+			Items        []Dependency `json:"items"`
+			Page         int          `json:"page"`
+			Repositories []string     `json:"repositories"`
+			Size         int          `json:"size"`
+			Total        int          `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDependencyResponse parses an HTTP response from a GetDependencyWithResponse call
+func ParseGetDependencyResponse(rsp *http.Response) (*GetDependencyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDependencyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Dependency
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHasDependencyInventoryResponse parses an HTTP response from a HasDependencyInventoryWithResponse call
+func ParseHasDependencyInventoryResponse(rsp *http.Response) (*HasDependencyInventoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HasDependencyInventoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			HasInventory bool `json:"hasInventory"`
+		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
