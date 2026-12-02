@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"image/color"
 	"io"
+	"maps"
 	"net/http"
 	"os"
 	"os/signal"
@@ -327,9 +328,7 @@ func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 		"GET /processing":                  respondJSON(http.StatusOK, `{"paused":true}`),
 		"GET /domains/verification-status": respondJSON(http.StatusOK, `{"verified":false,"unverifiedDomain":{"id":"d1","domain":"example.com","verified":false,"inScope":true,"autoInclude":false,"createdAt":"","updatedAt":""}}`),
 	}
-	for k, h := range extra {
-		routes[k] = h
-	}
+	maps.Copy(routes, extra)
 	reportsServer(t, routes)
 }
 

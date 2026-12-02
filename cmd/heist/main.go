@@ -36,13 +36,11 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	// SDK errors already start with "heist: ".
 	fmt.Fprintf(stderr, "%s: %s\n", cmd.CommandPath(), strings.TrimPrefix(err.Error(), "heist: "))
-	var usage usageError
-	if errors.As(err, &usage) {
+	if _, ok := errors.AsType[usageError](err); ok {
 		fmt.Fprintf(stderr, "\n%s", cmd.UsageString())
 		return 2
 	}
-	var exit *exitError
-	if errors.As(err, &exit) {
+	if exit, ok := errors.AsType[*exitError](err); ok {
 		return exit.code
 	}
 	return 1
