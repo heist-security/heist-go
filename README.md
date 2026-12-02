@@ -453,9 +453,10 @@ Run `heist` with no command in a terminal to open the interactive app, which
 is in early development. It lists findings and reports, opens their details
 and saves report PDFs. When stdin or stdout isn't a terminal, or when
 `--no-input`, `HEIST_NO_INPUT=1` or `CI` is set, `heist` prints help instead
-and exits 0. Without credentials, it prints help and the variables to set. Agents often run commands in a pseudo-terminal, which counts as a
-terminal, so they should set `HEIST_NO_INPUT=1` and use `heist help` or
-`heist --help`, which always print help.
+and exits 0. Without credentials, it prints help and the variables to set.
+Agents often run commands in a pseudo-terminal, which counts as a terminal,
+so they should set `HEIST_NO_INPUT=1` and use `heist help` or `heist --help`,
+which always print help.
 
 Flags can go before or after arguments. Long flags take two dashes
 (`--json`); single-letter flags take one (`-o`, `-X`). Run `heist help`, or

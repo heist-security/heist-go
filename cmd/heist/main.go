@@ -57,8 +57,8 @@ func newRootCmd() *cobra.Command {
 Run heist with no command in a terminal to open the interactive app for
 findings and reports. heist prints this help instead when stdin or stdout
 isn't a terminal, when --no-input, ` + noInputEnv + `=1 or CI is set, or when
-credentials aren't set. Agents
-running in a pseudo-terminal should set ` + noInputEnv + `=1, or run heist help.`,
+credentials aren't set. Agents running in a pseudo-terminal should set
+` + noInputEnv + `=1, or run heist help.`,
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	})
