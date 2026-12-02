@@ -153,7 +153,6 @@ type detailScreen struct {
 	id, title string
 	render    func(s styles) (string, error)
 	actions   []detailAction
-	content   string
 	viewport  viewport.Model
 }
 
