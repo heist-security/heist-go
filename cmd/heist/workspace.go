@@ -8,7 +8,6 @@ import (
 	"io"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
@@ -63,7 +62,7 @@ func isNull(body []byte) bool {
 
 // writeWorkspaceConfig writes the workspace's worker settings. A nil config
 // means the settings have never been saved, so the defaults apply.
-func writeWorkspaceConfig(w io.Writer, c *heist.WorkspaceConfig) error {
+func writeWorkspaceConfig(w io.Writer, s styles, c *heist.WorkspaceConfig) error {
 	rateLimit, allowReserved, sendHeader := "default", true, true
 	if c != nil {
 		if c.RateLimitRps != nil {
@@ -71,14 +70,14 @@ func writeWorkspaceConfig(w io.Writer, c *heist.WorkspaceConfig) error {
 		}
 		allowReserved, sendHeader = c.AllowReservedEmailDomains, c.SendHeistAgentHeader
 	}
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Rate limit:\t%s\n", rateLimit)
-	fmt.Fprintf(tw, "Allow reserved email domains:\t%s\n", yesNo(allowReserved))
-	fmt.Fprintf(tw, "Send agent header:\t%s\n", yesNo(sendHeader))
+	fields := fieldWriter{s: s}
+	fields.add("Rate limit", rateLimit)
+	fields.add("Allow reserved email domains", yesNo(allowReserved))
+	fields.add("Send agent header", yesNo(sendHeader))
 	if c != nil {
-		fmt.Fprintf(tw, "Updated:\t%s\n", c.UpdatedAt)
+		fields.add("Updated", s.time(c.UpdatedAt))
 	}
-	return tw.Flush()
+	return fields.write(w)
 }
 
 func newWorkspaceConfigGetCmd() *cobra.Command {
@@ -103,7 +102,9 @@ defaults apply and --json prints null.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), body)
 			}
-			return writeWorkspaceConfig(cmd.OutOrStdout(), config)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeWorkspaceConfig(w, s, config)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -180,7 +181,9 @@ the X-Heist-Agent header from requests to targets.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), resBody)
 			}
-			return writeWorkspaceConfig(cmd.OutOrStdout(), config)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeWorkspaceConfig(w, s, config)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&rateLimit, "rate-limit", "", "outbound `requests` per second, or default")
@@ -349,7 +352,7 @@ func apiEnum(s string) string {
 // `context-blocks list` shows.
 const contextBlockPreview = 60
 
-func writeContextBlocks(w io.Writer, blocks []heist.ContextBlock) error {
+func writeContextBlocks(w io.Writer, s styles, blocks []heist.ContextBlock) error {
 	rows := make([][]string, len(blocks))
 	for i, b := range blocks {
 		text := []rune(oneLine(b.Instructions))
@@ -362,7 +365,7 @@ func writeContextBlocks(w io.Writer, blocks []heist.ContextBlock) error {
 		}
 		rows[i] = []string{string(b.Type), preview}
 	}
-	return writeRows(w, []string{"TYPE", "INSTRUCTIONS"}, rows)
+	return writeTable(w, s, []string{"TYPE", "INSTRUCTIONS"}, rows)
 }
 
 func newContextBlocksListCmd() *cobra.Command {
@@ -387,7 +390,9 @@ full instructions with get.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeContextBlocks(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeContextBlocks(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")

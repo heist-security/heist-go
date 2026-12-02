@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"strconv"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
@@ -31,38 +30,40 @@ func intOrDash(n *int) string {
 
 // writeUsage writes usage for the billing period, with one table row per
 // metric that `usage set-limit` accepts.
-func writeUsage(w io.Writer, u *heist.WorkspaceUsage) error {
+func writeUsage(w io.Writer, s styles, u *heist.WorkspaceUsage) error {
 	overage := "-"
 	if c := u.OverageSpendCents; c != nil {
 		overage = fmt.Sprintf("%d.%02d EUR", *c/100, *c%100)
 	}
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Period:\t%s to %s\n", u.PeriodStart, u.PeriodEnd)
-	fmt.Fprintf(tw, "Overage spend:\t%s\n", overage)
-	fmt.Fprintf(tw, "Graybox allowed:\t%s\n", yesNo(u.GrayboxAllowed))
-	fmt.Fprintf(tw, "Whitebox allowed:\t%s\n", yesNo(u.WhiteboxAllowed))
-	fmt.Fprintf(tw, "PR reviews allowed:\t%s\n", yesNo(u.PrReviewsAllowed))
-	fmt.Fprintf(tw, "Initial pentest burst:\t%s\n", yesNo(u.InitialPentestBurst))
-	if err := tw.Flush(); err != nil {
+	fields := fieldWriter{s: s}
+	fields.add("Period", s.period(u.PeriodStart, u.PeriodEnd))
+	fields.add("Overage spend", overage)
+	fields.add("Graybox allowed", yesNo(u.GrayboxAllowed))
+	fields.add("Whitebox allowed", yesNo(u.WhiteboxAllowed))
+	fields.add("PR reviews allowed", yesNo(u.PrReviewsAllowed))
+	fields.add("Initial pentest burst", yesNo(u.InitialPentestBurst))
+	if err := fields.write(w); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRows(w, []string{"METRIC", "USED", "LIMIT", "INCLUDED", "UNIT PRICE (CENTS)"}, [][]string{
+	return writeTable(w, s, []string{"METRIC", "USED", "LIMIT", "INCLUDED", "UNIT PRICE (CENTS)"}, [][]string{
 		{"FILE_REVIEWS", strconv.Itoa(u.ReviewedFileCount), intOrDash(u.MonthlyFileQuota), intOrDash(u.IncludedFileQuota), strconv.Itoa(u.ReviewedFilePriceCents)},
 		{"ENDPOINT_CHECKS", strconv.Itoa(u.CheckedRouteCount), intOrDash(u.MonthlyRouteQuota), intOrDash(u.IncludedRouteQuota), strconv.Itoa(u.CheckedRoutePriceCents)},
 		{"PR_REVIEWS", strconv.Itoa(u.PrReviewCount), intOrDash(u.MonthlyPrReviewQuota), intOrDash(u.IncludedPrReviewQuota), strconv.Itoa(u.PrReviewPriceCents)},
 	})
 }
 
-// writeUsageResult writes the API's JSON response body if asJSON is set, and
+// printUsageResult prints the API's JSON response body if asJSON is set, and
 // the usage otherwise.
-func writeUsageResult(w io.Writer, asJSON bool, body json.RawMessage, u *heist.WorkspaceUsage) error {
+func printUsageResult(cmd *cobra.Command, asJSON bool, body json.RawMessage, u *heist.WorkspaceUsage) error {
 	if asJSON {
-		return writeJSON(w, body)
+		return writeJSON(cmd.OutOrStdout(), body)
 	}
-	return writeUsage(w, u)
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		return writeUsage(w, s, u)
+	})
 }
 
 func newUsageGetCmd() *cobra.Command {
@@ -86,7 +87,7 @@ allowance is configured.
 			if err != nil {
 				return err
 			}
-			return writeUsageResult(cmd.OutOrStdout(), asJSON, body, u)
+			return printUsageResult(cmd, asJSON, body, u)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -105,12 +106,12 @@ func getUsage(ctx context.Context, client *heist.ClientWithResponses) (json.RawM
 }
 
 // writePentestRouteUsage writes pentest route usage for the calendar month.
-func writePentestRouteUsage(w io.Writer, u *heist.PentestRouteUsage) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Period:\t%s to %s\n", u.Start, u.End)
-	fmt.Fprintf(tw, "Routes checked:\t%d\n", u.CheckedRouteCount)
-	fmt.Fprintf(tw, "Monthly limit:\t%s\n", intOrDash(u.MonthlyRouteQuota))
-	return tw.Flush()
+func writePentestRouteUsage(w io.Writer, s styles, u *heist.PentestRouteUsage) error {
+	fields := fieldWriter{s: s}
+	fields.add("Period", s.period(u.Start, u.End))
+	fields.add("Routes checked", strconv.Itoa(u.CheckedRouteCount))
+	fields.add("Monthly limit", intOrDash(u.MonthlyRouteQuota))
+	return fields.write(w)
 }
 
 func newUsagePentestRoutesCmd() *cobra.Command {
@@ -136,7 +137,9 @@ outcome, and the monthly route limit. A dash means no allowance is configured.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), body)
 			}
-			return writePentestRouteUsage(cmd.OutOrStdout(), u)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writePentestRouteUsage(w, s, u)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -191,7 +194,7 @@ Requires the Admin role.
 			if err != nil {
 				return err
 			}
-			return writeUsageResult(cmd.OutOrStdout(), asJSON, resBody, u)
+			return printUsageResult(cmd, asJSON, resBody, u)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -241,7 +244,9 @@ allowance is configured.
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
 			u := res.JSON200
-			return writeCodeReviewUsage(cmd.OutOrStdout(), u.ReviewedFileCount, u.MonthlyFileQuota)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCodeReviewUsage(w, s, u.ReviewedFileCount, u.MonthlyFileQuota)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&start, "start", "", "ISO 8601 `time` the range starts at (required)")
@@ -263,9 +268,9 @@ func getCodeReviewUsage(ctx context.Context, client *heist.ClientWithResponses, 
 	return res, nil
 }
 
-func writeCodeReviewUsage(w io.Writer, reviewed int, monthlyLimit *int) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Reviewed files:\t%d\n", reviewed)
-	fmt.Fprintf(tw, "Monthly file limit:\t%s\n", intOrDash(monthlyLimit))
-	return tw.Flush()
+func writeCodeReviewUsage(w io.Writer, s styles, reviewed int, monthlyLimit *int) error {
+	fields := fieldWriter{s: s}
+	fields.add("Reviewed files", strconv.Itoa(reviewed))
+	fields.add("Monthly file limit", intOrDash(monthlyLimit))
+	return fields.write(w)
 }

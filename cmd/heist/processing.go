@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -26,9 +27,11 @@ Admin role.
 	return cmd
 }
 
-// processingCmd returns a command that makes one processing request and
-// prints the resulting paused state. call returns the response body.
-func processingCmd(use, short, long string, call func(cmd *cobra.Command) (body []byte, paused bool, err error)) *cobra.Command {
+// processingCmd returns a command that makes one processing request, showing
+// status while it runs, and prints the resulting paused state. changes
+// reports whether the request pauses or resumes processing rather than only
+// reading the state. call returns the response body.
+func processingCmd(use, short, long, status string, changes bool, call func(ctx context.Context) (body []byte, paused bool, err error)) *cobra.Command {
 	var asJSON bool
 	cmd := &cobra.Command{
 		Use:   use,
@@ -36,14 +39,22 @@ func processingCmd(use, short, long string, call func(cmd *cobra.Command) (body 
 		Long:  long + "\n\n" + envUsage,
 		Args:  noArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			body, paused, err := call(cmd)
+			var body []byte
+			var paused bool
+			err := withProgress(cmd, status, func(ctx context.Context, _ progressFunc) error {
+				var err error
+				body, paused, err = call(ctx)
+				return err
+			})
 			if err != nil {
 				return err
 			}
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(body))
 			}
-			return writeProcessingState(cmd.OutOrStdout(), paused)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeProcessingState(w, s, paused, changes)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -53,12 +64,13 @@ func processingCmd(use, short, long string, call func(cmd *cobra.Command) (body 
 func newProcessingStatusCmd() *cobra.Command {
 	return processingCmd("status", "Show whether workspace processing is paused",
 		"Show whether workspace processing is paused.",
-		func(cmd *cobra.Command) ([]byte, bool, error) {
+		"Checking processing", false,
+		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
 				return nil, false, err
 			}
-			res, err := client.GetProcessingStatusWithResponse(cmd.Context())
+			res, err := client.GetProcessingStatusWithResponse(ctx)
 			if err != nil {
 				return nil, false, err
 			}
@@ -76,12 +88,13 @@ running agent pentests and validations; other work waits and continues after
 heist processing resume. Returns once processing has stopped, which can take
 about a minute. If stopping fails, processing stays paused and pause can be
 run again.`,
-		func(cmd *cobra.Command) ([]byte, bool, error) {
+		"Pausing processing", true,
+		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
 				return nil, false, err
 			}
-			res, err := client.PauseProcessingWithResponse(cmd.Context())
+			res, err := client.PauseProcessingWithResponse(ctx)
 			if err != nil {
 				return nil, false, err
 			}
@@ -95,12 +108,13 @@ run again.`,
 func newProcessingResumeCmd() *cobra.Command {
 	return processingCmd("resume", "Resume workspace processing",
 		"Resume workspace processing so paused work continues.",
-		func(cmd *cobra.Command) ([]byte, bool, error) {
+		"Resuming processing", true,
+		func(ctx context.Context) ([]byte, bool, error) {
 			client, err := newClient()
 			if err != nil {
 				return nil, false, err
 			}
-			res, err := client.ResumeProcessingWithResponse(cmd.Context())
+			res, err := client.ResumeProcessingWithResponse(ctx)
 			if err != nil {
 				return nil, false, err
 			}
@@ -111,7 +125,20 @@ func newProcessingResumeCmd() *cobra.Command {
 		})
 }
 
-func writeProcessingState(w io.Writer, paused bool) error {
-	_, err := fmt.Fprintf(w, "Paused: %s\n", yesNo(paused))
+// writeProcessingState writes whether processing is paused. Styled output
+// marks the state with a check mark only when the command changed it.
+func writeProcessingState(w io.Writer, s styles, paused, changed bool) error {
+	if !s.on {
+		_, err := fmt.Fprintf(w, "Paused: %s\n", yesNo(paused))
+		return err
+	}
+	text := "Processing running"
+	if paused {
+		text = "Processing paused"
+	}
+	if changed {
+		text = s.ok(text)
+	}
+	_, err := fmt.Fprintln(w, text)
 	return err
 }

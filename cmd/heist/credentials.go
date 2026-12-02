@@ -11,7 +11,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 	"time"
 
 	"github.com/heist-security/heist-go/heist"
@@ -64,16 +63,6 @@ are never shown; reveal them in the Heist dashboard.
 	return cmd
 }
 
-// writeRows writes a table with a header row.
-func writeRows(w io.Writer, headers []string, rows [][]string) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, strings.Join(headers, "\t"))
-	for _, row := range rows {
-		fmt.Fprintln(tw, strings.Join(row, "\t"))
-	}
-	return tw.Flush()
-}
-
 func orDash(s *string) string {
 	if s == nil || *s == "" {
 		return "-"
@@ -103,26 +92,26 @@ func hintPhone(c heist.Credential) *string {
 	return &phone
 }
 
-func writeCredentialsTable(w io.Writer, creds []heist.Credential) error {
+func writeCredentialsTable(w io.Writer, s styles, creds []heist.Credential) error {
 	rows := make([][]string, len(creds))
 	for i, c := range creds {
 		rows[i] = []string{c.Id, string(c.Type), credentialLogin(c), strconv.Itoa(len(c.Applications))}
 	}
-	return writeRows(w, []string{"ID", "TYPE", "LOGIN", "APPLICATIONS"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "TYPE", "LOGIN", "APPLICATIONS"}, rows, 2)
 }
 
 // writeCredentialDetail writes a credential's metadata and its application
 // links.
-func writeCredentialDetail(w io.Writer, c *heist.Credential) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeCredentialDetail(w io.Writer, s styles, c *heist.Credential) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
 	number := func(label string, value *float32) {
 		if value != nil {
-			fmt.Fprintf(tw, "%s:\t%g\n", label, *value)
+			fields.add(label, fmt.Sprintf("%g", *value))
 		}
 	}
 	h := c.Hint
@@ -135,7 +124,7 @@ func writeCredentialDetail(w io.Writer, c *heist.Credential) error {
 	number("Password length", h.PasswordLength)
 	number("OTP length", h.OtpLength)
 	if h.HasMfa != nil {
-		fmt.Fprintf(tw, "MFA:\t%s\n", yesNo(*h.HasMfa))
+		fields.add("MFA", yesNo(*h.HasMfa))
 	}
 	field("Key", h.MaskedKey)
 	field("Header", h.HeaderName)
@@ -149,8 +138,8 @@ func writeCredentialDetail(w io.Writer, c *heist.Credential) error {
 	}
 	field("Login URL", c.LoginUrl)
 	field("Instructions", c.Instructions)
-	fmt.Fprintf(tw, "Accepted invite:\t%s\n", yesNo(c.AcceptedInvite))
-	if err := tw.Flush(); err != nil {
+	fields.add("Accepted invite", yesNo(c.AcceptedInvite))
+	if err := fields.write(w); err != nil {
 		return err
 	}
 	if len(c.Applications) == 0 {
@@ -163,7 +152,7 @@ func writeCredentialDetail(w io.Writer, c *heist.Credential) error {
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRows(w, []string{"APPLICATION", "URL", "PRIMARY", "PRIVILEGE", "LANE"}, rows)
+	return writeTableFlex(w, s, []string{"APPLICATION", "URL", "PRIMARY", "PRIVILEGE", "LANE"}, rows, 1)
 }
 
 func roleLevel(level *float32) string {
@@ -192,7 +181,9 @@ func newCredentialsListCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCredentialsTable(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCredentialsTable(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -236,20 +227,22 @@ primary credential, its privilege level and its tenant lane.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), asJSON, body, cred)
+			return writeCredential(cmd, asJSON, body, cred)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
 	return cmd
 }
 
-// writeCredential writes the API's JSON response body if asJSON is set, and
+// writeCredential prints the API's JSON response body if asJSON is set, and
 // the credential's details otherwise.
-func writeCredential(w io.Writer, asJSON bool, body json.RawMessage, cred *heist.Credential) error {
+func writeCredential(cmd *cobra.Command, asJSON bool, body json.RawMessage, cred *heist.Credential) error {
 	if asJSON {
-		return writeJSON(w, body)
+		return writeJSON(cmd.OutOrStdout(), body)
 	}
-	return writeCredentialDetail(w, cred)
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		return writeCredentialDetail(w, s, cred)
+	})
 }
 
 func getCredential(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (json.RawMessage, *heist.Credential, error) {
@@ -300,7 +293,9 @@ it, and is - when every generated mailbox name is in use.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCredentialOptions(cmd.OutOrStdout(), res)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCredentialOptions(w, s, res)
+			})
 		},
 	}
 	cmd.Flags().Var(&applications, "application", "for this application, comma-separated or repeated\n(default all in-scope root applications)")
@@ -324,8 +319,10 @@ func getCredentialOptions(ctx context.Context, client *heist.ClientWithResponses
 
 // writeCredentialOptions writes the available email and SMS numbers. res
 // must have a 200 body.
-func writeCredentialOptions(w io.Writer, res *heist.CredentialCreationOptionsResponse) error {
-	if _, err := fmt.Fprintf(w, "Email:  %s\n", orDash(res.JSON200.Email)); err != nil {
+func writeCredentialOptions(w io.Writer, s styles, res *heist.CredentialCreationOptionsResponse) error {
+	fields := fieldWriter{s: s}
+	fields.add("Email", orDash(res.JSON200.Email))
+	if err := fields.write(w); err != nil {
 		return err
 	}
 	if len(res.JSON200.PhoneNumbers) == 0 {
@@ -338,7 +335,7 @@ func writeCredentialOptions(w io.Writer, res *heist.CredentialCreationOptionsRes
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRows(w, []string{"PHONE"}, rows)
+	return writeTable(w, s, []string{"PHONE"}, rows)
 }
 
 // secretFiles reads secrets from files or stdin. Stdin can be read only once.
@@ -675,7 +672,7 @@ position of its tenant lane; change the order with heist credentials reorder.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), in.json, resBody, cred)
+			return writeCredential(cmd, in.json, resBody, cred)
 		},
 	}
 	in.addFlags(cmd)
@@ -761,7 +758,7 @@ optional. A CUSTOM credential's email and phone don't change.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), asJSON, resBody, cred)
+			return writeCredential(cmd, asJSON, resBody, cred)
 		},
 	}
 	cmd.Flags().StringVar(&instructions, "instructions", "", "sign-in `instructions` (required)")
@@ -827,7 +824,7 @@ credential. For CUSTOM credentials, use heist credentials update-custom.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), asJSON, body, cred)
+			return writeCredential(cmd, asJSON, body, cred)
 		},
 	}
 	cmd.Flags().StringVar(&passwordFile, "password-file", "", "read the password from `file` (required)")
@@ -933,7 +930,7 @@ is given.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), asJSON, resBody, cred)
+			return writeCredential(cmd, asJSON, resBody, cred)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` (required)")
@@ -984,7 +981,7 @@ credential, Heist chooses another.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd.OutOrStdout(), asJSON, resBody, cred)
+			return writeCredential(cmd, asJSON, resBody, cred)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` (required)")
@@ -1046,7 +1043,9 @@ is rejected.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeLane(cmd.OutOrStdout(), app.String(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeLane(w, s, app.String(), *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` (required)")
@@ -1068,7 +1067,7 @@ func reorderCredentials(ctx context.Context, client *heist.ClientWithResponses, 
 }
 
 // writeLane writes credentials with their link to the application app.
-func writeLane(w io.Writer, app string, creds []heist.Credential) error {
+func writeLane(w io.Writer, s styles, app string, creds []heist.Credential) error {
 	rows := make([][]string, len(creds))
 	for i, c := range creds {
 		rows[i] = []string{c.Id, string(c.Type), credentialLogin(c), "-", "-", "-"}
@@ -1080,7 +1079,7 @@ func writeLane(w io.Writer, app string, creds []heist.Credential) error {
 			}
 		}
 	}
-	return writeRows(w, []string{"ID", "TYPE", "LOGIN", "PRIMARY", "PRIVILEGE", "LANE"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "TYPE", "LOGIN", "PRIMARY", "PRIVILEGE", "LANE"}, rows, 2)
 }
 
 func newCredentialsTestCmd() *cobra.Command {
@@ -1130,16 +1129,24 @@ Exit status:
 				if asJSON {
 					return writeJSON(cmd.OutOrStdout(), json.RawMessage(started.Body))
 				}
-				_, err = fmt.Fprintf(cmd.OutOrStdout(), "Test started. Check it with: heist credentials test-status %s --application %s --run %s\n",
-					id, app, started.JSON202.RunId)
-				return err
+				check := fmt.Sprintf("heist credentials test-status %s --application %s --run %s", id, app, started.JSON202.RunId)
+				return printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeStarted(w, s, "Test started.", check)
+				})
 			}
 			params := heist.GetCredentialTestParams{ApplicationId: app, RunId: started.JSON202.RunId}
-			res, err := waitForCredentialTest(cmd.Context(), client, id, params, nil)
+			var res *heist.GetCredentialTestResponse
+			err = withProgress(cmd, joinDot("Testing credential "+id.String(), "run "+params.RunId), func(ctx context.Context, progress progressFunc) error {
+				var err error
+				res, err = waitForCredentialTest(ctx, client, id, params, func(res *heist.GetCredentialTestResponse) {
+					progress(joinDot("Testing credential "+id.String(), string(res.JSON200.Status), "run "+params.RunId), 0, 0)
+				})
+				return err
+			})
 			if err != nil {
 				return err
 			}
-			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, true, res)
+			return writeCredentialTestResult(cmd, asJSON, true, res)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` to sign in to (required)")
@@ -1197,16 +1204,18 @@ func waitForCredentialTest(ctx context.Context, client *heist.ClientWithResponse
 	}
 }
 
-// writeCredentialTestResult writes a credential test's state, and returns an
+// writeCredentialTestResult prints a credential test's state, and returns an
 // exitError if the test failed. If finished is set, as it is once --wait
 // stops polling, any status other than COMPLETED is also a failure. res must
 // have a 200 body.
-func writeCredentialTestResult(w io.Writer, asJSON, finished bool, res *heist.GetCredentialTestResponse) error {
+func writeCredentialTestResult(cmd *cobra.Command, asJSON, finished bool, res *heist.GetCredentialTestResponse) error {
 	var err error
 	if asJSON {
-		err = writeJSON(w, json.RawMessage(res.Body))
+		err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 	} else {
-		err = writeCredentialTest(w, res)
+		err = printStyled(cmd, func(w io.Writer, s styles) error {
+			return writeCredentialTest(w, s, res)
+		})
 	}
 	if err != nil {
 		return err
@@ -1221,24 +1230,25 @@ func writeCredentialTestResult(w io.Writer, asJSON, finished bool, res *heist.Ge
 
 // writeCredentialTest writes a credential test's state. res must have a 200
 // body.
-func writeCredentialTest(w io.Writer, res *heist.GetCredentialTestResponse) error {
+func writeCredentialTest(w io.Writer, s styles, res *heist.GetCredentialTestResponse) error {
 	r := res.JSON200
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
-	status := string(r.Status)
-	field("Run", &r.RunId)
-	field("Status", &status)
+	fields.add("Run", oneLine(r.RunId))
+	fields.add("Status", string(r.Status))
 	if r.Success != nil {
-		fmt.Fprintf(tw, "Signed in:\t%s\n", yesNo(*r.Success))
+		fields.add("Signed in", yesNo(*r.Success))
 	}
-	field("Started", &r.StartedAt)
-	field("Closed", r.ClosedAt)
+	fields.add("Started", s.time(oneLine(r.StartedAt)))
+	if r.ClosedAt != nil {
+		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
+	}
 	field("Failure", r.Failure)
-	return tw.Flush()
+	return fields.write(w)
 }
 
 func newCredentialsTestStatusCmd() *cobra.Command {
@@ -1282,7 +1292,7 @@ Exit status:
 			if err != nil {
 				return err
 			}
-			return writeCredentialTestResult(cmd.OutOrStdout(), asJSON, false, res)
+			return writeCredentialTestResult(cmd, asJSON, false, res)
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` the test signs in to (required)")
@@ -1338,9 +1348,10 @@ a plan that can run pentests.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Signup started. Check it with: heist credentials signup-status --application %s --run %s\n",
-				app, res.JSON202.RunId)
-			return err
+			check := fmt.Sprintf("heist credentials signup-status --application %s --run %s", app, res.JSON202.RunId)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeStarted(w, s, "Signup started.", check)
+			})
 		},
 	}
 	cmd.Flags().StringVar(&application, "application", "", "application `id` (required)")
@@ -1402,7 +1413,9 @@ Exit status:
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
-				err = writeSignup(cmd.OutOrStdout(), res)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeSignup(w, s, res)
+				})
 			}
 			if err != nil {
 				return err
@@ -1446,21 +1459,19 @@ func getSignup(ctx context.Context, client *heist.ClientWithResponses, app opena
 
 // writeSignup writes a signup's state and its accounts. res must have a 200
 // body.
-func writeSignup(w io.Writer, res *heist.GetCredentialSignupResponse) error {
+func writeSignup(w io.Writer, s styles, res *heist.GetCredentialSignupResponse) error {
 	r := res.JSON200
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
-		}
+	fields := fieldWriter{s: s}
+	fields.add("Run", oneLine(r.RunId))
+	fields.add("Status", string(r.Status))
+	fields.add("Started", s.time(oneLine(r.StartedAt)))
+	if r.ClosedAt != nil {
+		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
 	}
-	status := string(r.Status)
-	field("Run", &r.RunId)
-	field("Status", &status)
-	field("Started", &r.StartedAt)
-	field("Closed", r.ClosedAt)
-	field("Failure", r.Failure)
-	if err := tw.Flush(); err != nil {
+	if r.Failure != nil {
+		fields.add("Failure", oneLine(*r.Failure))
+	}
+	if err := fields.write(w); err != nil {
 		return err
 	}
 	if r.Result == nil || len(r.Result.Accounts) == 0 {
@@ -1473,5 +1484,16 @@ func writeSignup(w io.Writer, res *heist.GetCredentialSignupResponse) error {
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
 	}
-	return writeRows(w, []string{"LANE", "REGISTERED", "CREDENTIAL", "EMAIL"}, rows)
+	return writeTable(w, s, []string{"LANE", "REGISTERED", "CREDENTIAL", "EMAIL"}, rows)
+}
+
+// writeStarted writes that a background run started and the command that
+// checks on it. Plain output is one line: "<started> Check it with: <check>".
+func writeStarted(w io.Writer, s styles, started, check string) error {
+	if !s.on {
+		_, err := fmt.Fprintf(w, "%s Check it with: %s\n", started, check)
+		return err
+	}
+	_, err := fmt.Fprintf(w, "%s\n%s\n", s.ok(started), s.dim("  Check it with: "+check))
+	return err
 }

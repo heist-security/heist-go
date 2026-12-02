@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"text/tabwriter"
 	"time"
 
 	"github.com/heist-security/heist-go/heist"
@@ -176,12 +175,12 @@ func enumOrDash[T ~string](v *T) string {
 	return string(*v)
 }
 
-func writeAppsTable(w io.Writer, apps []heist.Application) error {
+func writeAppsTable(w io.Writer, s styles, apps []heist.Application) error {
 	rows := make([][]string, len(apps))
 	for i, a := range apps {
-		rows[i] = []string{a.Id, a.Url, yesNo(a.InScope), strconv.Itoa(a.FindingsCount), enumOrDash(a.MaxFindingSeverity)}
+		rows[i] = []string{a.Id, a.Url, yesNo(a.InScope), strconv.Itoa(a.FindingsCount), s.severity(enumOrDash(a.MaxFindingSeverity))}
 	}
-	return writeRows(w, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "URL", "IN SCOPE", "FINDINGS", "MAX SEVERITY"}, rows, 1)
 }
 
 func newAppsListCmd() *cobra.Command {
@@ -241,7 +240,9 @@ or JSON.
 			if err != nil {
 				return err
 			}
-			return writeAppsTable(cmd.OutOrStdout(), typed)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeAppsTable(w, s, typed)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -296,7 +297,9 @@ func newAppsGetCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeAppDetail(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeAppDetail(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -315,12 +318,10 @@ func getApplication(ctx context.Context, client *heist.ClientWithResponses, id o
 	return res, nil
 }
 
-func writeAppDetail(w io.Writer, a *heist.ApplicationDetail) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeAppDetail(w io.Writer, s styles, a *heist.ApplicationDetail) error {
+	fields := fieldWriter{s: s}
 	field := func(label, value string) {
-		if value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(value))
-		}
+		fields.add(label, oneLine(value))
 	}
 	optional := func(label string, value *string) {
 		if value != nil {
@@ -337,7 +338,7 @@ func writeAppDetail(w io.Writer, a *heist.ApplicationDetail) error {
 	field("Missing auth", yesNo(a.MissingAuth))
 	field("Findings", strconv.Itoa(a.FindingsCount))
 	if a.MaxFindingSeverity != nil {
-		field("Max severity", fmt.Sprintf("%s (%d)", *a.MaxFindingSeverity, a.MaxFindingSeverityCount))
+		field("Max severity", fmt.Sprintf("%s (%d)", s.severity(string(*a.MaxFindingSeverity)), a.MaxFindingSeverityCount))
 	}
 	field("URLs", strconv.Itoa(a.UrlsCount))
 	field("Sub-applications", strconv.Itoa(a.SubAppsCount))
@@ -346,26 +347,33 @@ func writeAppDetail(w io.Writer, a *heist.ApplicationDetail) error {
 		field("Repository", fmt.Sprintf("%s/%s (%s)", r.Owner, r.Name, r.Provider))
 	}
 	optional("Repository path", a.GitSubPath)
-	field("Created", a.CreatedAt)
-	optional("Last checked", a.LastCheckedAt)
-	if err := tw.Flush(); err != nil {
+	field("Created", s.time(a.CreatedAt))
+	if a.LastCheckedAt != nil {
+		field("Last checked", s.time(*a.LastCheckedAt))
+	}
+	if err := fields.write(w); err != nil {
 		return err
 	}
-	if len(a.Documentation) == 0 {
-		return nil
-	}
-	if _, err := fmt.Fprintln(w, "\nDocumentation:"); err != nil {
-		return err
-	}
-	return writeDocumentationTable(w, a.Documentation)
+	return writeDocumentationSection(w, s, a.Documentation)
 }
 
-func writeDocumentationTable(w io.Writer, docs []heist.ApplicationDocumentation) error {
+// writeDocumentationSection writes an application's documentation as a
+// table under a heading, or nothing when it has none.
+func writeDocumentationSection(w io.Writer, s styles, docs []heist.ApplicationDocumentation) error {
+	if len(docs) == 0 {
+		return nil
+	}
+	return tableSection(w, s, "Documentation", func(w io.Writer) error {
+		return writeDocumentationTable(w, s, docs)
+	})
+}
+
+func writeDocumentationTable(w io.Writer, s styles, docs []heist.ApplicationDocumentation) error {
 	rows := make([][]string, len(docs))
 	for i, d := range docs {
 		rows[i] = []string{d.Id, string(d.DocumentationType), string(d.Status), orDash(d.Url), orDash(d.ErrorMessage)}
 	}
-	return writeRows(w, []string{"ID", "TYPE", "STATUS", "URL", "ERROR"}, rows)
+	return writeTable(w, s, []string{"ID", "TYPE", "STATUS", "URL", "ERROR"}, rows)
 }
 
 func newAppsSecuritySummaryCmd() *cobra.Command {
@@ -396,7 +404,9 @@ days.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeSecuritySummary(cmd.OutOrStdout(), string(res.JSON200.ResultsView), res.JSON200.Buckets)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeSecuritySummary(w, s, string(res.JSON200.ResultsView), res.JSON200.Buckets)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -416,23 +426,27 @@ func getSecuritySummary(ctx context.Context, client *heist.ClientWithResponses, 
 	return res, nil
 }
 
-func writeSecuritySummary(w io.Writer, view string, buckets []heist.SecurityCheckCategorySummary) error {
-	if _, err := fmt.Fprintf(w, "Results view: %s\n\n", view); err != nil {
+func writeSecuritySummary(w io.Writer, s styles, view string, buckets []heist.SecurityCheckCategorySummary) error {
+	label := "Results view:"
+	if s.on {
+		label = s.dim("Results view")
+	}
+	if _, err := fmt.Fprintf(w, "%s %s\n\n", label, view); err != nil {
 		return err
 	}
-	return writeCheckBuckets(w, buckets)
+	return writeCheckBuckets(w, s, buckets)
 }
 
 // writeCheckBuckets writes check counts by category bucket.
-func writeCheckBuckets(w io.Writer, buckets []heist.SecurityCheckCategorySummary) error {
+func writeCheckBuckets(w io.Writer, s styles, buckets []heist.SecurityCheckCategorySummary) error {
 	rows := make([][]string, len(buckets))
 	for i, b := range buckets {
-		rows[i] = []string{string(b.Category), string(b.Status)}
+		rows[i] = []string{string(b.Category), s.status(string(b.Status))}
 		for _, n := range []int{b.PassedCount, b.FailedCount, b.ErrorCount, b.InconclusiveCount, b.PendingCount, b.BlockedCount, b.SkippedCount, b.TotalCount} {
 			rows[i] = append(rows[i], strconv.Itoa(n))
 		}
 	}
-	return writeRows(w, []string{"CATEGORY", "STATUS", "PASSED", "FAILED", "ERROR", "INCONCLUSIVE", "PENDING", "BLOCKED", "SKIPPED", "TOTAL"}, rows)
+	return writeTable(w, s, []string{"CATEGORY", "STATUS", "PASSED", "FAILED", "ERROR", "INCONCLUSIVE", "PENDING", "BLOCKED", "SKIPPED", "TOTAL"}, rows)
 }
 
 func newAppsCreateCmd() *cobra.Command {
@@ -505,7 +519,9 @@ heist apps get.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeCreatedApp(cmd.OutOrStdout(), res.JSON201.Application, res.JSON201.Documentation)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeCreatedApp(w, s, res.JSON201.Application, res.JSON201.Documentation)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -532,17 +548,14 @@ func createApplication(ctx context.Context, client *heist.ClientWithResponses, b
 }
 
 // writeCreatedApp writes a new application and its documentation, if any.
-func writeCreatedApp(w io.Writer, app heist.Application, doc *heist.ApplicationDocumentation) error {
-	if err := writeAppsTable(w, []heist.Application{app}); err != nil {
+func writeCreatedApp(w io.Writer, s styles, app heist.Application, doc *heist.ApplicationDocumentation) error {
+	if err := writeAppsTable(w, s, []heist.Application{app}); err != nil {
 		return err
 	}
 	if doc == nil {
 		return nil
 	}
-	if _, err := fmt.Fprintln(w, "\nDocumentation:"); err != nil {
-		return err
-	}
-	return writeDocumentationTable(w, []heist.ApplicationDocumentation{*doc})
+	return writeDocumentationSection(w, s, []heist.ApplicationDocumentation{*doc})
 }
 
 func newAppsScopeCmd(name string, inScope bool) *cobra.Command {
@@ -594,7 +607,9 @@ were updated.
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), bodies)
 			} else if len(updated) > 0 {
-				err = writeScopeResults(cmd.OutOrStdout(), updated)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeScopeResults(w, s, updated)
+				})
 			}
 			if err != nil {
 				return err
@@ -637,12 +652,12 @@ func setApplicationsScope(ctx context.Context, client *heist.ClientWithResponses
 	return results
 }
 
-func writeScopeResults(w io.Writer, results []heist.ApplicationScopeResult) error {
+func writeScopeResults(w io.Writer, s styles, results []heist.ApplicationScopeResult) error {
 	rows := make([][]string, len(results))
 	for i, r := range results {
 		rows[i] = []string{r.Application.Id, r.Application.Url, yesNo(r.Application.InScope), orDash(r.WorkflowId)}
 	}
-	return writeRows(w, []string{"ID", "URL", "IN SCOPE", "PROCESSING"}, rows)
+	return writeTableFlex(w, s, []string{"ID", "URL", "IN SCOPE", "PROCESSING"}, rows, 1)
 }
 
 func newAppsScopeProcessingCmd() *cobra.Command {
@@ -676,7 +691,15 @@ Exit status:
 			}
 			var res *heist.ApplicationScopeProcessingResponse
 			if wait {
-				res, err = waitForScopeProcessing(cmd.Context(), client, id, nil)
+				err = withProgress(cmd, "Waiting for scope processing · application "+id.String(), func(ctx context.Context, progress progressFunc) error {
+					var err error
+					res, err = waitForScopeProcessing(ctx, client, id, func(res *heist.ApplicationScopeProcessingResponse) {
+						if p := res.JSON200.Process; p != nil {
+							progress(joinDot("Scope processing "+string(p.Status), "application "+id.String()), 0, 0)
+						}
+					})
+					return err
+				})
 			} else {
 				res, err = getScopeProcessing(cmd.Context(), client, id)
 			}
@@ -687,7 +710,9 @@ Exit status:
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
-				err = writeScopeProcessing(cmd.OutOrStdout(), res)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeScopeProcessing(w, s, res)
+				})
 			}
 			if err != nil {
 				return err
@@ -745,23 +770,23 @@ func waitForScopeProcessing(ctx context.Context, client *heist.ClientWithRespons
 
 // writeScopeProcessing writes a scope processing state, or that none is
 // recorded. res must have a 200 body.
-func writeScopeProcessing(w io.Writer, res *heist.ApplicationScopeProcessingResponse) error {
+func writeScopeProcessing(w io.Writer, s styles, res *heist.ApplicationScopeProcessingResponse) error {
 	p := res.JSON200.Process
 	if p == nil {
 		_, err := fmt.Fprintln(w, "No processing recorded.")
 		return err
 	}
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, *value)
+	fields := fieldWriter{s: s}
+	value := func(v *string) string {
+		if v == nil {
+			return ""
 		}
+		return *v
 	}
-	status := string(p.Status)
-	field("Status", &status)
-	field("Workflow", &p.WorkflowProcessId)
-	field("Run", p.RunId)
-	field("Started", p.StartedAt)
-	field("Ended", p.EndedAt)
-	return tw.Flush()
+	fields.add("Status", string(p.Status))
+	fields.add("Workflow", p.WorkflowProcessId)
+	fields.add("Run", value(p.RunId))
+	fields.add("Started", s.time(value(p.StartedAt)))
+	fields.add("Ended", s.time(value(p.EndedAt)))
+	return fields.write(w)
 }

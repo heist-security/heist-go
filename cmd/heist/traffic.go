@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"strings"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -38,12 +37,14 @@ type textSection struct {
 }
 
 // writeSections writes each section with non-blank text under its title.
-func writeSections(w io.Writer, sections []textSection) error {
-	for _, s := range sections {
-		if s.text == nil || strings.TrimSpace(*s.text) == "" {
+// Styled output styles only the titles; the text, such as a body, is written
+// as received so it can be copied.
+func writeSections(w io.Writer, s styles, sections []textSection) error {
+	for _, sec := range sections {
+		if sec.text == nil || strings.TrimSpace(*sec.text) == "" {
 			continue
 		}
-		if _, err := fmt.Fprintf(w, "\n%s:\n%s\n", s.title, strings.TrimRight(*s.text, "\n")); err != nil {
+		if err := s.section(w, sec.title, *sec.text); err != nil {
 			return err
 		}
 	}
@@ -122,7 +123,9 @@ Bodies are left out; heist traffic request-log get shows them.
 			if err != nil {
 				return err
 			}
-			return writeRequestLog(cmd.OutOrStdout(), items)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeRequestLog(w, s, items)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -153,12 +156,12 @@ func listRequestLog(ctx context.Context, client *heist.ClientWithResponses, para
 	})
 }
 
-func writeRequestLog(w io.Writer, items []heist.RequestLogItem) error {
+func writeRequestLog(w io.Writer, s styles, items []heist.RequestLogItem) error {
 	rows := make([][]string, len(items))
 	for i, r := range items {
-		rows[i] = []string{r.Id, r.CreatedAt, r.Source, r.Method, intOrDash(r.ResponseStatusCode), durationMs(r.DurationMs), r.Url}
+		rows[i] = []string{s.dim(r.Id), s.time(r.CreatedAt), r.Source, r.Method, intOrDash(r.ResponseStatusCode), durationMs(r.DurationMs), r.Url}
 	}
-	return writeRows(w, []string{"ID", "CREATED", "SOURCE", "METHOD", "STATUS", "DURATION", "URL"}, rows)
+	return writeTable(w, s, []string{"ID", "CREATED", "SOURCE", "METHOD", "STATUS", "DURATION", "URL"}, rows)
 }
 
 func newRequestLogGetCmd() *cobra.Command {
@@ -188,7 +191,9 @@ each stored truncated to 10,000 characters.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeRequestLogEntry(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeRequestLogEntry(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -207,14 +212,14 @@ func getRequestLogEntry(ctx context.Context, client *heist.ClientWithResponses, 
 	return res, nil
 }
 
-func writeRequestLogEntry(w io.Writer, e *heist.RequestLogEntry) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeRequestLogEntry(w io.Writer, s styles, e *heist.RequestLogEntry) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
-	status, duration := intOrDash(e.ResponseStatusCode), durationMs(e.DurationMs)
+	status, duration, created := intOrDash(e.ResponseStatusCode), durationMs(e.DurationMs), s.time(e.CreatedAt)
 	field("ID", &e.Id)
 	field("Method", &e.Method)
 	field("URL", &e.Url)
@@ -230,11 +235,11 @@ func writeRequestLogEntry(w io.Writer, e *heist.RequestLogEntry) error {
 	field("Session", &e.SessionId)
 	field("Thread", e.ThreadId)
 	field("Tool call", e.ToolCallId)
-	field("Created", &e.CreatedAt)
-	if err := tw.Flush(); err != nil {
+	field("Created", &created)
+	if err := fields.write(w); err != nil {
 		return err
 	}
-	return writeSections(w, []textSection{{"Request body", e.RequestBody}, {"Response body", e.ResponseBody}})
+	return writeSections(w, s, []textSection{{"Request body", e.RequestBody}, {"Response body", e.ResponseBody}})
 }
 
 func newTrafficNetworkEventsCmd() *cobra.Command {
@@ -310,7 +315,9 @@ left out; heist traffic network-events get shows them.
 			if err != nil {
 				return err
 			}
-			return writeNetworkEvents(cmd.OutOrStdout(), items)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeNetworkEvents(w, s, items)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -342,12 +349,12 @@ func listNetworkEvents(ctx context.Context, client *heist.ClientWithResponses, p
 	})
 }
 
-func writeNetworkEvents(w io.Writer, items []heist.NetworkEventItem) error {
+func writeNetworkEvents(w io.Writer, s styles, items []heist.NetworkEventItem) error {
 	rows := make([][]string, len(items))
 	for i, e := range items {
-		rows[i] = []string{e.Id, e.CreatedAt, orDash(e.ResourceType), orDash(e.Method), orDash(e.ResponseStatusCode), e.Url}
+		rows[i] = []string{s.dim(e.Id), s.time(e.CreatedAt), orDash(e.ResourceType), orDash(e.Method), orDash(e.ResponseStatusCode), e.Url}
 	}
-	return writeRows(w, []string{"ID", "CREATED", "TYPE", "METHOD", "STATUS", "URL"}, rows)
+	return writeTable(w, s, []string{"ID", "CREATED", "TYPE", "METHOD", "STATUS", "URL"}, rows)
 }
 
 func newNetworkEventsGetCmd() *cobra.Command {
@@ -378,7 +385,9 @@ are shown as the API's JSON.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeNetworkEvent(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeNetworkEvent(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -397,11 +406,11 @@ func getNetworkEvent(ctx context.Context, client *heist.ClientWithResponses, id 
 	return res, nil
 }
 
-func writeNetworkEvent(w io.Writer, e *heist.NetworkEvent) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeNetworkEvent(w io.Writer, s styles, e *heist.NetworkEvent) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
 	field("ID", &e.Id)
@@ -413,11 +422,12 @@ func writeNetworkEvent(w io.Writer, e *heist.NetworkEvent) error {
 	field("Failure", e.FailureReason)
 	field("Application", &e.ApplicationId)
 	field("Route", e.RouteId)
-	field("Created", &e.CreatedAt)
-	if err := tw.Flush(); err != nil {
+	created := s.time(e.CreatedAt)
+	field("Created", &created)
+	if err := fields.write(w); err != nil {
 		return err
 	}
-	return writeSections(w, []textSection{
+	return writeSections(w, s, []textSection{
 		{"Request headers", e.Headers},
 		{"Request body", e.Body},
 		{"Response headers", e.ResponseHeaders},
@@ -485,7 +495,9 @@ heist traffic websocket-messages get shows them.
 			if err != nil {
 				return err
 			}
-			return writeWebsocketMessages(cmd.OutOrStdout(), items)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeWebsocketMessages(w, s, items)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -513,12 +525,12 @@ func listWebsocketMessages(ctx context.Context, client *heist.ClientWithResponse
 	})
 }
 
-func writeWebsocketMessages(w io.Writer, items []heist.WebSocketMessageItem) error {
+func writeWebsocketMessages(w io.Writer, s styles, items []heist.WebSocketMessageItem) error {
 	rows := make([][]string, len(items))
 	for i, m := range items {
-		rows[i] = []string{m.Id, m.CapturedAt, string(m.Direction), string(m.Encoding), m.Url}
+		rows[i] = []string{s.dim(m.Id), s.time(m.CapturedAt), string(m.Direction), string(m.Encoding), m.Url}
 	}
-	return writeRows(w, []string{"ID", "CAPTURED", "DIRECTION", "ENCODING", "URL"}, rows)
+	return writeTable(w, s, []string{"ID", "CAPTURED", "DIRECTION", "ENCODING", "URL"}, rows)
 }
 
 func newWebsocketMessagesGetCmd() *cobra.Command {
@@ -549,7 +561,9 @@ truncation marker.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeWebsocketMessage(cmd.OutOrStdout(), res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeWebsocketMessage(w, s, res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -569,14 +583,14 @@ func getWebsocketMessage(ctx context.Context, client *heist.ClientWithResponses,
 	return res, nil
 }
 
-func writeWebsocketMessage(w io.Writer, m *heist.WebSocketMessage) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+func writeWebsocketMessage(w io.Writer, s styles, m *heist.WebSocketMessage) error {
+	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
-		if value != nil && *value != "" {
-			fmt.Fprintf(tw, "%s:\t%s\n", label, oneLine(*value))
+		if value != nil {
+			fields.add(label, oneLine(*value))
 		}
 	}
-	direction, encoding := string(m.Direction), string(m.Encoding)
+	direction, encoding, captured := string(m.Direction), string(m.Encoding), s.time(m.CapturedAt)
 	field("ID", &m.Id)
 	field("URL", &m.Url)
 	field("Page", m.PageUrl)
@@ -584,11 +598,11 @@ func writeWebsocketMessage(w io.Writer, m *heist.WebSocketMessage) error {
 	field("Encoding", &encoding)
 	field("Application", &m.ApplicationId)
 	field("Session", m.SessionId)
-	field("Captured", &m.CapturedAt)
-	if err := tw.Flush(); err != nil {
+	field("Captured", &captured)
+	if err := fields.write(w); err != nil {
 		return err
 	}
-	return writeSections(w, []textSection{{"Payload", &m.Payload}})
+	return writeSections(w, s, []textSection{{"Payload", &m.Payload}})
 }
 
 func newTrafficInjectionPointsCmd() *cobra.Command {
@@ -643,7 +657,9 @@ network event. --route wins when both are given.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeInjectionPoints(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeInjectionPoints(w, s, *res.JSON200)
+			})
 		},
 	}
 	f := cmd.Flags()
@@ -666,10 +682,10 @@ func listInjectionPoints(ctx context.Context, client *heist.ClientWithResponses,
 	return res, nil
 }
 
-func writeInjectionPoints(w io.Writer, points []heist.InjectionPoint) error {
+func writeInjectionPoints(w io.Writer, s styles, points []heist.InjectionPoint) error {
 	rows := make([][]string, len(points))
 	for i, p := range points {
-		rows[i] = []string{p.Id, p.Type, orDash(p.HttpMethod), p.RouteId, orDash(p.NetworkEventId), orDash(p.Description)}
+		rows[i] = []string{s.dim(p.Id), p.Type, orDash(p.HttpMethod), p.RouteId, orDash(p.NetworkEventId), orDash(p.Description)}
 	}
-	return writeRows(w, []string{"ID", "TYPE", "METHOD", "ROUTE", "NETWORK EVENT", "DESCRIPTION"}, rows)
+	return writeTable(w, s, []string{"ID", "TYPE", "METHOD", "ROUTE", "NETWORK EVENT", "DESCRIPTION"}, rows)
 }

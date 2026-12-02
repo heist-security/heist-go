@@ -52,7 +52,9 @@ heist processes run-status to see whether one is under way.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeProcesses(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeProcesses(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -103,7 +105,9 @@ pagination and prints every process unless --limit is given.
 			if err != nil {
 				return err
 			}
-			return writeProcesses(cmd.OutOrStdout(), processes)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeProcesses(w, s, processes)
+			})
 		},
 	}
 	cmd.Flags().IntVar(&limit, "limit", 0, "print at most `n` processes (default all)")
@@ -128,12 +132,12 @@ func listPastProcesses(ctx context.Context, client *heist.ClientWithResponses, l
 	})
 }
 
-func writeProcesses(w io.Writer, processes []heist.Process) error {
+func writeProcesses(w io.Writer, s styles, processes []heist.Process) error {
 	rows := make([][]string, len(processes))
 	for i, p := range processes {
-		rows[i] = []string{p.WorkflowProcessId, string(p.Status), orDash(p.Tag), processTarget(p), orDash(p.StartedAt), orDash(p.EndedAt)}
+		rows[i] = []string{p.WorkflowProcessId, s.status(string(p.Status)), orDash(p.Tag), processTarget(p), s.time(orDash(p.StartedAt)), s.time(orDash(p.EndedAt))}
 	}
-	return writeRows(w, []string{"WORKFLOW", "STATUS", "TAG", "TARGET", "STARTED", "ENDED"}, rows)
+	return writeTableFlex(w, s, []string{"WORKFLOW", "STATUS", "TAG", "TARGET", "STARTED", "ENDED"}, rows, 3)
 }
 
 // processTarget describes what a process works on: the retested finding,
@@ -178,7 +182,9 @@ pentest, a graybox pentest or sign-up.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeWorkspaceRun(cmd.OutOrStdout(), res)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeWorkspaceRun(w, s, res)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -200,7 +206,15 @@ func getWorkspaceRun(ctx context.Context, client *heist.ClientWithResponses) (*h
 
 // writeWorkspaceRun writes whether a workspace run is under way. res must
 // have a 200 body.
-func writeWorkspaceRun(w io.Writer, res *heist.GetWorkspaceRunStatusResponse) error {
-	_, err := fmt.Fprintf(w, "Active: %s\n", yesNo(res.JSON200.Active))
+func writeWorkspaceRun(w io.Writer, s styles, res *heist.GetWorkspaceRunStatusResponse) error {
+	var err error
+	switch {
+	case !s.on:
+		_, err = fmt.Fprintf(w, "Active: %s\n", yesNo(res.JSON200.Active))
+	case res.JSON200.Active:
+		_, err = fmt.Fprintln(w, "Workspace run under way")
+	default:
+		_, err = fmt.Fprintln(w, "No workspace run under way")
+	}
 	return err
 }

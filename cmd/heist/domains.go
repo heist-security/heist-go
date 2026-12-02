@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"text/tabwriter"
 
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
@@ -43,25 +42,24 @@ the Admin role.
 	return cmd
 }
 
-func writeDomainsTable(w io.Writer, domains []heist.Domain) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "ID\tDOMAIN\tVERIFIED\tIN SCOPE\tAUTO-INCLUDE")
-	for _, d := range domains {
-		fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\n", d.Id, d.Domain, yesNo(d.Verified), yesNo(d.InScope), yesNo(d.AutoInclude))
+func writeDomainsTable(w io.Writer, s styles, domains []heist.Domain) error {
+	rows := make([][]string, len(domains))
+	for i, d := range domains {
+		rows[i] = []string{d.Id, d.Domain, yesNo(d.Verified), yesNo(d.InScope), yesNo(d.AutoInclude)}
 	}
-	return tw.Flush()
+	return writeTableFlex(w, s, []string{"ID", "DOMAIN", "VERIFIED", "IN SCOPE", "AUTO-INCLUDE"}, rows, 1)
 }
 
-func writeDomainDetail(w io.Writer, d heist.Domain) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Domain:\t%s\n", d.Domain)
-	fmt.Fprintf(tw, "ID:\t%s\n", d.Id)
-	fmt.Fprintf(tw, "Verified:\t%s\n", yesNo(d.Verified))
-	fmt.Fprintf(tw, "In scope:\t%s\n", yesNo(d.InScope))
-	fmt.Fprintf(tw, "Auto-include:\t%s\n", yesNo(d.AutoInclude))
-	fmt.Fprintf(tw, "Created:\t%s\n", d.CreatedAt)
-	fmt.Fprintf(tw, "Updated:\t%s\n", d.UpdatedAt)
-	return tw.Flush()
+func writeDomainDetail(w io.Writer, s styles, d heist.Domain) error {
+	fields := fieldWriter{s: s}
+	fields.add("Domain", d.Domain)
+	fields.add("ID", d.Id)
+	fields.add("Verified", yesNo(d.Verified))
+	fields.add("In scope", yesNo(d.InScope))
+	fields.add("Auto-include", yesNo(d.AutoInclude))
+	fields.add("Created", s.time(d.CreatedAt))
+	fields.add("Updated", s.time(d.UpdatedAt))
+	return fields.write(w)
 }
 
 func yesNo(b bool) string {
@@ -96,7 +94,9 @@ A domain is in scope when it has an in-scope application.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeDomainsTable(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeDomainsTable(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -130,7 +130,9 @@ func newDomainsGetCmd() *cobra.Command {
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeDomainDetail(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeDomainDetail(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -162,19 +164,21 @@ Exit status:
 			if err != nil {
 				return err
 			}
-			s := res.JSON200
-			if s == nil {
+			v := res.JSON200
+			if v == nil {
 				return fmt.Errorf("unexpected %s response", res.Status())
 			}
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
-				err = writeVerificationStatus(cmd.OutOrStdout(), s.Verified, s.UnverifiedDomain)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeVerificationStatus(w, s, v.Verified, v.UnverifiedDomain)
+				})
 			}
 			if err != nil {
 				return err
 			}
-			if !s.Verified {
+			if !v.Verified {
 				return &exitError{exitNotVerified, "not all in-scope domains are verified"}
 			}
 			return nil
@@ -186,17 +190,24 @@ Exit status:
 
 // writeVerificationStatus writes the workspace verification status and the
 // unverified domain the API reported, if any.
-func writeVerificationStatus(w io.Writer, verified bool, unverified *heist.Domain) error {
-	if _, err := fmt.Fprintf(w, "Verified: %s\n", yesNo(verified)); err != nil {
+func writeVerificationStatus(w io.Writer, s styles, verified bool, unverified *heist.Domain) error {
+	line := "Verified: " + yesNo(verified)
+	if s.on {
+		if verified {
+			line = s.ok(line)
+		} else {
+			line = s.fail(line)
+		}
+	}
+	if _, err := fmt.Fprintln(w, line); err != nil {
 		return err
 	}
 	if unverified == nil {
 		return nil
 	}
-	if _, err := fmt.Fprintln(w, "\nUnverified domain:"); err != nil {
-		return err
-	}
-	return writeDomainsTable(w, []heist.Domain{*unverified})
+	return tableSection(w, s, "Unverified domain", func(w io.Writer) error {
+		return writeDomainsTable(w, s, []heist.Domain{*unverified})
+	})
 }
 
 func newDomainsAutoIncludeCmd() *cobra.Command {
@@ -232,7 +243,9 @@ application scope decisions are kept. Requires the Admin role.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeDomainsTable(cmd.OutOrStdout(), []heist.Domain{*res.JSON200})
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeDomainsTable(w, s, []heist.Domain{*res.JSON200})
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&on, "on", false, "include new discoveries on the domain automatically")
@@ -303,7 +316,9 @@ stays the same once issued. Requires the Admin role.
 				_, err = fmt.Fprintln(cmd.OutOrStdout(), challenge.RecordValue)
 				return err
 			}
-			return writeChallenge(cmd.OutOrStdout(), *challenge)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeChallenge(w, s, *challenge)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&create, "create", false, "issue a challenge if the domain has none")
@@ -350,7 +365,9 @@ Exit status:
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else {
-				err = writeChallenge(cmd.OutOrStdout(), *c)
+				err = printStyled(cmd, func(w io.Writer, s styles) error {
+					return writeChallenge(w, s, *c)
+				})
 			}
 			if err != nil {
 				return err
@@ -366,19 +383,19 @@ Exit status:
 }
 
 // writeChallenge writes a domain's TXT record and verification state.
-func writeChallenge(w io.Writer, c heist.DomainVerificationChallenge) error {
-	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintf(tw, "Domain:\t%s\n", c.Domain)
-	fmt.Fprintf(tw, "Domain ID:\t%s\n", c.DomainId)
-	fmt.Fprintf(tw, "Verified:\t%s\n", yesNo(c.Verified))
-	fmt.Fprintf(tw, "Record name:\t%s\n", c.RecordName)
-	fmt.Fprintf(tw, "Record type:\t%s\n", c.RecordType)
-	fmt.Fprintf(tw, "Record value:\t%s\n", c.RecordValue)
+func writeChallenge(w io.Writer, s styles, c heist.DomainVerificationChallenge) error {
+	fields := fieldWriter{s: s}
+	fields.add("Domain", c.Domain)
+	fields.add("Domain ID", c.DomainId)
+	fields.add("Verified", yesNo(c.Verified))
+	fields.add("Record name", c.RecordName)
+	fields.add("Record type", string(c.RecordType))
+	fields.add("Record value", c.RecordValue)
 	if p := c.Provider; p != nil {
-		fmt.Fprintf(tw, "DNS provider:\t%s\n", p.Name)
-		if p.DashboardUrl != nil && *p.DashboardUrl != "" {
-			fmt.Fprintf(tw, "DNS dashboard:\t%s\n", *p.DashboardUrl)
+		fields.add("DNS provider", p.Name)
+		if p.DashboardUrl != nil {
+			fields.add("DNS dashboard", *p.DashboardUrl)
 		}
 	}
-	return tw.Flush()
+	return fields.write(w)
 }

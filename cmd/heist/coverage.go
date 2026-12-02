@@ -51,7 +51,9 @@ latest attempt stopped because the testing budget ran out.
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return writeTestingCoverage(cmd.OutOrStdout(), *res.JSON200)
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				return writeTestingCoverage(w, s, *res.JSON200)
+			})
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
@@ -71,14 +73,14 @@ func listTestingCoverage(ctx context.Context, client *heist.ClientWithResponses)
 	return res, nil
 }
 
-func writeTestingCoverage(w io.Writer, coverage []heist.TestingCoverage) error {
+func writeTestingCoverage(w io.Writer, s styles, coverage []heist.TestingCoverage) error {
 	rows := make([][]string, len(coverage))
 	for i, c := range coverage {
 		rows[i] = []string{
 			string(c.Mode), oneLine(c.TargetName),
 			strconv.Itoa(c.CompletedCount), strconv.Itoa(c.RemainingCount), strconv.Itoa(c.UnresolvedCount),
-			yesNo(c.BudgetLimited), c.UpdatedAt,
+			yesNo(c.BudgetLimited), s.time(c.UpdatedAt),
 		}
 	}
-	return writeRows(w, []string{"MODE", "TARGET", "COMPLETED", "REMAINING", "UNRESOLVED", "BUDGET LIMITED", "UPDATED"}, rows)
+	return writeTableFlex(w, s, []string{"MODE", "TARGET", "COMPLETED", "REMAINING", "UNRESOLVED", "BUDGET LIMITED", "UPDATED"}, rows, 1)
 }

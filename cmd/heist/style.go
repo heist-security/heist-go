@@ -212,12 +212,16 @@ var findingStatuses = map[string]string{
 // shows it, or nil for statuses it leaves grey.
 func (p palette) statusColor(v string) color.Color {
 	switch v {
-	case "FIXED":
+	case "FIXED", "PASSED", "FINISHED", "ok":
 		return p.success
 	case "PUBLISHED":
 		return p.high
-	case "ACCEPTED", "COMPENSATING_CONTROL":
+	case "FAILED", "fail":
+		return p.critical
+	case "ACCEPTED", "COMPENSATING_CONTROL", "ERROR", "STOPPED", "warn":
 		return p.medium
+	case "IN_PROGRESS":
+		return p.low
 	}
 	return nil
 }
@@ -243,6 +247,21 @@ func (s styles) date(v string) string {
 		return t.Local().Format("2006-01-02")
 	}
 	return v
+}
+
+// period writes a usage period as "<start> to <end>". The API's end is
+// exclusive, so styled output shows the UTC dates of the first and last days
+// in the period.
+func (s styles) period(start, end string) string {
+	if s.on {
+		from, errFrom := time.Parse(time.RFC3339, start)
+		to, errTo := time.Parse(time.RFC3339, end)
+		if errFrom == nil && errTo == nil {
+			const day = "2006-01-02"
+			return from.UTC().Format(day) + " to " + to.Add(-time.Nanosecond).UTC().Format(day)
+		}
+	}
+	return start + " to " + end
 }
 
 // time shortens an API timestamp to local minutes in styled output.
@@ -296,6 +315,41 @@ func (s styles) section(w io.Writer, title, text string) error {
 	return err
 }
 
+// tableSection writes a detail section whose text is the table render
+// writes. Plain output is the heading with a colon on its own line, then the
+// table.
+func tableSection(w io.Writer, s styles, title string, render func(w io.Writer) error) error {
+	var b strings.Builder
+	if err := render(&b); err != nil {
+		return err
+	}
+	return s.section(w, title, b.String())
+}
+
+// printResult prints a one-line result, such as how many routes were
+// archived, with a check mark when output is styled.
+func printResult(cmd *cobra.Command, text string) error {
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		if s.on {
+			text = s.ok(text)
+		}
+		_, err := fmt.Fprintln(w, text)
+		return err
+	})
+}
+
+// printTerminalResult prints the result text returns, with a check mark,
+// only when output is styled. Scripts see no output.
+func printTerminalResult(cmd *cobra.Command, text func(s styles) string) error {
+	return printStyled(cmd, func(w io.Writer, s styles) error {
+		if !s.on {
+			return nil
+		}
+		_, err := fmt.Fprintln(w, s.ok(text(s)))
+		return err
+	})
+}
+
 // minFlexWidth is the narrowest a list's flexible column, usually the title,
 // is shortened to before the table wraps instead.
 const minFlexWidth = 12
@@ -304,6 +358,12 @@ const minFlexWidth = 12
 // Styled output has dim headers and shortens the last column to fit the
 // terminal. Callers style cells, for example with s.severity.
 func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error {
+	return writeTableFlex(w, s, headers, rows, len(headers)-1)
+}
+
+// writeTableFlex is writeTable, but styled output shortens column flex, such
+// as a URL, to fit the terminal.
+func writeTableFlex(w io.Writer, s styles, headers []string, rows [][]string, flex int) error {
 	if !s.on {
 		tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 		fmt.Fprintln(tw, strings.Join(headers, "\t"))
@@ -317,7 +377,7 @@ func writeTable(w io.Writer, s styles, headers []string, rows [][]string) error 
 		styled[0][i] = s.dim(h)
 	}
 	styled = append(styled, rows...)
-	return s.list(w, styled, len(headers)-1)
+	return s.list(w, styled, flex)
 }
 
 // list writes styled rows as aligned columns without borders, shortening
