@@ -13,7 +13,7 @@ require (
 	github.com/charmbracelet/x/term v0.2.2
 	github.com/charmbracelet/x/vt v0.1.0
 	github.com/creack/pty v1.1.24
-	github.com/heist-security/heist-go v0.9.0
+	github.com/heist-security/heist-go v0.10.0
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/spf13/cobra v1.10.2
 )
