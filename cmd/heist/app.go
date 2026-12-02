@@ -20,7 +20,7 @@ import (
 // workspace's data.
 func runTUI(cmd *cobra.Command, client *heist.ClientWithResponses) error {
 	ctx := cmd.Context()
-	app := tui.New(appTheme, newOverviewScreen(ctx, client), newFindingsScreen(ctx, client), newReportsScreen(ctx, client))
+	app := tui.New(appTheme, newOverviewScreen(ctx, client), newInboxScreen(ctx, client), newFindingsScreen(ctx, client), newReportsScreen(ctx, client))
 	_, err := tea.NewProgram(app,
 		tea.WithContext(ctx),
 		tea.WithInput(cmd.InOrStdin()),

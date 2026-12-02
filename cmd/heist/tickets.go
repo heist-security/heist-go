@@ -275,30 +275,15 @@ Exit status:
 				return err
 			}
 
-			var body heist.AnswerAgentTicketJSONRequestBody
-			if answer != "" {
-				body.Answer = &answer
-			}
-			if requestHash != "" {
-				body.RequestHash = &requestHash
-			}
-			if incorrect {
-				kind := heist.AnswerAgentTicketJSONBodyResponseKindIncorrect
-				body.ResponseKind = &kind
-			}
-
 			client, err := newClient()
 			if err != nil {
 				return err
 			}
-			res, err := answerTicket(cmd.Context(), client, id, body)
+			res, err := answerTicket(cmd.Context(), client, id, ticketAnswerBody(answer, requestHash, incorrect))
 			if err != nil {
 				return err
 			}
-			var answered struct {
-				heist.AgentTicket
-				RetestRequests []heist.RetestRequest `json:"retestRequests"`
-			}
+			var answered answeredTicket
 			if asJSON {
 				err = writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			} else if err = json.Unmarshal(res.Body, &answered); err == nil {
@@ -346,6 +331,31 @@ func checkTicketAnswer(answer, requestHash string, incorrect bool, viewed viewed
 		return usageErrorf("pass an answer in --answer, or a --request-hash to confirm")
 	}
 	return usageErrorf("pass an answer in --answer, or view the ticket with heist tickets get first to confirm it (or pass --request-hash)")
+}
+
+// ticketAnswerBody is the request that answers a ticket with answer, or
+// reports its request as incorrect with answer as the reason. Empty values
+// are left out.
+func ticketAnswerBody(answer, requestHash string, incorrect bool) heist.AnswerAgentTicketJSONRequestBody {
+	var body heist.AnswerAgentTicketJSONRequestBody
+	if answer != "" {
+		body.Answer = &answer
+	}
+	if requestHash != "" {
+		body.RequestHash = &requestHash
+	}
+	if incorrect {
+		kind := heist.AnswerAgentTicketJSONBodyResponseKindIncorrect
+		body.ResponseKind = &kind
+	}
+	return body
+}
+
+// answeredTicket is the response to answering a ticket: the ticket and the
+// retests answering it requested.
+type answeredTicket struct {
+	heist.AgentTicket
+	RetestRequests []heist.RetestRequest `json:"retestRequests"`
 }
 
 // answerTicket saves a ticket's response. The response has a 200 body.
