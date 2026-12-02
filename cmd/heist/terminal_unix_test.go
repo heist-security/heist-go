@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
@@ -44,7 +45,7 @@ type terminal struct {
 
 func newTerminal(t *testing.T, background color.Color) *terminal {
 	t.Helper()
-	const cols, rows = 100, 20
+	const cols, rows = 80, 24 // the smallest terminal the app supports
 	ptmx, tty, err := pty.Open()
 	if err != nil {
 		t.Skipf("no pseudo-terminal: %v", err)
@@ -136,6 +137,32 @@ func (term *terminal) press(keys string) {
 	term.t.Helper()
 	if _, err := io.WriteString(term.ptmx, keys); err != nil {
 		term.t.Fatal(err)
+	}
+}
+
+// resize resizes the terminal and sends SIGWINCH, which the kernel sends
+// only to a terminal's foreground process: the CLI runs in this process,
+// whose terminal this isn't.
+func (term *terminal) resize(cols, rows int) {
+	term.t.Helper()
+	if err := pty.Setsize(term.ptmx, &pty.Winsize{Cols: uint16(cols), Rows: uint16(rows)}); err != nil {
+		term.t.Fatal(err)
+	}
+	term.screen.Resize(cols, rows)
+	if err := syscall.Kill(os.Getpid(), syscall.SIGWINCH); err != nil {
+		term.t.Fatal(err)
+	}
+}
+
+// quit quits the app and checks that it exited cleanly.
+func (term *terminal) quit(code <-chan int) {
+	term.t.Helper()
+	term.press("q")
+	if c := term.exitCode(code); c != 0 {
+		term.t.Fatalf("exit %d; screen:\n%s", c, term.text())
+	}
+	if term.screen.IsAltScreen() {
+		term.t.Error("the app left the terminal in the alternate screen")
 	}
 }
 
@@ -267,22 +294,35 @@ func TestTerminalWaitStopsOnSIGTERM(t *testing.T) {
 	}
 }
 
-func TestTerminalApp(t *testing.T) {
-	const otherID = "6b7c8d9e-0f1a-4b2c-8d4e-5f6a7b8c9d0e"
+// appServer serves two findings, the second's detail, one report and the
+// given extra routes, for tests of the interactive app.
+func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
+	t.Helper()
 	findings := `{"items":[` +
 		`{"id":"` + findingID + `","title":"Stored XSS","severity":"CRITICAL","validationStatus":"PUBLISHED"},` +
-		`{"id":"` + otherID + `","title":"Verbose errors","severity":"LOW","validationStatus":"FIXED"}` +
+		`{"id":"` + otherFindingID + `","title":"Verbose errors","severity":"LOW","validationStatus":"FIXED"}` +
 		`],"total":2,"page":1,"size":100}`
-	reportsServer(t, map[string]http.HandlerFunc{
+	routes := map[string]http.HandlerFunc{
 		"GET /findings": respondJSON(http.StatusOK, findings),
-		"GET /findings/{id}": respondJSON(http.StatusOK, `{"id":"`+otherID+`","title":"Verbose errors",`+
+		"GET /findings/{id}": respondJSON(http.StatusOK, `{"id":"`+otherFindingID+`","title":"Verbose errors",`+
 			`"severity":"LOW","validationStatus":"FIXED","category":"web","type":"info","description":"Stack traces leak."}`),
 		"GET /reports": respondJSON(http.StatusOK, "["+reportJSON+"]"),
-	})
+	}
+	for k, h := range extra {
+		routes[k] = h
+	}
+	reportsServer(t, routes)
+}
+
+const otherFindingID = "6b7c8d9e-0f1a-4b2c-8d4e-5f6a7b8c9d0e"
+
+func TestTerminalApp(t *testing.T) {
+	appServer(t, nil)
 	term := newTerminal(t, darkBackground)
 	code := term.start() // plain heist opens the app
 
 	term.waitForText("> CRITICAL       Stored XSS")
+	term.waitForText("Findings 2   Reports 1")
 	term.press("j")
 	term.waitForText("> LOW            Verbose errors")
 	term.press("\r")
@@ -290,19 +330,117 @@ func TestTerminalApp(t *testing.T) {
 	if !strings.Contains(term.text(), "LOW  Verbose errors\n  fixed · web · info") {
 		t.Errorf("detail heading missing; screen:\n%s", term.text())
 	}
+	term.waitForText("Findings 2   Reports 1 › Verbose errors")
 	term.press("\t")
 	term.waitForText("Stack traces leak.") // tab does nothing in a detail view
 	term.press("\x1b")                     // esc: back to the list
 	term.waitForText("> LOW            Verbose errors")
 	term.press("\t")
 	term.waitForText("> Pentest summary")
-	term.press("q")
-	if c := term.exitCode(code); c != 0 {
-		t.Fatalf("exit %d; screen:\n%s", c, term.text())
+	term.press("\x1b[Z") // shift+tab: back to findings
+	term.waitForText("> LOW            Verbose errors")
+	term.quit(code)
+}
+
+func TestTerminalAppHelp(t *testing.T) {
+	appServer(t, nil)
+	term := newTerminal(t, darkBackground)
+	code := term.start()
+
+	term.waitForText("> CRITICAL       Stored XSS")
+	term.waitForText("↑↓ move · enter open · r reload")
+	term.waitForText("tab switch · ? help · q quit")
+	term.press("?")
+	term.waitForText("first/last")
+	term.waitForText("Everywhere")
+	term.press("?")
+	term.waitForText("> CRITICAL       Stored XSS")
+
+	// A detail view lists its own keys, and esc instead of tab.
+	term.press("j\r")
+	term.waitForText("Stack traces leak.")
+	term.waitForText("↑↓ scroll · R retest · esc back · ? help · q quit")
+	term.press("?")
+	term.waitForText("R  retest")
+	term.press("\x1b") // esc closes help, then goes back
+	term.waitForText("Stack traces leak.")
+	term.quit(code)
+}
+
+func TestTerminalAppConfirm(t *testing.T) {
+	var retests atomic.Int32
+	appServer(t, map[string]http.HandlerFunc{
+		"POST /findings/{id}/retest": func(w http.ResponseWriter, r *http.Request) {
+			if r.PathValue("id") != otherFindingID {
+				t.Errorf("retested %s", r.PathValue("id"))
+			}
+			retests.Add(1)
+			respondJSON(http.StatusAccepted, `{"ok":true}`)(w, r)
+		},
+	})
+	term := newTerminal(t, darkBackground)
+	code := term.start()
+
+	term.waitForText("> CRITICAL       Stored XSS")
+	term.press("j\r")
+	term.waitForText("Stack traces leak.")
+	for _, cancel := range []string{"n", "\x1b", "\r"} { // no, esc, and enter on the default, No
+		term.press("R")
+		term.waitForText("Retest this finding?")
+		term.press(cancel)
+		term.waitFor("the dialog to close", func(screen string) bool {
+			return !strings.Contains(screen, "Retest this finding?")
+		})
+		term.waitForText("Stack traces leak.")
 	}
-	if term.screen.IsAltScreen() {
-		t.Error("the app left the terminal in the alternate screen")
+	if n := retests.Load(); n != 0 {
+		t.Fatalf("%d retests after cancelling", n)
 	}
+	term.press("R")
+	term.waitForText("Retest this finding?")
+	term.press("y")
+	term.waitForText("✓ Retest started")
+	term.quit(code)
+	if n := retests.Load(); n != 1 {
+		t.Errorf("%d retests, want 1", n)
+	}
+}
+
+func TestTerminalAppAPIError(t *testing.T) {
+	appServer(t, map[string]http.HandlerFunc{
+		"GET /reports": respondJSON(http.StatusForbidden, `{"error":{"code":"FORBIDDEN","message":"Reports need the Viewer role"}}`),
+	})
+	term := newTerminal(t, darkBackground)
+	code := term.start()
+
+	term.waitForText("✗ HTTP 403: FORBIDDEN: Reports need the Viewer role")
+	term.waitForText("> CRITICAL       Stored XSS") // the app keeps running
+	term.press("j")
+	term.waitForText("> LOW            Verbose errors")
+	term.quit(code)
+}
+
+func TestTerminalAppResize(t *testing.T) {
+	appServer(t, nil)
+	term := newTerminal(t, darkBackground)
+	code := term.start()
+
+	term.waitForText("> CRITICAL       Stored XSS")
+	// The status column ends at the right edge, and the help line is the
+	// last line.
+	bottom := func(cols, rows int) func(string) bool {
+		return func(screen string) bool {
+			lines := strings.Split(screen, "\n")
+			return len(lines) == rows && strings.HasSuffix(lines[rows-1], "q quit") &&
+				strings.Contains(screen, "Stored XSS"+strings.Repeat(" ", cols-2-15-len("Stored XSS")-22)+"open")
+		}
+	}
+	term.waitFor("the app at 80×24", bottom(80, 24))
+	term.resize(120, 40)
+	term.waitFor("the app at 120×40", bottom(120, 40))
+	term.resize(80, 24)
+	term.waitFor("the app at 80×24 again", bottom(80, 24))
+	term.quit(code)
 }
 
 // TestTerminalNoInput checks each way of turning off prompts and the
