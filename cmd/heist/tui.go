@@ -20,12 +20,8 @@ import (
 // runTUI runs the interactive app, which plain heist opens when
 // promptsAllowed. It lists findings and reports, opens their details and saves
 // report PDFs.
-func runTUI(cmd *cobra.Command) error {
-	client, err := newClient()
-	if err != nil {
-		return err
-	}
-	_, err = tea.NewProgram(newAppModel(cmd.Context(), client),
+func runTUI(cmd *cobra.Command, client *heist.ClientWithResponses) error {
+	_, err := tea.NewProgram(newAppModel(cmd.Context(), client),
 		tea.WithContext(cmd.Context()),
 		tea.WithInput(cmd.InOrStdin()),
 		tea.WithOutput(cmd.OutOrStdout()),

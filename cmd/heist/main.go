@@ -56,7 +56,8 @@ func newRootCmd() *cobra.Command {
 
 Run heist with no command in a terminal to open the interactive app for
 findings and reports. heist prints this help instead when stdin or stdout
-isn't a terminal, or when --no-input, ` + noInputEnv + `=1 or CI is set. Agents
+isn't a terminal, when --no-input, ` + noInputEnv + `=1 or CI is set, or when
+credentials aren't set. Agents
 running in a pseudo-terminal should set ` + noInputEnv + `=1, or run heist help.`,
 		SilenceErrors: true,
 		SilenceUsage:  true,
@@ -66,11 +67,20 @@ running in a pseudo-terminal should set ` + noInputEnv + `=1, or run heist help.
 		switch {
 		case len(args) > 0:
 			return unknownCommand(cmd, args)
-		case promptsAllowed(cmd):
-			return runTUI(cmd)
-		default:
+		case !promptsAllowed(cmd):
 			return cmd.Help()
 		}
+		client, err := newClient()
+		if err != nil {
+			// Someone trying heist without credentials gets help and what
+			// the app needs, rather than only an error.
+			if err := cmd.Help(); err != nil {
+				return err
+			}
+			fmt.Fprintf(cmd.ErrOrStderr(), "\nTo open the interactive app: %s.\n", strings.TrimPrefix(err.Error(), "heist: "))
+			return nil
+		}
+		return runTUI(cmd, client)
 	}
 	root.PersistentFlags().Bool("no-input", false, "never prompt or open the interactive app, as "+noInputEnv+"=1 or CI does")
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {

@@ -347,6 +347,16 @@ func TestTerminalStdinNotTerminal(t *testing.T) {
 	term.waitForText("CRITICAL  Finding a  open  a")
 }
 
+// TestTerminalAppNeedsCredentials checks that plain heist without
+// credentials prints help and says what the app needs, rather than failing.
+func TestTerminalAppNeedsCredentials(t *testing.T) {
+	term := newTerminal(t, darkBackground)
+	t.Setenv("HEIST_CLIENT_ID", "")
+	t.Setenv("HEIST_CLIENT_SECRET", "")
+	term.waitForHelp(term.start())
+	term.waitForText("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set")
+}
+
 func TestTerminalJSONIsPlain(t *testing.T) {
 	newFindingsServer(t, finding("a", "CRITICAL", "PUBLISHED"))
 	term := newTerminal(t, darkBackground)
