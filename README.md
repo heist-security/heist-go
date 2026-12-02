@@ -450,8 +450,10 @@ or JSON shown above with no animation. Exit codes are the same either way. Set
 `NO_COLOR` to turn off colors.
 
 Run `heist` with no command in a terminal to open the interactive app, which
-is in early development. It lists findings and reports, opens their details
-and saves report PDFs. When stdin or stdout isn't a terminal, or when
+is in early development. It opens on an overview of what needs attention:
+open findings by severity, the inbox, runs, processing, domain verification
+and the latest report. It also lists findings and reports, opens their
+details and saves report PDFs. When stdin or stdout isn't a terminal, or when
 `--no-input`, `HEIST_NO_INPUT=1` or `CI` is set, `heist` prints help instead
 and exits 0. Without credentials, it prints help and the variables to set.
 Agents often run commands in a pseudo-terminal, which counts as a terminal,

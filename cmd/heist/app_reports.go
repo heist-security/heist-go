@@ -31,19 +31,28 @@ func newReportsScreen(ctx context.Context, client *heist.ClientWithResponses) re
 
 func (m reportsScreen) Init() tea.Cmd {
 	return tui.Request(func() (tea.Msg, error) {
-		res, err := m.client.ListReportsWithResponse(m.ctx, &heist.ListReportsParams{})
+		rows, err := listReportRows(m.ctx, m.client)
 		if err != nil {
 			return nil, err
 		}
-		if res.JSON200 == nil {
-			return nil, fmt.Errorf("unexpected %s response", res.Status())
-		}
-		rows := make([]reportRow, len(*res.JSON200))
-		for i, r := range *res.JSON200 {
-			rows[i] = newReportRow(r.Id, string(r.ReportType), string(r.Status), r.ScopeName, r.CreatedAt, r.Title)
-		}
 		return reportsLoadedMsg{rows}, nil
 	})
+}
+
+// listReportRows returns the workspace's reports.
+func listReportRows(ctx context.Context, client *heist.ClientWithResponses) ([]reportRow, error) {
+	res, err := client.ListReportsWithResponse(ctx, &heist.ListReportsParams{})
+	if err != nil {
+		return nil, err
+	}
+	if res.JSON200 == nil {
+		return nil, fmt.Errorf("unexpected %s response", res.Status())
+	}
+	rows := make([]reportRow, len(*res.JSON200))
+	for i, r := range *res.JSON200 {
+		rows[i] = newReportRow(r.Id, string(r.ReportType), string(r.Status), r.ScopeName, r.CreatedAt, r.Title)
+	}
+	return rows, nil
 }
 
 func (m reportsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
@@ -59,7 +68,7 @@ func (m reportsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
 		switch {
 		case m.cursor.key(msg, len(m.reports), m.height):
 		case key.Matches(msg, openKey) && selected:
-			return m, tui.Push(m.reportScreen(m.reports[m.cursor.pos]))
+			return m, tui.Push(newReportScreen(m.ctx, m.client, m.reports[m.cursor.pos]))
 		case key.Matches(msg, saveKey) && selected:
 			return m, m.save(m.reports[m.cursor.pos].ID)
 		case key.Matches(msg, reloadKey):
@@ -69,14 +78,14 @@ func (m reportsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
 	return m, nil
 }
 
-// reportScreen shows r's detail, like heist reports get.
-func (m reportsScreen) reportScreen(r reportRow) detailScreen {
+// newReportScreen shows r's detail, like heist reports get.
+func newReportScreen(ctx context.Context, client *heist.ClientWithResponses, r reportRow) detailScreen {
 	return newDetailScreen(r.ID, r.Title, func(s styles) (string, error) {
 		id, err := parseUUID(r.ID)
 		if err != nil {
 			return "", err
 		}
-		res, err := m.client.GetReportWithResponse(m.ctx, id)
+		res, err := client.GetReportWithResponse(ctx, id)
 		if err != nil {
 			return "", err
 		}
