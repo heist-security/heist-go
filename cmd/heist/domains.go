@@ -193,9 +193,10 @@ Exit status:
 func writeVerificationStatus(w io.Writer, s styles, verified bool, unverified *heist.Domain) error {
 	line := "Verified: " + yesNo(verified)
 	if s.on {
-		line = s.fail(line)
 		if verified {
 			line = s.ok(line)
+		} else {
+			line = s.fail(line)
 		}
 	}
 	if _, err := fmt.Fprintln(w, line); err != nil {

@@ -23,3 +23,13 @@ func TestVerificationStatusStyled(t *testing.T) {
 		t.Errorf("output =\n%s\nwant\n%s", got, want)
 	}
 }
+
+func TestVerificationStatusStyledVerified(t *testing.T) {
+	var b strings.Builder
+	if err := writeVerificationStatus(&b, styles{on: true, palette: newPalette(true)}, true, nil); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := ansi.Strip(b.String()), "✓ Verified: yes\n"; got != want {
+		t.Errorf("output = %q, want %q", got, want)
+	}
+}
