@@ -1,27 +1,28 @@
 name: Release
 
-# Creates a tag and GitHub release from main for one module: the SDK
-# (vX.Y.Z) or the CLI (cmd/heist/vX.Y.Z, with binaries).
+# On every push to main, release-please updates the release PR for both
+# modules: the SDK (vX.Y.Z) and the CLI (cmd/heist/vX.Y.Z), with the next
+# versions and changelogs from the Conventional Commit titles of merged PRs.
+# Merging that PR is the release approval:
 #
-# 1. build: runs every check and, for the CLI, builds binaries without caches
-#    against the SDK version that cmd/heist/go.mod requires, as go install does.
-# 2. approve: waits for a reviewer in the protected "release" environment.
-#    Its success is the deployment that the release tag ruleset requires before
-#    a tag can be created.
-# 3. publish: attests the binaries' build provenance, then creates the tag and
-#    the release, which becomes immutable once published.
+# 1. release-please: creates the tag and a draft release for each module that
+#    changed.
+# 2. check: runs every check at the released commit, without caches.
+# 3. SDK: publishes its draft. It has no assets and isn't marked latest.
+# 4. CLI: checks the CLI against the SDK version cmd/heist/go.mod requires, as
+#    go install does, builds the binaries, attests their build provenance,
+#    uploads them to the draft and publishes it as latest.
+#
+# Publishing makes a release immutable, so assets are uploaded to the draft
+# first. release-please uses the release App's token: a PR or tag created with
+# GITHUB_TOKEN starts no workflows, so the release PR would never get its
+# required checks.
+#
+# If a run fails after the drafts exist, use "Re-run failed jobs": a full
+# re-run finds no new release and skips the build.
 on:
-  workflow_dispatch:
-    inputs:
-      module:
-        description: "Module to release"
-        required: true
-        type: choice
-        options: [sdk, cli]
-      version:
-        description: "Version to release, for example v0.1.0"
-        required: true
-        type: string
+  push:
+    branches: [main]
 
 permissions: {}
 
@@ -30,23 +31,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.ref == 'refs/heads/main'
+  release-please:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      sdk_created: ${{ steps.release.outputs.release_created }}
+      sdk_tag: ${{ steps.release.outputs.tag_name }}
+      cli_created: ${{ steps.release.outputs['cmd/heist--release_created'] }}
+      cli_tag: ${{ steps.release.outputs['cmd/heist--tag_name'] }}
+      # Both tags are on the release PR's merge commit.
+      sha: ${{ steps.release.outputs.sha || steps.release.outputs['cmd/heist--sha'] }}
+    steps:
+      - name: Get the release App's token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+  check:
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      VERSION: ${{ inputs.version }}
     steps:
-      - name: Validate version
-        run: |
-          if [[ ! "$VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error::version must look like v1.2.3, got '$VERSION'"
-            exit 1
-          fi
-
+      # The released commit, not this push's: a run that was queued behind
+      # another can release an earlier merge.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.release-please.outputs.sha }}
           persist-credentials: false
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -60,8 +82,41 @@ jobs:
           make deps
           GOPROXY=off make check
 
+  publish-sdk:
+    needs: [release-please, check]
+    if: needs.release-please.outputs.sdk_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.release-please.outputs.sdk_tag }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Only CLI releases, which have binaries, are marked latest.
+      - name: Publish the release
+        run: gh release edit "$TAG" --draft=false --latest=false
+
+  build-cli:
+    needs: [release-please, check]
+    if: needs.release-please.outputs.cli_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ needs.release-please.outputs.cli_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
       - name: Check the CLI against its required SDK version
-        if: inputs.module == 'cli'
         working-directory: cmd/heist
         env:
           GOWORK: "off"
@@ -70,11 +125,11 @@ jobs:
           GOPROXY=off go test ./...
 
       - name: Build CLI binaries
-        if: inputs.module == 'cli'
         working-directory: cmd/heist
         env:
           GOWORK: "off"
         run: |
+          version="${TAG#cmd/heist/}"
           mkdir -p release
           for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
             goos="${target%/*}"
@@ -82,68 +137,39 @@ jobs:
             ext=""
             [ "$goos" = windows ] && ext=".exe"
             GOOS="$goos" GOARCH="$goarch" CGO_ENABLED=0 GOPROXY=off \
-              go build -trimpath -ldflags "-s -w -X main.version=$VERSION" \
-              -o "release/heist_${VERSION}_${goos}_${goarch}${ext}" .
+              go build -trimpath -ldflags "-s -w -X main.version=$version" \
+              -o "release/heist_${version}_${goos}_${goarch}${ext}" .
           done
           (cd release && sha256sum heist_* > SHA256SUMS)
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: inputs.module == 'cli'
         with:
           name: release
           path: cmd/heist/release/
           if-no-files-found: error
 
-  approve:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: release
-    permissions: {}
-    env:
-      MODULE: ${{ inputs.module }}
-      VERSION: ${{ inputs.version }}
-    steps:
-      - run: echo "Release $MODULE $VERSION approved"
-
-  publish:
-    needs: [build, approve]
+  publish-cli:
+    needs: [release-please, build-cli]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
       attestations: write
     env:
-      MODULE: ${{ inputs.module }}
-      VERSION: ${{ inputs.version }}
+      TAG: ${{ needs.release-please.outputs.cli_tag }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: inputs.module == 'cli'
         with:
           name: release
           path: release
 
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        if: inputs.module == 'cli'
         with:
           subject-path: release/heist_*
 
-      - name: Create release
-        # Upload assets to a draft, then publish it: published immutable
-        # releases reject further changes. Publishing creates the tag. Notes
-        # start from the module's previous tag, and only CLI releases, which
-        # have binaries, are marked latest.
+      - name: Publish the release
         run: |
-          tag_prefix=v latest=false assets=()
-          if [ "$MODULE" = cli ]; then
-            tag_prefix=cmd/heist/v latest=true assets=(release/*)
-          fi
-          tag="${tag_prefix}${VERSION#v}"
-          previous=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag_prefix" \
-            --jq '.[].ref | ltrimstr("refs/tags/")' | sort -V | tail -n 1)
-          gh release create "$tag" --draft --latest="$latest" \
-            --target "$GITHUB_SHA" --title "$tag" --generate-notes \
-            ${previous:+--notes-start-tag "$previous"} \
-            "${assets[@]}"
-          gh release edit "$tag" --draft=false
+          gh release upload "$TAG" release/*
+          gh release edit "$TAG" --draft=false --latest
