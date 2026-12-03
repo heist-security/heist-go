@@ -179,7 +179,10 @@ func (m overviewScreen) rows() []*overviewRow {
 	if m.inbox != nil {
 		inbox = cell{text: fmt.Sprintf("%d item(s)", *m.inbox)}
 	}
-	rows = append(rows, nil, &overviewRow{cells: []cell{label("Inbox"), inbox}})
+	rows = append(rows, nil, &overviewRow{
+		cells: []cell{label("Inbox"), inbox},
+		open:  func() tea.Cmd { return tui.Push(newInboxScreen(m.ctx, m.client)) },
+	})
 
 	rows = append(rows, nil)
 	if m.runs == nil {
