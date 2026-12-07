@@ -99,9 +99,27 @@ go install github.com/heist-security/heist-go/cmd/heist@latest
 Binaries for Linux, macOS and Windows are attached to each
 [CLI release](https://github.com/heist-security/heist-go/releases).
 
+Sign in with your Heist account in the browser:
+
+```sh
+heist login    # opens the browser; stores your sign-in for later commands
+heist logout   # removes it
+```
+
+Commands then act as you in your active workspace, with your role. After
+switching workspaces in Heist, run `heist login` again. `heist login` receives
+the browser's response on `127.0.0.1:8977`, and stores the tokens in
+`credentials.json` in the CLI's configuration directory (for example
+`~/.config/heist` on Linux), readable only by you. The CLI refreshes the access
+token as needed.
+
+Scripts and CI use an OAuth app instead: set `HEIST_CLIENT_ID` and
+`HEIST_CLIENT_SECRET`. When they are set, they take precedence over the sign-in.
+`heist login` needs a terminal and a browser, so it exits with a usage error
+under `--no-input`, `HEIST_NO_INPUT` or `CI`.
+
 `heist api` sends an authenticated request to any API path and writes the
-response body to stdout. It reads the OAuth app credentials from
-`HEIST_CLIENT_ID` and `HEIST_CLIENT_SECRET`:
+response body to stdout:
 
 ```sh
 heist api '/findings?severity=high'

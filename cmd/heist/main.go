@@ -55,7 +55,7 @@ func newRootCmd() *cobra.Command {
 Run heist with no command in a terminal to open the interactive app: a
 workspace overview, findings and reports. heist prints this help instead when stdin or stdout
 isn't a terminal, when --no-input, ` + noInputEnv + `=1 or CI is set, or when
-credentials aren't set. Agents running in a pseudo-terminal should set
+you haven't signed in with heist login or set credentials. Agents running in a pseudo-terminal should set
 ` + noInputEnv + `=1, or run heist help.`,
 		SilenceErrors: true,
 		SilenceUsage:  true,
@@ -84,7 +84,7 @@ credentials aren't set. Agents running in a pseudo-terminal should set
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
 		return usageError{err}
 	})
-	root.AddCommand(newAPICmd(), newAppsCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFeedbackCmd(), newFindingsCmd(), newInboxCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
+	root.AddCommand(newAPICmd(), newAppsCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFeedbackCmd(), newFindingsCmd(), newInboxCmd(), newLoginCmd(), newLogoutCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
 		Use:   "version",
 		Short: "Print the CLI version and targeted API contract version",
 		Args:  noArgs,
@@ -172,20 +172,30 @@ func cliVersion() string {
 }
 
 const envUsage = `Environment:
-  HEIST_CLIENT_ID, HEIST_CLIENT_SECRET   OAuth app credentials (required)
+  HEIST_CLIENT_ID, HEIST_CLIENT_SECRET   OAuth app credentials (default: the sign-in from heist login)
   HEIST_SERVER_URL                       API server URL (default ` + heist.DefaultServerURL + `)
-  HEIST_TOKEN_URL                        OAuth token URL (default ` + heist.DefaultTokenURL + `)`
+  HEIST_TOKEN_URL                        OAuth token URL (default ` + heist.DefaultTokenURL + `)
+  HEIST_LOGIN_CLIENT_ID                  OAuth client heist login uses (default: the Heist CLI's)`
 
 // newClient returns an SDK client authenticated with the OAuth app
-// credentials from the environment.
+// credentials from the environment or, when they aren't set, the sign-in
+// from heist login.
 func newClient() (*heist.ClientWithResponses, error) {
-	tokens := &heist.ClientCredentials{
-		ClientID:     os.Getenv("HEIST_CLIENT_ID"),
-		ClientSecret: os.Getenv("HEIST_CLIENT_SECRET"),
-		TokenURL:     os.Getenv("HEIST_TOKEN_URL"),
-	}
-	if tokens.ClientID == "" || tokens.ClientSecret == "" {
-		return nil, errors.New("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set")
+	var tokens heist.TokenSource
+	if id, secret := os.Getenv("HEIST_CLIENT_ID"), os.Getenv("HEIST_CLIENT_SECRET"); id != "" || secret != "" {
+		if id == "" || secret == "" {
+			return nil, errors.New("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must both be set")
+		}
+		tokens = &heist.ClientCredentials{ClientID: id, ClientSecret: secret, TokenURL: os.Getenv("HEIST_TOKEN_URL")}
+	} else {
+		login, err := loadLogin()
+		if err != nil {
+			return nil, err
+		}
+		if login == nil {
+			return nil, errors.New("run heist login, or set HEIST_CLIENT_ID and HEIST_CLIENT_SECRET")
+		}
+		tokens = newLoginTokens(login)
 	}
 	return heist.New(tokens, heist.Config{
 		ServerURL: os.Getenv("HEIST_SERVER_URL"),

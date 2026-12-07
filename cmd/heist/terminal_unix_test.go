@@ -526,7 +526,7 @@ func TestTerminalAppNeedsCredentials(t *testing.T) {
 	t.Setenv("HEIST_CLIENT_ID", "")
 	t.Setenv("HEIST_CLIENT_SECRET", "")
 	term.waitForHelp(term.start())
-	term.waitForText("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set")
+	term.waitForText("To open the interactive app: run heist login")
 }
 
 func TestTerminalJSONIsPlain(t *testing.T) {

@@ -3,6 +3,7 @@ package main
 import (
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -17,6 +18,7 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 	cacheDir = func() (string, error) { return dir, nil }
+	configDir = func() (string, error) { return filepath.Join(dir, "config"), nil }
 	code := m.Run()
 	os.RemoveAll(dir)
 	os.Exit(code)
