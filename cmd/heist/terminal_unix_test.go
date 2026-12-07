@@ -4,6 +4,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"image/color"
 	"io"
@@ -323,6 +324,7 @@ func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 			`"severity":"LOW","validationStatus":"FIXED","category":"web","type":"info","description":"Stack traces leak."}`),
 		"GET /reports":                     respondJSON(http.StatusOK, "["+reportJSON+"]"),
 		"GET /inbox/count":                 respondJSON(http.StatusOK, `{"count":4}`),
+		"GET /inbox":                       respondJSON(http.StatusOK, appInboxJSON),
 		"GET /workspace-run":               respondJSON(http.StatusOK, `{"active":true}`),
 		"GET /processes":                   respondJSON(http.StatusOK, `[{"workflowProcessId":"w1","status":"RUNNING","tag":"pentest","applicationId":"app-1"}]`),
 		"GET /processing":                  respondJSON(http.StatusOK, `{"paused":true}`),
@@ -337,7 +339,7 @@ func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 func startFindings(term *terminal) <-chan int {
 	code := term.start() // plain heist opens the app
 	term.waitForText("Open findings")
-	term.press("\t")
+	term.press("\t\t")
 	term.waitForText("> CRITICAL       Stored XSS")
 	return code
 }
@@ -350,7 +352,7 @@ func TestTerminalApp(t *testing.T) {
 	code := startFindings(term)
 
 	term.waitForText("> CRITICAL       Stored XSS")
-	term.waitForText("Overview   Findings 2   Reports 1")
+	term.waitForText("Overview   Inbox 3   Findings 2   Reports 1")
 	term.press("j")
 	term.waitForText("> LOW            Verbose errors")
 	term.press("\r")
@@ -358,7 +360,7 @@ func TestTerminalApp(t *testing.T) {
 	if !strings.Contains(term.text(), "LOW  Verbose errors\n  fixed · web · info") {
 		t.Errorf("detail heading missing; screen:\n%s", term.text())
 	}
-	term.waitForText("Overview   Findings 2   Reports 1 › Verbose errors")
+	term.waitForText("Overview   Inbox 3   Findings 2   Reports 1 › Verbose errors")
 	term.press("\t")
 	term.waitForText("Stack traces leak.") // tab does nothing in a detail view
 	term.press("\x1b")                     // esc: back to the list
@@ -445,7 +447,7 @@ func TestTerminalAppAPIError(t *testing.T) {
 	term.waitForText("✗ HTTP 403: FORBIDDEN: Reports need the Viewer role")
 	term.waitForText("example.com isn't verified")
 	term.waitForText("Latest report   –")
-	term.press("\t") // the app keeps running
+	term.press("\t\t") // the app keeps running
 	term.waitForText("> CRITICAL       Stored XSS")
 	term.press("j")
 	term.waitForText("> LOW            Verbose errors")
@@ -562,14 +564,20 @@ func TestTerminalOverview(t *testing.T) {
 
 	// A severity opens the findings list filtered to its open findings.
 	term.press("\r")
-	term.waitForText("Overview   Findings 2   Reports 1 › Critical findings 1")
+	term.waitForText("Overview   Inbox 3   Findings 2   Reports 1 › Critical findings 1")
 	term.waitForText("> CRITICAL       Stored XSS")
 	term.press("\x1b")
 	term.waitForText("> Open findings   CRITICAL       1")
 
-	// The cursor skips rows that open nothing, so the latest report follows
-	// the severities.
+	// The cursor skips rows that open nothing, so the inbox and then the
+	// latest report follow the severities.
 	term.press("jjjjj")
+	term.waitForText("> Inbox           4 item(s)")
+	term.press("\r")
+	term.waitForText("› Inbox 3")
+	term.press("\x1b")
+	term.waitForText("> Inbox           4 item(s)")
+	term.press("j")
 	term.waitForText("> Latest report   Pentest summary")
 	term.press("\r")
 	term.waitForText("› Pentest summary")
@@ -585,4 +593,222 @@ func TestTerminalOverview(t *testing.T) {
 	term.resize(80, 24)
 	term.waitForText("> Latest report   Pentest summary")
 	term.quit(code)
+}
+
+// appInboxJSON is the inbox of appServer: a finding, a ticket, two tickets
+// bundled, and a domain to verify, which opens nothing.
+const appInboxJSON = `[` +
+	`{"kind":"finding","id":"finding:f2","at":"2026-11-03T00:00:00Z","readKey":"rk1","memberIds":[],` +
+	`"finding":{"id":"` + otherFindingID + `","title":"Verbose errors","severity":"LOW"}},` +
+	`{"kind":"tickets","id":"tickets:1","at":"2026-11-02T00:00:00Z","readKey":"rk2","memberIds":[],` +
+	`"tickets":[{"id":"` + ticketID + `","title":"Need a login"}]},` +
+	`{"kind":"domain-verification","id":"domain:d1","at":"2026-11-01T00:00:00Z","readKey":"rk3","memberIds":[],` +
+	`"domain":"example.com","domainId":"d1","applications":[]}]`
+
+// startInbox starts the app and switches from the overview to the inbox.
+func startInbox(term *terminal) <-chan int {
+	code := term.start()
+	term.waitForText("Open findings")
+	term.press("\t")
+	term.waitForText("> finding")
+	return code
+}
+
+func TestTerminalInbox(t *testing.T) {
+	var snoozed, unsnoozed atomic.Int32
+	appServer(t, map[string]http.HandlerFunc{
+		"POST /inbox/{id}/snooze": func(w http.ResponseWriter, r *http.Request) {
+			var body struct {
+				ReadKey string    `json:"readKey"`
+				Until   time.Time `json:"until"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				t.Error(err)
+			}
+			if r.PathValue("id") != "finding:f2" || body.ReadKey != "rk1" {
+				t.Errorf("snoozed %s with read key %q", r.PathValue("id"), body.ReadKey)
+			}
+			if d := time.Until(body.Until); d < 6*24*time.Hour || d > 8*24*time.Hour {
+				t.Errorf("snoozed until %s, want in a week", body.Until)
+			}
+			if snoozed.Add(1) == 1 { // the first snooze fails
+				respondJSON(http.StatusConflict, `{"error":{"code":"STALE_READ_KEY","message":"The item changed"}}`)(w, r)
+				return
+			}
+			respondJSON(http.StatusOK, `{"ok":true}`)(w, r)
+		},
+		"POST /inbox/{id}/unsnooze": func(w http.ResponseWriter, r *http.Request) {
+			unsnoozed.Add(1)
+			respondJSON(http.StatusOK, `{"ok":true}`)(w, r)
+		},
+	})
+	term := newTerminal(t, darkBackground)
+	code := startInbox(term)
+
+	term.waitForText("Overview   Inbox 3   Findings 2   Reports 1")
+	term.waitForText("> finding              LOW Verbose errors")
+	term.waitForText("  tickets              Need a login")
+	term.waitForText("  domain-verification  verify example.com")
+	term.waitForText("↑↓ move · enter open · z snooze")
+
+	// A finding opens its detail.
+	term.press("\r")
+	term.waitForText("Stack traces leak.")
+	term.press("\x1b")
+	term.waitForText("> finding")
+
+	// A failed snooze shows the API's error, and the app keeps running.
+	term.press("z")
+	term.waitForText("Snooze for the whole workspace")
+	term.press("j\r") // 1 week
+	term.waitForText("✗ HTTP 409: STALE_READ_KEY: The item changed")
+
+	term.press("z")
+	term.waitForText("Snooze for the whole workspace")
+	term.press("j\r")
+	term.waitForText("Inbox 2")
+	term.waitForText("until ")
+	for _, cancel := range []string{"n", "\x1b"} {
+		term.press("u")
+		term.waitForText("Unsnooze this item for the whole workspace?")
+		term.press(cancel)
+		term.waitFor("the dialog to close", func(screen string) bool {
+			return !strings.Contains(screen, "Unsnooze this item")
+		})
+	}
+	if n := unsnoozed.Load(); n != 0 {
+		t.Fatalf("%d unsnoozes after cancelling", n)
+	}
+	term.press("u")
+	term.waitForText("Unsnooze this item for the whole workspace?")
+	term.press("y")
+	term.waitForText("Inbox 3")
+	term.quit(code)
+	if n := unsnoozed.Load(); n != 1 {
+		t.Errorf("%d unsnoozes, want 1", n)
+	}
+
+	// Nothing opens a domain to verify yet.
+	code = startInbox(term)
+	term.press("jj\r")
+	term.waitForText("> domain-verification")
+	if strings.Contains(term.text(), "›") {
+		t.Errorf("a domain opened a screen:\n%s", term.text())
+	}
+	term.quit(code)
+}
+
+// ticketServer serves appServer and the ticket of ticketJSON, open and
+// unanswered, records the answers it gets, and answers them with ticket and
+// the given retests.
+func ticketServer(t *testing.T, retests string, retries *atomic.Int32) chan map[string]any {
+	t.Helper()
+	ticket := strings.NewReplacer(`"status":"answered"`, `"status":"open"`,
+		`"answeredAt":"2026-11-02T00:00:00Z"`, `"answeredAt":null`, `"answer":"Wrong app"`, `"answer":null`,
+		`"responseKind":"incorrect"`, `"responseKind":"normal"`).Replace(ticketJSON)
+	answers := make(chan map[string]any, 2)
+	appServer(t, map[string]http.HandlerFunc{
+		"GET /agent-tickets/{id}": respondJSON(http.StatusOK, ticket),
+		"POST /agent-tickets/{id}/answer": func(w http.ResponseWriter, r *http.Request) {
+			var body map[string]any
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				t.Error(err)
+			}
+			answers <- body
+			respondJSON(http.StatusOK, strings.TrimSuffix(ticket, "}")+`,"retestRequests":`+retests+`}`)(w, r)
+		},
+		"POST /agent-tickets/{id}/retry-testing": func(w http.ResponseWriter, r *http.Request) {
+			retries.Add(1)
+			respondJSON(http.StatusOK, `{"retestRequests":[{"findingId":"f1","status":"requested"}]}`)(w, r)
+		},
+	})
+	return answers
+}
+
+// receive returns the next answer a ticketServer got, failing the test if
+// none arrives within a few seconds.
+func (term *terminal) receive(answers chan map[string]any) map[string]any {
+	term.t.Helper()
+	select {
+	case body := <-answers:
+		return body
+	case <-time.After(5 * time.Second):
+		term.t.Fatalf("no answer sent; screen:\n%s", term.text())
+		return nil
+	}
+}
+
+// openTicket opens the inbox's ticket.
+func openTicket(term *terminal) <-chan int {
+	code := startInbox(term)
+	term.press("j\r")
+	term.waitForText("Sign-in needs an account.")
+	term.waitForText("↑↓ scroll · a answer · i report incorrect")
+	// The help line has no room for every key; the overlay lists them.
+	term.press("?")
+	term.waitForText("R  retry testing")
+	term.waitForText("o  open finding")
+	term.press("?")
+	term.waitForText("Sign-in needs an account.")
+	return code
+}
+
+func TestTerminalTicketAnswer(t *testing.T) {
+	var retries atomic.Int32
+	answers := ticketServer(t, `[]`, &retries)
+	term := newTerminal(t, darkBackground)
+	code := openTicket(term)
+
+	term.press("a")
+	term.waitForText("Answer and retest 1 linked finding(s)?")
+	term.press("\r") // an answer is required
+	term.waitForText("enter an answer")
+	term.press("Use alice\r")
+	term.waitForText("y Yes • n No") // the confirmation has focus
+	term.press("y")
+	body := term.receive(answers)
+	if body["answer"] != "Use alice" || body["requestHash"] != nil || body["responseKind"] != nil {
+		t.Errorf("answer body = %v", body)
+	}
+
+	// Answering requested no retests, so the app offers to retry.
+	term.waitForText("Retry testing now?")
+	term.press("n")
+	term.waitFor("the dialog to close", func(screen string) bool {
+		return !strings.Contains(screen, "Retry testing now?")
+	})
+	term.waitForText("✓ Answered")
+	if n := retries.Load(); n != 0 {
+		t.Fatalf("%d retries after declining", n)
+	}
+	term.press("R")
+	term.waitForText("Retry testing this ticket's findings?")
+	term.press("y")
+	term.waitForText("✓ 1 retest(s) requested")
+	term.quit(code)
+	if n := retries.Load(); n != 1 {
+		t.Errorf("%d retries, want 1", n)
+	}
+}
+
+func TestTerminalTicketIncorrect(t *testing.T) {
+	var retries atomic.Int32
+	answers := ticketServer(t, `[{"findingId":"f1","status":"requested"}]`, &retries)
+	term := newTerminal(t, darkBackground)
+	code := openTicket(term)
+
+	term.press("i")
+	term.waitForText("Why is this request incorrect?")
+	term.press("Wrong app\r")
+	term.waitForText("y Yes • n No")
+	term.press("y")
+	body := term.receive(answers)
+	if body["answer"] != "Wrong app" || body["requestHash"] != "hash1" || body["responseKind"] != "incorrect" {
+		t.Errorf("answer body = %v", body)
+	}
+	term.waitForText("✓ Answered · 1 retest(s) requested") // the response is the open ticket
+	term.quit(code)
+	if n := retries.Load(); n != 0 {
+		t.Errorf("%d retries, want 0", n)
+	}
 }

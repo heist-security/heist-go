@@ -70,7 +70,8 @@ func (m findingsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
 		switch {
 		case m.cursor.key(msg, len(m.findings), m.height):
 		case key.Matches(msg, openKey) && m.cursor.pos < len(m.findings):
-			return m, tui.Push(m.findingScreen(m.findings[m.cursor.pos]))
+			f := m.findings[m.cursor.pos]
+			return m, tui.Push(newFindingScreen(m.ctx, m.client, f.Id, f.Title))
 		case key.Matches(msg, reloadKey):
 			return m, m.Init()
 		}
@@ -78,14 +79,15 @@ func (m findingsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
 	return m, nil
 }
 
-// findingScreen shows f's detail, like heist findings get, and retests it.
-func (m findingsScreen) findingScreen(f heist.Finding) detailScreen {
+// newFindingScreen shows the finding id's detail, like heist findings get,
+// and retests it.
+func newFindingScreen(ctx context.Context, client *heist.ClientWithResponses, id, title string) detailScreen {
 	render := func(s styles) (string, error) {
-		id, err := parseUUID(f.Id)
+		parsed, err := parseUUID(id)
 		if err != nil {
 			return "", err
 		}
-		res, err := m.client.GetFindingWithResponse(m.ctx, id)
+		res, err := client.GetFindingWithResponse(ctx, parsed)
 		if err != nil {
 			return "", err
 		}
@@ -98,17 +100,17 @@ func (m findingsScreen) findingScreen(f heist.Finding) detailScreen {
 	}
 	retest := func() tea.Cmd {
 		return tui.Confirm("Retest this finding?", tui.Request(func() (tea.Msg, error) {
-			id, err := parseUUID(f.Id)
+			parsed, err := parseUUID(id)
 			if err != nil {
 				return nil, err
 			}
-			if _, err := startRetest(m.ctx, m.client, id); err != nil {
+			if _, err := startRetest(ctx, client, parsed); err != nil {
 				return nil, err
 			}
 			return tui.Notice("Retest started"), nil
 		}))
 	}
-	return newDetailScreen(f.Id, oneLine(f.Title), render, detailAction{retestKey, retest})
+	return newDetailScreen(id, oneLine(title), render, detailAction{retestKey, retest})
 }
 
 func (m findingsScreen) View() string {
