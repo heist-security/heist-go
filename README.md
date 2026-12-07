@@ -451,6 +451,14 @@ require the Editor role. Pass `--json` to any code, pentests, processes,
 processing, coverage, traces, exploration, workspace or usage command that
 prints data for the API's JSON response.
 
+`heist feedback` sends product feedback or a feature request to the Heist
+team, 1 to 2,000 characters; `-` reads it from stdin:
+
+```sh
+heist feedback "The findings list needs a filter by application"
+heist feedback - < feedback.txt
+```
+
 In a terminal, output is formatted for reading: lists lead with severity and
 title, statuses read as `open` or `fixed`, IDs and other details are dimmed,
 and output taller than the terminal opens in `$PAGER` (default `less`; set

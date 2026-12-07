@@ -70,19 +70,6 @@ func orDash(s *string) string {
 	return oneLine(*s)
 }
 
-// entityIDOrDash accepts both a credential link's optional entityId, as in
-// SDK v0.10.0, and the required one of contract 3.x, so the CLI builds
-// against either until it requires an SDK release with 3.x.
-func entityIDOrDash[T string | *string](id T) string {
-	switch v := any(id).(type) {
-	case string:
-		return orDash(&v)
-	case *string:
-		return orDash(v)
-	}
-	return "-"
-}
-
 // credentialLogin returns the identifier a credential signs in with, from
 // its hint.
 func credentialLogin(c heist.Credential) string {
@@ -160,7 +147,7 @@ func writeCredentialDetail(w io.Writer, s styles, c *heist.Credential) error {
 	}
 	rows := make([][]string, len(c.Applications))
 	for i, a := range c.Applications {
-		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), entityIDOrDash(a.EntityId)}
+		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), orDash(&a.EntityId)}
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
@@ -435,14 +422,13 @@ var credentialTypeFlags = map[string]struct{ required, optional []string }{
 	"OAUTH2_CLIENT_CREDENTIALS": {required: []string{"client-id", "client-secret-file", "token-url"}, optional: []string{"client-auth-method", "scope", "header-name", "header-prefix"}},
 	"CUSTOM":                    {optional: []string{"email", "phone", "secret-file"}},
 	"STATIC_COOKIE":             {required: []string{"cookie-name", "cookie-value-file"}},
-	"ANON":                      {optional: []string{"username"}},
 }
 
 // credentialTypeNames are the credential types in the order the API lists
 // them.
 var credentialTypeNames = []string{
 	"BASIC", "HTTP_BASIC", "EMAIL", "SMS", "BANK_ID", "MICROSOFT", "GOOGLE",
-	"API_KEY", "OAUTH2_CLIENT_CREDENTIALS", "CUSTOM", "STATIC_COOKIE", "ANON",
+	"API_KEY", "OAUTH2_CLIENT_CREDENTIALS", "CUSTOM", "STATIC_COOKIE",
 }
 
 // createInput holds the flags of `heist credentials create`.
@@ -467,7 +453,7 @@ func (in *createInput) addFlags(cmd *cobra.Command) {
 	f.StringVar(&in.loginURL, "login-url", "", "sign-in page `url`")
 	f.StringVar(&in.instructions, "instructions", "", "sign-in `instructions`")
 	f.Var(&in.headers, "header-file", "send a custom header whose value is in `name=file`, repeated")
-	f.StringVar(&in.username, "username", "", "`username` (BASIC, HTTP_BASIC, BANK_ID, ANON)")
+	f.StringVar(&in.username, "username", "", "`username` (BASIC, HTTP_BASIC, BANK_ID)")
 	f.StringVar(&in.passwordFile, "password-file", "", "read the password from `file` (BASIC, HTTP_BASIC, BANK_ID)")
 	f.StringVar(&in.otpFile, "otp-file", "", "read the OTP secret from `file` (BANK_ID)")
 	f.StringVar(&in.email, "email", "", "`email` address (EMAIL, MICROSOFT, CUSTOM)")
@@ -618,9 +604,6 @@ func (in *createInput) body(cmd *cobra.Command, secrets *secretFiles) ([]byte, e
 		payload["name"] = in.cookieName
 		err = secret("value", "cookie-value-file", in.cookieValueFile)
 		body["staticCookie"] = payload
-	case "ANON":
-		optional("username", "username", in.username)
-		body["anon"] = payload
 	}
 	if err != nil {
 		return nil, err
@@ -653,7 +636,6 @@ Each type takes its own flags, listed below:
                              --header-name, --header-prefix
   CUSTOM                     optionally --email, --phone, --secret-file
   STATIC_COOKIE              --cookie-name, --cookie-value-file
-  ANON                       optionally --username
 
 heist credentials options shows the Heist email and SMS numbers available.
 
@@ -1088,7 +1070,7 @@ func writeLane(w io.Writer, s styles, app string, creds []heist.Credential) erro
 			if strings.EqualFold(a.Id, app) {
 				rows[i][3] = yesNo(a.IsPrimary)
 				rows[i][4] = roleLevel(a.RoleLevel)
-				rows[i][5] = entityIDOrDash(a.EntityId)
+				rows[i][5] = orDash(&a.EntityId)
 			}
 		}
 	}
@@ -1105,10 +1087,9 @@ func newCredentialsTestCmd() *cobra.Command {
 print the test's run ID and return; check it with heist credentials
 test-status. With --wait, wait for the test to finish and show its outcome.
 
-API_KEY, HTTP_BASIC, OAUTH2_CLIENT_CREDENTIALS, STATIC_COOKIE and ANON
-credentials are not tested. Fails if the credential is already being tested on
-the application. Requires the Editor or Admin role and a plan that can run
-pentests.
+API_KEY, HTTP_BASIC, OAUTH2_CLIENT_CREDENTIALS and STATIC_COOKIE credentials
+are not tested. Fails if the credential is already being tested on the
+application. Requires the Editor or Admin role and a plan that can run pentests.
 
 Exit status:
   0   Success; with --wait, the test signed in

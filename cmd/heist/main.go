@@ -84,7 +84,7 @@ credentials aren't set. Agents running in a pseudo-terminal should set
 	root.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
 		return usageError{err}
 	})
-	root.AddCommand(newAPICmd(), newAppsCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFindingsCmd(), newInboxCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
+	root.AddCommand(newAPICmd(), newAppsCmd(), newCodeCmd(), newCoverageCmd(), newCredentialsCmd(), newDomainsCmd(), newExplorationCmd(), newFeedbackCmd(), newFindingsCmd(), newInboxCmd(), newPentestsCmd(), newProcessesCmd(), newProcessingCmd(), newReportsCmd(), newRoutesCmd(), newScopeCmd(), newTicketsCmd(), newTracesCmd(), newTrafficCmd(), newUsageCmd(), newWorkspaceCmd(), &cobra.Command{
 		Use:   "version",
 		Short: "Print the CLI version and targeted API contract version",
 		Args:  noArgs,
