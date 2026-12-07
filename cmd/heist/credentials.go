@@ -70,6 +70,19 @@ func orDash(s *string) string {
 	return oneLine(*s)
 }
 
+// entityIDOrDash accepts both a credential link's optional entityId, as in
+// SDK v0.10.0, and the required one of contract 3.x, so the CLI builds
+// against either until it requires an SDK release with 3.x.
+func entityIDOrDash[T string | *string](id T) string {
+	switch v := any(id).(type) {
+	case string:
+		return orDash(&v)
+	case *string:
+		return orDash(v)
+	}
+	return "-"
+}
+
 // credentialLogin returns the identifier a credential signs in with, from
 // its hint.
 func credentialLogin(c heist.Credential) string {
@@ -147,7 +160,7 @@ func writeCredentialDetail(w io.Writer, s styles, c *heist.Credential) error {
 	}
 	rows := make([][]string, len(c.Applications))
 	for i, a := range c.Applications {
-		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), orDash(a.EntityId)}
+		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), entityIDOrDash(a.EntityId)}
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
@@ -1075,7 +1088,7 @@ func writeLane(w io.Writer, s styles, app string, creds []heist.Credential) erro
 			if strings.EqualFold(a.Id, app) {
 				rows[i][3] = yesNo(a.IsPrimary)
 				rows[i][4] = roleLevel(a.RoleLevel)
-				rows[i][5] = orDash(a.EntityId)
+				rows[i][5] = entityIDOrDash(a.EntityId)
 			}
 		}
 	}
