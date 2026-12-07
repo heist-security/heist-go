@@ -20,6 +20,7 @@ import (
 // Defines values for AgentTicketBlockerCategory.
 const (
 	AgentTicketBlockerCategoryApplicationMissingOrOutOfScope AgentTicketBlockerCategory = "application_missing_or_out_of_scope"
+	AgentTicketBlockerCategoryAuthenticationBlocked          AgentTicketBlockerCategory = "authentication_blocked"
 	AgentTicketBlockerCategoryDomainUnverified               AgentTicketBlockerCategory = "domain_unverified"
 	AgentTicketBlockerCategoryEnvironmentUnavailable         AgentTicketBlockerCategory = "environment_unavailable"
 	AgentTicketBlockerCategoryMissingCredentials             AgentTicketBlockerCategory = "missing_credentials"
@@ -31,6 +32,8 @@ const (
 func (e AgentTicketBlockerCategory) Valid() bool {
 	switch e {
 	case AgentTicketBlockerCategoryApplicationMissingOrOutOfScope:
+		return true
+	case AgentTicketBlockerCategoryAuthenticationBlocked:
 		return true
 	case AgentTicketBlockerCategoryDomainUnverified:
 		return true
@@ -155,6 +158,69 @@ func (e ApplicationMaxFindingSeverity) Valid() bool {
 	}
 }
 
+// Defines values for ApplicationRepositoriesRepositoryProvider.
+const (
+	ApplicationRepositoriesRepositoryProviderAzureDevops      ApplicationRepositoriesRepositoryProvider = "azure_devops"
+	ApplicationRepositoriesRepositoryProviderBitbucket        ApplicationRepositoriesRepositoryProvider = "bitbucket"
+	ApplicationRepositoriesRepositoryProviderGithub           ApplicationRepositoriesRepositoryProvider = "github"
+	ApplicationRepositoriesRepositoryProviderGithubEnterprise ApplicationRepositoriesRepositoryProvider = "github_enterprise"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationRepositoriesRepositoryProvider enum.
+func (e ApplicationRepositoriesRepositoryProvider) Valid() bool {
+	switch e {
+	case ApplicationRepositoriesRepositoryProviderAzureDevops:
+		return true
+	case ApplicationRepositoriesRepositoryProviderBitbucket:
+		return true
+	case ApplicationRepositoriesRepositoryProviderGithub:
+		return true
+	case ApplicationRepositoriesRepositoryProviderGithubEnterprise:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplicationRepositoriesSource.
+const (
+	ApplicationRepositoriesSourceAGENT  ApplicationRepositoriesSource = "AGENT"
+	ApplicationRepositoriesSourceMANUAL ApplicationRepositoriesSource = "MANUAL"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationRepositoriesSource enum.
+func (e ApplicationRepositoriesSource) Valid() bool {
+	switch e {
+	case ApplicationRepositoriesSourceAGENT:
+		return true
+	case ApplicationRepositoriesSourceMANUAL:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplicationTestType.
+const (
+	ApplicationTestTypeBLACKBOX ApplicationTestType = "BLACKBOX"
+	ApplicationTestTypeGRAYBOX  ApplicationTestType = "GRAYBOX"
+	ApplicationTestTypeWHITEBOX ApplicationTestType = "WHITEBOX"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationTestType enum.
+func (e ApplicationTestType) Valid() bool {
+	switch e {
+	case ApplicationTestTypeBLACKBOX:
+		return true
+	case ApplicationTestTypeGRAYBOX:
+		return true
+	case ApplicationTestTypeWHITEBOX:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApplicationDetailGitRepositoryProvider.
 const (
 	ApplicationDetailGitRepositoryProviderAzureDevops      ApplicationDetailGitRepositoryProvider = "azure_devops"
@@ -200,6 +266,69 @@ func (e ApplicationDetailMaxFindingSeverity) Valid() bool {
 	case ApplicationDetailMaxFindingSeverityLOW:
 		return true
 	case ApplicationDetailMaxFindingSeverityMEDIUM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplicationDetailRepositoriesRepositoryProvider.
+const (
+	ApplicationDetailRepositoriesRepositoryProviderAzureDevops      ApplicationDetailRepositoriesRepositoryProvider = "azure_devops"
+	ApplicationDetailRepositoriesRepositoryProviderBitbucket        ApplicationDetailRepositoriesRepositoryProvider = "bitbucket"
+	ApplicationDetailRepositoriesRepositoryProviderGithub           ApplicationDetailRepositoriesRepositoryProvider = "github"
+	ApplicationDetailRepositoriesRepositoryProviderGithubEnterprise ApplicationDetailRepositoriesRepositoryProvider = "github_enterprise"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationDetailRepositoriesRepositoryProvider enum.
+func (e ApplicationDetailRepositoriesRepositoryProvider) Valid() bool {
+	switch e {
+	case ApplicationDetailRepositoriesRepositoryProviderAzureDevops:
+		return true
+	case ApplicationDetailRepositoriesRepositoryProviderBitbucket:
+		return true
+	case ApplicationDetailRepositoriesRepositoryProviderGithub:
+		return true
+	case ApplicationDetailRepositoriesRepositoryProviderGithubEnterprise:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplicationDetailRepositoriesSource.
+const (
+	ApplicationDetailRepositoriesSourceAGENT  ApplicationDetailRepositoriesSource = "AGENT"
+	ApplicationDetailRepositoriesSourceMANUAL ApplicationDetailRepositoriesSource = "MANUAL"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationDetailRepositoriesSource enum.
+func (e ApplicationDetailRepositoriesSource) Valid() bool {
+	switch e {
+	case ApplicationDetailRepositoriesSourceAGENT:
+		return true
+	case ApplicationDetailRepositoriesSourceMANUAL:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApplicationDetailTestType.
+const (
+	ApplicationDetailTestTypeBLACKBOX ApplicationDetailTestType = "BLACKBOX"
+	ApplicationDetailTestTypeGRAYBOX  ApplicationDetailTestType = "GRAYBOX"
+	ApplicationDetailTestTypeWHITEBOX ApplicationDetailTestType = "WHITEBOX"
+)
+
+// Valid indicates whether the value is a known member of the ApplicationDetailTestType enum.
+func (e ApplicationDetailTestType) Valid() bool {
+	switch e {
+	case ApplicationDetailTestTypeBLACKBOX:
+		return true
+	case ApplicationDetailTestTypeGRAYBOX:
+		return true
+	case ApplicationDetailTestTypeWHITEBOX:
 		return true
 	default:
 		return false
@@ -316,7 +445,6 @@ func (e ContextBlockType) Valid() bool {
 
 // Defines values for CredentialType.
 const (
-	CredentialTypeANON                    CredentialType = "ANON"
 	CredentialTypeAPIKEY                  CredentialType = "API_KEY"
 	CredentialTypeBANKID                  CredentialType = "BANK_ID"
 	CredentialTypeBASIC                   CredentialType = "BASIC"
@@ -333,8 +461,6 @@ const (
 // Valid indicates whether the value is a known member of the CredentialType enum.
 func (e CredentialType) Valid() bool {
 	switch e {
-	case CredentialTypeANON:
-		return true
 	case CredentialTypeAPIKEY:
 		return true
 	case CredentialTypeBANKID:
@@ -911,15 +1037,12 @@ func (e InboxItem5Kind) Valid() bool {
 // Defines values for InboxItem6BlockedBy.
 const (
 	CredentialInvitePending InboxItem6BlockedBy = "credential_invite_pending"
-	NoPrimaryCredential     InboxItem6BlockedBy = "no_primary_credential"
 )
 
 // Valid indicates whether the value is a known member of the InboxItem6BlockedBy enum.
 func (e InboxItem6BlockedBy) Valid() bool {
 	switch e {
 	case CredentialInvitePending:
-		return true
-	case NoPrimaryCredential:
 		return true
 	default:
 		return false
@@ -944,6 +1067,7 @@ func (e InboxItem6Kind) Valid() bool {
 // Defines values for InboxTicketBlockerCategory.
 const (
 	InboxTicketBlockerCategoryApplicationMissingOrOutOfScope InboxTicketBlockerCategory = "application_missing_or_out_of_scope"
+	InboxTicketBlockerCategoryAuthenticationBlocked          InboxTicketBlockerCategory = "authentication_blocked"
 	InboxTicketBlockerCategoryDomainUnverified               InboxTicketBlockerCategory = "domain_unverified"
 	InboxTicketBlockerCategoryEnvironmentUnavailable         InboxTicketBlockerCategory = "environment_unavailable"
 	InboxTicketBlockerCategoryMissingCredentials             InboxTicketBlockerCategory = "missing_credentials"
@@ -955,6 +1079,8 @@ const (
 func (e InboxTicketBlockerCategory) Valid() bool {
 	switch e {
 	case InboxTicketBlockerCategoryApplicationMissingOrOutOfScope:
+		return true
+	case InboxTicketBlockerCategoryAuthenticationBlocked:
 		return true
 	case InboxTicketBlockerCategoryDomainUnverified:
 		return true
@@ -1289,6 +1415,33 @@ func (e PentestCheckDetailStatus) Valid() bool {
 	}
 }
 
+// Defines values for PentestScheduleAssetDiscoveryFrequency.
+const (
+	PentestScheduleAssetDiscoveryFrequencyDAILY     PentestScheduleAssetDiscoveryFrequency = "DAILY"
+	PentestScheduleAssetDiscoveryFrequencyMONTHLY   PentestScheduleAssetDiscoveryFrequency = "MONTHLY"
+	PentestScheduleAssetDiscoveryFrequencyONDEMAND  PentestScheduleAssetDiscoveryFrequency = "ON_DEMAND"
+	PentestScheduleAssetDiscoveryFrequencyQUARTERLY PentestScheduleAssetDiscoveryFrequency = "QUARTERLY"
+	PentestScheduleAssetDiscoveryFrequencyWEEKLY    PentestScheduleAssetDiscoveryFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the PentestScheduleAssetDiscoveryFrequency enum.
+func (e PentestScheduleAssetDiscoveryFrequency) Valid() bool {
+	switch e {
+	case PentestScheduleAssetDiscoveryFrequencyDAILY:
+		return true
+	case PentestScheduleAssetDiscoveryFrequencyMONTHLY:
+		return true
+	case PentestScheduleAssetDiscoveryFrequencyONDEMAND:
+		return true
+	case PentestScheduleAssetDiscoveryFrequencyQUARTERLY:
+		return true
+	case PentestScheduleAssetDiscoveryFrequencyWEEKLY:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PentestScheduleGrayboxFrequency.
 const (
 	PentestScheduleGrayboxFrequencyDAILY     PentestScheduleGrayboxFrequency = "DAILY"
@@ -1570,16 +1723,16 @@ func (e SecurityCheckCategorySummaryStatus) Valid() bool {
 
 // Defines values for TestingCoverageMode.
 const (
-	GRAYBOX  TestingCoverageMode = "GRAYBOX"
-	WHITEBOX TestingCoverageMode = "WHITEBOX"
+	TestingCoverageModeGRAYBOX  TestingCoverageMode = "GRAYBOX"
+	TestingCoverageModeWHITEBOX TestingCoverageMode = "WHITEBOX"
 )
 
 // Valid indicates whether the value is a known member of the TestingCoverageMode enum.
 func (e TestingCoverageMode) Valid() bool {
 	switch e {
-	case GRAYBOX:
+	case TestingCoverageModeGRAYBOX:
 		return true
-	case WHITEBOX:
+	case TestingCoverageModeWHITEBOX:
 		return true
 	default:
 		return false
@@ -1718,6 +1871,7 @@ func (e AnswerAgentTicketJSONBodyResponseKind) Valid() bool {
 // Defines values for AnswerAgentTicket200JSONResponseBodyBlockerCategory.
 const (
 	AnswerAgentTicket200JSONResponseBodyBlockerCategoryApplicationMissingOrOutOfScope AnswerAgentTicket200JSONResponseBodyBlockerCategory = "application_missing_or_out_of_scope"
+	AnswerAgentTicket200JSONResponseBodyBlockerCategoryAuthenticationBlocked          AnswerAgentTicket200JSONResponseBodyBlockerCategory = "authentication_blocked"
 	AnswerAgentTicket200JSONResponseBodyBlockerCategoryDomainUnverified               AnswerAgentTicket200JSONResponseBodyBlockerCategory = "domain_unverified"
 	AnswerAgentTicket200JSONResponseBodyBlockerCategoryEnvironmentUnavailable         AnswerAgentTicket200JSONResponseBodyBlockerCategory = "environment_unavailable"
 	AnswerAgentTicket200JSONResponseBodyBlockerCategoryMissingCredentials             AnswerAgentTicket200JSONResponseBodyBlockerCategory = "missing_credentials"
@@ -1729,6 +1883,8 @@ const (
 func (e AnswerAgentTicket200JSONResponseBodyBlockerCategory) Valid() bool {
 	switch e {
 	case AnswerAgentTicket200JSONResponseBodyBlockerCategoryApplicationMissingOrOutOfScope:
+		return true
+	case AnswerAgentTicket200JSONResponseBodyBlockerCategoryAuthenticationBlocked:
 		return true
 	case AnswerAgentTicket200JSONResponseBodyBlockerCategoryDomainUnverified:
 		return true
@@ -2200,7 +2356,6 @@ func (e CreateCredentialJSONBodyOauth2ClientAuthMethod) Valid() bool {
 
 // Defines values for CreateCredentialJSONBodyType.
 const (
-	CreateCredentialJSONBodyTypeANON                    CreateCredentialJSONBodyType = "ANON"
 	CreateCredentialJSONBodyTypeAPIKEY                  CreateCredentialJSONBodyType = "API_KEY"
 	CreateCredentialJSONBodyTypeBANKID                  CreateCredentialJSONBodyType = "BANK_ID"
 	CreateCredentialJSONBodyTypeBASIC                   CreateCredentialJSONBodyType = "BASIC"
@@ -2217,8 +2372,6 @@ const (
 // Valid indicates whether the value is a known member of the CreateCredentialJSONBodyType enum.
 func (e CreateCredentialJSONBodyType) Valid() bool {
 	switch e {
-	case CreateCredentialJSONBodyTypeANON:
-		return true
 	case CreateCredentialJSONBodyTypeAPIKEY:
 		return true
 	case CreateCredentialJSONBodyTypeBANKID:
@@ -2360,6 +2513,21 @@ func (e ListDependenciesParamsVulnerable1) Valid() bool {
 	case ListDependenciesParamsVulnerable1False:
 		return true
 	case ListDependenciesParamsVulnerable1True:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubmitFeedback200JSONResponseBodyOk.
+const (
+	SubmitFeedback200JSONResponseBodyOkTrue SubmitFeedback200JSONResponseBodyOk = true
+)
+
+// Valid indicates whether the value is a known member of the SubmitFeedback200JSONResponseBodyOk enum.
+func (e SubmitFeedback200JSONResponseBodyOk) Valid() bool {
+	switch e {
+	case SubmitFeedback200JSONResponseBodyOkTrue:
 		return true
 	default:
 		return false
@@ -2678,6 +2846,33 @@ func (e ListPentestChecksParamsStatuses) Valid() bool {
 	case ListPentestChecksParamsStatusesPENDING:
 		return true
 	case ListPentestChecksParamsStatusesSKIPPED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency.
+const (
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyDAILY     UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "DAILY"
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyMONTHLY   UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "MONTHLY"
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyONDEMAND  UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "ON_DEMAND"
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyQUARTERLY UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "QUARTERLY"
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyWEEKLY    UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency enum.
+func (e UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency) Valid() bool {
+	switch e {
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyDAILY:
+		return true
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyMONTHLY:
+		return true
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyONDEMAND:
+		return true
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyQUARTERLY:
+		return true
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyWEEKLY:
 		return true
 	default:
 		return false
@@ -3062,6 +3257,21 @@ func (e DeleteArchivedRoutes200JSONResponseBodyOk) Valid() bool {
 	}
 }
 
+// Defines values for UpdateRoutesScope200JSONResponseBodyOk.
+const (
+	UpdateRoutesScope200JSONResponseBodyOkTrue UpdateRoutesScope200JSONResponseBodyOk = true
+)
+
+// Valid indicates whether the value is a known member of the UpdateRoutesScope200JSONResponseBodyOk enum.
+func (e UpdateRoutesScope200JSONResponseBodyOk) Valid() bool {
+	switch e {
+	case UpdateRoutesScope200JSONResponseBodyOkTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateScopeRuleJSONBodyAction.
 const (
 	CreateScopeRuleJSONBodyActionALLOW CreateScopeRuleJSONBodyAction = "ALLOW"
@@ -3180,6 +3390,8 @@ type Application struct {
 	Domain        string  `json:"domain"`
 	Environment   *string `json:"environment"`
 	FindingsCount int     `json:"findingsCount"`
+
+	// GitRepository The application's primary repository link: a manual link first, otherwise the oldest.
 	GitRepository *struct {
 		CreatedAt      string                           `json:"createdAt"`
 		DefaultBranch  string                           `json:"defaultBranch"`
@@ -3202,10 +3414,37 @@ type Application struct {
 	MissingAuth             bool                           `json:"missingAuth"`
 	NetworkEventsCount      int                            `json:"networkEventsCount"`
 	ParentApplicationIds    []string                       `json:"parentApplicationIds"`
-	RequiresReview          bool                           `json:"requiresReview"`
-	SubAppsCount            int                            `json:"subAppsCount"`
-	Url                     string                         `json:"url"`
-	UrlsCount               int                            `json:"urlsCount"`
+
+	// Repositories Every repository linked to the application, primary link first. Applications and repositories relate many-to-many.
+	Repositories []struct {
+		// Reason Why an AGENT link was made.
+		Reason     *string `json:"reason"`
+		Repository struct {
+			CreatedAt      string                                    `json:"createdAt"`
+			DefaultBranch  string                                    `json:"defaultBranch"`
+			Id             string                                    `json:"id"`
+			LastAnalyzedAt *string                                   `json:"lastAnalyzedAt"`
+			Name           string                                    `json:"name"`
+			Owner          string                                    `json:"owner"`
+			Project        *string                                   `json:"project"`
+			Provider       ApplicationRepositoriesRepositoryProvider `json:"provider"`
+			ProviderHost   *string                                   `json:"providerHost,omitempty"`
+			UpdatedAt      string                                    `json:"updatedAt"`
+		} `json:"repository"`
+
+		// Source MANUAL links come from people; AGENT links from automatic attribution.
+		Source ApplicationRepositoriesSource `json:"source"`
+
+		// SubPath Directory in the repository; null means all of it.
+		SubPath *string `json:"subPath"`
+	} `json:"repositories"`
+	RequiresReview bool `json:"requiresReview"`
+	SubAppsCount   int  `json:"subAppsCount"`
+
+	// TestType What Heist runs against the application; each type includes the ones before it. WHITEBOX when a repository is linked to the application itself, GRAYBOX when the application has its own or inherited credentials, otherwise BLACKBOX.
+	TestType  ApplicationTestType `json:"testType"`
+	Url       string              `json:"url"`
+	UrlsCount int                 `json:"urlsCount"`
 }
 
 // ApplicationGitRepositoryProvider defines model for Application.GitRepository.Provider.
@@ -3213,6 +3452,15 @@ type ApplicationGitRepositoryProvider string
 
 // ApplicationMaxFindingSeverity defines model for Application.MaxFindingSeverity.
 type ApplicationMaxFindingSeverity string
+
+// ApplicationRepositoriesRepositoryProvider defines model for Application.Repositories.Repository.Provider.
+type ApplicationRepositoriesRepositoryProvider string
+
+// ApplicationRepositoriesSource MANUAL links come from people; AGENT links from automatic attribution.
+type ApplicationRepositoriesSource string
+
+// ApplicationTestType What Heist runs against the application; each type includes the ones before it. WHITEBOX when a repository is linked to the application itself, GRAYBOX when the application has its own or inherited credentials, otherwise BLACKBOX.
+type ApplicationTestType string
 
 // ApplicationDetail defines model for ApplicationDetail.
 type ApplicationDetail struct {
@@ -3223,6 +3471,8 @@ type ApplicationDetail struct {
 	Domain        string  `json:"domain"`
 	Environment   *string `json:"environment"`
 	FindingsCount int     `json:"findingsCount"`
+
+	// GitRepository The application's primary repository link: a manual link first, otherwise the oldest.
 	GitRepository *struct {
 		CreatedAt      string                                 `json:"createdAt"`
 		DefaultBranch  string                                 `json:"defaultBranch"`
@@ -3252,10 +3502,37 @@ type ApplicationDetail struct {
 	MissingAuth             bool                                 `json:"missingAuth"`
 	NetworkEventsCount      int                                  `json:"networkEventsCount"`
 	ParentApplicationIds    []string                             `json:"parentApplicationIds"`
-	RequiresReview          bool                                 `json:"requiresReview"`
-	SubAppsCount            int                                  `json:"subAppsCount"`
-	Url                     string                               `json:"url"`
-	UrlsCount               int                                  `json:"urlsCount"`
+
+	// Repositories Every repository linked to the application, primary link first. Applications and repositories relate many-to-many.
+	Repositories []struct {
+		// Reason Why an AGENT link was made.
+		Reason     *string `json:"reason"`
+		Repository struct {
+			CreatedAt      string                                          `json:"createdAt"`
+			DefaultBranch  string                                          `json:"defaultBranch"`
+			Id             string                                          `json:"id"`
+			LastAnalyzedAt *string                                         `json:"lastAnalyzedAt"`
+			Name           string                                          `json:"name"`
+			Owner          string                                          `json:"owner"`
+			Project        *string                                         `json:"project"`
+			Provider       ApplicationDetailRepositoriesRepositoryProvider `json:"provider"`
+			ProviderHost   *string                                         `json:"providerHost,omitempty"`
+			UpdatedAt      string                                          `json:"updatedAt"`
+		} `json:"repository"`
+
+		// Source MANUAL links come from people; AGENT links from automatic attribution.
+		Source ApplicationDetailRepositoriesSource `json:"source"`
+
+		// SubPath Directory in the repository; null means all of it.
+		SubPath *string `json:"subPath"`
+	} `json:"repositories"`
+	RequiresReview bool `json:"requiresReview"`
+	SubAppsCount   int  `json:"subAppsCount"`
+
+	// TestType What Heist runs against the application; each type includes the ones before it. WHITEBOX when a repository is linked to the application itself, GRAYBOX when the application has its own or inherited credentials, otherwise BLACKBOX.
+	TestType  ApplicationDetailTestType `json:"testType"`
+	Url       string                    `json:"url"`
+	UrlsCount int                       `json:"urlsCount"`
 }
 
 // ApplicationDetailGitRepositoryProvider defines model for ApplicationDetail.GitRepository.Provider.
@@ -3263,6 +3540,15 @@ type ApplicationDetailGitRepositoryProvider string
 
 // ApplicationDetailMaxFindingSeverity defines model for ApplicationDetail.MaxFindingSeverity.
 type ApplicationDetailMaxFindingSeverity string
+
+// ApplicationDetailRepositoriesRepositoryProvider defines model for ApplicationDetail.Repositories.Repository.Provider.
+type ApplicationDetailRepositoriesRepositoryProvider string
+
+// ApplicationDetailRepositoriesSource MANUAL links come from people; AGENT links from automatic attribution.
+type ApplicationDetailRepositoriesSource string
+
+// ApplicationDetailTestType What Heist runs against the application; each type includes the ones before it. WHITEBOX when a repository is linked to the application itself, GRAYBOX when the application has its own or inherited credentials, otherwise BLACKBOX.
+type ApplicationDetailTestType string
 
 // ApplicationDocumentation defines model for ApplicationDocumentation.
 type ApplicationDocumentation struct {
@@ -3335,9 +3621,14 @@ type ContextBlockType string
 type Credential struct {
 	AcceptedInvite bool `json:"acceptedInvite"`
 	Applications   []struct {
-		EntityId  *string  `json:"entityId"`
-		Id        string   `json:"id"`
-		IsPrimary bool     `json:"isPrimary"`
+		// EntityId Tenant lane. Links sharing an entityId are one tenant; lanes other than the main lane are separate tenants in no particular order.
+		EntityId string `json:"entityId"`
+		Id       string `json:"id"`
+
+		// IsPrimary Each application has one primary credential. Its lane is the application's main lane.
+		IsPrimary bool `json:"isPrimary"`
+
+		// RoleLevel Privilege within the lane; higher is more privileged. Null, on older links, ranks as least privileged.
 		RoleLevel *float32 `json:"roleLevel"`
 		Url       string   `json:"url"`
 	} `json:"applications"`
@@ -3970,18 +4261,27 @@ type PentestRouteUsage struct {
 
 // PentestSchedule defines model for PentestSchedule.
 type PentestSchedule struct {
+	// AssetDiscoveryFrequency How often asset discovery looks for new hosts on the workspace's verified domains. New hosts become applications pending review. Unless ON_DEMAND, a domain is also discovered when it is verified.
+	AssetDiscoveryFrequency PentestScheduleAssetDiscoveryFrequency `json:"assetDiscoveryFrequency"`
+
 	// GrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 	GrayboxFrequency PentestScheduleGrayboxFrequency `json:"grayboxFrequency"`
 
-	// LastGrayboxPentest When the last graybox pentest completed, or null.
+	// LastAssetDiscovery When the last scheduled asset discovery started, or null. The next is due one frequency interval later.
+	LastAssetDiscovery *string `json:"lastAssetDiscovery"`
+
+	// LastGrayboxPentest When the last graybox pentest started, or null. The next scheduled run is due one frequency interval later.
 	LastGrayboxPentest *string `json:"lastGrayboxPentest"`
 
-	// LastWhiteboxPentest When the last whitebox pentest completed, or null.
+	// LastWhiteboxPentest When the last whitebox pentest started, or null. The next scheduled run is due one frequency interval later.
 	LastWhiteboxPentest *string `json:"lastWhiteboxPentest"`
 
 	// WhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 	WhiteboxFrequency PentestScheduleWhiteboxFrequency `json:"whiteboxFrequency"`
 }
+
+// PentestScheduleAssetDiscoveryFrequency How often asset discovery looks for new hosts on the workspace's verified domains. New hosts become applications pending review. Unless ON_DEMAND, a domain is also discovered when it is verified.
+type PentestScheduleAssetDiscoveryFrequency string
 
 // PentestScheduleGrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 type PentestScheduleGrayboxFrequency string
@@ -4058,15 +4358,21 @@ type ReportScope struct {
 
 // RequestLogEntry defines model for RequestLogEntry.
 type RequestLogEntry struct {
-	ApplicationId    string  `json:"applicationId"`
-	CreatedAt        string  `json:"createdAt"`
-	CredentialId     *string `json:"credentialId"`
-	DurationMs       *int    `json:"durationMs"`
-	FailureReason    *string `json:"failureReason"`
-	Id               string  `json:"id"`
+	ApplicationId string `json:"applicationId"`
+	CreatedAt     string `json:"createdAt"`
+
+	// CredentialId Set only when the sending tool targeted a known credential; null for agent_proxy_bash and agent_proxy_browser captures.
+	CredentialId  *string `json:"credentialId"`
+	DurationMs    *int    `json:"durationMs"`
+	FailureReason *string `json:"failureReason"`
+	Id            string  `json:"id"`
+
+	// InjectionPointId Set only when the sending tool targeted a known injection point; null for agent_proxy_bash and agent_proxy_browser captures.
 	InjectionPointId *string `json:"injectionPointId"`
 	Method           string  `json:"method"`
-	NetworkEventId   *string `json:"networkEventId"`
+
+	// NetworkEventId Set only when the sending tool targeted a known network event; null for agent_proxy_bash and agent_proxy_browser captures.
+	NetworkEventId *string `json:"networkEventId"`
 
 	// RequestBody Stored truncated to 10,000 characters.
 	RequestBody *string `json:"requestBody"`
@@ -4074,12 +4380,14 @@ type RequestLogEntry struct {
 	// ResponseBody Stored truncated to 10,000 characters.
 	ResponseBody       *string `json:"responseBody"`
 	ResponseStatusCode *int    `json:"responseStatusCode"`
-	RouteId            *string `json:"routeId"`
-	SessionId          string  `json:"sessionId"`
-	Source             string  `json:"source"`
-	ThreadId           *string `json:"threadId"`
-	ToolCallId         *string `json:"toolCallId"`
-	Url                string  `json:"url"`
+
+	// RouteId Set only when the sending tool targeted a known route; null for agent_proxy_bash and agent_proxy_browser captures. Assessment coverage matches agent proxy traffic to routes.
+	RouteId    *string `json:"routeId"`
+	SessionId  string  `json:"sessionId"`
+	Source     string  `json:"source"`
+	ThreadId   *string `json:"threadId"`
+	ToolCallId *string `json:"toolCallId"`
+	Url        string  `json:"url"`
 }
 
 // RequestLogItem defines model for RequestLogItem.
@@ -4114,13 +4422,16 @@ type Route struct {
 		InScope bool    `json:"inScope"`
 		Url     *string `json:"url"`
 	} `json:"application"`
-	CreatedAt               string                   `json:"createdAt"`
-	ExampleNetworkEventId   *string                  `json:"exampleNetworkEventId"`
-	FindingsCount           int                      `json:"findingsCount"`
-	GraphqlOperationName    *string                  `json:"graphqlOperationName"`
-	GraphqlOperationType    *string                  `json:"graphqlOperationType"`
-	HttpMethods             []string                 `json:"httpMethods"`
-	Id                      string                   `json:"id"`
+	CreatedAt             string   `json:"createdAt"`
+	ExampleNetworkEventId *string  `json:"exampleNetworkEventId"`
+	FindingsCount         int      `json:"findingsCount"`
+	GraphqlOperationName  *string  `json:"graphqlOperationName"`
+	GraphqlOperationType  *string  `json:"graphqlOperationType"`
+	HttpMethods           []string `json:"httpMethods"`
+	Id                    string   `json:"id"`
+
+	// InScope True when both the route and its application are in scope. Out-of-scope routes are not selected for testing.
+	InScope                 bool                     `json:"inScope"`
 	LastCheckedAt           *string                  `json:"lastCheckedAt"`
 	MaxFindingSeverity      *RouteMaxFindingSeverity `json:"maxFindingSeverity"`
 	MaxFindingSeverityCount int                      `json:"maxFindingSeverityCount"`
@@ -4574,9 +4885,6 @@ type SetContextBlockParamsType string
 
 // CreateCredentialJSONBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONBody struct {
-	Anon *struct {
-		Username *string `json:"username"`
-	} `json:"anon,omitempty"`
 	ApiKey *struct {
 		ApiKey       string  `json:"apiKey"`
 		HeaderName   string  `json:"headerName"`
@@ -4639,6 +4947,14 @@ type CreateCredentialJSONBodyOauth2ClientAuthMethod string
 
 // CreateCredentialJSONBodyType defines model for CreateCredentialJSONBody.Type.
 type CreateCredentialJSONBodyType string
+
+// CreateCredentialEntryLinkJSONBody defines body for CreateCredentialEntryLink for application/json ContentType.
+type CreateCredentialEntryLinkJSONBody struct {
+	ApplicationId *openapi_types.UUID `json:"applicationId,omitempty"`
+	CredentialId  *openapi_types.UUID `json:"credentialId,omitempty"`
+	Instructions  *string             `json:"instructions,omitempty"`
+	SecretNames   *[]string           `json:"secretNames,omitempty"`
+}
 
 // CredentialCreationOptionsParams defines parameters for CredentialCreationOptions.
 type CredentialCreationOptionsParams struct {
@@ -4738,6 +5054,14 @@ type ListExplorationStepsParams struct {
 	Cursor    *string `form:"cursor,omitempty" json:"cursor,omitempty"`
 	Limit     *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
+
+// SubmitFeedbackJSONBody defines body for SubmitFeedback for application/json ContentType.
+type SubmitFeedbackJSONBody struct {
+	Message string `json:"message"`
+}
+
+// SubmitFeedback200JSONResponseBodyOk defines model for SubmitFeedback200JSONResponseBody.Ok.
+type SubmitFeedback200JSONResponseBodyOk bool
 
 // ListFindingsParams defines parameters for ListFindings.
 type ListFindingsParams struct {
@@ -4850,12 +5174,17 @@ type PentestCheckSummaryParams struct {
 
 // UpdatePentestScheduleJSONBody defines body for UpdatePentestSchedule for application/json ContentType.
 type UpdatePentestScheduleJSONBody struct {
+	AssetDiscoveryFrequency *UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency `json:"assetDiscoveryFrequency,omitempty"`
+
 	// GrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 	GrayboxFrequency UpdatePentestScheduleJSONBodyGrayboxFrequency `json:"grayboxFrequency"`
 
 	// WhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 	WhiteboxFrequency UpdatePentestScheduleJSONBodyWhiteboxFrequency `json:"whiteboxFrequency"`
 }
+
+// UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency defines model for UpdatePentestScheduleJSONBody.AssetDiscoveryFrequency.
+type UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency string
 
 // UpdatePentestScheduleJSONBodyGrayboxFrequency defines model for UpdatePentestScheduleJSONBody.GrayboxFrequency.
 type UpdatePentestScheduleJSONBodyGrayboxFrequency string
@@ -4995,6 +5324,15 @@ type DeleteArchivedRoutesJSONBody struct {
 // DeleteArchivedRoutes200JSONResponseBodyOk defines model for DeleteArchivedRoutes200JSONResponseBody.Ok.
 type DeleteArchivedRoutes200JSONResponseBodyOk bool
 
+// UpdateRoutesScopeJSONBody defines body for UpdateRoutesScope for application/json ContentType.
+type UpdateRoutesScopeJSONBody struct {
+	InScope  bool                 `json:"inScope"`
+	RouteIds []openapi_types.UUID `json:"routeIds"`
+}
+
+// UpdateRoutesScope200JSONResponseBodyOk defines model for UpdateRoutesScope200JSONResponseBody.Ok.
+type UpdateRoutesScope200JSONResponseBodyOk bool
+
 // CreateScopeRuleJSONBody defines body for CreateScopeRule for application/json ContentType.
 type CreateScopeRuleJSONBody struct {
 	Action CreateScopeRuleJSONBodyAction `json:"action"`
@@ -5108,6 +5446,9 @@ type SetContextBlockJSONRequestBody SetContextBlockJSONBody
 // CreateCredentialJSONRequestBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONRequestBody CreateCredentialJSONBody
 
+// CreateCredentialEntryLinkJSONRequestBody defines body for CreateCredentialEntryLink for application/json ContentType.
+type CreateCredentialEntryLinkJSONRequestBody CreateCredentialEntryLinkJSONBody
+
 // UpdateCustomCredentialJSONRequestBody defines body for UpdateCustomCredential for application/json ContentType.
 type UpdateCustomCredentialJSONRequestBody UpdateCustomCredentialJSONBody
 
@@ -5125,6 +5466,9 @@ type UnlinkCredentialJSONRequestBody UnlinkCredentialJSONBody
 
 // UpdateDomainAutoIncludeJSONRequestBody defines body for UpdateDomainAutoInclude for application/json ContentType.
 type UpdateDomainAutoIncludeJSONRequestBody UpdateDomainAutoIncludeJSONBody
+
+// SubmitFeedbackJSONRequestBody defines body for SubmitFeedback for application/json ContentType.
+type SubmitFeedbackJSONRequestBody SubmitFeedbackJSONBody
 
 // AcceptFindingRiskJSONRequestBody defines body for AcceptFindingRisk for application/json ContentType.
 type AcceptFindingRiskJSONRequestBody AcceptFindingRiskJSONBody
@@ -5164,6 +5508,9 @@ type ArchiveRoutesJSONRequestBody ArchiveRoutesJSONBody
 
 // DeleteArchivedRoutesJSONRequestBody defines body for DeleteArchivedRoutes for application/json ContentType.
 type DeleteArchivedRoutesJSONRequestBody DeleteArchivedRoutesJSONBody
+
+// UpdateRoutesScopeJSONRequestBody defines body for UpdateRoutesScope for application/json ContentType.
+type UpdateRoutesScopeJSONRequestBody UpdateRoutesScopeJSONBody
 
 // CreateScopeRuleJSONRequestBody defines body for CreateScopeRule for application/json ContentType.
 type CreateScopeRuleJSONRequestBody CreateScopeRuleJSONBody
@@ -5654,13 +6001,13 @@ type ClientInterface interface {
 	// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
@@ -5695,25 +6042,25 @@ type ClientInterface interface {
 	// ReorderApplicationCredentialsWithBody performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	ReorderApplicationCredentialsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReorderApplicationCredentials performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -5728,19 +6075,19 @@ type ClientInterface interface {
 
 	// DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
 	//
-	// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+	// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 	DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 	AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 	AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateApplicationScopeWithBody performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
@@ -5863,14 +6210,26 @@ type ClientInterface interface {
 	// CreateCredentialWithBody performs a POST /credentials (the `CreateCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 	CreateCredentialWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCredential performs a POST /credentials (the `CreateCredential` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 	CreateCredential(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateCredentialEntryLinkWithBody performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	CreateCredentialEntryLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateCredentialEntryLink performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	CreateCredentialEntryLink(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CredentialCreationOptions performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
 	//
@@ -5890,25 +6249,25 @@ type ClientInterface interface {
 	// UpdateCustomCredentialWithBody performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 	UpdateCustomCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateCustomCredential performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 	UpdateCustomCredential(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LinkCredentialWithBody performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 	LinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LinkCredential performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 	LinkCredential(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetCredentialPasswordWithBody performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
@@ -5931,25 +6290,25 @@ type ClientInterface interface {
 	// TestCredentialWithBody performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 	TestCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TestCredential performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 	TestCredential(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UnlinkCredentialWithBody performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 	UnlinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UnlinkCredential performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 	UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListDependencies performs a GET /dependencies (the `ListDependencies` operationId) request.
@@ -5969,7 +6328,7 @@ type ClientInterface interface {
 
 	// ListDomains performs a GET /domains (the `ListDomains` operationId) request.
 	//
-	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications.
+	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 	ListDomains(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DomainVerificationStatus performs a GET /domains/verification-status (the `DomainVerificationStatus` operationId) request.
@@ -5979,7 +6338,7 @@ type ClientInterface interface {
 
 	// GetDomain performs a GET /domains/{id} (the `GetDomain` operationId) request.
 	//
-	// Read a workspace domain and its persisted DNS and automatic scope settings.
+	// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 	GetDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateDomainAutoIncludeWithBody performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request,
@@ -6011,8 +6370,20 @@ type ClientInterface interface {
 
 	// ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
 	//
-	// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+	// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 	ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitFeedbackWithBody performs a POST /feedback (the `SubmitFeedback` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	SubmitFeedbackWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SubmitFeedback performs a POST /feedback (the `SubmitFeedback` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	SubmitFeedback(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListFindings performs a GET /findings (the `ListFindings` operationId) request.
 	//
@@ -6021,7 +6392,7 @@ type ClientInterface interface {
 
 	// FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
 	//
-	// Get aggregate counts of visible findings in the active workspace.
+	// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
 	FindingCounts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
@@ -6161,19 +6532,19 @@ type ClientInterface interface {
 
 	// GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
 	//
-	// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+	// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 	GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 	UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 	UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
@@ -6313,7 +6684,7 @@ type ClientInterface interface {
 
 	// ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
 	//
-	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 	ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRequestLogEntry performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
@@ -6349,6 +6720,18 @@ type ClientInterface interface {
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
 	DeleteArchivedRoutes(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateRoutesScopeWithBody performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	UpdateRoutesScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateRoutesScope performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	UpdateRoutesScope(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRoute performs a GET /routes/{id} (the `GetRoute` operationId) request.
 	//
@@ -6579,7 +6962,7 @@ func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsP
 // CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -6595,7 +6978,7 @@ func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType stri
 // CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequest(c.Server, body)
 	if err != nil {
@@ -6690,7 +7073,7 @@ func (c *Client) GetApplication(ctx context.Context, id openapi_types.UUID, reqE
 // ReorderApplicationCredentialsWithBody performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
 // with any type of body and a specified content type.
 //
-// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 func (c *Client) ReorderApplicationCredentialsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReorderApplicationCredentialsRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -6706,7 +7089,7 @@ func (c *Client) ReorderApplicationCredentialsWithBody(ctx context.Context, id o
 // ReorderApplicationCredentials performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReorderApplicationCredentialsRequest(c.Server, id, body)
 	if err != nil {
@@ -6722,7 +7105,7 @@ func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_t
 // AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -6738,7 +7121,7 @@ func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id ope
 // AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
 	if err != nil {
@@ -6783,7 +7166,7 @@ func (c *Client) RetryApplicationDocumentation(ctx context.Context, id openapi_t
 
 // DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
 //
-// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 func (c *Client) DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDetachApplicationGitRepositoryRequest(c.Server, id)
 	if err != nil {
@@ -6799,7 +7182,7 @@ func (c *Client) DetachApplicationGitRepository(ctx context.Context, id openapi_
 // AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
 // with any type of body and a specified content type.
 //
-// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 func (c *Client) AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAttachApplicationGitRepositoryRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -6815,7 +7198,7 @@ func (c *Client) AttachApplicationGitRepositoryWithBody(ctx context.Context, id 
 // AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 func (c *Client) AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAttachApplicationGitRepositoryRequest(c.Server, id, body)
 	if err != nil {
@@ -7158,7 +7541,7 @@ func (c *Client) ListCredentials(ctx context.Context, reqEditors ...RequestEdito
 // CreateCredentialWithBody performs a POST /credentials (the `CreateCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 func (c *Client) CreateCredentialWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7174,9 +7557,41 @@ func (c *Client) CreateCredentialWithBody(ctx context.Context, contentType strin
 // CreateCredential performs a POST /credentials (the `CreateCredential` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 func (c *Client) CreateCredential(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateCredentialEntryLinkWithBody performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
+// with any type of body and a specified content type.
+//
+// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+func (c *Client) CreateCredentialEntryLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCredentialEntryLinkRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateCredentialEntryLink performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+func (c *Client) CreateCredentialEntryLink(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCredentialEntryLinkRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7235,7 +7650,7 @@ func (c *Client) GetCredential(ctx context.Context, id openapi_types.UUID, reqEd
 // UpdateCustomCredentialWithBody performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 func (c *Client) UpdateCustomCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCustomCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7251,7 +7666,7 @@ func (c *Client) UpdateCustomCredentialWithBody(ctx context.Context, id openapi_
 // UpdateCustomCredential performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 func (c *Client) UpdateCustomCredential(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCustomCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -7267,7 +7682,7 @@ func (c *Client) UpdateCustomCredential(ctx context.Context, id openapi_types.UU
 // LinkCredentialWithBody performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 func (c *Client) LinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewLinkCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7283,7 +7698,7 @@ func (c *Client) LinkCredentialWithBody(ctx context.Context, id openapi_types.UU
 // LinkCredential performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 func (c *Client) LinkCredential(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewLinkCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -7346,7 +7761,7 @@ func (c *Client) GetCredentialTest(ctx context.Context, id openapi_types.UUID, p
 // TestCredentialWithBody performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 func (c *Client) TestCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7362,7 +7777,7 @@ func (c *Client) TestCredentialWithBody(ctx context.Context, id openapi_types.UU
 // TestCredential performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 func (c *Client) TestCredential(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -7378,7 +7793,7 @@ func (c *Client) TestCredential(ctx context.Context, id openapi_types.UUID, body
 // UnlinkCredentialWithBody performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 func (c *Client) UnlinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7394,7 +7809,7 @@ func (c *Client) UnlinkCredentialWithBody(ctx context.Context, id openapi_types.
 // UnlinkCredential performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 func (c *Client) UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -7454,7 +7869,7 @@ func (c *Client) HasDependencyInventory(ctx context.Context, reqEditors ...Reque
 
 // ListDomains performs a GET /domains (the `ListDomains` operationId) request.
 //
-// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications.
+// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 func (c *Client) ListDomains(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDomainsRequest(c.Server)
 	if err != nil {
@@ -7484,7 +7899,7 @@ func (c *Client) DomainVerificationStatus(ctx context.Context, reqEditors ...Req
 
 // GetDomain performs a GET /domains/{id} (the `GetDomain` operationId) request.
 //
-// Read a workspace domain and its persisted DNS and automatic scope settings.
+// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 func (c *Client) GetDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDomainRequest(c.Server, id)
 	if err != nil {
@@ -7576,9 +7991,41 @@ func (c *Client) VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEdi
 
 // ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
 //
-// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 func (c *Client) ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListExplorationStepsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitFeedbackWithBody performs a POST /feedback (the `SubmitFeedback` operationId) request,
+// with any type of body and a specified content type.
+//
+// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+func (c *Client) SubmitFeedbackWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitFeedbackRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitFeedback performs a POST /feedback (the `SubmitFeedback` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+func (c *Client) SubmitFeedback(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitFeedbackRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7606,7 +8053,7 @@ func (c *Client) ListFindings(ctx context.Context, params *ListFindingsParams, r
 
 // FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
 //
-// Get aggregate counts of visible findings in the active workspace.
+// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
 func (c *Client) FindingCounts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFindingCountsRequest(c.Server)
 	if err != nil {
@@ -8006,7 +8453,7 @@ func (c *Client) GetPentestCheck(ctx context.Context, id openapi_types.UUID, req
 
 // GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
 //
-// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestScheduleRequest(c.Server)
 	if err != nil {
@@ -8022,7 +8469,7 @@ func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEd
 // UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 // with any type of body and a specified content type.
 //
-// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8038,7 +8485,7 @@ func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType 
 // UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequest(c.Server, body)
 	if err != nil {
@@ -8438,7 +8885,7 @@ func (c *Client) DownloadReport(ctx context.Context, id openapi_types.UUID, para
 
 // ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
 //
-// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 func (c *Client) ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRequestLogRequest(c.Server, params)
 	if err != nil {
@@ -8535,6 +8982,38 @@ func (c *Client) DeleteArchivedRoutesWithBody(ctx context.Context, contentType s
 // Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
 func (c *Client) DeleteArchivedRoutes(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteArchivedRoutesRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateRoutesScopeWithBody performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
+// with any type of body and a specified content type.
+//
+// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+func (c *Client) UpdateRoutesScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateRoutesScopeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateRoutesScope performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+func (c *Client) UpdateRoutesScope(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateRoutesScopeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10361,6 +10840,46 @@ func NewCreateCredentialRequestWithBody(server string, contentType string, body 
 	return req, nil
 }
 
+// NewCreateCredentialEntryLinkRequest calls the generic CreateCredentialEntryLink builder with application/json body
+func NewCreateCredentialEntryLinkRequest(server string, body CreateCredentialEntryLinkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateCredentialEntryLinkRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateCredentialEntryLinkRequestWithBody constructs an http.Request for the CreateCredentialEntryLink method, with any body, and a specified content type
+func NewCreateCredentialEntryLinkRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/credentials/entry-link"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCredentialCreationOptionsRequest constructs an http.Request for the CredentialCreationOptions method
 func NewCredentialCreationOptionsRequest(server string, params *CredentialCreationOptionsParams) (*http.Request, error) {
 	var err error
@@ -11293,6 +11812,46 @@ func NewListExplorationStepsRequest(server string, params *ListExplorationStepsP
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewSubmitFeedbackRequest calls the generic SubmitFeedback builder with application/json body
+func NewSubmitFeedbackRequest(server string, body SubmitFeedbackJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSubmitFeedbackRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewSubmitFeedbackRequestWithBody constructs an http.Request for the SubmitFeedback method, with any body, and a specified content type
+func NewSubmitFeedbackRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/feedback"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -13581,6 +14140,46 @@ func NewDeleteArchivedRoutesRequestWithBody(server string, contentType string, b
 	return req, nil
 }
 
+// NewUpdateRoutesScopeRequest calls the generic UpdateRoutesScope builder with application/json body
+func NewUpdateRoutesScopeRequest(server string, body UpdateRoutesScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateRoutesScopeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateRoutesScopeRequestWithBody constructs an http.Request for the UpdateRoutesScope method, with any body, and a specified content type
+func NewUpdateRoutesScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/routes/scope"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetRouteRequest constructs an http.Request for the GetRoute method
 func NewGetRouteRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -14534,7 +15133,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
@@ -14542,7 +15141,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
@@ -14583,7 +15182,7 @@ type ClientWithResponsesInterface interface {
 	// ReorderApplicationCredentialsWithBodyWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ReorderApplicationCredentialsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
@@ -14591,13 +15190,13 @@ type ClientWithResponsesInterface interface {
 	// ReorderApplicationCredentialsWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
 
 	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
@@ -14605,7 +15204,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
 
 	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -14624,7 +15223,7 @@ type ClientWithResponsesInterface interface {
 
 	// DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
 	//
-	// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+	// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error)
@@ -14632,7 +15231,7 @@ type ClientWithResponsesInterface interface {
 	// AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
@@ -14640,7 +15239,7 @@ type ClientWithResponsesInterface interface {
 	// AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 	AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
 
 	// UpdateApplicationScopeWithBodyWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
@@ -14793,7 +15392,7 @@ type ClientWithResponsesInterface interface {
 	// CreateCredentialWithBodyWithResponse performs a POST /credentials (the `CreateCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateCredentialWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error)
@@ -14801,8 +15400,22 @@ type ClientWithResponsesInterface interface {
 	// CreateCredentialWithResponse performs a POST /credentials (the `CreateCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 	CreateCredentialWithResponse(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error)
+
+	// CreateCredentialEntryLinkWithBodyWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	CreateCredentialEntryLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error)
+
+	// CreateCredentialEntryLinkWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	CreateCredentialEntryLinkWithResponse(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error)
 
 	// CredentialCreationOptionsWithResponse performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
 	//
@@ -14828,7 +15441,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateCustomCredentialWithBodyWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	UpdateCustomCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error)
@@ -14836,13 +15449,13 @@ type ClientWithResponsesInterface interface {
 	// UpdateCustomCredentialWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 	UpdateCustomCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error)
 
 	// LinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	LinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error)
@@ -14850,7 +15463,7 @@ type ClientWithResponsesInterface interface {
 	// LinkCredentialWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 	LinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error)
 
 	// SetCredentialPasswordWithBodyWithResponse performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
@@ -14877,7 +15490,7 @@ type ClientWithResponsesInterface interface {
 	// TestCredentialWithBodyWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TestCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error)
@@ -14885,13 +15498,13 @@ type ClientWithResponsesInterface interface {
 	// TestCredentialWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 	TestCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error)
 
 	// UnlinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	UnlinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
@@ -14899,7 +15512,7 @@ type ClientWithResponsesInterface interface {
 	// UnlinkCredentialWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 	UnlinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
 
 	// ListDependenciesWithResponse performs a GET /dependencies (the `ListDependencies` operationId) request.
@@ -14925,7 +15538,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
 	//
-	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications.
+	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListDomainsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainsResponse, error)
@@ -14939,7 +15552,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDomainWithResponse performs a GET /domains/{id} (the `GetDomain` operationId) request.
 	//
-	// Read a workspace domain and its persisted DNS and automatic scope settings.
+	// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainResponse, error)
@@ -14981,10 +15594,24 @@ type ClientWithResponsesInterface interface {
 
 	// ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
 	//
-	// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+	// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error)
+
+	// SubmitFeedbackWithBodyWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	SubmitFeedbackWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error)
+
+	// SubmitFeedbackWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	SubmitFeedbackWithResponse(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error)
 
 	// ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
 	//
@@ -14995,7 +15622,7 @@ type ClientWithResponsesInterface interface {
 
 	// FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
 	//
-	// Get aggregate counts of visible findings in the active workspace.
+	// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	FindingCountsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error)
@@ -15177,7 +15804,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
 	//
-	// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+	// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error)
@@ -15185,7 +15812,7 @@ type ClientWithResponsesInterface interface {
 	// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
@@ -15193,7 +15820,7 @@ type ClientWithResponsesInterface interface {
 	// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 	UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
 	// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
@@ -15373,7 +16000,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
 	//
-	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error)
@@ -15419,6 +16046,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
 	DeleteArchivedRoutesWithResponse(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error)
+
+	// UpdateRoutesScopeWithBodyWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	UpdateRoutesScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error)
+
+	// UpdateRoutesScopeWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	UpdateRoutesScopeWithResponse(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error)
 
 	// GetRouteWithResponse performs a GET /routes/{id} (the `GetRoute` operationId) request.
 	//
@@ -18152,6 +18793,86 @@ func (r CreateCredentialResponse) ContentType() string {
 	return ""
 }
 
+type CreateCredentialEntryLinkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Url string `json:"url"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON200() *struct {
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateCredentialEntryLinkResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateCredentialEntryLinkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCredentialEntryLinkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCredentialEntryLinkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateCredentialEntryLinkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CredentialCreationOptionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19745,6 +20466,86 @@ func (r ListExplorationStepsResponse) ContentType() string {
 	return ""
 }
 
+type SubmitFeedbackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ok SubmitFeedback200JSONResponseBodyOk `json:"ok"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON200() *struct {
+	Ok SubmitFeedback200JSONResponseBodyOk `json:"ok"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SubmitFeedbackResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r SubmitFeedbackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubmitFeedbackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SubmitFeedbackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SubmitFeedbackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListFindingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19836,11 +20637,20 @@ type FindingCountsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Accepted            int `json:"accepted"`
-		All                 int `json:"all"`
-		Closed              int `json:"closed"`
+		// Accepted ACCEPTED.
+		Accepted int `json:"accepted"`
+
+		// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
+		All int `json:"all"`
+
+		// Closed FIXED.
+		Closed int `json:"closed"`
+
+		// CompensatingControl COMPENSATING_CONTROL.
 		CompensatingControl int `json:"compensatingControl"`
-		Open                int `json:"open"`
+
+		// Open PUBLISHED.
+		Open int `json:"open"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
@@ -19856,11 +20666,20 @@ type FindingCountsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r FindingCountsResponse) GetJSON200() *struct {
-	Accepted            int `json:"accepted"`
-	All                 int `json:"all"`
-	Closed              int `json:"closed"`
+	// Accepted ACCEPTED.
+	Accepted int `json:"accepted"`
+
+	// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
+	All int `json:"all"`
+
+	// Closed FIXED.
+	Closed int `json:"closed"`
+
+	// CompensatingControl COMPENSATING_CONTROL.
 	CompensatingControl int `json:"compensatingControl"`
-	Open                int `json:"open"`
+
+	// Open PUBLISHED.
+	Open int `json:"open"`
 } {
 	return r.JSON200
 }
@@ -23760,6 +24579,88 @@ func (r DeleteArchivedRoutesResponse) ContentType() string {
 	return ""
 }
 
+type UpdateRoutesScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ok           UpdateRoutesScope200JSONResponseBodyOk `json:"ok"`
+		UpdatedCount int                                    `json:"updatedCount"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON200() *struct {
+	Ok           UpdateRoutesScope200JSONResponseBodyOk `json:"ok"`
+	UpdatedCount int                                    `json:"updatedCount"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdateRoutesScopeResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateRoutesScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateRoutesScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateRoutesScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateRoutesScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -25473,7 +26374,7 @@ func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, 
 // CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
@@ -25487,7 +26388,7 @@ func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.
 // CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplication(ctx, body, reqEditors...)
 	if err != nil {
@@ -25564,7 +26465,7 @@ func (c *ClientWithResponses) GetApplicationWithResponse(ctx context.Context, id
 // ReorderApplicationCredentialsWithBodyWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
 // with any type of body and a specified content type.
 //
-// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ReorderApplicationCredentialsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error) {
@@ -25578,7 +26479,7 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithBodyWithResponse(
 // ReorderApplicationCredentialsWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels and its primary credential. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error) {
 	rsp, err := c.ReorderApplicationCredentials(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -25590,7 +26491,7 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 // AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
@@ -25604,7 +26505,7 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ct
 // AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. The application needs credentials, directly or through a parent; returns 409 when none are configured. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -25641,7 +26542,7 @@ func (c *ClientWithResponses) RetryApplicationDocumentationWithResponse(ctx cont
 
 // DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
 //
-// Unlink the repository from an application and return the application. The repository stays enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error) {
@@ -25655,7 +26556,7 @@ func (c *ClientWithResponses) DetachApplicationGitRepositoryWithResponse(ctx con
 // AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
 // with any type of body and a specified content type.
 //
-// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
@@ -25669,7 +26570,7 @@ func (c *ClientWithResponses) AttachApplicationGitRepositoryWithBodyWithResponse
 // AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Replaces the application's existing repository link, if any. Switches the workspace to whitebox testing unless it already runs combined testing. Returns 409 when the provider is not connected.
+// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 func (c *ClientWithResponses) AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
 	rsp, err := c.AttachApplicationGitRepository(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -25954,7 +26855,7 @@ func (c *ClientWithResponses) ListCredentialsWithResponse(ctx context.Context, r
 // CreateCredentialWithBodyWithResponse performs a POST /credentials (the `CreateCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateCredentialWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error) {
@@ -25968,13 +26869,39 @@ func (c *ClientWithResponses) CreateCredentialWithBodyWithResponse(ctx context.C
 // CreateCredentialWithResponse performs a POST /credentials (the `CreateCredential` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create a credential using an existing sign-in method. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 func (c *ClientWithResponses) CreateCredentialWithResponse(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error) {
 	rsp, err := c.CreateCredential(ctx, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateCredentialResponse(rsp)
+}
+
+// CreateCredentialEntryLinkWithBodyWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
+// with any type of body and a specified content type.
+//
+// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) CreateCredentialEntryLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error) {
+	rsp, err := c.CreateCredentialEntryLinkWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCredentialEntryLinkResponse(rsp)
+}
+
+// CreateCredentialEntryLinkWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+func (c *ClientWithResponses) CreateCredentialEntryLinkWithResponse(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error) {
+	rsp, err := c.CreateCredentialEntryLink(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCredentialEntryLinkResponse(rsp)
 }
 
 // CredentialCreationOptionsWithResponse performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
@@ -26019,7 +26946,7 @@ func (c *ClientWithResponses) GetCredentialWithResponse(ctx context.Context, id 
 // UpdateCustomCredentialWithBodyWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) UpdateCustomCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error) {
@@ -26033,7 +26960,7 @@ func (c *ClientWithResponses) UpdateCustomCredentialWithBodyWithResponse(ctx con
 // UpdateCustomCredentialWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged.
+// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 func (c *ClientWithResponses) UpdateCustomCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error) {
 	rsp, err := c.UpdateCustomCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -26045,7 +26972,7 @@ func (c *ClientWithResponses) UpdateCustomCredentialWithResponse(ctx context.Con
 // LinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) LinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error) {
@@ -26059,7 +26986,7 @@ func (c *ClientWithResponses) LinkCredentialWithBodyWithResponse(ctx context.Con
 // LinkCredentialWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Link an existing workspace credential to an application. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. Read the resulting application links for primary and privilege metadata.
+// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 func (c *ClientWithResponses) LinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error) {
 	rsp, err := c.LinkCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -26110,7 +27037,7 @@ func (c *ClientWithResponses) GetCredentialTestWithResponse(ctx context.Context,
 // TestCredentialWithBodyWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TestCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error) {
@@ -26124,7 +27051,7 @@ func (c *ClientWithResponses) TestCredentialWithBodyWithResponse(ctx context.Con
 // TestCredentialWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials, static cookie and anonymous credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 func (c *ClientWithResponses) TestCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error) {
 	rsp, err := c.TestCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -26136,7 +27063,7 @@ func (c *ClientWithResponses) TestCredentialWithResponse(ctx context.Context, id
 // UnlinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
 // with any type of body and a specified content type.
 //
-// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) UnlinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error) {
@@ -26150,7 +27077,7 @@ func (c *ClientWithResponses) UnlinkCredentialWithBodyWithResponse(ctx context.C
 // UnlinkCredentialWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Remove an application link while retaining the credential and its other links. The existing lane policy chooses a replacement primary when needed.
+// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 func (c *ClientWithResponses) UnlinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error) {
 	rsp, err := c.UnlinkCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -26200,7 +27127,7 @@ func (c *ClientWithResponses) HasDependencyInventoryWithResponse(ctx context.Con
 
 // ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
 //
-// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications.
+// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListDomainsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainsResponse, error) {
@@ -26226,7 +27153,7 @@ func (c *ClientWithResponses) DomainVerificationStatusWithResponse(ctx context.C
 
 // GetDomainWithResponse performs a GET /domains/{id} (the `GetDomain` operationId) request.
 //
-// Read a workspace domain and its persisted DNS and automatic scope settings.
+// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) GetDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainResponse, error) {
@@ -26304,7 +27231,7 @@ func (c *ClientWithResponses) VerifyDomainWithResponse(ctx context.Context, id o
 
 // ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
 //
-// List the pages agents have visited, oldest first: the exploration map. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error) {
@@ -26313,6 +27240,32 @@ func (c *ClientWithResponses) ListExplorationStepsWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseListExplorationStepsResponse(rsp)
+}
+
+// SubmitFeedbackWithBodyWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request,
+// with any type of body and a specified content type.
+//
+// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) SubmitFeedbackWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error) {
+	rsp, err := c.SubmitFeedbackWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitFeedbackResponse(rsp)
+}
+
+// SubmitFeedbackWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+func (c *ClientWithResponses) SubmitFeedbackWithResponse(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error) {
+	rsp, err := c.SubmitFeedback(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSubmitFeedbackResponse(rsp)
 }
 
 // ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
@@ -26330,7 +27283,7 @@ func (c *ClientWithResponses) ListFindingsWithResponse(ctx context.Context, para
 
 // FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
 //
-// Get aggregate counts of visible findings in the active workspace.
+// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error) {
@@ -26668,7 +27621,7 @@ func (c *ClientWithResponses) GetPentestCheckWithResponse(ctx context.Context, i
 
 // GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
 //
-// Get how often graybox and whitebox pentests run in the active workspace, and when each last completed.
+// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error) {
@@ -26682,7 +27635,7 @@ func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context
 // UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 // with any type of body and a specified content type.
 //
-// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
@@ -26696,7 +27649,7 @@ func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx cont
 // UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Set how often graybox and whitebox pentests run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
 func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
 	rsp, err := c.UpdatePentestSchedule(ctx, body, reqEditors...)
 	if err != nil {
@@ -27032,7 +27985,7 @@ func (c *ClientWithResponses) DownloadReportWithResponse(ctx context.Context, id
 
 // ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
 //
-// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error) {
@@ -27119,6 +28072,32 @@ func (c *ClientWithResponses) DeleteArchivedRoutesWithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseDeleteArchivedRoutesResponse(rsp)
+}
+
+// UpdateRoutesScopeWithBodyWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
+// with any type of body and a specified content type.
+//
+// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) UpdateRoutesScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error) {
+	rsp, err := c.UpdateRoutesScopeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateRoutesScopeResponse(rsp)
+}
+
+// UpdateRoutesScopeWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+func (c *ClientWithResponses) UpdateRoutesScopeWithResponse(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error) {
+	rsp, err := c.UpdateRoutesScope(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateRoutesScopeResponse(rsp)
 }
 
 // GetRouteWithResponse performs a GET /routes/{id} (the `GetRoute` operationId) request.
@@ -29451,6 +30430,69 @@ func ParseCreateCredentialResponse(rsp *http.Response) (*CreateCredentialRespons
 	return response, nil
 }
 
+// ParseCreateCredentialEntryLinkResponse parses an HTTP response from a CreateCredentialEntryLinkWithResponse call
+func ParseCreateCredentialEntryLinkResponse(rsp *http.Response) (*CreateCredentialEntryLinkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateCredentialEntryLinkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Url string `json:"url"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCredentialCreationOptionsResponse parses an HTTP response from a CredentialCreationOptionsWithResponse call
 func ParseCredentialCreationOptionsResponse(rsp *http.Response) (*CredentialCreationOptionsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -30711,6 +31753,69 @@ func ParseListExplorationStepsResponse(rsp *http.Response) (*ListExplorationStep
 	return response, nil
 }
 
+// ParseSubmitFeedbackResponse parses an HTTP response from a SubmitFeedbackWithResponse call
+func ParseSubmitFeedbackResponse(rsp *http.Response) (*SubmitFeedbackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitFeedbackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ok SubmitFeedback200JSONResponseBodyOk `json:"ok"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListFindingsResponse parses an HTTP response from a ListFindingsWithResponse call
 func ParseListFindingsResponse(rsp *http.Response) (*ListFindingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -30793,11 +31898,20 @@ func ParseFindingCountsResponse(rsp *http.Response) (*FindingCountsResponse, err
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Accepted            int `json:"accepted"`
-			All                 int `json:"all"`
-			Closed              int `json:"closed"`
+			// Accepted ACCEPTED.
+			Accepted int `json:"accepted"`
+
+			// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
+			All int `json:"all"`
+
+			// Closed FIXED.
+			Closed int `json:"closed"`
+
+			// CompensatingControl COMPENSATING_CONTROL.
 			CompensatingControl int `json:"compensatingControl"`
-			Open                int `json:"open"`
+
+			// Open PUBLISHED.
+			Open int `json:"open"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
@@ -33796,6 +34910,70 @@ func ParseDeleteArchivedRoutesResponse(rsp *http.Response) (*DeleteArchivedRoute
 		var dest struct {
 			DeletedCount int                                       `json:"deletedCount"`
 			Ok           DeleteArchivedRoutes200JSONResponseBodyOk `json:"ok"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateRoutesScopeResponse parses an HTTP response from a UpdateRoutesScopeWithResponse call
+func ParseUpdateRoutesScopeResponse(rsp *http.Response) (*UpdateRoutesScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateRoutesScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ok           UpdateRoutesScope200JSONResponseBodyOk `json:"ok"`
+			UpdatedCount int                                    `json:"updatedCount"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
