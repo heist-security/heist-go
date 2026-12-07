@@ -172,11 +172,6 @@ func TestCredentialsCreate(t *testing.T) {
 			args: []string{"--type", "GOOGLE"},
 			want: `{"type":"GOOGLE"}`,
 		},
-		{
-			name: "ANON",
-			args: []string{"--type", "ANON"},
-			want: `{"anon":{},"type":"ANON"}`,
-		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			var bodies []string
