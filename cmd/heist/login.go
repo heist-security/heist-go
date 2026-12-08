@@ -308,9 +308,7 @@ func parseCallback(q url.Values, state string) callbackResult {
 	return callbackResult{code: q.Get("code")}
 }
 
-// readPastedCallback reads lines from in until one holds the redirect URL or
-// a bare code. A code is useless without this process's PKCE verifier, so a
-// bare code needs no state check.
+// readPastedCallback reads lines from in until one holds the redirect URL.
 func readPastedCallback(in io.Reader, out io.Writer, state string, send func(callbackResult)) {
 	scanner := bufio.NewScanner(in)
 	for scanner.Scan() {
@@ -330,9 +328,6 @@ func readPastedCallback(in io.Reader, out io.Writer, state string, send func(cal
 				continue
 			}
 			send(res)
-			return
-		case !strings.ContainsAny(line, " /?&="):
-			send(callbackResult{code: line})
 			return
 		default:
 			fmt.Fprintln(out, "That isn't the URL the browser was redirected to. Paste the whole URL from the browser's address bar:")
