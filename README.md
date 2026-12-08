@@ -113,6 +113,11 @@ the browser's response on `127.0.0.1:8977`, and stores the tokens in
 `~/.config/heist` on Linux), readable only by you. The CLI refreshes the access
 token as needed.
 
+If the browser runs on another machine, as in a sandbox or over SSH, or the
+port is taken, open the printed link in any browser and sign in. The browser
+then fails to load `http://127.0.0.1:8977/callback?...`; paste that URL from its
+address bar into `heist login`.
+
 Scripts and CI use an OAuth app instead: set `HEIST_CLIENT_ID` and
 `HEIST_CLIENT_SECRET`. When they are set, they take precedence over the sign-in.
 `heist login` needs a terminal and a browser, so it exits with a usage error

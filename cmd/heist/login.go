@@ -1,11 +1,13 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"net"
 	"net/http"
@@ -160,8 +162,10 @@ workspace, with your role, until you run heist logout. After switching
 workspaces in Heist, run heist login again.
 
 heist login stores your sign-in in the CLI's configuration directory, readable
-only by you. It receives the browser's response on ` + loginAddr + `. Scripts and
-CI should use an OAuth app's HEIST_CLIENT_ID and HEIST_CLIENT_SECRET instead.
+only by you. It receives the browser's response on ` + loginAddr + `. If the
+browser runs on another machine, as in a sandbox or over SSH, open the printed
+link there and paste the URL the browser was redirected to back into heist
+login. Scripts and CI should use an OAuth app's HEIST_CLIENT_ID and HEIST_CLIENT_SECRET instead.
 
 ` + envUsage,
 		Args: noArgs,
@@ -204,7 +208,7 @@ func newLogoutCmd() *cobra.Command {
 }
 
 // browserLogin signs the user in with the OAuth 2.0 authorization code flow
-// and PKCE, receiving the code on loginAddr.
+// and PKCE, receiving the code on loginAddr or pasted into the terminal.
 func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 	ctx := cmd.Context()
 	issuer, err := authorizationServer(ctx)
@@ -225,43 +229,51 @@ func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 		},
 	}
 
-	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", loginAddr)
-	if err != nil {
-		return nil, fmt.Errorf("can't receive the sign-in on %s, which another program may be using: %w", loginAddr, err)
-	}
 	state, verifier := oauth2.GenerateVerifier(), oauth2.GenerateVerifier()
-	type result struct {
-		code string
-		err  error
-	}
-	results := make(chan result, 1)
-	srv := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		q := r.URL.Query()
-		if r.URL.Path != "/callback" || q.Get("state") != state {
-			http.NotFound(w, r)
-			return
-		}
-		var res result
-		if e := q.Get("error"); e != "" {
-			res.err = fmt.Errorf("sign-in failed: %s", strings.TrimSpace(e+" "+q.Get("error_description")))
-			fmt.Fprintln(w, "Sign-in failed. Return to your terminal.")
-		} else {
-			res.code = q.Get("code")
-			fmt.Fprintln(w, "Signed in to the Heist CLI. You can close this tab.")
-		}
+	results := make(chan callbackResult, 1)
+	send := func(res callbackResult) {
 		select {
 		case results <- res:
 		default:
 		}
-	})}
-	go srv.Serve(listener) //nolint:errcheck // Serve returns when Close stops it.
-	defer srv.Close()
+	}
+
+	// The browser normally delivers the code to loginAddr. When it runs on
+	// another machine, or the port is taken, the user pastes the URL it was
+	// redirected to instead.
+	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", loginAddr)
+	listening := err == nil
+	if listening {
+		srv := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Path != "/callback" || r.URL.Query().Get("state") != state {
+				http.NotFound(w, r)
+				return
+			}
+			res := parseCallback(r.URL.Query(), state)
+			if res.err != nil {
+				fmt.Fprintln(w, "Sign-in failed. Return to your terminal.")
+			} else {
+				fmt.Fprintln(w, "Signed in to the Heist CLI. You can close this tab.")
+			}
+			send(res)
+		})}
+		go srv.Serve(listener) //nolint:errcheck // Serve returns when Close stops it.
+		defer srv.Close()
+	}
+	go readPastedCallback(cmd.InOrStdin(), cmd.ErrOrStderr(), state, send)
 
 	authURL := cfg.AuthCodeURL(state, oauth2.S256ChallengeOption(verifier))
-	fmt.Fprintf(cmd.ErrOrStderr(), "Opening your browser to sign in. If it doesn't open, visit:\n\n  %s\n\n", authURL)
-	_ = openBrowser(authURL)
+	stderr := cmd.ErrOrStderr()
+	if listening {
+		fmt.Fprintf(stderr, "Opening your browser to sign in. If it doesn't open, visit:\n\n  %s\n\n", authURL)
+		fmt.Fprintln(stderr, "If the browser can't reach this machine, paste the URL it was redirected to here:")
+		_ = openBrowser(authURL)
+	} else {
+		fmt.Fprintf(stderr, "%s is in use, so sign in by visiting:\n\n  %s\n\n", loginAddr, authURL)
+		fmt.Fprintln(stderr, "Then paste the URL the browser was redirected to here:")
+	}
 
-	var res result
+	var res callbackResult
 	select {
 	case res = <-results:
 	case <-ctx.Done():
@@ -275,6 +287,57 @@ func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 		return nil, fmt.Errorf("sign-in failed: %w", err)
 	}
 	return &savedLogin{ClientID: clientID, TokenURL: cfg.Endpoint.TokenURL, Token: token}, nil
+}
+
+type callbackResult struct {
+	code string
+	err  error
+}
+
+// parseCallback reads the authorization server's redirect query.
+func parseCallback(q url.Values, state string) callbackResult {
+	if e := q.Get("error"); e != "" {
+		return callbackResult{err: fmt.Errorf("sign-in failed: %s", strings.TrimSpace(e+" "+q.Get("error_description")))}
+	}
+	if q.Get("state") != state {
+		return callbackResult{err: errors.New("that URL is from a different sign-in; use the link printed above")}
+	}
+	if q.Get("code") == "" {
+		return callbackResult{err: errors.New("that URL has no code")}
+	}
+	return callbackResult{code: q.Get("code")}
+}
+
+// readPastedCallback reads lines from in until one holds the redirect URL or
+// a bare code. A code is useless without this process's PKCE verifier, so a
+// bare code needs no state check.
+func readPastedCallback(in io.Reader, out io.Writer, state string, send func(callbackResult)) {
+	scanner := bufio.NewScanner(in)
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+		u, err := url.Parse(line)
+		switch {
+		case err == nil && u.Query().Get("error") != "":
+			send(parseCallback(u.Query(), state))
+			return
+		case err == nil && u.RawQuery != "":
+			res := parseCallback(u.Query(), state)
+			if res.err != nil {
+				fmt.Fprintf(out, "%v. Paste the whole URL from the browser's address bar:\n", res.err)
+				continue
+			}
+			send(res)
+			return
+		case !strings.ContainsAny(line, " /?&="):
+			send(callbackResult{code: line})
+			return
+		default:
+			fmt.Fprintln(out, "That isn't the URL the browser was redirected to. Paste the whole URL from the browser's address bar:")
+		}
+	}
 }
 
 // authorizationServer returns the issuer the API names in its OAuth protected

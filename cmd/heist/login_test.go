@@ -5,9 +5,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"time"
 
@@ -126,6 +129,58 @@ func TestBrowserLoginSavesRefreshableSignIn(t *testing.T) {
 	if saved.Token.RefreshToken != "refresh-3" {
 		b, _ := json.Marshal(saved)
 		t.Errorf("saved = %s", b)
+	}
+}
+
+// stderrFunc calls f with everything written to it.
+type stderrFunc func(string)
+
+func (f stderrFunc) Write(p []byte) (int, error) { f(string(p)); return len(p), nil }
+
+func TestLoginTakesPastedURLWhenPortIsBusy(t *testing.T) {
+	useTempConfig(t)
+	srv, _ := authServer(t)
+	t.Setenv("HEIST_SERVER_URL", srv.URL+"/external")
+	t.Setenv("HEIST_LOGIN_CLIENT_ID", "cli")
+	busy, err := net.Listen("tcp", loginAddr)
+	if err != nil {
+		t.Skipf("%s unavailable: %v", loginAddr, err)
+	}
+	t.Cleanup(func() { busy.Close() })
+	prev := openBrowser
+	t.Cleanup(func() { openBrowser = prev })
+	openBrowser = func(string) error { t.Error("opened a browser although the port is busy"); return nil }
+
+	// The user signs in on another machine, mistypes once, then pastes the
+	// URL the browser couldn't load.
+	in, paste := io.Pipe()
+	var log strings.Builder
+	cmd := &cobra.Command{}
+	cmd.SetContext(context.Background())
+	cmd.SetIn(in)
+	cmd.SetErr(stderrFunc(func(s string) {
+		log.WriteString(s)
+		i := strings.Index(s, "http")
+		if i < 0 || !strings.Contains(s, "state=") {
+			return
+		}
+		u, err := url.Parse(strings.Fields(s[i:])[0])
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		q := u.Query()
+		go fmt.Fprintf(paste, "not a url\n%s?code=the-code&state=%s\n", q.Get("redirect_uri"), url.QueryEscape(q.Get("state")))
+	}))
+	login, err := browserLogin(cmd)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if login.Token.AccessToken != "access-1" {
+		t.Errorf("token = %q", login.Token.AccessToken)
+	}
+	if !strings.Contains(log.String(), "is in use") || !strings.Contains(log.String(), "isn't the URL") {
+		t.Errorf("stderr = %q", log.String())
 	}
 }
 
