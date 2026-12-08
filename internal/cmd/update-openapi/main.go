@@ -1,9 +1,9 @@
-// Command update-openapi downloads a published Heist OpenAPI snapshot and
-// records its version, source URL, and SHA-256 checksum.
+// Command update-openapi downloads the published Heist OpenAPI contract for a
+// major version and records its version, source URL, and SHA-256 checksum.
 //
 // Usage (from the repository root):
 //
-//	go run ./internal/cmd/update-openapi 2.4.0
+//	go run ./internal/cmd/update-openapi 4
 //
 // Run go generate ./... afterwards to regenerate the SDK.
 package main
@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	urlTemplate  = "https://openapi.heist.security/%s/openapi.json"
+	urlTemplate  = "https://openapi.heist.security/%s.json"
 	snapshotPath = "api/openapi.json"
 	lockPath     = "api/openapi.lock.json"
 )
@@ -34,7 +34,7 @@ type lock struct {
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: update-openapi <version>")
+		fmt.Fprintln(os.Stderr, "usage: update-openapi <major-version>")
 		os.Exit(2)
 	}
 	if err := run(os.Args[1]); err != nil {

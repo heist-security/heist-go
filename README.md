@@ -78,7 +78,8 @@ implement `heist.TokenSource` to supply tokens another way.
 Responses decode leniently: fields and enum values added by later API releases
 are accepted, so a pinned SDK keeps working against a newer service.
 
-`heist.APIVersion` is the API contract version the SDK was generated from. The SDK
+`heist.APIVersion` is the API contract version the SDK was generated from: the
+major version for contracts published since major version 4. The SDK
 release version is independent of it.
 
 ## Installing the CLI
@@ -509,17 +510,19 @@ everything the CLI uses (see [Releases](#releases)).
 
 ### OpenAPI snapshot
 
-`api/openapi.json` is a byte-for-byte copy of a published, immutable contract
-from `https://openapi.heist.security/<version>/openapi.json`.
+`api/openapi.json` is a byte-for-byte copy of the contract published at
+`https://openapi.heist.security/<major>.json`. Heist replaces that document on
+every service release and changes the major version only for breaking changes,
+so the SHA-256, not the URL, identifies the contract the SDK was generated from.
 `api/openapi.lock.json` records its version, source URL, and SHA-256; a test
 checks them against the file and the `heist.APIVersion` constant. Generation reads only the
 committed file and never fetches a schema.
 
-To target a newer published version:
+To pick up the latest published contract for a major version:
 
 ```sh
-go run ./internal/cmd/update-openapi 2.5.0
-# set APIVersion in heist/client.go to 2.5.0
+go run ./internal/cmd/update-openapi 4
+# set APIVersion in heist/client.go to 4
 make generate
 make check
 ```

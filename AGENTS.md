@@ -104,8 +104,8 @@ not edit it by hand. Change `heist/oapi-codegen.yaml` or update the snapshot and
 run `make generate`. Generated responses must keep decoding fields and enum
 values added by later API releases; don't add strict response validation.
 
-Never edit `api/openapi.json`; use `go run ./internal/cmd/update-openapi <version>`
-to replace it with a published version. See the README for details.
+Never edit `api/openapi.json`; use `go run ./internal/cmd/update-openapi <major-version>`
+to replace it with the published contract. See the README for details.
 
 ## Checks
 
