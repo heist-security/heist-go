@@ -179,7 +179,7 @@ func TestLoginTakesPastedURLWhenPortIsBusy(t *testing.T) {
 	if login.Token.AccessToken != "access-1" {
 		t.Errorf("token = %q", login.Token.AccessToken)
 	}
-	if !strings.Contains(log.String(), "is in use") || !strings.Contains(log.String(), "isn't the URL") {
+	if !strings.Contains(log.String(), "is in use") || !strings.Contains(log.String(), "whole URL") {
 		t.Errorf("stderr = %q", log.String())
 	}
 }

@@ -20,10 +20,10 @@ import (
 	"sync"
 	"time"
 
+	"charm.land/huh/v2"
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
 	"golang.org/x/oauth2"
-	"golang.org/x/term"
 )
 
 // loginClientID is the Heist CLI's public OAuth client at Heist's
@@ -273,14 +273,27 @@ func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 		fmt.Fprintln(stderr, "Then paste the URL the browser was redirected to here:")
 	}
 
-	readLine, out, done := pasteInput(cmd.InOrStdin(), stderr)
-	defer done()
-	go readPastedCallback(readLine, out, state, send)
+	// Stop the paste prompt once the browser answers, and wait for it to
+	// restore the terminal before anything else is printed.
+	pasteCtx, stopPaste := context.WithCancel(ctx)
+	pasteDone := make(chan struct{})
+	go func() {
+		defer close(pasteDone)
+		readPastedCallback(pasteCtx, cmd.InOrStdin(), stderr, state, send)
+	}()
+	stop := func() {
+		stopPaste()
+		if isTerminal(cmd.InOrStdin()) {
+			<-pasteDone
+		}
+	}
 
 	var res callbackResult
 	select {
 	case res = <-results:
+		stop()
 	case <-ctx.Done():
+		stop()
 		return nil, ctx.Err()
 	}
 	if res.err != nil {
@@ -312,65 +325,56 @@ func parseCallback(q url.Values, state string) callbackResult {
 	return callbackResult{code: q.Get("code")}
 }
 
-// pasteInput returns how heist login reads a pasted URL. On a terminal it
-// reads in raw mode and echoes the input itself, because some terminals, as in
-// sandboxes, don't. done restores the terminal. out writes alongside the input.
-func pasteInput(in io.Reader, stderr io.Writer) (readLine func() (string, error), out io.Writer, done func()) {
-	if f, ok := in.(*os.File); ok && term.IsTerminal(int(f.Fd())) {
-		if state, err := term.MakeRaw(int(f.Fd())); err == nil {
-			t := term.NewTerminal(struct {
-				io.Reader
-				io.Writer
-			}{f, stderr}, "> ")
-			return t.ReadLine, t, func() {
-				fmt.Fprint(stderr, "\r\x1b[K") // clear the prompt if the browser answered
-				_ = term.Restore(int(f.Fd()), state)
+// readPastedCallback reads the redirect URL the user pastes, asking again
+// until it is one. On a terminal it uses a prompt, which shows the paste even
+// where the terminal doesn't echo input, as in some sandboxes.
+func readPastedCallback(ctx context.Context, in io.Reader, out io.Writer, state string, send func(callbackResult)) {
+	if isTerminal(in) {
+		var line string
+		input := huh.NewInput().Value(&line).Validate(func(s string) error {
+			_, retry := pastedURL(s, state)
+			return retry
+		})
+		err := huh.NewForm(huh.NewGroup(input)).WithInput(in).WithOutput(out).WithShowHelp(false).RunWithContext(ctx)
+		switch {
+		case errors.Is(err, huh.ErrUserAborted):
+			send(callbackResult{err: &exitError{exitInterrupted, "interrupted"}})
+		case err == nil:
+			res, _ := pastedURL(line, state)
+			if res.err == nil {
+				fmt.Fprintln(out, "Signing in...")
 			}
+			send(res)
 		}
+		return
 	}
 	scanner := bufio.NewScanner(in)
-	return func() (string, error) {
-		if scanner.Scan() {
-			return scanner.Text(), nil
-		}
-		return "", io.EOF
-	}, stderr, func() {}
-}
-
-// readPastedCallback reads lines until one holds the redirect URL. On a
-// terminal in raw mode, Ctrl+C and Ctrl+D end the input with io.EOF and stop
-// the sign-in; otherwise the browser may still answer.
-func readPastedCallback(readLine func() (string, error), out io.Writer, state string, send func(callbackResult)) {
-	for {
-		line, err := readLine()
-		if err != nil {
-			if _, raw := out.(*term.Terminal); raw {
-				send(callbackResult{err: &exitError{exitInterrupted, "interrupted"}})
-			}
-			return
-		}
-		line = strings.TrimSpace(line)
-		if line == "" {
+	for scanner.Scan() {
+		if strings.TrimSpace(scanner.Text()) == "" {
 			continue
 		}
-		u, err := url.Parse(line)
-		switch {
-		case err == nil && u.Query().Get("error") != "":
-			send(parseCallback(u.Query(), state))
-			return
-		case err == nil && u.RawQuery != "":
-			res := parseCallback(u.Query(), state)
-			if res.err != nil {
-				fmt.Fprintf(out, "%v. Paste the whole URL from the browser's address bar:\n", res.err)
-				continue
-			}
-			fmt.Fprintln(out, "Signing in...")
-			send(res)
-			return
-		default:
-			fmt.Fprintln(out, "That isn't the URL the browser was redirected to. Paste the whole URL from the browser's address bar:")
+		res, retry := pastedURL(scanner.Text(), state)
+		if retry != nil {
+			fmt.Fprintf(out, "%v.\n", retry)
+			continue
 		}
+		send(res)
+		return
 	}
+}
+
+// pastedURL reads a pasted redirect URL. retry, when not nil, says why the
+// user should paste again; a URL reporting a failed sign-in ends it instead.
+func pastedURL(line, state string) (res callbackResult, retry error) {
+	u, err := url.Parse(strings.TrimSpace(line))
+	if err != nil || u.RawQuery == "" {
+		return res, errors.New("paste the whole URL from the browser's address bar")
+	}
+	res = parseCallback(u.Query(), state)
+	if res.err != nil && u.Query().Get("error") == "" {
+		return res, res.err
+	}
+	return res, nil
 }
 
 // authorizationServer returns the issuer the API names in its OAuth protected

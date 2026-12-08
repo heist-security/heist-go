@@ -836,7 +836,7 @@ func TestLoginEchoesPastedURL(t *testing.T) {
 	}
 	u, _ := url.Parse(authURL)
 	q := u.Query()
-	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "\n>") })
+	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "┃ >") })
 	term.press(q.Get("redirect_uri") + "?code=the-code&state=" + url.QueryEscape(q.Get("state")))
 	term.waitForText("code=the-code")
 	term.press("\r")
@@ -858,7 +858,7 @@ func TestLoginStopsOnCtrlC(t *testing.T) {
 
 	term := newTerminal(t, darkBackground)
 	code := term.start("login")
-	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "\n>") })
+	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "┃ >") })
 	term.press("\x03")
 	if c := term.exitCode(code); c != exitInterrupted {
 		t.Errorf("exit %d, want %d; screen:\n%s", c, exitInterrupted, term.text())
