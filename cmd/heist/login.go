@@ -23,6 +23,7 @@ import (
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
 	"golang.org/x/oauth2"
+	"golang.org/x/term"
 )
 
 // loginClientID is the Heist CLI's public OAuth client at Heist's
@@ -260,7 +261,6 @@ func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 		go srv.Serve(listener) //nolint:errcheck // Serve returns when Close stops it.
 		defer srv.Close()
 	}
-	go readPastedCallback(cmd.InOrStdin(), cmd.ErrOrStderr(), state, send)
 
 	authURL := cfg.AuthCodeURL(state, oauth2.S256ChallengeOption(verifier))
 	stderr := cmd.ErrOrStderr()
@@ -272,6 +272,10 @@ func browserLogin(cmd *cobra.Command) (*savedLogin, error) {
 		fmt.Fprintf(stderr, "%s is in use, so sign in by visiting:\n\n  %s\n\n", loginAddr, authURL)
 		fmt.Fprintln(stderr, "Then paste the URL the browser was redirected to here:")
 	}
+
+	readLine, out, done := pasteInput(cmd.InOrStdin(), stderr)
+	defer done()
+	go readPastedCallback(readLine, out, state, send)
 
 	var res callbackResult
 	select {
@@ -308,11 +312,44 @@ func parseCallback(q url.Values, state string) callbackResult {
 	return callbackResult{code: q.Get("code")}
 }
 
-// readPastedCallback reads lines from in until one holds the redirect URL.
-func readPastedCallback(in io.Reader, out io.Writer, state string, send func(callbackResult)) {
+// pasteInput returns how heist login reads a pasted URL. On a terminal it
+// reads in raw mode and echoes the input itself, because some terminals, as in
+// sandboxes, don't. done restores the terminal. out writes alongside the input.
+func pasteInput(in io.Reader, stderr io.Writer) (readLine func() (string, error), out io.Writer, done func()) {
+	if f, ok := in.(*os.File); ok && term.IsTerminal(int(f.Fd())) {
+		if state, err := term.MakeRaw(int(f.Fd())); err == nil {
+			t := term.NewTerminal(struct {
+				io.Reader
+				io.Writer
+			}{f, stderr}, "> ")
+			return t.ReadLine, t, func() {
+				fmt.Fprint(stderr, "\r\x1b[K") // clear the prompt if the browser answered
+				_ = term.Restore(int(f.Fd()), state)
+			}
+		}
+	}
 	scanner := bufio.NewScanner(in)
-	for scanner.Scan() {
-		line := strings.TrimSpace(scanner.Text())
+	return func() (string, error) {
+		if scanner.Scan() {
+			return scanner.Text(), nil
+		}
+		return "", io.EOF
+	}, stderr, func() {}
+}
+
+// readPastedCallback reads lines until one holds the redirect URL. On a
+// terminal in raw mode, Ctrl+C and Ctrl+D end the input with io.EOF and stop
+// the sign-in; otherwise the browser may still answer.
+func readPastedCallback(readLine func() (string, error), out io.Writer, state string, send func(callbackResult)) {
+	for {
+		line, err := readLine()
+		if err != nil {
+			if _, raw := out.(*term.Terminal); raw {
+				send(callbackResult{err: &exitError{exitInterrupted, "interrupted"}})
+			}
+			return
+		}
+		line = strings.TrimSpace(line)
 		if line == "" {
 			continue
 		}
@@ -327,6 +364,7 @@ func readPastedCallback(in io.Reader, out io.Writer, state string, send func(cal
 				fmt.Fprintf(out, "%v. Paste the whole URL from the browser's address bar:\n", res.err)
 				continue
 			}
+			fmt.Fprintln(out, "Signing in...")
 			send(res)
 			return
 		default:
