@@ -10,6 +10,7 @@ import (
 	"io"
 	"maps"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"strconv"
@@ -526,7 +527,7 @@ func TestTerminalAppNeedsCredentials(t *testing.T) {
 	t.Setenv("HEIST_CLIENT_ID", "")
 	t.Setenv("HEIST_CLIENT_SECRET", "")
 	term.waitForHelp(term.start())
-	term.waitForText("HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set")
+	term.waitForText("To open the interactive app: run heist login")
 }
 
 func TestTerminalJSONIsPlain(t *testing.T) {
@@ -810,5 +811,56 @@ func TestTerminalTicketIncorrect(t *testing.T) {
 	term.quit(code)
 	if n := retries.Load(); n != 0 {
 		t.Errorf("%d retries, want 0", n)
+	}
+}
+
+// heist login echoes a pasted URL itself, so the user sees it even where the
+// terminal doesn't echo, and says when it is signing in.
+func TestLoginEchoesPastedURL(t *testing.T) {
+	useTempConfig(t)
+	srv, _ := authServer(t)
+	t.Setenv("HEIST_SERVER_URL", srv.URL+"/external")
+	t.Setenv("HEIST_LOGIN_CLIENT_ID", "cli")
+	authURLs := make(chan string, 1)
+	prev := openBrowser
+	t.Cleanup(func() { openBrowser = prev })
+	openBrowser = func(u string) error { authURLs <- u; return nil }
+
+	term := newTerminal(t, darkBackground)
+	code := term.start("login")
+	var authURL string
+	select {
+	case authURL = <-authURLs:
+	case <-time.After(5 * time.Second):
+		t.Fatalf("no browser opened; screen:\n%s", term.text())
+	}
+	u, _ := url.Parse(authURL)
+	q := u.Query()
+	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "┃ >") })
+	term.press(q.Get("redirect_uri") + "?code=the-code&state=" + url.QueryEscape(q.Get("state")))
+	term.waitForText("code=the-code")
+	term.press("\r")
+	if c := term.exitCode(code); c != 0 {
+		t.Fatalf("exit %d; screen:\n%s", c, term.text())
+	}
+	term.waitForText("Signing in...\n✓ Signed in.")
+}
+
+// Raw mode turns Ctrl+C into input, so heist login stops on it itself.
+func TestLoginStopsOnCtrlC(t *testing.T) {
+	useTempConfig(t)
+	srv, _ := authServer(t)
+	t.Setenv("HEIST_SERVER_URL", srv.URL+"/external")
+	t.Setenv("HEIST_LOGIN_CLIENT_ID", "cli")
+	prev := openBrowser
+	t.Cleanup(func() { openBrowser = prev })
+	openBrowser = func(string) error { return nil }
+
+	term := newTerminal(t, darkBackground)
+	code := term.start("login")
+	term.waitFor("the paste prompt", func(s string) bool { return strings.HasSuffix(s, "┃ >") })
+	term.press("\x03")
+	if c := term.exitCode(code); c != exitInterrupted {
+		t.Errorf("exit %d, want %d; screen:\n%s", c, exitInterrupted, term.text())
 	}
 }

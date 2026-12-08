@@ -98,7 +98,7 @@ func TestAPIMissingCredentials(t *testing.T) {
 	if code := run([]string{"api", "/findings"}, nil, &stdout, &stderr); code != 1 {
 		t.Errorf("exit %d, want 1", code)
 	}
-	if !strings.Contains(stderr.String(), "HEIST_CLIENT_ID and HEIST_CLIENT_SECRET must be set") {
+	if !strings.Contains(stderr.String(), "run heist login, or set HEIST_CLIENT_ID and HEIST_CLIENT_SECRET") {
 		t.Errorf("stderr = %q", stderr.String())
 	}
 }
