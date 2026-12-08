@@ -25,7 +25,7 @@ import (
 
 // loginClientID is the Heist CLI's public OAuth client at Heist's
 // authorization server. HEIST_LOGIN_CLIENT_ID overrides it for other servers.
-const loginClientID = "TODO-register-heist-cli-client"
+const loginClientID = "f871d338-3255-40f1-bc5a-db2ba80a3790"
 
 // loginAddr is where heist login receives the browser's redirect. The
 // authorization server matches the registered redirect URI exactly, port
