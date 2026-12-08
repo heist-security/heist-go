@@ -1227,11 +1227,6 @@ func writeCredentialTestResult(cmd *cobra.Command, asJSON, finished bool, res *h
 func writeCredentialTest(w io.Writer, s styles, res *heist.GetCredentialTestResponse) error {
 	r := res.JSON200
 	fields := fieldWriter{s: s}
-	field := func(label string, value *string) {
-		if value != nil {
-			fields.add(label, oneLine(*value))
-		}
-	}
 	fields.add("Run", oneLine(r.RunId))
 	fields.add("Status", string(r.Status))
 	if r.Success != nil {
@@ -1241,7 +1236,6 @@ func writeCredentialTest(w io.Writer, s styles, res *heist.GetCredentialTestResp
 	if r.ClosedAt != nil {
 		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
 	}
-	field("Failure", r.Failure)
 	return fields.write(w)
 }
 
@@ -1461,9 +1455,6 @@ func writeSignup(w io.Writer, s styles, res *heist.GetCredentialSignupResponse) 
 	fields.add("Started", s.time(oneLine(r.StartedAt)))
 	if r.ClosedAt != nil {
 		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
-	}
-	if r.Failure != nil {
-		fields.add("Failure", oneLine(*r.Failure))
 	}
 	if err := fields.write(w); err != nil {
 		return err

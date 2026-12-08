@@ -443,8 +443,7 @@ func TestCredentialsTestStatus(t *testing.T) {
 	want := "Run:        run-1\n" +
 		"Status:     FAILED\n" +
 		"Signed in:  no\n" +
-		"Started:    2026-11-01T00:00:00Z\n" +
-		"Failure:    Could not sign in\n"
+		"Started:    2026-11-01T00:00:00Z\n"
 	if stdout != want {
 		t.Errorf("stdout =\n%s\nwant\n%s", stdout, want)
 	}

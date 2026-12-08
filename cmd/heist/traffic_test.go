@@ -6,6 +6,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/heist-security/heist-go/heist"
 )
 
 const (
@@ -15,13 +17,24 @@ const (
 	requestRow = `{"id":"` + requestID + `","source":"sqli_probe","method":"POST","url":"https://api.example.com/login",` +
 		`"responseStatusCode":500,"durationMs":1250,"failureReason":null,"applicationId":"` + appID + `",` +
 		`"threadId":"t-1","createdAt":"2026-11-01T00:00:00Z","newField":"added later"}`
-	eventRow = `{"id":"` + eventID + `","url":"https://api.example.com/users","pageUrl":"https://app.example.com/",` +
-		`"method":"GET","resourceType":"xhr","responseStatusCode":"200","createdAt":"2026-11-01T00:00:00Z",` +
-		`"applicationId":"` + appID + `","newField":"added later"}`
 	messageRow = `{"id":"` + messageID + `","sessionId":null,"url":"wss://app.example.com/socket","pageUrl":null,` +
 		`"direction":"incoming","encoding":"utf-8","capturedAt":"2026-11-01T00:00:00Z","applicationId":"` + appID + `",` +
 		`"newField":"added later"}`
 )
+
+var eventRow = `{"id":"` + eventID + `","url":"https://api.example.com/users","pageUrl":"https://app.example.com/",` +
+	`"method":"GET","resourceType":"xhr","responseStatusCode":` + eventStatusJSON() + `,"createdAt":"2026-11-01T00:00:00Z",` +
+	`"applicationId":"` + appID + `","newField":"added later"}`
+
+// eventStatusJSON is a network event's status as the SDK in use decodes it: a
+// number from API major version 4, a string in SDK v0.11.0, which CLI release
+// builds still require. Drop it once cmd/heist requires an SDK built from 4.
+func eventStatusJSON() string {
+	if _, ok := any(heist.NetworkEventItem{}.ResponseStatusCode).(*string); ok {
+		return `"200"`
+	}
+	return "200"
+}
 
 // onePage wraps items in a single page of a paginated list response.
 func onePage(items ...string) string {
