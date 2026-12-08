@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Heist External API",
-    "version": "3.2.0",
-    "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions."
+    "version": "4",
+    "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions. A user's access token from `heist login` in the Heist CLI is also accepted; it acts as that user in their active workspace, with their role."
   },
   "servers": [
     {
@@ -3075,9 +3075,15 @@
             ]
           },
           "responseStatusCode": {
-            "type": [
-              "string",
-              "null"
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "createdAt": {
@@ -3123,9 +3129,15 @@
             ]
           },
           "responseStatusCode": {
-            "type": [
-              "string",
-              "null"
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "createdAt": {
@@ -3872,6 +3884,12 @@
               "null"
             ]
           },
+          "falsePositiveComment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "retestComment": {
             "type": [
               "string",
@@ -4006,6 +4024,7 @@
           "stepsToReproduce",
           "acceptReason",
           "compensatingControlReason",
+          "falsePositiveComment",
           "retestComment",
           "application",
           "route"
@@ -9158,12 +9177,6 @@
                         "null"
                       ]
                     },
-                    "failure": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
                     "success": {
                       "type": [
                         "boolean",
@@ -9177,7 +9190,6 @@
                     "status",
                     "startedAt",
                     "closedAt",
-                    "failure",
                     "success"
                   ],
                   "additionalProperties": false
@@ -9432,12 +9444,6 @@
                         "null"
                       ]
                     },
-                    "failure": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
                     "result": {
                       "anyOf": [
                         {
@@ -9503,7 +9509,6 @@
                     "status",
                     "startedAt",
                     "closedAt",
-                    "failure",
                     "result"
                   ],
                   "additionalProperties": false
@@ -10180,12 +10185,6 @@
                         "null"
                       ]
                     },
-                    "failure": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
                     "reports": {
                       "type": "array",
                       "items": {
@@ -10273,7 +10272,6 @@
                     "status",
                     "startedAt",
                     "closedAt",
-                    "failure",
                     "reports"
                   ],
                   "additionalProperties": false
@@ -18061,12 +18059,6 @@
                         "null"
                       ]
                     },
-                    "failure": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
                     "finding": {
                       "$ref": "#/components/schemas/FindingDetail"
                     }
@@ -18077,7 +18069,6 @@
                     "status",
                     "startedAt",
                     "closedAt",
-                    "failure",
                     "finding"
                   ],
                   "additionalProperties": false

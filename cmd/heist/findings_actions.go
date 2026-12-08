@@ -171,7 +171,6 @@ func writeRetestStatus(w io.Writer, s styles, res *heist.GetFindingRetestRespons
 	field("Retest", &status)
 	field("Started", r.StartedAt)
 	field("Closed", r.ClosedAt)
-	field("Failure", r.Failure)
 	if err := fields.write(w); err != nil {
 		return err
 	}

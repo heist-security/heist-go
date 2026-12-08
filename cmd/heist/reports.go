@@ -475,7 +475,7 @@ func writeExportStatus(w io.Writer, s styles, res *heist.GetReportExportResponse
 		case e.Status == "NOT_FOUND":
 			result = s.fail("Export not found, or its history has expired")
 		case slices.Contains(failedExportStatuses, e.Status):
-			result = s.fail(joinDot("Export "+status, value(e.Failure)))
+			result = s.fail("Export " + status)
 		default:
 			result = joinDot("Export "+status, plural(len(e.Reports), "report")+" so far")
 		}
@@ -496,7 +496,6 @@ func writeExportStatus(w io.Writer, s styles, res *heist.GetReportExportResponse
 		fields.add("Status", string(e.Status))
 		fields.add("Started", value(e.StartedAt))
 		fields.add("Closed", value(e.ClosedAt))
-		fields.add("Failure", value(e.Failure))
 		if err := fields.write(w); err != nil {
 			return err
 		}

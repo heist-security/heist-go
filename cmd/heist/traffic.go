@@ -352,7 +352,7 @@ func listNetworkEvents(ctx context.Context, client *heist.ClientWithResponses, p
 func writeNetworkEvents(w io.Writer, s styles, items []heist.NetworkEventItem) error {
 	rows := make([][]string, len(items))
 	for i, e := range items {
-		rows[i] = []string{s.dim(e.Id), s.time(e.CreatedAt), orDash(e.ResourceType), orDash(e.Method), orDash(e.ResponseStatusCode), e.Url}
+		rows[i] = []string{s.dim(e.Id), s.time(e.CreatedAt), orDash(e.ResourceType), orDash(e.Method), orDash(statusCode(e.ResponseStatusCode)), e.Url}
 	}
 	return writeTable(w, s, []string{"ID", "CREATED", "TYPE", "METHOD", "STATUS", "URL"}, rows)
 }
@@ -406,6 +406,16 @@ func getNetworkEvent(ctx context.Context, client *heist.ClientWithResponses, id 
 	return res, nil
 }
 
+// statusCode reads a network event's response status. API major version 4
+// returns a number; SDK v0.11.0, which release builds use, still has a string.
+func statusCode[T int | string](v *T) *string {
+	if v == nil {
+		return nil
+	}
+	s := fmt.Sprint(*v)
+	return &s
+}
+
 func writeNetworkEvent(w io.Writer, s styles, e *heist.NetworkEvent) error {
 	fields := fieldWriter{s: s}
 	field := func(label string, value *string) {
@@ -418,7 +428,7 @@ func writeNetworkEvent(w io.Writer, s styles, e *heist.NetworkEvent) error {
 	field("URL", &e.Url)
 	field("Page", e.PageUrl)
 	field("Type", e.ResourceType)
-	field("Status", e.ResponseStatusCode)
+	field("Status", statusCode(e.ResponseStatusCode))
 	field("Failure", e.FailureReason)
 	field("Application", &e.ApplicationId)
 	field("Route", e.RouteId)

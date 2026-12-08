@@ -8,7 +8,7 @@ import (
 
 // APIVersion is the published Heist REST contract version this SDK targets.
 // It must match api/openapi.lock.json; a test enforces this.
-const APIVersion = "3.2.0"
+const APIVersion = "4"
 
 // DefaultServerURL is the production Heist external REST API.
 const DefaultServerURL = "https://api.heisthq.com/external"

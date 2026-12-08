@@ -3836,6 +3836,7 @@ type FindingDetail struct {
 	CreatedAt                 string  `json:"createdAt"`
 	Description               string  `json:"description"`
 	Evidence                  *string `json:"evidence"`
+	FalsePositiveComment      *string `json:"falsePositiveComment"`
 	Id                        string  `json:"id"`
 	Impact                    *string `json:"impact"`
 	InjectionPoint            *struct {
@@ -4125,7 +4126,7 @@ type NetworkEvent struct {
 	// ResponseHeaders JSON-encoded response headers.
 	ResponseHeaders     *string `json:"responseHeaders"`
 	ResponseHeadersHash *string `json:"responseHeadersHash"`
-	ResponseStatusCode  *string `json:"responseStatusCode"`
+	ResponseStatusCode  *int    `json:"responseStatusCode"`
 	RouteId             *string `json:"routeId"`
 	Url                 string  `json:"url"`
 }
@@ -4138,7 +4139,7 @@ type NetworkEventItem struct {
 	Method             *string `json:"method"`
 	PageUrl            *string `json:"pageUrl"`
 	ResourceType       *string `json:"resourceType"`
-	ResponseStatusCode *string `json:"responseStatusCode"`
+	ResponseStatusCode *int    `json:"responseStatusCode"`
 	Url                string  `json:"url"`
 }
 
@@ -17735,7 +17736,6 @@ type GetCredentialSignupResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
 		ClosedAt *string `json:"closedAt"`
-		Failure  *string `json:"failure"`
 		Result   *struct {
 			Accounts []struct {
 				CredentialId *string                                                  `json:"credentialId"`
@@ -17765,7 +17765,6 @@ type GetCredentialSignupResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetCredentialSignupResponse) GetJSON200() *struct {
 	ClosedAt *string `json:"closedAt"`
-	Failure  *string `json:"failure"`
 	Result   *struct {
 		Accounts []struct {
 			CredentialId *string                                                  `json:"credentialId"`
@@ -19345,7 +19344,6 @@ type GetCredentialTestResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
 		ClosedAt   *string                                    `json:"closedAt"`
-		Failure    *string                                    `json:"failure"`
 		RunId      string                                     `json:"runId"`
 		StartedAt  string                                     `json:"startedAt"`
 		Status     GetCredentialTest200JSONResponseBodyStatus `json:"status"`
@@ -19367,7 +19365,6 @@ type GetCredentialTestResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetCredentialTestResponse) GetJSON200() *struct {
 	ClosedAt   *string                                    `json:"closedAt"`
-	Failure    *string                                    `json:"failure"`
 	RunId      string                                     `json:"runId"`
 	StartedAt  string                                     `json:"startedAt"`
 	Status     GetCredentialTest200JSONResponseBodyStatus `json:"status"`
@@ -21048,7 +21045,6 @@ type GetFindingRetestResponse struct {
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
 		ClosedAt   *string                                   `json:"closedAt"`
-		Failure    *string                                   `json:"failure"`
 		Finding    FindingDetail                             `json:"finding"`
 		RunId      *string                                   `json:"runId"`
 		StartedAt  *string                                   `json:"startedAt"`
@@ -21070,7 +21066,6 @@ type GetFindingRetestResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetFindingRetestResponse) GetJSON200() *struct {
 	ClosedAt   *string                                   `json:"closedAt"`
-	Failure    *string                                   `json:"failure"`
 	Finding    FindingDetail                             `json:"finding"`
 	RunId      *string                                   `json:"runId"`
 	StartedAt  *string                                   `json:"startedAt"`
@@ -23366,7 +23361,6 @@ type GetReportExportResponse struct {
 	JSON200 *struct {
 		ClosedAt *string `json:"closedAt"`
 		ExportId string  `json:"exportId"`
-		Failure  *string `json:"failure"`
 		Reports  []struct {
 			CreatedAt           string                                              `json:"createdAt"`
 			ExportFolderId      string                                              `json:"exportFolderId"`
@@ -23402,7 +23396,6 @@ type GetReportExportResponse struct {
 func (r GetReportExportResponse) GetJSON200() *struct {
 	ClosedAt *string `json:"closedAt"`
 	ExportId string  `json:"exportId"`
-	Failure  *string `json:"failure"`
 	Reports  []struct {
 		CreatedAt           string                                              `json:"createdAt"`
 		ExportFolderId      string                                              `json:"exportFolderId"`
@@ -29602,7 +29595,6 @@ func ParseGetCredentialSignupResponse(rsp *http.Response) (*GetCredentialSignupR
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			ClosedAt *string `json:"closedAt"`
-			Failure  *string `json:"failure"`
 			Result   *struct {
 				Accounts []struct {
 					CredentialId *string                                                  `json:"credentialId"`
@@ -30881,7 +30873,6 @@ func ParseGetCredentialTestResponse(rsp *http.Response) (*GetCredentialTestRespo
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			ClosedAt   *string                                    `json:"closedAt"`
-			Failure    *string                                    `json:"failure"`
 			RunId      string                                     `json:"runId"`
 			StartedAt  string                                     `json:"startedAt"`
 			Status     GetCredentialTest200JSONResponseBodyStatus `json:"status"`
@@ -32219,7 +32210,6 @@ func ParseGetFindingRetestResponse(rsp *http.Response) (*GetFindingRetestRespons
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			ClosedAt   *string                                   `json:"closedAt"`
-			Failure    *string                                   `json:"failure"`
 			Finding    FindingDetail                             `json:"finding"`
 			RunId      *string                                   `json:"runId"`
 			StartedAt  *string                                   `json:"startedAt"`
@@ -34042,7 +34032,6 @@ func ParseGetReportExportResponse(rsp *http.Response) (*GetReportExportResponse,
 		var dest struct {
 			ClosedAt *string `json:"closedAt"`
 			ExportId string  `json:"exportId"`
-			Failure  *string `json:"failure"`
 			Reports  []struct {
 				CreatedAt           string                                              `json:"createdAt"`
 				ExportFolderId      string                                              `json:"exportFolderId"`
