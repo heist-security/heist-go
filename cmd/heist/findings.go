@@ -508,6 +508,7 @@ func getFindingCounts(ctx context.Context, client *heist.ClientWithResponses) (*
 	if err != nil {
 		return nil, err
 	}
+	defer resp.Body.Close()
 	return heist.ParseFindingCountsResponse(resp)
 }
 
