@@ -560,12 +560,11 @@ func (in *createInput) body(cmd *cobra.Command, secrets *secretFiles) ([]byte, e
 		}
 		payload["secrets"] = v
 	}
-	if len(payload) > 0 {
-		key, ok := payloadKeys[typ]
-		if !ok {
-			return nil, usageErrorf("--%s doesn't apply to %s credentials", first, typ)
-		}
+	// An unknown type has no payload key either; the API reports the type.
+	if key, ok := payloadKeys[typ]; ok && len(payload) > 0 {
 		body[key] = payload
+	} else if typ == "GOOGLE" && len(payload) > 0 {
+		return nil, usageErrorf("--%s doesn't apply to GOOGLE credentials", first)
 	}
 	return json.Marshal(body)
 }
