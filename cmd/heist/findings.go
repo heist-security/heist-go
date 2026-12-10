@@ -462,7 +462,7 @@ func newFindingsCountsCmd() *cobra.Command {
 			counts := findingCounts{SeverityStatuses: *params.Status}
 			var res *heist.FindingCountsResponse
 			err = withProgress(cmd, "Counting findings", func(ctx context.Context, progress progressFunc) error {
-				res, err = client.FindingCountsWithResponse(ctx)
+				res, err = client.FindingCountsWithResponse(ctx, nil)
 				if err != nil {
 					return err
 				}

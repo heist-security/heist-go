@@ -11,7 +11,7 @@
 //	}
 //	client, err := heist.New(tokens, heist.Config{})
 //	if err != nil { ... }
-//	res, err := client.FindingCountsWithResponse(ctx)
+//	res, err := client.FindingCountsWithResponse(ctx, nil)
 //	if err != nil { ... }
 //	fmt.Println(res.JSON200.Open)
 //
