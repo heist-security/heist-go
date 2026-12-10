@@ -878,7 +878,8 @@
             "type": "string",
             "enum": [
               "CROSS_WORKSPACE_TESTING",
-              "AUTHENTICATION"
+              "AUTHENTICATION",
+              "EXPLORATION"
             ]
           },
           "instructions": {
@@ -1037,6 +1038,898 @@
           "instructions",
           "hint",
           "applications"
+        ],
+        "additionalProperties": false
+      },
+      "CreateBasicCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "BASIC"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "basic": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "username",
+              "password"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "basic"
+        ],
+        "additionalProperties": false
+      },
+      "CreateHttpBasicCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "HTTP_BASIC"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "basic": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "username",
+              "password"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "basic"
+        ],
+        "additionalProperties": false
+      },
+      "CreateEmailCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "EMAIL"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "email": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "email"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "CreateSmsCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "SMS"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sms": {
+            "type": "object",
+            "properties": {
+              "phone": {
+                "type": "string"
+              },
+              "phonePrefix": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "phone"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "sms"
+        ],
+        "additionalProperties": false
+      },
+      "CreateBankIdCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "BANK_ID"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "bankId": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              },
+              "otp": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "username",
+              "password",
+              "otp"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "bankId"
+        ],
+        "additionalProperties": false
+      },
+      "CreateMicrosoftCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "MICROSOFT"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "microsoft": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "email"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "microsoft"
+        ],
+        "additionalProperties": false
+      },
+      "CreateGoogleCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "GOOGLE"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "CreateApiKeyCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "API_KEY"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "apiKey": {
+            "type": "object",
+            "properties": {
+              "apiKey": {
+                "type": "string"
+              },
+              "headerName": {
+                "type": "string"
+              },
+              "headerPrefix": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "apiKey",
+              "headerName"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "apiKey"
+        ],
+        "additionalProperties": false
+      },
+      "CreateOAuth2ClientCredentialsCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "OAUTH2_CLIENT_CREDENTIALS"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "oauth2": {
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string"
+              },
+              "clientSecret": {
+                "type": "string"
+              },
+              "tokenUrl": {
+                "type": "string"
+              },
+              "clientAuthMethod": {
+                "type": "string",
+                "enum": [
+                  "BODY",
+                  "BASIC"
+                ]
+              },
+              "scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "headerName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "headerPrefix": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "clientId",
+              "clientSecret",
+              "tokenUrl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "oauth2"
+        ],
+        "additionalProperties": false
+      },
+      "CreateCustomCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "CUSTOM"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "custom": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "secrets": {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "CreateStaticCookieCredential": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "STATIC_COOKIE"
+          },
+          "applicationIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "isCrossWorkspace": {
+            "type": "boolean"
+          },
+          "entityId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customHeaders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "staticCookie": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "staticCookie"
         ],
         "additionalProperties": false
       },
@@ -2811,6 +3704,13 @@
                 "applicationId": {
                   "type": "string"
                 },
+                "credentialId": {
+                  "description": "The credential the route was reached with; null when anonymous.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "status": {
                   "type": "string",
                   "enum": [
@@ -2821,6 +3721,7 @@
               },
               "required": [
                 "applicationId",
+                "credentialId",
                 "status"
               ],
               "additionalProperties": false
@@ -5088,7 +5989,7 @@
     "/applications": {
       "post": {
         "operationId": "create_application",
-        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
+        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -5122,6 +6023,10 @@
                     "format": "uri"
                   },
                   "fileId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "documentationContent": {
                     "type": "string",
                     "minLength": 1
                   },
@@ -5421,7 +6326,7 @@
     "/applications/documentation-upload": {
       "post": {
         "operationId": "create_application_documentation_upload_url",
-        "description": "Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.",
+        "description": "Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -5554,7 +6459,7 @@
     "/applications/{id}/documentation": {
       "post": {
         "operationId": "add_application_documentation",
-        "description": "Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
+        "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
         "x-required-role": "EDITOR",
         "parameters": [
           {
@@ -5569,7 +6474,7 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -5590,6 +6495,10 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "content": {
+                    "type": "string",
+                    "minLength": 1
+                  },
                   "context": {
                     "type": "string",
                     "maxLength": 1000
@@ -5600,9 +6509,6 @@
                     "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   }
                 },
-                "required": [
-                  "documentationType"
-                ],
                 "additionalProperties": false
               }
             }
@@ -7672,273 +8578,57 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "type": "string",
-                    "enum": [
-                      "BASIC",
-                      "HTTP_BASIC",
-                      "EMAIL",
-                      "SMS",
-                      "BANK_ID",
-                      "MICROSOFT",
-                      "GOOGLE",
-                      "API_KEY",
-                      "OAUTH2_CLIENT_CREDENTIALS",
-                      "CUSTOM",
-                      "STATIC_COOKIE"
-                    ]
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateBasicCredential"
                   },
-                  "applicationIds": {
-                    "maxItems": 1000,
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uuid",
-                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-                    }
+                  {
+                    "$ref": "#/components/schemas/CreateHttpBasicCredential"
                   },
-                  "isCrossWorkspace": {
-                    "type": "boolean"
+                  {
+                    "$ref": "#/components/schemas/CreateEmailCredential"
                   },
-                  "entityId": {
-                    "type": "string",
-                    "format": "uuid",
-                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  {
+                    "$ref": "#/components/schemas/CreateSmsCredential"
                   },
-                  "loginUrl": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                  {
+                    "$ref": "#/components/schemas/CreateBankIdCredential"
                   },
-                  "instructions": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                  {
+                    "$ref": "#/components/schemas/CreateMicrosoftCredential"
                   },
-                  "customHeaders": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "name": {
-                          "type": "string"
-                        },
-                        "value": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "name",
-                        "value"
-                      ],
-                      "additionalProperties": false
-                    }
+                  {
+                    "$ref": "#/components/schemas/CreateGoogleCredential"
                   },
-                  "basic": {
-                    "type": "object",
-                    "properties": {
-                      "username": {
-                        "type": "string"
-                      },
-                      "password": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "username",
-                      "password"
-                    ],
-                    "additionalProperties": false
+                  {
+                    "$ref": "#/components/schemas/CreateApiKeyCredential"
                   },
-                  "email": {
-                    "type": "object",
-                    "properties": {
-                      "email": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "email"
-                    ],
-                    "additionalProperties": false
+                  {
+                    "$ref": "#/components/schemas/CreateOAuth2ClientCredentialsCredential"
                   },
-                  "microsoft": {
-                    "type": "object",
-                    "properties": {
-                      "email": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "email"
-                    ],
-                    "additionalProperties": false
+                  {
+                    "$ref": "#/components/schemas/CreateCustomCredential"
                   },
-                  "sms": {
-                    "type": "object",
-                    "properties": {
-                      "phone": {
-                        "type": "string"
-                      },
-                      "phonePrefix": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "phone"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "bankId": {
-                    "type": "object",
-                    "properties": {
-                      "username": {
-                        "type": "string"
-                      },
-                      "password": {
-                        "type": "string"
-                      },
-                      "otp": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "username",
-                      "password",
-                      "otp"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "apiKey": {
-                    "type": "object",
-                    "properties": {
-                      "apiKey": {
-                        "type": "string"
-                      },
-                      "headerName": {
-                        "type": "string"
-                      },
-                      "headerPrefix": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "apiKey",
-                      "headerName"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "oauth2": {
-                    "type": "object",
-                    "properties": {
-                      "clientId": {
-                        "type": "string"
-                      },
-                      "clientSecret": {
-                        "type": "string"
-                      },
-                      "tokenUrl": {
-                        "type": "string"
-                      },
-                      "clientAuthMethod": {
-                        "type": "string",
-                        "enum": [
-                          "BODY",
-                          "BASIC"
-                        ]
-                      },
-                      "scope": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      },
-                      "headerName": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      },
-                      "headerPrefix": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "clientId",
-                      "clientSecret",
-                      "tokenUrl"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "custom": {
-                    "type": "object",
-                    "properties": {
-                      "email": {
-                        "type": "string"
-                      },
-                      "phone": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      },
-                      "secrets": {
-                        "maxItems": 20,
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "name": {
-                              "type": "string"
-                            },
-                            "value": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "name",
-                            "value"
-                          ],
-                          "additionalProperties": false
-                        }
-                      }
-                    },
-                    "additionalProperties": false
-                  },
-                  "staticCookie": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      },
-                      "value": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "value"
-                    ],
-                    "additionalProperties": false
+                  {
+                    "$ref": "#/components/schemas/CreateStaticCookieCredential"
                   }
-                },
-                "required": [
-                  "type"
                 ],
-                "additionalProperties": false
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "BASIC": "#/components/schemas/CreateBasicCredential",
+                    "HTTP_BASIC": "#/components/schemas/CreateHttpBasicCredential",
+                    "EMAIL": "#/components/schemas/CreateEmailCredential",
+                    "SMS": "#/components/schemas/CreateSmsCredential",
+                    "BANK_ID": "#/components/schemas/CreateBankIdCredential",
+                    "MICROSOFT": "#/components/schemas/CreateMicrosoftCredential",
+                    "GOOGLE": "#/components/schemas/CreateGoogleCredential",
+                    "API_KEY": "#/components/schemas/CreateApiKeyCredential",
+                    "OAUTH2_CLIENT_CREDENTIALS": "#/components/schemas/CreateOAuth2ClientCredentialsCredential",
+                    "CUSTOM": "#/components/schemas/CreateCustomCredential",
+                    "STATIC_COOKIE": "#/components/schemas/CreateStaticCookieCredential"
+                  }
+                }
               }
             }
           }
@@ -11499,7 +12189,7 @@
     "/processes": {
       "get": {
         "operationId": "list_processes",
-        "description": "List running application, route, retest, code review and graybox pentest processes. The list can be empty between batches of a workspace run; read get_workspace_run_status to know whether a run is under way.",
+        "description": "List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.",
         "x-required-role": "VIEWER",
         "parameters": [],
         "responses": {
@@ -16362,7 +17052,8 @@
               "type": "string",
               "enum": [
                 "CROSS_WORKSPACE_TESTING",
-                "AUTHENTICATION"
+                "AUTHENTICATION",
+                "EXPLORATION"
               ]
             }
           }
@@ -16800,9 +17491,61 @@
     "/findings/counts": {
       "get": {
         "operationId": "finding_counts",
-        "description": "Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.",
+        "description": "Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.",
         "x-required-role": "VIEWER",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "INFORMATIONAL",
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              }
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PUBLISHED",
+                  "FIXED",
+                  "ACCEPTED",
+                  "COMPENSATING_CONTROL"
+                ]
+              }
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -16840,6 +17583,45 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991,
                       "description": "COMPENSATING_CONTROL."
+                    },
+                    "bySeverity": {
+                      "type": "object",
+                      "properties": {
+                        "CRITICAL": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "HIGH": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "MEDIUM": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "LOW": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "INFORMATIONAL": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "CRITICAL",
+                        "HIGH",
+                        "MEDIUM",
+                        "LOW",
+                        "INFORMATIONAL"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Findings of each severity."
                     }
                   },
                   "required": [
@@ -16847,7 +17629,8 @@
                     "open",
                     "closed",
                     "accepted",
-                    "compensatingControl"
+                    "compensatingControl",
+                    "bySeverity"
                   ],
                   "additionalProperties": false
                 }

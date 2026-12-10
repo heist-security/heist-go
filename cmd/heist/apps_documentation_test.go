@@ -1,9 +1,7 @@
 package main
 
 import (
-	"io"
 	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,17 +18,8 @@ const (
 )
 
 func TestAppsDocumentationAdd(t *testing.T) {
-	var uploaded []string
-	upload := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		b, _ := io.ReadAll(r.Body)
-		uploaded = append(uploaded, r.Method+" "+string(b))
-	}))
-	t.Cleanup(upload.Close)
-
 	var bodies []string
 	reportsServer(t, map[string]http.HandlerFunc{
-		"POST /applications/documentation-upload": respondJSON(http.StatusOK,
-			`{"fileId":"file-1","uploadUrl":"`+upload.URL+`/put","expiresAt":"x","requiredHeaders":[]}`),
 		"POST /applications/{id}/documentation": func(w http.ResponseWriter, r *http.Request) {
 			if r.PathValue("id") != appID {
 				t.Errorf("application = %s", r.PathValue("id"))
@@ -53,12 +42,9 @@ func TestAppsDocumentationAdd(t *testing.T) {
 	if code != 0 || !strings.Contains(stdout, `"newField": "added later"`) {
 		t.Errorf("--file --json: exit %d, stderr %q, stdout %q", code, stderr, stdout)
 	}
-	if want := "PUT openapi: "; len(uploaded) != 1 || uploaded[0] != want {
-		t.Errorf("uploads = %q, want %q", uploaded, want)
-	}
 
-	want := `{"context":"Public API","documentationType":"url","parentApplicationId":"` + app2ID +
-		`","url":"https://docs.example.com/openapi.json"}` + "\n" + `{"documentationType":"file","fileId":"file-1"}`
+	want := `{"context":"Public API","parentApplicationId":"` + app2ID +
+		`","url":"https://docs.example.com/openapi.json"}` + "\n" + `{"content":"openapi: "}`
 	if got := strings.Join(bodies, "\n"); got != want {
 		t.Errorf("requests =\n%s\nwant\n%s", got, want)
 	}

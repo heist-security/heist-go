@@ -62,9 +62,11 @@ error code and message, so a nil error means the success field (`JSON200`,
 `JSON201` or `JSON202`) is set. `heist.StatusCode(err)` and
 `heist.IsNotFound(err)` inspect errors.
 
-`client.UploadApplicationDocumentation(ctx, filename, content)` uploads a JSON
-or YAML documentation file and returns the `fileId` to pass to
-`AddApplicationDocumentation` or `CreateApplication`. It requests a signed
+To attach a JSON or YAML documentation file, pass its text as `Content` to
+`AddApplicationDocumentation` or as `DocumentationContent` to
+`CreateApplication`, up to 5 MB. `client.UploadApplicationDocumentation(ctx,
+filename, content)` is the older route: it uploads the file and returns the
+`fileId` to pass instead. It requests a signed
 upload URL from the API, then PUTs the file there with the configured HTTP
 client but without the Heist access token.
 

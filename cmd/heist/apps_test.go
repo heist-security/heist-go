@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -107,30 +106,15 @@ func TestAppsSecuritySummary(t *testing.T) {
 }
 
 func TestAppsCreate(t *testing.T) {
-	var uploaded []string
-	upload := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		b, _ := io.ReadAll(r.Body)
-		uploaded = append(uploaded, r.Method+" "+r.Header.Get("Content-Type")+" "+string(b))
-	}))
-	t.Cleanup(upload.Close)
-
 	const docJSON = `{"id":"doc-1","applicationId":"` + appID + `","documentationType":"file","url":null,` +
 		`"context":null,"status":"pending","createdAt":"2026-11-01T00:00:00Z","updatedAt":"2026-11-01T00:00:00Z"}`
 	var bodies []string
 	reportsServer(t, map[string]http.HandlerFunc{
-		"POST /applications/documentation-upload": func(w http.ResponseWriter, r *http.Request) {
-			b, _ := io.ReadAll(r.Body)
-			if got := strings.TrimSpace(string(b)); got != `{"contentLength":9,"filename":"api.yaml"}` {
-				t.Errorf("upload request = %s", got)
-			}
-			respondJSON(http.StatusOK, `{"fileId":"file-1","uploadUrl":"`+upload.URL+`/put","expiresAt":"x",`+
-				`"requiredHeaders":[{"name":"Content-Type","value":"application/yaml"}]}`)(w, r)
-		},
 		"POST /applications": func(w http.ResponseWriter, r *http.Request) {
 			b, _ := io.ReadAll(r.Body)
 			bodies = append(bodies, strings.TrimSpace(string(b)))
 			doc := "null"
-			if strings.Contains(string(b), "documentationType") {
+			if strings.Contains(string(b), `"documentation`) {
 				doc = docJSON
 			}
 			respondJSON(http.StatusCreated, `{"application":`+appJSON(appID, "https://app.example.com", true)+
@@ -152,9 +136,6 @@ func TestAppsCreate(t *testing.T) {
 	if code != 0 || stdout != want {
 		t.Errorf("exit %d, stderr %q, stdout =\n%s\nwant\n%s", code, stderr, stdout, want)
 	}
-	if want := "PUT application/yaml openapi: "; len(uploaded) != 1 || uploaded[0] != want {
-		t.Errorf("uploads = %q, want %q", uploaded, want)
-	}
 
 	code, stdout, stderr = runCLI(t, "apps", "create", "--json", "--url", "https://app.example.com",
 		"--documentation-url", "https://docs.example.com/openapi.json", "--auto-include")
@@ -166,8 +147,8 @@ func TestAppsCreate(t *testing.T) {
 		t.Errorf("minimal: exit %d, stderr %q", code, stderr)
 	}
 
-	want = `{"autoIncludeDomainAssets":false,"credentialId":"` + credID + `","documentationContext":"Public API","documentationType":"file","fileId":"file-1","url":"https://app.example.com"}` + "\n" +
-		`{"autoIncludeDomainAssets":true,"documentationType":"url","documentationUrl":"https://docs.example.com/openapi.json","url":"https://app.example.com"}` + "\n" +
+	want = `{"autoIncludeDomainAssets":false,"credentialId":"` + credID + `","documentationContent":"openapi: ","documentationContext":"Public API","url":"https://app.example.com"}` + "\n" +
+		`{"autoIncludeDomainAssets":true,"documentationUrl":"https://docs.example.com/openapi.json","url":"https://app.example.com"}` + "\n" +
 		`{"url":"https://app.example.com"}`
 	if got := strings.Join(bodies, "\n"); got != want {
 		t.Errorf("requests =\n%s\nwant\n%s", got, want)

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -64,10 +63,8 @@ processed in the background; check its status with heist apps get.
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
-				body.DocumentationType, body.Url = heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl, &url
-			case file != "":
-				body.DocumentationType = heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile
-			default:
+				body.Url = &url
+			case file == "":
 				return usageErrorf("--url or --file is required")
 			}
 			if docContext != "" {
@@ -80,23 +77,18 @@ processed in the background; check its status with heist apps get.
 				}
 				body.ParentApplicationId = &parentID
 			}
-			var content []byte
 			if file != "" {
-				if content, err = os.ReadFile(file); err != nil {
+				content, err := os.ReadFile(file)
+				if err != nil {
 					return err
 				}
+				text := string(content)
+				body.Content = &text
 			}
 
 			client, err := newClient()
 			if err != nil {
 				return err
-			}
-			if file != "" {
-				fileID, err := client.UploadApplicationDocumentation(cmd.Context(), filepath.Base(file), content)
-				if err != nil {
-					return err
-				}
-				body.FileId = &fileID
 			}
 			res, err := addApplicationDocumentation(cmd.Context(), client, id, body)
 			if err != nil {
