@@ -51,7 +51,7 @@ func TestClientSendsAuthAndUserAgent(t *testing.T) {
 		writeJSON(w, http.StatusOK, `{"all":5,"open":3,"closed":2,"accepted":1,"compensatingControl":1}`)
 	})
 
-	res, err := client.FindingCountsWithResponse(context.Background())
+	res, err := client.FindingCountsWithResponse(context.Background(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,7 +65,7 @@ func TestClientReturnsAPIErrors(t *testing.T) {
 		writeJSON(w, http.StatusNotFound, `{"error":{"code":"not_found","message":"Finding not found"}}`)
 	})
 
-	_, err := client.FindingCountsWithResponse(context.Background())
+	_, err := client.FindingCountsWithResponse(context.Background(), nil)
 	if !IsNotFound(err) {
 		t.Fatalf("IsNotFound(%v) = false", err)
 	}
@@ -83,7 +83,7 @@ func TestClientHandlesNonEnvelopeErrors(t *testing.T) {
 		http.Error(w, "<html>Bad gateway</html>", http.StatusBadGateway)
 	})
 
-	_, err := client.FindingCountsWithResponse(context.Background())
+	_, err := client.FindingCountsWithResponse(context.Background(), nil)
 	if StatusCode(err) != http.StatusBadGateway {
 		t.Fatalf("StatusCode(%v) = %d, want 502", err, StatusCode(err))
 	}
@@ -107,7 +107,7 @@ func TestEmptyTokenFailsBeforeSending(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := client.FindingCountsWithResponse(context.Background()); err == nil {
+	if _, err := client.FindingCountsWithResponse(context.Background(), nil); err == nil {
 		t.Fatal("expected an error")
 	}
 }

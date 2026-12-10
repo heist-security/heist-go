@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"iter"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -462,7 +463,7 @@ func newFindingsCountsCmd() *cobra.Command {
 			counts := findingCounts{SeverityStatuses: *params.Status}
 			var res *heist.FindingCountsResponse
 			err = withProgress(cmd, "Counting findings", func(ctx context.Context, progress progressFunc) error {
-				res, err = client.FindingCountsWithResponse(ctx)
+				res, err = countFindings(ctx, client)
 				if err != nil {
 					return err
 				}
@@ -527,4 +528,19 @@ func writeJSON(w io.Writer, v any) error {
 // oneLine collapses whitespace so a value fits on one table row.
 func oneLine(s string) string {
 	return strings.Join(strings.Fields(s), " ")
+}
+
+// countFindings calls FindingCountsWithResponse without filters. SDK v0.12.0,
+// which release builds use, takes no params argument; later versions take
+// *heist.FindingCountsParams. Call it directly once the CLI requires the newer SDK.
+func countFindings(ctx context.Context, client *heist.ClientWithResponses) (*heist.FindingCountsResponse, error) {
+	method := reflect.ValueOf(client).MethodByName("FindingCountsWithResponse")
+	args := []reflect.Value{reflect.ValueOf(ctx)}
+	if method.Type().NumIn() == 3 {
+		args = append(args, reflect.Zero(method.Type().In(1)))
+	}
+	out := method.Call(args)
+	res, _ := out[0].Interface().(*heist.FindingCountsResponse)
+	err, _ := out[1].Interface().(error)
+	return res, err
 }

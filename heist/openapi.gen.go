@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/url"
@@ -429,6 +430,7 @@ func (e CodeReviewRepositoryProvider) Valid() bool {
 const (
 	ContextBlockTypeAUTHENTICATION        ContextBlockType = "AUTHENTICATION"
 	ContextBlockTypeCROSSWORKSPACETESTING ContextBlockType = "CROSS_WORKSPACE_TESTING"
+	ContextBlockTypeEXPLORATION           ContextBlockType = "EXPLORATION"
 )
 
 // Valid indicates whether the value is a known member of the ContextBlockType enum.
@@ -437,6 +439,191 @@ func (e ContextBlockType) Valid() bool {
 	case ContextBlockTypeAUTHENTICATION:
 		return true
 	case ContextBlockTypeCROSSWORKSPACETESTING:
+		return true
+	case ContextBlockTypeEXPLORATION:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateApiKeyCredentialType.
+const (
+	CreateApiKeyCredentialTypeAPIKEY CreateApiKeyCredentialType = "API_KEY"
+)
+
+// Valid indicates whether the value is a known member of the CreateApiKeyCredentialType enum.
+func (e CreateApiKeyCredentialType) Valid() bool {
+	switch e {
+	case CreateApiKeyCredentialTypeAPIKEY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateBankIdCredentialType.
+const (
+	CreateBankIdCredentialTypeBANKID CreateBankIdCredentialType = "BANK_ID"
+)
+
+// Valid indicates whether the value is a known member of the CreateBankIdCredentialType enum.
+func (e CreateBankIdCredentialType) Valid() bool {
+	switch e {
+	case CreateBankIdCredentialTypeBANKID:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateBasicCredentialType.
+const (
+	CreateBasicCredentialTypeBASIC CreateBasicCredentialType = "BASIC"
+)
+
+// Valid indicates whether the value is a known member of the CreateBasicCredentialType enum.
+func (e CreateBasicCredentialType) Valid() bool {
+	switch e {
+	case CreateBasicCredentialTypeBASIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateCustomCredentialType.
+const (
+	CreateCustomCredentialTypeCUSTOM CreateCustomCredentialType = "CUSTOM"
+)
+
+// Valid indicates whether the value is a known member of the CreateCustomCredentialType enum.
+func (e CreateCustomCredentialType) Valid() bool {
+	switch e {
+	case CreateCustomCredentialTypeCUSTOM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateEmailCredentialType.
+const (
+	CreateEmailCredentialTypeEMAIL CreateEmailCredentialType = "EMAIL"
+)
+
+// Valid indicates whether the value is a known member of the CreateEmailCredentialType enum.
+func (e CreateEmailCredentialType) Valid() bool {
+	switch e {
+	case CreateEmailCredentialTypeEMAIL:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateGoogleCredentialType.
+const (
+	CreateGoogleCredentialTypeGOOGLE CreateGoogleCredentialType = "GOOGLE"
+)
+
+// Valid indicates whether the value is a known member of the CreateGoogleCredentialType enum.
+func (e CreateGoogleCredentialType) Valid() bool {
+	switch e {
+	case CreateGoogleCredentialTypeGOOGLE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateHttpBasicCredentialType.
+const (
+	CreateHttpBasicCredentialTypeHTTPBASIC CreateHttpBasicCredentialType = "HTTP_BASIC"
+)
+
+// Valid indicates whether the value is a known member of the CreateHttpBasicCredentialType enum.
+func (e CreateHttpBasicCredentialType) Valid() bool {
+	switch e {
+	case CreateHttpBasicCredentialTypeHTTPBASIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateMicrosoftCredentialType.
+const (
+	CreateMicrosoftCredentialTypeMICROSOFT CreateMicrosoftCredentialType = "MICROSOFT"
+)
+
+// Valid indicates whether the value is a known member of the CreateMicrosoftCredentialType enum.
+func (e CreateMicrosoftCredentialType) Valid() bool {
+	switch e {
+	case CreateMicrosoftCredentialTypeMICROSOFT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod.
+const (
+	CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethodBASIC CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod = "BASIC"
+	CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethodBODY  CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod = "BODY"
+)
+
+// Valid indicates whether the value is a known member of the CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod enum.
+func (e CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod) Valid() bool {
+	switch e {
+	case CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethodBASIC:
+		return true
+	case CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethodBODY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOAuth2ClientCredentialsCredentialType.
+const (
+	CreateOAuth2ClientCredentialsCredentialTypeOAUTH2CLIENTCREDENTIALS CreateOAuth2ClientCredentialsCredentialType = "OAUTH2_CLIENT_CREDENTIALS"
+)
+
+// Valid indicates whether the value is a known member of the CreateOAuth2ClientCredentialsCredentialType enum.
+func (e CreateOAuth2ClientCredentialsCredentialType) Valid() bool {
+	switch e {
+	case CreateOAuth2ClientCredentialsCredentialTypeOAUTH2CLIENTCREDENTIALS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateSmsCredentialType.
+const (
+	CreateSmsCredentialTypeSMS CreateSmsCredentialType = "SMS"
+)
+
+// Valid indicates whether the value is a known member of the CreateSmsCredentialType enum.
+func (e CreateSmsCredentialType) Valid() bool {
+	switch e {
+	case CreateSmsCredentialTypeSMS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateStaticCookieCredentialType.
+const (
+	CreateStaticCookieCredentialTypeSTATICCOOKIE CreateStaticCookieCredentialType = "STATIC_COOKIE"
+)
+
+// Valid indicates whether the value is a known member of the CreateStaticCookieCredentialType enum.
+func (e CreateStaticCookieCredentialType) Valid() bool {
+	switch e {
+	case CreateStaticCookieCredentialTypeSTATICCOOKIE:
 		return true
 	default:
 		return false
@@ -2322,6 +2509,7 @@ func (e AddCodeReviewRepositoriesJSONBodyRepositoriesProvider) Valid() bool {
 const (
 	SetContextBlockParamsTypeAUTHENTICATION        SetContextBlockParamsType = "AUTHENTICATION"
 	SetContextBlockParamsTypeCROSSWORKSPACETESTING SetContextBlockParamsType = "CROSS_WORKSPACE_TESTING"
+	SetContextBlockParamsTypeEXPLORATION           SetContextBlockParamsType = "EXPLORATION"
 )
 
 // Valid indicates whether the value is a known member of the SetContextBlockParamsType enum.
@@ -2331,68 +2519,7 @@ func (e SetContextBlockParamsType) Valid() bool {
 		return true
 	case SetContextBlockParamsTypeCROSSWORKSPACETESTING:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateCredentialJSONBodyOauth2ClientAuthMethod.
-const (
-	CreateCredentialJSONBodyOauth2ClientAuthMethodBASIC CreateCredentialJSONBodyOauth2ClientAuthMethod = "BASIC"
-	CreateCredentialJSONBodyOauth2ClientAuthMethodBODY  CreateCredentialJSONBodyOauth2ClientAuthMethod = "BODY"
-)
-
-// Valid indicates whether the value is a known member of the CreateCredentialJSONBodyOauth2ClientAuthMethod enum.
-func (e CreateCredentialJSONBodyOauth2ClientAuthMethod) Valid() bool {
-	switch e {
-	case CreateCredentialJSONBodyOauth2ClientAuthMethodBASIC:
-		return true
-	case CreateCredentialJSONBodyOauth2ClientAuthMethodBODY:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateCredentialJSONBodyType.
-const (
-	CreateCredentialJSONBodyTypeAPIKEY                  CreateCredentialJSONBodyType = "API_KEY"
-	CreateCredentialJSONBodyTypeBANKID                  CreateCredentialJSONBodyType = "BANK_ID"
-	CreateCredentialJSONBodyTypeBASIC                   CreateCredentialJSONBodyType = "BASIC"
-	CreateCredentialJSONBodyTypeCUSTOM                  CreateCredentialJSONBodyType = "CUSTOM"
-	CreateCredentialJSONBodyTypeEMAIL                   CreateCredentialJSONBodyType = "EMAIL"
-	CreateCredentialJSONBodyTypeGOOGLE                  CreateCredentialJSONBodyType = "GOOGLE"
-	CreateCredentialJSONBodyTypeHTTPBASIC               CreateCredentialJSONBodyType = "HTTP_BASIC"
-	CreateCredentialJSONBodyTypeMICROSOFT               CreateCredentialJSONBodyType = "MICROSOFT"
-	CreateCredentialJSONBodyTypeOAUTH2CLIENTCREDENTIALS CreateCredentialJSONBodyType = "OAUTH2_CLIENT_CREDENTIALS"
-	CreateCredentialJSONBodyTypeSMS                     CreateCredentialJSONBodyType = "SMS"
-	CreateCredentialJSONBodyTypeSTATICCOOKIE            CreateCredentialJSONBodyType = "STATIC_COOKIE"
-)
-
-// Valid indicates whether the value is a known member of the CreateCredentialJSONBodyType enum.
-func (e CreateCredentialJSONBodyType) Valid() bool {
-	switch e {
-	case CreateCredentialJSONBodyTypeAPIKEY:
-		return true
-	case CreateCredentialJSONBodyTypeBANKID:
-		return true
-	case CreateCredentialJSONBodyTypeBASIC:
-		return true
-	case CreateCredentialJSONBodyTypeCUSTOM:
-		return true
-	case CreateCredentialJSONBodyTypeEMAIL:
-		return true
-	case CreateCredentialJSONBodyTypeGOOGLE:
-		return true
-	case CreateCredentialJSONBodyTypeHTTPBASIC:
-		return true
-	case CreateCredentialJSONBodyTypeMICROSOFT:
-		return true
-	case CreateCredentialJSONBodyTypeOAUTH2CLIENTCREDENTIALS:
-		return true
-	case CreateCredentialJSONBodyTypeSMS:
-		return true
-	case CreateCredentialJSONBodyTypeSTATICCOOKIE:
+	case SetContextBlockParamsTypeEXPLORATION:
 		return true
 	default:
 		return false
@@ -2579,6 +2706,57 @@ func (e ListFindingsParamsStatus) Valid() bool {
 	case ListFindingsParamsStatusFIXED:
 		return true
 	case ListFindingsParamsStatusPUBLISHED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FindingCountsParamsSeverity.
+const (
+	FindingCountsParamsSeverityCRITICAL      FindingCountsParamsSeverity = "CRITICAL"
+	FindingCountsParamsSeverityHIGH          FindingCountsParamsSeverity = "HIGH"
+	FindingCountsParamsSeverityINFORMATIONAL FindingCountsParamsSeverity = "INFORMATIONAL"
+	FindingCountsParamsSeverityLOW           FindingCountsParamsSeverity = "LOW"
+	FindingCountsParamsSeverityMEDIUM        FindingCountsParamsSeverity = "MEDIUM"
+)
+
+// Valid indicates whether the value is a known member of the FindingCountsParamsSeverity enum.
+func (e FindingCountsParamsSeverity) Valid() bool {
+	switch e {
+	case FindingCountsParamsSeverityCRITICAL:
+		return true
+	case FindingCountsParamsSeverityHIGH:
+		return true
+	case FindingCountsParamsSeverityINFORMATIONAL:
+		return true
+	case FindingCountsParamsSeverityLOW:
+		return true
+	case FindingCountsParamsSeverityMEDIUM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FindingCountsParamsStatus.
+const (
+	FindingCountsParamsStatusACCEPTED            FindingCountsParamsStatus = "ACCEPTED"
+	FindingCountsParamsStatusCOMPENSATINGCONTROL FindingCountsParamsStatus = "COMPENSATING_CONTROL"
+	FindingCountsParamsStatusFIXED               FindingCountsParamsStatus = "FIXED"
+	FindingCountsParamsStatusPUBLISHED           FindingCountsParamsStatus = "PUBLISHED"
+)
+
+// Valid indicates whether the value is a known member of the FindingCountsParamsStatus enum.
+func (e FindingCountsParamsStatus) Valid() bool {
+	switch e {
+	case FindingCountsParamsStatusACCEPTED:
+		return true
+	case FindingCountsParamsStatusCOMPENSATINGCONTROL:
+		return true
+	case FindingCountsParamsStatusFIXED:
+		return true
+	case FindingCountsParamsStatusPUBLISHED:
 		return true
 	default:
 		return false
@@ -3617,6 +3795,245 @@ type ContextBlock struct {
 // ContextBlockType defines model for ContextBlock.Type.
 type ContextBlockType string
 
+// CreateApiKeyCredential defines model for CreateApiKeyCredential.
+type CreateApiKeyCredential struct {
+	ApiKey struct {
+		ApiKey       string  `json:"apiKey"`
+		HeaderName   string  `json:"headerName"`
+		HeaderPrefix *string `json:"headerPrefix"`
+	} `json:"apiKey"`
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID        `json:"entityId,omitempty"`
+	Instructions     *string                    `json:"instructions"`
+	IsCrossWorkspace *bool                      `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                    `json:"loginUrl"`
+	Type             CreateApiKeyCredentialType `json:"type"`
+}
+
+// CreateApiKeyCredentialType defines model for CreateApiKeyCredential.Type.
+type CreateApiKeyCredentialType string
+
+// CreateBankIdCredential defines model for CreateBankIdCredential.
+type CreateBankIdCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	BankId         struct {
+		Otp      string `json:"otp"`
+		Password string `json:"password"`
+		Username string `json:"username"`
+	} `json:"bankId"`
+	CustomHeaders *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID        `json:"entityId,omitempty"`
+	Instructions     *string                    `json:"instructions"`
+	IsCrossWorkspace *bool                      `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                    `json:"loginUrl"`
+	Type             CreateBankIdCredentialType `json:"type"`
+}
+
+// CreateBankIdCredentialType defines model for CreateBankIdCredential.Type.
+type CreateBankIdCredentialType string
+
+// CreateBasicCredential defines model for CreateBasicCredential.
+type CreateBasicCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	Basic          struct {
+		Password string `json:"password"`
+		Username string `json:"username"`
+	} `json:"basic"`
+	CustomHeaders *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID       `json:"entityId,omitempty"`
+	Instructions     *string                   `json:"instructions"`
+	IsCrossWorkspace *bool                     `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                   `json:"loginUrl"`
+	Type             CreateBasicCredentialType `json:"type"`
+}
+
+// CreateBasicCredentialType defines model for CreateBasicCredential.Type.
+type CreateBasicCredentialType string
+
+// CreateCustomCredential defines model for CreateCustomCredential.
+type CreateCustomCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	Custom         *struct {
+		Email   *string `json:"email,omitempty"`
+		Phone   *string `json:"phone"`
+		Secrets *[]struct {
+			Name  string `json:"name"`
+			Value string `json:"value"`
+		} `json:"secrets,omitempty"`
+	} `json:"custom,omitempty"`
+	CustomHeaders *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID        `json:"entityId,omitempty"`
+	Instructions     *string                    `json:"instructions"`
+	IsCrossWorkspace *bool                      `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                    `json:"loginUrl"`
+	Type             CreateCustomCredentialType `json:"type"`
+}
+
+// CreateCustomCredentialType defines model for CreateCustomCredential.Type.
+type CreateCustomCredentialType string
+
+// CreateEmailCredential defines model for CreateEmailCredential.
+type CreateEmailCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	Email struct {
+		Email string `json:"email"`
+	} `json:"email"`
+	EntityId         *openapi_types.UUID       `json:"entityId,omitempty"`
+	Instructions     *string                   `json:"instructions"`
+	IsCrossWorkspace *bool                     `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                   `json:"loginUrl"`
+	Type             CreateEmailCredentialType `json:"type"`
+}
+
+// CreateEmailCredentialType defines model for CreateEmailCredential.Type.
+type CreateEmailCredentialType string
+
+// CreateGoogleCredential defines model for CreateGoogleCredential.
+type CreateGoogleCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID        `json:"entityId,omitempty"`
+	Instructions     *string                    `json:"instructions"`
+	IsCrossWorkspace *bool                      `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                    `json:"loginUrl"`
+	Type             CreateGoogleCredentialType `json:"type"`
+}
+
+// CreateGoogleCredentialType defines model for CreateGoogleCredential.Type.
+type CreateGoogleCredentialType string
+
+// CreateHttpBasicCredential defines model for CreateHttpBasicCredential.
+type CreateHttpBasicCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	Basic          struct {
+		Password string `json:"password"`
+		Username string `json:"username"`
+	} `json:"basic"`
+	CustomHeaders *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID           `json:"entityId,omitempty"`
+	Instructions     *string                       `json:"instructions"`
+	IsCrossWorkspace *bool                         `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string                       `json:"loginUrl"`
+	Type             CreateHttpBasicCredentialType `json:"type"`
+}
+
+// CreateHttpBasicCredentialType defines model for CreateHttpBasicCredential.Type.
+type CreateHttpBasicCredentialType string
+
+// CreateMicrosoftCredential defines model for CreateMicrosoftCredential.
+type CreateMicrosoftCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID `json:"entityId,omitempty"`
+	Instructions     *string             `json:"instructions"`
+	IsCrossWorkspace *bool               `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string             `json:"loginUrl"`
+	Microsoft        struct {
+		Email string `json:"email"`
+	} `json:"microsoft"`
+	Type CreateMicrosoftCredentialType `json:"type"`
+}
+
+// CreateMicrosoftCredentialType defines model for CreateMicrosoftCredential.Type.
+type CreateMicrosoftCredentialType string
+
+// CreateOAuth2ClientCredentialsCredential defines model for CreateOAuth2ClientCredentialsCredential.
+type CreateOAuth2ClientCredentialsCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID `json:"entityId,omitempty"`
+	Instructions     *string             `json:"instructions"`
+	IsCrossWorkspace *bool               `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string             `json:"loginUrl"`
+	Oauth2           struct {
+		ClientAuthMethod *CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod `json:"clientAuthMethod,omitempty"`
+		ClientId         string                                                         `json:"clientId"`
+		ClientSecret     string                                                         `json:"clientSecret"`
+		HeaderName       *string                                                        `json:"headerName"`
+		HeaderPrefix     *string                                                        `json:"headerPrefix"`
+		Scope            *string                                                        `json:"scope"`
+		TokenUrl         string                                                         `json:"tokenUrl"`
+	} `json:"oauth2"`
+	Type CreateOAuth2ClientCredentialsCredentialType `json:"type"`
+}
+
+// CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod defines model for CreateOAuth2ClientCredentialsCredential.Oauth2.ClientAuthMethod.
+type CreateOAuth2ClientCredentialsCredentialOauth2ClientAuthMethod string
+
+// CreateOAuth2ClientCredentialsCredentialType defines model for CreateOAuth2ClientCredentialsCredential.Type.
+type CreateOAuth2ClientCredentialsCredentialType string
+
+// CreateSmsCredential defines model for CreateSmsCredential.
+type CreateSmsCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID `json:"entityId,omitempty"`
+	Instructions     *string             `json:"instructions"`
+	IsCrossWorkspace *bool               `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string             `json:"loginUrl"`
+	Sms              struct {
+		Phone       string  `json:"phone"`
+		PhonePrefix *string `json:"phonePrefix"`
+	} `json:"sms"`
+	Type CreateSmsCredentialType `json:"type"`
+}
+
+// CreateSmsCredentialType defines model for CreateSmsCredential.Type.
+type CreateSmsCredentialType string
+
+// CreateStaticCookieCredential defines model for CreateStaticCookieCredential.
+type CreateStaticCookieCredential struct {
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	CustomHeaders  *[]struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"customHeaders,omitempty"`
+	EntityId         *openapi_types.UUID `json:"entityId,omitempty"`
+	Instructions     *string             `json:"instructions"`
+	IsCrossWorkspace *bool               `json:"isCrossWorkspace,omitempty"`
+	LoginUrl         *string             `json:"loginUrl"`
+	StaticCookie     struct {
+		Name  string `json:"name"`
+		Value string `json:"value"`
+	} `json:"staticCookie"`
+	Type CreateStaticCookieCredentialType `json:"type"`
+}
+
+// CreateStaticCookieCredentialType defines model for CreateStaticCookieCredential.Type.
+type CreateStaticCookieCredentialType string
+
 // Credential defines model for Credential.
 type Credential struct {
 	AcceptedInvite bool `json:"acceptedInvite"`
@@ -4441,8 +4858,11 @@ type Route struct {
 	// Reachable Whether scheduled route checks can select this route.
 	Reachable   bool `json:"reachable"`
 	RouteAccess []struct {
-		ApplicationId string                 `json:"applicationId"`
-		Status        RouteRouteAccessStatus `json:"status"`
+		ApplicationId string `json:"applicationId"`
+
+		// CredentialId The credential the route was reached with; null when anonymous.
+		CredentialId *string                `json:"credentialId"`
+		Status       RouteRouteAccessStatus `json:"status"`
 	} `json:"routeAccess"`
 	RouteType RouteRouteType `json:"routeType"`
 
@@ -4733,6 +5153,7 @@ type ListApplicationsParamsRequiresReview string
 type CreateApplicationJSONBody struct {
 	AutoIncludeDomainAssets *bool                                       `json:"autoIncludeDomainAssets,omitempty"`
 	CredentialId            *openapi_types.UUID                         `json:"credentialId,omitempty"`
+	DocumentationContent    *string                                     `json:"documentationContent,omitempty"`
 	DocumentationContext    *string                                     `json:"documentationContext,omitempty"`
 	DocumentationType       *CreateApplicationJSONBodyDocumentationType `json:"documentationType,omitempty"`
 	DocumentationUrl        *string                                     `json:"documentationUrl,omitempty"`
@@ -4762,11 +5183,12 @@ type ReorderApplicationCredentialsJSONBody struct {
 
 // AddApplicationDocumentationJSONBody defines body for AddApplicationDocumentation for application/json ContentType.
 type AddApplicationDocumentationJSONBody struct {
-	Context             *string                                              `json:"context,omitempty"`
-	DocumentationType   AddApplicationDocumentationJSONBodyDocumentationType `json:"documentationType"`
-	FileId              *string                                              `json:"fileId,omitempty"`
-	ParentApplicationId *openapi_types.UUID                                  `json:"parentApplicationId,omitempty"`
-	Url                 *string                                              `json:"url,omitempty"`
+	Content             *string                                               `json:"content,omitempty"`
+	Context             *string                                               `json:"context,omitempty"`
+	DocumentationType   *AddApplicationDocumentationJSONBodyDocumentationType `json:"documentationType,omitempty"`
+	FileId              *string                                               `json:"fileId,omitempty"`
+	ParentApplicationId *openapi_types.UUID                                   `json:"parentApplicationId,omitempty"`
+	Url                 *string                                               `json:"url,omitempty"`
 }
 
 // AddApplicationDocumentationJSONBodyDocumentationType defines model for AddApplicationDocumentationJSONBody.DocumentationType.
@@ -4886,68 +5308,8 @@ type SetContextBlockParamsType string
 
 // CreateCredentialJSONBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONBody struct {
-	ApiKey *struct {
-		ApiKey       string  `json:"apiKey"`
-		HeaderName   string  `json:"headerName"`
-		HeaderPrefix *string `json:"headerPrefix"`
-	} `json:"apiKey,omitempty"`
-	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
-	BankId         *struct {
-		Otp      string `json:"otp"`
-		Password string `json:"password"`
-		Username string `json:"username"`
-	} `json:"bankId,omitempty"`
-	Basic *struct {
-		Password string `json:"password"`
-		Username string `json:"username"`
-	} `json:"basic,omitempty"`
-	Custom *struct {
-		Email   *string `json:"email,omitempty"`
-		Phone   *string `json:"phone"`
-		Secrets *[]struct {
-			Name  string `json:"name"`
-			Value string `json:"value"`
-		} `json:"secrets,omitempty"`
-	} `json:"custom,omitempty"`
-	CustomHeaders *[]struct {
-		Name  string `json:"name"`
-		Value string `json:"value"`
-	} `json:"customHeaders,omitempty"`
-	Email *struct {
-		Email string `json:"email"`
-	} `json:"email,omitempty"`
-	EntityId         *openapi_types.UUID `json:"entityId,omitempty"`
-	Instructions     *string             `json:"instructions"`
-	IsCrossWorkspace *bool               `json:"isCrossWorkspace,omitempty"`
-	LoginUrl         *string             `json:"loginUrl"`
-	Microsoft        *struct {
-		Email string `json:"email"`
-	} `json:"microsoft,omitempty"`
-	Oauth2 *struct {
-		ClientAuthMethod *CreateCredentialJSONBodyOauth2ClientAuthMethod `json:"clientAuthMethod,omitempty"`
-		ClientId         string                                          `json:"clientId"`
-		ClientSecret     string                                          `json:"clientSecret"`
-		HeaderName       *string                                         `json:"headerName"`
-		HeaderPrefix     *string                                         `json:"headerPrefix"`
-		Scope            *string                                         `json:"scope"`
-		TokenUrl         string                                          `json:"tokenUrl"`
-	} `json:"oauth2,omitempty"`
-	Sms *struct {
-		Phone       string  `json:"phone"`
-		PhonePrefix *string `json:"phonePrefix"`
-	} `json:"sms,omitempty"`
-	StaticCookie *struct {
-		Name  string `json:"name"`
-		Value string `json:"value"`
-	} `json:"staticCookie,omitempty"`
-	Type CreateCredentialJSONBodyType `json:"type"`
+	union json.RawMessage
 }
-
-// CreateCredentialJSONBodyOauth2ClientAuthMethod defines model for CreateCredentialJSONBody.Oauth2.ClientAuthMethod.
-type CreateCredentialJSONBodyOauth2ClientAuthMethod string
-
-// CreateCredentialJSONBodyType defines model for CreateCredentialJSONBody.Type.
-type CreateCredentialJSONBodyType string
 
 // CreateCredentialEntryLinkJSONBody defines body for CreateCredentialEntryLink for application/json ContentType.
 type CreateCredentialEntryLinkJSONBody struct {
@@ -5078,6 +5440,19 @@ type ListFindingsParamsSeverity string
 
 // ListFindingsParamsStatus defines parameters for ListFindings.
 type ListFindingsParamsStatus string
+
+// FindingCountsParams defines parameters for FindingCounts.
+type FindingCountsParams struct {
+	Severity *[]FindingCountsParamsSeverity `form:"severity,omitempty" json:"severity,omitempty"`
+	Status   *[]FindingCountsParamsStatus   `form:"status,omitempty" json:"status,omitempty"`
+	Search   *string                        `form:"search,omitempty" json:"search,omitempty"`
+}
+
+// FindingCountsParamsSeverity defines parameters for FindingCounts.
+type FindingCountsParamsSeverity string
+
+// FindingCountsParamsStatus defines parameters for FindingCounts.
+type FindingCountsParamsStatus string
 
 // AcceptFindingRiskJSONBody defines body for AcceptFindingRisk for application/json ContentType.
 type AcceptFindingRiskJSONBody struct {
@@ -5447,6 +5822,14 @@ type SetContextBlockJSONRequestBody SetContextBlockJSONBody
 // CreateCredentialJSONRequestBody defines body for CreateCredential for application/json ContentType.
 type CreateCredentialJSONRequestBody CreateCredentialJSONBody
 
+func (t CreateCredentialJSONRequestBody) MarshalJSON() ([]byte, error) {
+	return CreateCredentialJSONBody(t).MarshalJSON()
+}
+
+func (t *CreateCredentialJSONRequestBody) UnmarshalJSON(b []byte) error {
+	return (*CreateCredentialJSONBody)(t).UnmarshalJSON(b)
+}
+
 // CreateCredentialEntryLinkJSONRequestBody defines body for CreateCredentialEntryLink for application/json ContentType.
 type CreateCredentialEntryLinkJSONRequestBody CreateCredentialEntryLinkJSONBody
 
@@ -5713,6 +6096,431 @@ func (t InboxItem) MarshalJSON() ([]byte, error) {
 }
 
 func (t *InboxItem) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateBasicCredential returns the union data inside the CreateCredentialJSONBody as a CreateBasicCredential
+func (t CreateCredentialJSONBody) AsCreateBasicCredential() (CreateBasicCredential, error) {
+	var body CreateBasicCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateBasicCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateBasicCredential
+func (t *CreateCredentialJSONBody) FromCreateBasicCredential(v CreateBasicCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BASIC"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateBasicCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateBasicCredential
+func (t *CreateCredentialJSONBody) MergeCreateBasicCredential(v CreateBasicCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BASIC"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateHttpBasicCredential returns the union data inside the CreateCredentialJSONBody as a CreateHttpBasicCredential
+func (t CreateCredentialJSONBody) AsCreateHttpBasicCredential() (CreateHttpBasicCredential, error) {
+	var body CreateHttpBasicCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateHttpBasicCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateHttpBasicCredential
+func (t *CreateCredentialJSONBody) FromCreateHttpBasicCredential(v CreateHttpBasicCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"HTTP_BASIC"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateHttpBasicCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateHttpBasicCredential
+func (t *CreateCredentialJSONBody) MergeCreateHttpBasicCredential(v CreateHttpBasicCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"HTTP_BASIC"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateEmailCredential returns the union data inside the CreateCredentialJSONBody as a CreateEmailCredential
+func (t CreateCredentialJSONBody) AsCreateEmailCredential() (CreateEmailCredential, error) {
+	var body CreateEmailCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateEmailCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateEmailCredential
+func (t *CreateCredentialJSONBody) FromCreateEmailCredential(v CreateEmailCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"EMAIL"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateEmailCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateEmailCredential
+func (t *CreateCredentialJSONBody) MergeCreateEmailCredential(v CreateEmailCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"EMAIL"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSmsCredential returns the union data inside the CreateCredentialJSONBody as a CreateSmsCredential
+func (t CreateCredentialJSONBody) AsCreateSmsCredential() (CreateSmsCredential, error) {
+	var body CreateSmsCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSmsCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateSmsCredential
+func (t *CreateCredentialJSONBody) FromCreateSmsCredential(v CreateSmsCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"SMS"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateSmsCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateSmsCredential
+func (t *CreateCredentialJSONBody) MergeCreateSmsCredential(v CreateSmsCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"SMS"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateBankIdCredential returns the union data inside the CreateCredentialJSONBody as a CreateBankIdCredential
+func (t CreateCredentialJSONBody) AsCreateBankIdCredential() (CreateBankIdCredential, error) {
+	var body CreateBankIdCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateBankIdCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateBankIdCredential
+func (t *CreateCredentialJSONBody) FromCreateBankIdCredential(v CreateBankIdCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BANK_ID"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateBankIdCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateBankIdCredential
+func (t *CreateCredentialJSONBody) MergeCreateBankIdCredential(v CreateBankIdCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"BANK_ID"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateMicrosoftCredential returns the union data inside the CreateCredentialJSONBody as a CreateMicrosoftCredential
+func (t CreateCredentialJSONBody) AsCreateMicrosoftCredential() (CreateMicrosoftCredential, error) {
+	var body CreateMicrosoftCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateMicrosoftCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateMicrosoftCredential
+func (t *CreateCredentialJSONBody) FromCreateMicrosoftCredential(v CreateMicrosoftCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"MICROSOFT"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateMicrosoftCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateMicrosoftCredential
+func (t *CreateCredentialJSONBody) MergeCreateMicrosoftCredential(v CreateMicrosoftCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"MICROSOFT"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateGoogleCredential returns the union data inside the CreateCredentialJSONBody as a CreateGoogleCredential
+func (t CreateCredentialJSONBody) AsCreateGoogleCredential() (CreateGoogleCredential, error) {
+	var body CreateGoogleCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateGoogleCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateGoogleCredential
+func (t *CreateCredentialJSONBody) FromCreateGoogleCredential(v CreateGoogleCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"GOOGLE"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateGoogleCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateGoogleCredential
+func (t *CreateCredentialJSONBody) MergeCreateGoogleCredential(v CreateGoogleCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"GOOGLE"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateApiKeyCredential returns the union data inside the CreateCredentialJSONBody as a CreateApiKeyCredential
+func (t CreateCredentialJSONBody) AsCreateApiKeyCredential() (CreateApiKeyCredential, error) {
+	var body CreateApiKeyCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateApiKeyCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateApiKeyCredential
+func (t *CreateCredentialJSONBody) FromCreateApiKeyCredential(v CreateApiKeyCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"API_KEY"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateApiKeyCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateApiKeyCredential
+func (t *CreateCredentialJSONBody) MergeCreateApiKeyCredential(v CreateApiKeyCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"API_KEY"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateOAuth2ClientCredentialsCredential returns the union data inside the CreateCredentialJSONBody as a CreateOAuth2ClientCredentialsCredential
+func (t CreateCredentialJSONBody) AsCreateOAuth2ClientCredentialsCredential() (CreateOAuth2ClientCredentialsCredential, error) {
+	var body CreateOAuth2ClientCredentialsCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateOAuth2ClientCredentialsCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateOAuth2ClientCredentialsCredential
+func (t *CreateCredentialJSONBody) FromCreateOAuth2ClientCredentialsCredential(v CreateOAuth2ClientCredentialsCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OAUTH2_CLIENT_CREDENTIALS"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateOAuth2ClientCredentialsCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateOAuth2ClientCredentialsCredential
+func (t *CreateCredentialJSONBody) MergeCreateOAuth2ClientCredentialsCredential(v CreateOAuth2ClientCredentialsCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"OAUTH2_CLIENT_CREDENTIALS"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateCustomCredential returns the union data inside the CreateCredentialJSONBody as a CreateCustomCredential
+func (t CreateCredentialJSONBody) AsCreateCustomCredential() (CreateCustomCredential, error) {
+	var body CreateCustomCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateCustomCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateCustomCredential
+func (t *CreateCredentialJSONBody) FromCreateCustomCredential(v CreateCustomCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"CUSTOM"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateCustomCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateCustomCredential
+func (t *CreateCredentialJSONBody) MergeCreateCustomCredential(v CreateCustomCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"CUSTOM"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateStaticCookieCredential returns the union data inside the CreateCredentialJSONBody as a CreateStaticCookieCredential
+func (t CreateCredentialJSONBody) AsCreateStaticCookieCredential() (CreateStaticCookieCredential, error) {
+	var body CreateStaticCookieCredential
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateStaticCookieCredential overwrites any union data inside the CreateCredentialJSONBody as the provided CreateStaticCookieCredential
+func (t *CreateCredentialJSONBody) FromCreateStaticCookieCredential(v CreateStaticCookieCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STATIC_COOKIE"}`))
+	t.union = b
+	return err
+}
+
+// MergeCreateStaticCookieCredential performs a merge with any union data inside the CreateCredentialJSONBody, using the provided CreateStaticCookieCredential
+func (t *CreateCredentialJSONBody) MergeCreateStaticCookieCredential(v CreateStaticCookieCredential) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"STATIC_COOKIE"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateCredentialJSONBody) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := runtime.JSONUnmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t CreateCredentialJSONBody) ValueByDiscriminator() (any, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "API_KEY":
+		return t.AsCreateApiKeyCredential()
+	case "BANK_ID":
+		return t.AsCreateBankIdCredential()
+	case "BASIC":
+		return t.AsCreateBasicCredential()
+	case "CUSTOM":
+		return t.AsCreateCustomCredential()
+	case "EMAIL":
+		return t.AsCreateEmailCredential()
+	case "GOOGLE":
+		return t.AsCreateGoogleCredential()
+	case "HTTP_BASIC":
+		return t.AsCreateHttpBasicCredential()
+	case "MICROSOFT":
+		return t.AsCreateMicrosoftCredential()
+	case "OAUTH2_CLIENT_CREDENTIALS":
+		return t.AsCreateOAuth2ClientCredentialsCredential()
+	case "SMS":
+		return t.AsCreateSmsCredential()
+	case "STATIC_COOKIE":
+		return t.AsCreateStaticCookieCredential()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t CreateCredentialJSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateCredentialJSONBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -6002,25 +6810,25 @@ type ClientInterface interface {
 	// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 	CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 	CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateApplicationScopesWithBody performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -6055,13 +6863,13 @@ type ClientInterface interface {
 	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -6393,8 +7201,8 @@ type ClientInterface interface {
 
 	// FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
 	//
-	// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
-	FindingCounts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
+	FindingCounts(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
 	//
@@ -6594,7 +7402,7 @@ type ClientInterface interface {
 
 	// ListProcesses performs a GET /processes (the `ListProcesses` operationId) request.
 	//
-	// List running application, route, retest, code review and graybox pentest processes. The list can be empty between batches of a workspace run; read get_workspace_run_status to know whether a run is under way.
+	// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 	ListProcesses(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPastProcesses performs a GET /processes/past (the `ListPastProcesses` operationId) request.
@@ -6963,7 +7771,7 @@ func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsP
 // CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -6979,7 +7787,7 @@ func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType stri
 // CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequest(c.Server, body)
 	if err != nil {
@@ -6995,7 +7803,7 @@ func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJS
 // CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7011,7 +7819,7 @@ func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Con
 // CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequest(c.Server, body)
 	if err != nil {
@@ -7106,7 +7914,7 @@ func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_t
 // AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7122,7 +7930,7 @@ func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id ope
 // AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
 	if err != nil {
@@ -8054,9 +8862,9 @@ func (c *Client) ListFindings(ctx context.Context, params *ListFindingsParams, r
 
 // FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
 //
-// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
-func (c *Client) FindingCounts(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFindingCountsRequest(c.Server)
+// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
+func (c *Client) FindingCounts(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFindingCountsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8625,7 +9433,7 @@ func (c *Client) TriggerWhiteboxPentest(ctx context.Context, reqEditors ...Reque
 
 // ListProcesses performs a GET /processes (the `ListProcesses` operationId) request.
 //
-// List running application, route, retest, code review and graybox pentest processes. The list can be empty between batches of a workspace run; read get_workspace_run_status to know whether a run is under way.
+// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 func (c *Client) ListProcesses(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProcessesRequest(c.Server)
 	if err != nil {
@@ -11960,7 +12768,7 @@ func NewListFindingsRequest(server string, params *ListFindingsParams) (*http.Re
 }
 
 // NewFindingCountsRequest constructs an http.Request for the FindingCounts method
-func NewFindingCountsRequest(server string) (*http.Request, error) {
+func NewFindingCountsRequest(server string, params *FindingCountsParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -11976,6 +12784,57 @@ func NewFindingCountsRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Severity != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "severity", *params.Severity, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -15134,7 +15993,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
@@ -15142,13 +16001,13 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
@@ -15156,7 +16015,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 	CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
 	// UpdateApplicationScopesWithBodyWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -15197,7 +16056,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
@@ -15205,7 +16064,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
 
 	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -15623,10 +16482,10 @@ type ClientWithResponsesInterface interface {
 
 	// FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
 	//
-	// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
+	// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	FindingCountsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error)
+	FindingCountsWithResponse(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error)
 
 	// GetFindingWithResponse performs a GET /findings/{id} (the `GetFinding` operationId) request.
 	//
@@ -15882,7 +16741,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListProcessesWithResponse performs a GET /processes (the `ListProcesses` operationId) request.
 	//
-	// List running application, route, retest, code review and graybox pentest processes. The list can be empty between batches of a workspace run; read get_workspace_run_status to know whether a run is under way.
+	// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListProcessesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListProcessesResponse, error)
@@ -20640,6 +21499,15 @@ type FindingCountsResponse struct {
 		// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
 		All int `json:"all"`
 
+		// BySeverity Findings of each severity.
+		BySeverity struct {
+			CRITICAL      int `json:"CRITICAL"`
+			HIGH          int `json:"HIGH"`
+			INFORMATIONAL int `json:"INFORMATIONAL"`
+			LOW           int `json:"LOW"`
+			MEDIUM        int `json:"MEDIUM"`
+		} `json:"bySeverity"`
+
 		// Closed FIXED.
 		Closed int `json:"closed"`
 
@@ -20668,6 +21536,15 @@ func (r FindingCountsResponse) GetJSON200() *struct {
 
 	// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
 	All int `json:"all"`
+
+	// BySeverity Findings of each severity.
+	BySeverity struct {
+		CRITICAL      int `json:"CRITICAL"`
+		HIGH          int `json:"HIGH"`
+		INFORMATIONAL int `json:"INFORMATIONAL"`
+		LOW           int `json:"LOW"`
+		MEDIUM        int `json:"MEDIUM"`
+	} `json:"bySeverity"`
 
 	// Closed FIXED.
 	Closed int `json:"closed"`
@@ -26367,7 +27244,7 @@ func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, 
 // CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
@@ -26381,7 +27258,7 @@ func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.
 // CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach a documentation URL or uploaded file, and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplication(ctx, body, reqEditors...)
 	if err != nil {
@@ -26393,7 +27270,7 @@ func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context,
 // CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
@@ -26407,7 +27284,7 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWit
 // CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create an upload target for JSON/YAML application documentation. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrl(ctx, body, reqEditors...)
 	if err != nil {
@@ -26484,7 +27361,7 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 // AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
@@ -26498,7 +27375,7 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ct
 // AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Attach API documentation to an existing application by URL or by an uploaded JSON/YAML fileId from create_application_documentation_upload_url, and start processing it. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27276,11 +28153,11 @@ func (c *ClientWithResponses) ListFindingsWithResponse(ctx context.Context, para
 
 // FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
 //
-// Get aggregate counts of visible findings in the active workspace. Each count matches list_findings with the listed status filter.
+// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error) {
-	rsp, err := c.FindingCounts(ctx, reqEditors...)
+func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error) {
+	rsp, err := c.FindingCounts(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -27757,7 +28634,7 @@ func (c *ClientWithResponses) TriggerWhiteboxPentestWithResponse(ctx context.Con
 
 // ListProcessesWithResponse performs a GET /processes (the `ListProcesses` operationId) request.
 //
-// List running application, route, retest, code review and graybox pentest processes. The list can be empty between batches of a workspace run; read get_workspace_run_status to know whether a run is under way.
+// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListProcessesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListProcessesResponse, error) {
@@ -31894,6 +32771,15 @@ func ParseFindingCountsResponse(rsp *http.Response) (*FindingCountsResponse, err
 
 			// All PUBLISHED, FIXED, ACCEPTED and COMPENSATING_CONTROL.
 			All int `json:"all"`
+
+			// BySeverity Findings of each severity.
+			BySeverity struct {
+				CRITICAL      int `json:"CRITICAL"`
+				HIGH          int `json:"HIGH"`
+				INFORMATIONAL int `json:"INFORMATIONAL"`
+				LOW           int `json:"LOW"`
+				MEDIUM        int `json:"MEDIUM"`
+			} `json:"bySeverity"`
 
 			// Closed FIXED.
 			Closed int `json:"closed"`
