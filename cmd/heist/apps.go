@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -483,25 +484,33 @@ heist apps get.
 			case docURL != "" && docFile != "":
 				return usageErrorf("--documentation-url and --documentation-file can't be used together")
 			case docURL != "":
-				body.DocumentationUrl = &docURL
+				t := heist.CreateApplicationJSONBodyDocumentationType("url")
+				body.DocumentationType, body.DocumentationUrl = &t, &docURL
 			case docFile == "" && docContext != "":
 				return usageErrorf("--documentation-context requires --documentation-url or --documentation-file")
 			}
 			if docContext != "" {
 				body.DocumentationContext = &docContext
 			}
+			var content []byte
 			if docFile != "" {
-				content, err := os.ReadFile(docFile)
-				if err != nil {
+				var err error
+				if content, err = os.ReadFile(docFile); err != nil {
 					return err
 				}
-				text := string(content)
-				body.DocumentationContent = &text
 			}
 
 			client, err := newClient()
 			if err != nil {
 				return err
+			}
+			if docFile != "" {
+				fileID, err := client.UploadApplicationDocumentation(cmd.Context(), filepath.Base(docFile), content)
+				if err != nil {
+					return err
+				}
+				t := heist.CreateApplicationJSONBodyDocumentationType("file")
+				body.DocumentationType, body.FileId = &t, &fileID
 			}
 			res, err := createApplication(cmd.Context(), client, body)
 			if err != nil {

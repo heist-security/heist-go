@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 
 	"github.com/heist-security/heist-go/heist"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -63,8 +64,11 @@ processed in the background; check its status with heist apps get.
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
+				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl)
 				body.Url = &url
-			case file == "":
+			case file != "":
+				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile)
+			default:
 				return usageErrorf("--url or --file is required")
 			}
 			if docContext != "" {
@@ -77,18 +81,23 @@ processed in the background; check its status with heist apps get.
 				}
 				body.ParentApplicationId = &parentID
 			}
+			var content []byte
 			if file != "" {
-				content, err := os.ReadFile(file)
-				if err != nil {
+				if content, err = os.ReadFile(file); err != nil {
 					return err
 				}
-				text := string(content)
-				body.Content = &text
 			}
 
 			client, err := newClient()
 			if err != nil {
 				return err
+			}
+			if file != "" {
+				fileID, err := client.UploadApplicationDocumentation(cmd.Context(), filepath.Base(file), content)
+				if err != nil {
+					return err
+				}
+				body.FileId = &fileID
 			}
 			res, err := addApplicationDocumentation(cmd.Context(), client, id, body)
 			if err != nil {
@@ -365,4 +374,16 @@ func detachApplicationGitRepository(ctx context.Context, client *heist.ClientWit
 		return nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
 	return res, nil
+}
+
+// setDocumentationType sets the request's documentation type. SDK v0.12.0,
+// which release builds use, has a required value; later versions have an
+// optional pointer. Assign it directly once the CLI requires the newer SDK.
+func setDocumentationType[F any](field *F, t heist.AddApplicationDocumentationJSONBodyDocumentationType) {
+	switch f := any(field).(type) {
+	case *heist.AddApplicationDocumentationJSONBodyDocumentationType:
+		*f = t
+	case **heist.AddApplicationDocumentationJSONBodyDocumentationType:
+		*f = &t
+	}
 }
