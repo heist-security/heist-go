@@ -378,12 +378,14 @@ func detachApplicationGitRepository(ctx context.Context, client *heist.ClientWit
 
 // setDocumentationType sets the request's documentation type. The current
 // API makes it optional, a pointer; SDK v0.12.0, which release builds use,
-// still has a value.
+// still has a value. Remove this once cmd/heist requires the newer SDK.
 func setDocumentationType[T any](dst any, v T) {
 	switch d := dst.(type) {
 	case *T:
 		*d = v
 	case **T:
 		*d = &v
+	default:
+		panic(fmt.Sprintf("unexpected documentation type field %T", dst))
 	}
 }
