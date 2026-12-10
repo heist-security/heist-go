@@ -57,8 +57,8 @@ func TestAppsDocumentationAdd(t *testing.T) {
 		t.Errorf("uploads = %q, want %q", uploaded, want)
 	}
 
-	want := `{"context":"Public API","parentApplicationId":"` + app2ID +
-		`","url":"https://docs.example.com/openapi.json"}` + "\n" + `{"fileId":"file-1"}`
+	want := `{"context":"Public API","documentationType":"url","parentApplicationId":"` + app2ID +
+		`","url":"https://docs.example.com/openapi.json"}` + "\n" + `{"documentationType":"file","fileId":"file-1"}`
 	if got := strings.Join(bodies, "\n"); got != want {
 		t.Errorf("requests =\n%s\nwant\n%s", got, want)
 	}

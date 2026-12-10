@@ -321,9 +321,6 @@ func appServer(t *testing.T, extra map[string]http.HandlerFunc) {
 			respondJSON(http.StatusOK, fmt.Sprintf(`{"items":[%s],"total":%d,"page":1,"size":100}`,
 				strings.Join(items, ","), len(items)))(w, r)
 		},
-		// Open findings only: the overview asks for status=PUBLISHED.
-		"GET /findings/counts": respondJSON(http.StatusOK, `{"all":1,"open":1,"closed":0,"accepted":0,"compensatingControl":0,`+
-			`"bySeverity":{"CRITICAL":1,"HIGH":0,"MEDIUM":0,"LOW":0,"INFORMATIONAL":0}}`),
 		"GET /findings/{id}": respondJSON(http.StatusOK, `{"id":"`+otherFindingID+`","title":"Verbose errors",`+
 			`"severity":"LOW","validationStatus":"FIXED","category":"web","type":"info","description":"Stack traces leak."}`),
 		"GET /reports":                     respondJSON(http.StatusOK, "["+reportJSON+"]"),

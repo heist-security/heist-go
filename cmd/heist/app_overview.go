@@ -60,7 +60,7 @@ func (m overviewScreen) Init() tea.Cmd {
 	ctx, client := m.ctx, m.client
 	return tea.Batch(
 		tui.Request(func() (tea.Msg, error) {
-			counts, err := countBySeverity(ctx, client, heist.ListFindingsParams{Status: &openStatuses})
+			counts, err := countBySeverity(ctx, client, heist.ListFindingsParams{Status: &openStatuses}, nil)
 			return overviewFindingsMsg{counts}, err
 		}),
 		tui.Request(func() (tea.Msg, error) {

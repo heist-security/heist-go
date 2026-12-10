@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -59,13 +60,14 @@ processed in the background; check its status with heist apps get.
 			if err != nil {
 				return usageError{err}
 			}
-			var body heist.AddApplicationDocumentationJSONRequestBody
+			var body addDocumentationBody
 			switch {
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
-				body.Url = &url
+				body.DocumentationType, body.Url = "url", &url
 			case file != "":
+				body.DocumentationType = "file"
 			default:
 				return usageErrorf("--url or --file is required")
 			}
@@ -118,10 +120,25 @@ processed in the background; check its status with heist apps get.
 	return cmd
 }
 
+// addDocumentationBody is the add_application_documentation request body. The
+// CLI encodes it itself because the SDK's type changed in a later release
+// (documentationType became optional), and the CLI builds against both.
+type addDocumentationBody struct {
+	Context             *string             `json:"context,omitempty"`
+	DocumentationType   string              `json:"documentationType"`
+	FileId              *string             `json:"fileId,omitempty"`
+	ParentApplicationId *openapi_types.UUID `json:"parentApplicationId,omitempty"`
+	Url                 *string             `json:"url,omitempty"`
+}
+
 // addApplicationDocumentation attaches documentation to an application. The
 // response has a 201 body.
-func addApplicationDocumentation(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, body heist.AddApplicationDocumentationJSONRequestBody) (*heist.AddApplicationDocumentationResponse, error) {
-	res, err := client.AddApplicationDocumentationWithResponse(ctx, id, body)
+func addApplicationDocumentation(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, body addDocumentationBody) (*heist.AddApplicationDocumentationResponse, error) {
+	encoded, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	res, err := client.AddApplicationDocumentationWithBodyWithResponse(ctx, id, "application/json", bytes.NewReader(encoded))
 	if err != nil {
 		return nil, err
 	}

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"iter"
+	"net/http"
 	"slices"
 	"strconv"
 	"strings"
@@ -193,18 +194,20 @@ func allRawFindings(ctx context.Context, client *heist.ClientWithResponses, para
 // countAtOrAbove counts findings matching params whose severity is at or
 // above threshold, considering only open findings unless params sets statuses.
 func countAtOrAbove(ctx context.Context, client *heist.ClientWithResponses, params heist.ListFindingsParams, threshold heist.ListFindingsParamsSeverity) (int, error) {
+	gate := severities[slices.Index(severities, threshold):]
+	if params.Severity != nil {
+		gate = slices.DeleteFunc(slices.Clone(gate), func(s heist.ListFindingsParamsSeverity) bool {
+			return !slices.Contains(*params.Severity, s)
+		})
+		if len(gate) == 0 {
+			return 0, nil
+		}
+	}
+	params.Severity = &gate
 	if params.Status == nil {
 		params.Status = &openStatuses
 	}
-	counts, err := countBySeverity(ctx, client, params)
-	if err != nil {
-		return 0, err
-	}
-	n := 0
-	for _, s := range severities[slices.Index(severities, threshold):] {
-		n += counts[s]
-	}
-	return n, nil
+	return client.CountFindings(ctx, params)
 }
 
 func listParams(severity, status []string, search string) heist.ListFindingsParams {
@@ -413,40 +416,22 @@ func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 	return nil
 }
 
-// countBySeverity counts the findings matching params for each severity in
-// one request, ignoring params.Page and params.Size.
-func countBySeverity(ctx context.Context, client *heist.ClientWithResponses, params heist.ListFindingsParams) (map[heist.ListFindingsParamsSeverity]int, error) {
-	var p heist.FindingCountsParams
-	if params.Severity != nil {
-		s := make([]heist.FindingCountsParamsSeverity, len(*params.Severity))
-		for i, v := range *params.Severity {
-			s[i] = heist.FindingCountsParamsSeverity(v)
+// countBySeverity counts the findings matching params for each severity.
+// progress, if not nil, is called before each count with the number done.
+func countBySeverity(ctx context.Context, client *heist.ClientWithResponses, params heist.ListFindingsParams, progress func(done int)) (map[heist.ListFindingsParamsSeverity]int, error) {
+	counts := map[heist.ListFindingsParamsSeverity]int{}
+	for i, s := range severities {
+		if progress != nil {
+			progress(i)
 		}
-		p.Severity = &s
-	}
-	if params.Status != nil {
-		s := make([]heist.FindingCountsParamsStatus, len(*params.Status))
-		for i, v := range *params.Status {
-			s[i] = heist.FindingCountsParamsStatus(v)
+		params.Severity = &[]heist.ListFindingsParamsSeverity{s}
+		n, err := client.CountFindings(ctx, params)
+		if err != nil {
+			return nil, err
 		}
-		p.Status = &s
+		counts[s] = n
 	}
-	p.Search = params.Search
-	res, err := client.FindingCountsWithResponse(ctx, &p)
-	if err != nil {
-		return nil, err
-	}
-	if res.JSON200 == nil {
-		return nil, fmt.Errorf("unexpected %s response", res.Status())
-	}
-	b := res.JSON200.BySeverity
-	return map[heist.ListFindingsParamsSeverity]int{
-		heist.ListFindingsParamsSeverityINFORMATIONAL: b.INFORMATIONAL,
-		heist.ListFindingsParamsSeverityLOW:           b.LOW,
-		heist.ListFindingsParamsSeverityMEDIUM:        b.MEDIUM,
-		heist.ListFindingsParamsSeverityHIGH:          b.HIGH,
-		heist.ListFindingsParamsSeverityCRITICAL:      b.CRITICAL,
-	}, nil
+	return counts, nil
 }
 
 // findingCounts is the JSON output of `heist findings counts`.
@@ -477,8 +462,8 @@ func newFindingsCountsCmd() *cobra.Command {
 			}
 			counts := findingCounts{SeverityStatuses: *params.Status}
 			var res *heist.FindingCountsResponse
-			err = withProgress(cmd, "Counting findings", func(ctx context.Context, _ progressFunc) error {
-				res, err = client.FindingCountsWithResponse(ctx, nil)
+			err = withProgress(cmd, "Counting findings", func(ctx context.Context, progress progressFunc) error {
+				res, err = getFindingCounts(ctx, client)
 				if err != nil {
 					return err
 				}
@@ -486,7 +471,9 @@ func newFindingsCountsCmd() *cobra.Command {
 					return fmt.Errorf("unexpected %s response", res.Status())
 				}
 				counts.Status = res.Body
-				counts.Severity, err = countBySeverity(ctx, client, params)
+				counts.Severity, err = countBySeverity(ctx, client, params, func(done int) {
+					progress("Counting findings", done+1, len(severities)+1)
+				})
 				return err
 			})
 			if err != nil {
@@ -504,6 +491,24 @@ func newFindingsCountsCmd() *cobra.Command {
 	cmd.Flags().Var(&status, "status", "statuses the severity counts include, comma-separated or\nrepeated (default PUBLISHED, the open findings)")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the counts as JSON")
 	return cmd
+}
+
+// getFindingCounts gets the unfiltered finding counts. It builds the request
+// itself because FindingCountsWithResponse took params in a later SDK release,
+// and the CLI builds against both.
+func getFindingCounts(ctx context.Context, client *heist.ClientWithResponses) (*heist.FindingCountsResponse, error) {
+	// heist.New always wraps a *heist.Client, whose doer adds authentication
+	// and converts error responses into *heist.APIError.
+	raw := client.ClientInterface.(*heist.Client)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, raw.Server+"findings/counts", nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := raw.Client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	return heist.ParseFindingCountsResponse(resp)
 }
 
 // writeFindingCounts writes status counts from res, which must have a 200
