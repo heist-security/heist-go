@@ -64,9 +64,10 @@ processed in the background; check its status with heist apps get.
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
-				body.DocumentationType, body.Url = new(heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl), &url
+				body.Url = &url
+				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl)
 			case file != "":
-				body.DocumentationType = new(heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile)
+				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile)
 			default:
 				return usageErrorf("--url or --file is required")
 			}
@@ -373,4 +374,16 @@ func detachApplicationGitRepository(ctx context.Context, client *heist.ClientWit
 		return nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
 	return res, nil
+}
+
+// setDocumentationType sets the request's documentation type. The current
+// API makes it optional, a pointer; SDK v0.12.0, which release builds use,
+// still has a value.
+func setDocumentationType[T any](dst any, v T) {
+	switch d := dst.(type) {
+	case *T:
+		*d = v
+	case **T:
+		*d = &v
+	}
 }
