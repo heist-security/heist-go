@@ -64,9 +64,8 @@ processed in the background; check its status with heist apps get.
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
-				body.DocumentationType, body.Url = heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl, &url
+				body.Url = &url
 			case file != "":
-				body.DocumentationType = heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile
 			default:
 				return usageErrorf("--url or --file is required")
 			}
