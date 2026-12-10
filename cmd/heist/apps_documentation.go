@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -60,14 +61,14 @@ processed in the background; check its status with heist apps get.
 				return usageError{err}
 			}
 			var body heist.AddApplicationDocumentationJSONRequestBody
+			var docType string
 			switch {
 			case url != "" && file != "":
 				return usageErrorf("--url and --file can't be used together")
 			case url != "":
-				body.Url = &url
-				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeUrl)
+				body.Url, docType = &url, "url"
 			case file != "":
-				setDocumentationType(&body.DocumentationType, heist.AddApplicationDocumentationJSONBodyDocumentationTypeFile)
+				docType = "file"
 			default:
 				return usageErrorf("--url or --file is required")
 			}
@@ -99,7 +100,7 @@ processed in the background; check its status with heist apps get.
 				}
 				body.FileId = &fileID
 			}
-			res, err := addApplicationDocumentation(cmd.Context(), client, id, body)
+			res, err := addApplicationDocumentation(cmd.Context(), client, id, body, docType)
 			if err != nil {
 				return err
 			}
@@ -122,8 +123,25 @@ processed in the background; check its status with heist apps get.
 
 // addApplicationDocumentation attaches documentation to an application. The
 // response has a 201 body.
-func addApplicationDocumentation(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, body heist.AddApplicationDocumentationJSONRequestBody) (*heist.AddApplicationDocumentationResponse, error) {
-	res, err := client.AddApplicationDocumentationWithResponse(ctx, id, body)
+// addApplicationDocumentation sends body with documentationType set. The
+// current API makes documentationType optional, so the SDK field is a pointer
+// there and a value in SDK v0.12.0, which release builds use; sending the
+// JSON directly builds against both. Use body directly once cmd/heist
+// requires the newer SDK.
+func addApplicationDocumentation(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, body heist.AddApplicationDocumentationJSONRequestBody, docType string) (*heist.AddApplicationDocumentationResponse, error) {
+	fields := map[string]any{}
+	b, err := json.Marshal(body)
+	if err == nil {
+		err = json.Unmarshal(b, &fields)
+	}
+	if err != nil {
+		return nil, err
+	}
+	fields["documentationType"] = docType
+	if b, err = json.Marshal(fields); err != nil {
+		return nil, err
+	}
+	res, err := client.AddApplicationDocumentationWithBodyWithResponse(ctx, id, "application/json", bytes.NewReader(b))
 	if err != nil {
 		return nil, err
 	}
@@ -374,18 +392,4 @@ func detachApplicationGitRepository(ctx context.Context, client *heist.ClientWit
 		return nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
 	return res, nil
-}
-
-// setDocumentationType sets the request's documentation type. The current
-// API makes it optional, a pointer; SDK v0.12.0, which release builds use,
-// still has a value. Remove this once cmd/heist requires the newer SDK.
-func setDocumentationType[T any](dst any, v T) {
-	switch d := dst.(type) {
-	case *T:
-		*d = v
-	case **T:
-		*d = &v
-	default:
-		panic(fmt.Sprintf("unexpected documentation type field %T", dst))
-	}
 }

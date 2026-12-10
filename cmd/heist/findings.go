@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 	"iter"
-	"reflect"
+	"net/http"
 	"slices"
 	"strconv"
 	"strings"
@@ -530,17 +530,22 @@ func oneLine(s string) string {
 	return strings.Join(strings.Fields(s), " ")
 }
 
-// findingCountsWithResponse calls FindingCountsWithResponse without filters.
-// The current API takes query params; SDK v0.12.0, which release builds use,
-// takes none. Remove this once cmd/heist requires the newer SDK.
+// findingCountsWithResponse gets the unfiltered finding counts. The current
+// API adds query params to FindingCountsWithResponse, which SDK v0.12.0,
+// used by release builds, lacks; a plain request builds against both. Call
+// FindingCountsWithResponse once cmd/heist requires the newer SDK.
 func findingCountsWithResponse(ctx context.Context, client *heist.ClientWithResponses) (*heist.FindingCountsResponse, error) {
-	method := reflect.ValueOf(client).MethodByName("FindingCountsWithResponse")
-	args := []reflect.Value{reflect.ValueOf(ctx)}
-	if method.Type().NumIn() == 3 {
-		args = append(args, reflect.Zero(method.Type().In(1)))
+	// heist.New always wraps a *heist.Client, whose doer adds authentication
+	// and converts error responses into *heist.APIError.
+	raw := client.ClientInterface.(*heist.Client)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, raw.Server+"findings/counts", nil)
+	if err != nil {
+		return nil, err
 	}
-	out := method.Call(args)
-	res, _ := out[0].Interface().(*heist.FindingCountsResponse)
-	err, _ := out[1].Interface().(error)
-	return res, err
+	resp, err := raw.Client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	return heist.ParseFindingCountsResponse(resp)
 }
