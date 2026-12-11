@@ -11,7 +11,6 @@ import (
 	"strings"
 
 	"github.com/heist-security/heist-go/heist"
-	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/spf13/cobra"
 )
 
@@ -238,15 +237,15 @@ func writeFindingsTable(w io.Writer, s styles, findings []heist.Finding, total i
 	if !s.on {
 		rows := make([][]string, len(findings))
 		for i, f := range findings {
-			rows[i] = []string{f.Id, string(f.Severity), string(f.ValidationStatus), oneLine(f.Title)}
+			rows[i] = []string{orDash(f.Reference), f.Id, string(f.Severity), string(f.ValidationStatus), oneLine(f.Title)}
 		}
-		return writeTable(w, s, []string{"ID", "SEVERITY", "STATUS", "TITLE"}, rows)
+		return writeTable(w, s, []string{"REF", "ID", "SEVERITY", "STATUS", "TITLE"}, rows)
 	}
 
 	rows := make([][]string, len(findings))
 	open := 0
 	for i, f := range findings {
-		rows[i] = []string{s.severity(string(f.Severity)), oneLine(f.Title), s.status(string(f.ValidationStatus)), s.dim(f.Id)}
+		rows[i] = []string{s.severity(string(f.Severity)), oneLine(f.Title), s.status(string(f.ValidationStatus)), s.dim(joinDot(reference(f.Reference), f.Id))}
 		if f.ValidationStatus == heist.FindingValidationStatusPUBLISHED {
 			open++
 		}
@@ -281,14 +280,15 @@ func newFindingsGetCmd() *cobra.Command {
 		Use:   "get <id>",
 		Short: "Show a finding's full detail",
 		Long: `Show a finding's full detail, including its report and linked application,
-repository, and route.
+repository, and route. <id> is the finding's UUID or its reference, such as
+F-012.
 
 ` + envUsage,
 		Args: oneArg("finding ID"),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			var id openapi_types.UUID
-			if err := id.UnmarshalText([]byte(args[0])); err != nil {
-				return usageErrorf("invalid finding ID %q", args[0])
+			id, err := parseFindingID(args[0])
+			if err != nil {
+				return usageError{err}
 			}
 
 			client, err := newClient()
@@ -297,7 +297,7 @@ repository, and route.
 			}
 			var res *heist.GetFindingResponse
 			err = withProgress(cmd, "Fetching finding", func(ctx context.Context, _ progressFunc) error {
-				res, err = client.GetFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
+				res, err = client.GetFindingWithResponse(ctx, id)
 				return err
 			})
 			if err != nil {
@@ -321,6 +321,15 @@ repository, and route.
 // writeFindingDetail writes a finding's fields and text sections. Styled
 // output puts the severity and title first, then the colored status with the
 // other metadata dim on one line.
+// reference returns a finding's reference, such as F-012, or "" before the
+// finding is first published.
+func reference(r *string) string {
+	if r == nil {
+		return ""
+	}
+	return *r
+}
+
 func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 	fields := fieldWriter{s: s}
 	field := fields.add
@@ -331,13 +340,14 @@ func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 			meta += s.dim(" · " + rest)
 		}
 		_, err := fmt.Fprintf(w, "%s  %s\n%s\n%s\n",
-			s.severity(string(f.Severity)), s.bold(oneLine(f.Title)), meta, s.dim(f.Id))
+			s.severity(string(f.Severity)), s.bold(oneLine(f.Title)), meta, s.dim(joinDot(reference(f.Reference), f.Id)))
 		if err != nil {
 			return err
 		}
 	} else {
 		field("Title", oneLine(f.Title))
 		field("ID", f.Id)
+		field("Reference", reference(f.Reference))
 		field("Severity", string(f.Severity))
 		field("Status", string(f.ValidationStatus))
 		field("Category", f.Category)

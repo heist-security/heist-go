@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -90,8 +91,10 @@ func runCLI(t *testing.T, args ...string) (code int, stdout, stderr string) {
 }
 
 func TestFindingsListTable(t *testing.T) {
+	a := finding("a", "HIGH", "PUBLISHED")
+	a["reference"] = "F-001"
 	s := newFindingsServer(t,
-		finding("a", "HIGH", "PUBLISHED"),
+		a,
 		finding("b", "LOW", "FIXED"),
 		finding("c", "CRITICAL", "PUBLISHED"),
 	)
@@ -99,9 +102,9 @@ func TestFindingsListTable(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %q", code, stderr)
 	}
-	want := "ID  SEVERITY  STATUS     TITLE\n" +
-		"a   HIGH      PUBLISHED  Finding a\n" +
-		"c   CRITICAL  PUBLISHED  Finding c\n"
+	want := "REF    ID  SEVERITY  STATUS     TITLE\n" +
+		"F-001  a   HIGH      PUBLISHED  Finding a\n" +
+		"-      c   CRITICAL  PUBLISHED  Finding c\n"
 	if stdout != want {
 		t.Errorf("stdout =\n%s\nwant\n%s", stdout, want)
 	}
@@ -209,13 +212,12 @@ func TestFindingsListUsageErrors(t *testing.T) {
 }
 
 func TestFindingsGet(t *testing.T) {
+	var paths []string
 	apiServer(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/external/findings/"+findingID {
-			t.Errorf("path = %q", r.URL.Path)
-		}
+		paths = append(paths, r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{
-			"id": "`+findingID+`", "title": "Stored XSS", "description": "Script runs.",
+			"id": "`+findingID+`", "reference": "F-012", "title": "Stored XSS", "description": "Script runs.",
 			"type": "xss", "category": "web", "severity": "HIGH", "validationStatus": "PUBLISHED",
 			"createdAt": "2026-11-01T00:00:00Z", "updatedAt": "2026-11-02T00:00:00Z",
 			"applicationId": "app", "routeId": "route", "issueMetadata": null, "sourceKind": "pentest",
@@ -233,6 +235,7 @@ func TestFindingsGet(t *testing.T) {
 	}
 	for _, want := range []string{
 		"Title:        Stored XSS\n",
+		"Reference:    F-012\n",
 		"Severity:     HIGH\n",
 		"Application:  https://app.example.com\n",
 		"Route:        POST /comments\n",
@@ -252,6 +255,14 @@ func TestFindingsGet(t *testing.T) {
 	var detail map[string]any
 	if code != 0 || json.Unmarshal([]byte(stdout), &detail) != nil || detail["title"] != "Stored XSS" || detail["newField"] != "added later" {
 		t.Errorf("exit %d, stdout %q", code, stdout)
+	}
+
+	if code, _, stderr := runCLI(t, "findings", "get", "f-012"); code != 0 {
+		t.Fatalf("reference: exit %d, stderr %q", code, stderr)
+	}
+	want := []string{"/external/findings/" + findingID, "/external/findings/" + findingID, "/external/findings/F-012"}
+	if !slices.Equal(paths, want) {
+		t.Errorf("paths = %q, want %q", paths, want)
 	}
 }
 
@@ -330,7 +341,7 @@ INFORMATIONAL         0
 
 func TestFindingsTableStyled(t *testing.T) {
 	findings := []heist.Finding{
-		{Id: "a", Severity: "CRITICAL", ValidationStatus: "PUBLISHED", Title: "SQL  injection"},
+		{Id: "a", Reference: new("F-001"), Severity: "CRITICAL", ValidationStatus: "PUBLISHED", Title: "SQL  injection"},
 		{Id: "b", Severity: "LOW", ValidationStatus: "COMPENSATING_CONTROL", Title: "Verbose errors"},
 	}
 	for _, tt := range []struct {
@@ -346,7 +357,7 @@ func TestFindingsTableStyled(t *testing.T) {
 			if err := writeFindingsTable(&b, styles{on: true, palette: newPalette(true)}, findings, tt.total); err != nil {
 				t.Fatal(err)
 			}
-			want := "CRITICAL  SQL injection   open                  a\n" +
+			want := "CRITICAL  SQL injection   open                  F-001 · a\n" +
 				"LOW       Verbose errors  compensating control  b\n" +
 				"\n" + tt.summary + "\n"
 			if got := ansi.Strip(b.String()); got != want {

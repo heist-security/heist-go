@@ -502,7 +502,7 @@ func TestTerminalNoInput(t *testing.T) {
 			if code := term.exitCode(term.start(append([]string{"findings", "list"}, tt.flags...)...)); code != 0 {
 				t.Fatalf("findings list: exit %d; screen:\n%s", code, term.text())
 			}
-			term.waitForText("ID  SEVERITY  STATUS     TITLE\na   CRITICAL  PUBLISHED  Finding a")
+			term.waitForText("REF  ID  SEVERITY  STATUS     TITLE\n-    a   CRITICAL  PUBLISHED  Finding a")
 		})
 	}
 }

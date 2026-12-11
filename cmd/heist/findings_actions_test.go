@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -93,11 +94,10 @@ func TestFindingsStatusUpdates(t *testing.T) {
 	} {
 		t.Run(tt.command, func(t *testing.T) {
 			var body map[string]any
+			var ids []string
 			reportsServer(t, map[string]http.HandlerFunc{
 				"POST /findings/{id}/" + tt.command: func(w http.ResponseWriter, r *http.Request) {
-					if r.PathValue("id") != findingID {
-						t.Errorf("id = %q", r.PathValue("id"))
-					}
+					ids = append(ids, r.PathValue("id"))
 					b, _ := io.ReadAll(r.Body)
 					body = nil
 					if err := json.Unmarshal(b, &body); err != nil {
@@ -121,6 +121,14 @@ func TestFindingsStatusUpdates(t *testing.T) {
 			var got map[string]any
 			if code != 0 || json.Unmarshal([]byte(stdout), &got) != nil || got["validationStatus"] != tt.status || got["newField"] != "added later" {
 				t.Errorf("--json: exit %d, stdout %q", code, stdout)
+			}
+
+			// A reference, in either case, is sent as the API's F-012 form.
+			if code, _, stderr := runCLI(t, "findings", tt.command, "f-012", "--"+tt.flag, "WAF blocks it"); code != 0 {
+				t.Fatalf("reference: exit %d, stderr %q", code, stderr)
+			}
+			if want := []string{findingID, findingID, "F-012"}; !slices.Equal(ids, want) {
+				t.Errorf("ids = %q, want %q", ids, want)
 			}
 		})
 	}
@@ -157,9 +165,10 @@ func TestFindingActionsUsageErrors(t *testing.T) {
 		msg  string
 	}{
 		{[]string{"findings", "retest"}, "heist findings retest: expected one finding ID"},
-		{[]string{"findings", "retest", "x"}, `heist findings retest: invalid ID "x"`},
+		{[]string{"findings", "retest", "x"}, `heist findings retest: invalid finding ID "x"`},
+		{[]string{"findings", "retest", "F-"}, `heist findings retest: invalid finding ID "F-"`},
 		{[]string{"findings", "retest-status", findingID, "extra"}, "heist findings retest-status: expected one finding ID"},
-		{[]string{"findings", "history", "x"}, `heist findings history: invalid ID "x"`},
+		{[]string{"findings", "history", "x"}, `heist findings history: invalid finding ID "x"`},
 		{[]string{"findings", "accept-risk", findingID}, "heist findings accept-risk: --reason is required"},
 		{[]string{"findings", "compensating-control", findingID, "--reason", " "}, "heist findings compensating-control: --reason is required"},
 		{[]string{"findings", "false-positive", findingID, "--reason", "r"}, "unknown flag: --reason"},
