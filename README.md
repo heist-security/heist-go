@@ -5,7 +5,7 @@ API.
 
 - `heist/`: the SDK package, `github.com/heist-security/heist-go/heist`. It
   provides the REST client and request/response types, authentication, error
-  helpers, pagination, and documentation uploads.
+  helpers, and pagination.
 - `cmd/heist/`: the CLI, built on the SDK.
 - `api/`: the published OpenAPI snapshot the SDK is generated from.
 
@@ -65,8 +65,8 @@ error code and message, so a nil error means the success field (`JSON200`,
 To attach a JSON or YAML documentation file, pass its text as `Content` to
 `AddApplicationDocumentation` or as `DocumentationContent` to
 `CreateApplication`, up to 5 MB. `client.UploadApplicationDocumentation(ctx,
-filename, content)` is the older route: it uploads the file and returns the
-`fileId` to pass instead. It requests a signed
+filename, content)` is deprecated and goes away with the API's next major
+version: it uploads the file and returns the `fileId` to pass instead. It requests a signed
 upload URL from the API, then PUTs the file there with the configured HTTP
 client but without the Heist access token.
 
