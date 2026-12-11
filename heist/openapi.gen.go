@@ -4215,6 +4215,9 @@ type Finding struct {
 		IssueUrl string `json:"issueUrl"`
 		Provider string `json:"provider"`
 	} `json:"issueMetadata"`
+
+	// Reference Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.
+	Reference                *string                          `json:"reference"`
 	RepositoryId             *string                          `json:"repositoryId"`
 	RouteId                  *string                          `json:"routeId"`
 	RuntimeValidated         *bool                            `json:"runtimeValidated"`
@@ -4269,8 +4272,11 @@ type FindingDetail struct {
 	} `json:"issueMetadata"`
 	Likelihood     *string `json:"likelihood"`
 	Recommendation *string `json:"recommendation"`
-	References     *string `json:"references"`
-	Repository     *struct {
+
+	// Reference Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.
+	Reference  *string `json:"reference"`
+	References *string `json:"references"`
+	Repository *struct {
 		Id    string `json:"id"`
 		Name  string `json:"name"`
 		Owner string `json:"owner"`
@@ -4339,6 +4345,9 @@ type InboxFinding struct {
 		IssueUrl string `json:"issueUrl"`
 		Provider string `json:"provider"`
 	} `json:"issueMetadata"`
+
+	// Reference Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.
+	Reference    *string `json:"reference"`
 	RepositoryId *string `json:"repositoryId"`
 	Route        *struct {
 		GraphqlOperationName *string   `json:"graphqlOperationName"`
@@ -7207,58 +7216,58 @@ type ClientInterface interface {
 	// GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
 	//
 	// Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
-	GetFinding(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AcceptFindingRiskWithBody performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
-	AcceptFindingRiskWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AcceptFindingRiskWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AcceptFindingRisk performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
-	AcceptFindingRisk(ctx context.Context, id openapi_types.UUID, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AcceptFindingRisk(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyCompensatingControlWithBody performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
-	ApplyCompensatingControlWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyCompensatingControlWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApplyCompensatingControl performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
-	ApplyCompensatingControl(ctx context.Context, id openapi_types.UUID, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ApplyCompensatingControl(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReportFalsePositiveWithBody performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
 	// with any type of body and a specified content type.
 	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-	ReportFalsePositiveWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ReportFalsePositiveWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReportFalsePositive performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-	ReportFalsePositive(ctx context.Context, id openapi_types.UUID, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ReportFalsePositive(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFindingRetest performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
 	//
 	// Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
-	GetFindingRetest(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetFindingRetest(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RetestFinding performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
 	//
 	// Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
-	RetestFinding(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RetestFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFindingStatusHistory performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
 	//
 	// List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
-	GetFindingStatusHistory(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetFindingStatusHistory(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListInboxItems performs a GET /inbox (the `ListInboxItems` operationId) request.
 	//
@@ -8878,7 +8887,7 @@ func (c *Client) FindingCounts(ctx context.Context, params *FindingCountsParams,
 // GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
 //
 // Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
-func (c *Client) GetFinding(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -8894,7 +8903,7 @@ func (c *Client) GetFinding(ctx context.Context, id openapi_types.UUID, reqEdito
 // with any type of body and a specified content type.
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
-func (c *Client) AcceptFindingRiskWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) AcceptFindingRiskWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAcceptFindingRiskRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -8910,7 +8919,7 @@ func (c *Client) AcceptFindingRiskWithBody(ctx context.Context, id openapi_types
 // Takes a body of the `application/json` content type.
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
-func (c *Client) AcceptFindingRisk(ctx context.Context, id openapi_types.UUID, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) AcceptFindingRisk(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAcceptFindingRiskRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -8926,7 +8935,7 @@ func (c *Client) AcceptFindingRisk(ctx context.Context, id openapi_types.UUID, b
 // with any type of body and a specified content type.
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
-func (c *Client) ApplyCompensatingControlWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ApplyCompensatingControlWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplyCompensatingControlRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -8942,7 +8951,7 @@ func (c *Client) ApplyCompensatingControlWithBody(ctx context.Context, id openap
 // Takes a body of the `application/json` content type.
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
-func (c *Client) ApplyCompensatingControl(ctx context.Context, id openapi_types.UUID, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ApplyCompensatingControl(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplyCompensatingControlRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -8958,7 +8967,7 @@ func (c *Client) ApplyCompensatingControl(ctx context.Context, id openapi_types.
 // with any type of body and a specified content type.
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-func (c *Client) ReportFalsePositiveWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ReportFalsePositiveWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReportFalsePositiveRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
@@ -8974,7 +8983,7 @@ func (c *Client) ReportFalsePositiveWithBody(ctx context.Context, id openapi_typ
 // Takes a body of the `application/json` content type.
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-func (c *Client) ReportFalsePositive(ctx context.Context, id openapi_types.UUID, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) ReportFalsePositive(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReportFalsePositiveRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
@@ -8989,7 +8998,7 @@ func (c *Client) ReportFalsePositive(ctx context.Context, id openapi_types.UUID,
 // GetFindingRetest performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
 //
 // Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
-func (c *Client) GetFindingRetest(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetFindingRetest(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingRetestRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -9004,7 +9013,7 @@ func (c *Client) GetFindingRetest(ctx context.Context, id openapi_types.UUID, re
 // RetestFinding performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
 //
 // Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
-func (c *Client) RetestFinding(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) RetestFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetestFindingRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -9019,7 +9028,7 @@ func (c *Client) RetestFinding(ctx context.Context, id openapi_types.UUID, reqEd
 // GetFindingStatusHistory performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
 //
 // List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
-func (c *Client) GetFindingStatusHistory(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetFindingStatusHistory(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingStatusHistoryRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -12846,12 +12855,12 @@ func NewFindingCountsRequest(server string, params *FindingCountsParams) (*http.
 }
 
 // NewGetFindingRequest constructs an http.Request for the GetFinding method
-func NewGetFindingRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewGetFindingRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -12880,7 +12889,7 @@ func NewGetFindingRequest(server string, id openapi_types.UUID) (*http.Request, 
 }
 
 // NewAcceptFindingRiskRequest calls the generic AcceptFindingRisk builder with application/json body
-func NewAcceptFindingRiskRequest(server string, id openapi_types.UUID, body AcceptFindingRiskJSONRequestBody) (*http.Request, error) {
+func NewAcceptFindingRiskRequest(server string, id string, body AcceptFindingRiskJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -12891,12 +12900,12 @@ func NewAcceptFindingRiskRequest(server string, id openapi_types.UUID, body Acce
 }
 
 // NewAcceptFindingRiskRequestWithBody constructs an http.Request for the AcceptFindingRisk method, with any body, and a specified content type
-func NewAcceptFindingRiskRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewAcceptFindingRiskRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -12927,7 +12936,7 @@ func NewAcceptFindingRiskRequestWithBody(server string, id openapi_types.UUID, c
 }
 
 // NewApplyCompensatingControlRequest calls the generic ApplyCompensatingControl builder with application/json body
-func NewApplyCompensatingControlRequest(server string, id openapi_types.UUID, body ApplyCompensatingControlJSONRequestBody) (*http.Request, error) {
+func NewApplyCompensatingControlRequest(server string, id string, body ApplyCompensatingControlJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -12938,12 +12947,12 @@ func NewApplyCompensatingControlRequest(server string, id openapi_types.UUID, bo
 }
 
 // NewApplyCompensatingControlRequestWithBody constructs an http.Request for the ApplyCompensatingControl method, with any body, and a specified content type
-func NewApplyCompensatingControlRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewApplyCompensatingControlRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -12974,7 +12983,7 @@ func NewApplyCompensatingControlRequestWithBody(server string, id openapi_types.
 }
 
 // NewReportFalsePositiveRequest calls the generic ReportFalsePositive builder with application/json body
-func NewReportFalsePositiveRequest(server string, id openapi_types.UUID, body ReportFalsePositiveJSONRequestBody) (*http.Request, error) {
+func NewReportFalsePositiveRequest(server string, id string, body ReportFalsePositiveJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
@@ -12985,12 +12994,12 @@ func NewReportFalsePositiveRequest(server string, id openapi_types.UUID, body Re
 }
 
 // NewReportFalsePositiveRequestWithBody constructs an http.Request for the ReportFalsePositive method, with any body, and a specified content type
-func NewReportFalsePositiveRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+func NewReportFalsePositiveRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -13021,12 +13030,12 @@ func NewReportFalsePositiveRequestWithBody(server string, id openapi_types.UUID,
 }
 
 // NewGetFindingRetestRequest constructs an http.Request for the GetFindingRetest method
-func NewGetFindingRetestRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewGetFindingRetestRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -13055,12 +13064,12 @@ func NewGetFindingRetestRequest(server string, id openapi_types.UUID) (*http.Req
 }
 
 // NewRetestFindingRequest constructs an http.Request for the RetestFinding method
-func NewRetestFindingRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewRetestFindingRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -13089,12 +13098,12 @@ func NewRetestFindingRequest(server string, id openapi_types.UUID) (*http.Reques
 }
 
 // NewGetFindingStatusHistoryRequest constructs an http.Request for the GetFindingStatusHistory method
-func NewGetFindingStatusHistoryRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+func NewGetFindingStatusHistoryRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -16492,7 +16501,7 @@ type ClientWithResponsesInterface interface {
 	// Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetFindingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingResponse, error)
+	GetFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingResponse, error)
 
 	// AcceptFindingRiskWithBodyWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
 	// with any type of body and a specified content type.
@@ -16500,13 +16509,13 @@ type ClientWithResponsesInterface interface {
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
+	AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
 
 	// AcceptFindingRiskWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
-	AcceptFindingRiskWithResponse(ctx context.Context, id openapi_types.UUID, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
+	AcceptFindingRiskWithResponse(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
 
 	// ApplyCompensatingControlWithBodyWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
 	// with any type of body and a specified content type.
@@ -16514,13 +16523,13 @@ type ClientWithResponsesInterface interface {
 	// Record a compensating control with a justification. Requires Editor or Admin.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
+	ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
 
 	// ApplyCompensatingControlWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
-	ApplyCompensatingControlWithResponse(ctx context.Context, id openapi_types.UUID, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
+	ApplyCompensatingControlWithResponse(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
 
 	// ReportFalsePositiveWithBodyWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
 	// with any type of body and a specified content type.
@@ -16528,34 +16537,34 @@ type ClientWithResponsesInterface interface {
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
+	ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
 
 	// ReportFalsePositiveWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-	ReportFalsePositiveWithResponse(ctx context.Context, id openapi_types.UUID, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
+	ReportFalsePositiveWithResponse(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
 
 	// GetFindingRetestWithResponse performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
 	//
 	// Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetFindingRetestWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error)
+	GetFindingRetestWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error)
 
 	// RetestFindingWithResponse performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
 	//
 	// Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	RetestFindingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error)
+	RetestFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error)
 
 	// GetFindingStatusHistoryWithResponse performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
 	//
 	// List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	GetFindingStatusHistoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error)
+	GetFindingStatusHistoryWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error)
 
 	// ListInboxItemsWithResponse performs a GET /inbox (the `ListInboxItems` operationId) request.
 	//
@@ -28169,7 +28178,7 @@ func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, par
 // Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetFindingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingResponse, error) {
+func (c *ClientWithResponses) GetFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingResponse, error) {
 	rsp, err := c.GetFinding(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28183,7 +28192,7 @@ func (c *ClientWithResponses) GetFindingWithResponse(ctx context.Context, id ope
 // Accept a finding's risk with a justification. Requires Editor or Admin.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
+func (c *ClientWithResponses) AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
 	rsp, err := c.AcceptFindingRiskWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28195,7 +28204,7 @@ func (c *ClientWithResponses) AcceptFindingRiskWithBodyWithResponse(ctx context.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
-func (c *ClientWithResponses) AcceptFindingRiskWithResponse(ctx context.Context, id openapi_types.UUID, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
+func (c *ClientWithResponses) AcceptFindingRiskWithResponse(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
 	rsp, err := c.AcceptFindingRisk(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28209,7 +28218,7 @@ func (c *ClientWithResponses) AcceptFindingRiskWithResponse(ctx context.Context,
 // Record a compensating control with a justification. Requires Editor or Admin.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
+func (c *ClientWithResponses) ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
 	rsp, err := c.ApplyCompensatingControlWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28221,7 +28230,7 @@ func (c *ClientWithResponses) ApplyCompensatingControlWithBodyWithResponse(ctx c
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
-func (c *ClientWithResponses) ApplyCompensatingControlWithResponse(ctx context.Context, id openapi_types.UUID, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
+func (c *ClientWithResponses) ApplyCompensatingControlWithResponse(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
 	rsp, err := c.ApplyCompensatingControl(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28235,7 +28244,7 @@ func (c *ClientWithResponses) ApplyCompensatingControlWithResponse(ctx context.C
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
+func (c *ClientWithResponses) ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
 	rsp, err := c.ReportFalsePositiveWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28247,7 +28256,7 @@ func (c *ClientWithResponses) ReportFalsePositiveWithBodyWithResponse(ctx contex
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-func (c *ClientWithResponses) ReportFalsePositiveWithResponse(ctx context.Context, id openapi_types.UUID, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
+func (c *ClientWithResponses) ReportFalsePositiveWithResponse(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
 	rsp, err := c.ReportFalsePositive(ctx, id, body, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28260,7 +28269,7 @@ func (c *ClientWithResponses) ReportFalsePositiveWithResponse(ctx context.Contex
 // Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetFindingRetestWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error) {
+func (c *ClientWithResponses) GetFindingRetestWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error) {
 	rsp, err := c.GetFindingRetest(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28273,7 +28282,7 @@ func (c *ClientWithResponses) GetFindingRetestWithResponse(ctx context.Context, 
 // Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) RetestFindingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error) {
+func (c *ClientWithResponses) RetestFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error) {
 	rsp, err := c.RetestFinding(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -28286,7 +28295,7 @@ func (c *ClientWithResponses) RetestFindingWithResponse(ctx context.Context, id 
 // List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetFindingStatusHistoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error) {
+func (c *ClientWithResponses) GetFindingStatusHistoryWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error) {
 	rsp, err := c.GetFindingStatusHistory(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err

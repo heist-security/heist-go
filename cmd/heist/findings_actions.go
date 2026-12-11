@@ -13,6 +13,21 @@ import (
 	"github.com/spf13/cobra"
 )
 
+// findingIDParam returns id as the type the SDK's finding methods take:
+// openapi_types.UUID in SDK v0.13.0, which release builds use, and string in
+// later versions. getFinding only supplies that type; every finding method
+// takes the same one. Pass the id directly once the CLI requires the newer SDK.
+func findingIDParam[ID, R any](getFinding func(context.Context, ID, ...heist.RequestEditorFn) (R, error), id openapi_types.UUID) ID {
+	var v ID
+	switch p := any(&v).(type) {
+	case *string:
+		*p = id.String()
+	case *openapi_types.UUID:
+		*p = id
+	}
+	return v
+}
+
 // exitRetestFailed is the exit status of `heist findings retest-status` when
 // the latest retest ended without completing. 1 and 2 are errors and usage
 // errors.
@@ -82,7 +97,7 @@ Requires the Editor or Admin role.
 // startRetest starts a retest of a finding and returns the API's response
 // body.
 func startRetest(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (json.RawMessage, error) {
-	res, err := client.RetestFindingWithResponse(ctx, id)
+	res, err := client.RetestFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
 	if err != nil {
 		return nil, err
 	}
@@ -147,7 +162,7 @@ Exit status:
 // getRetestStatus returns a finding's latest retest. The response has a 200
 // body.
 func getRetestStatus(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (*heist.GetFindingRetestResponse, error) {
-	res, err := client.GetFindingRetestWithResponse(ctx, id)
+	res, err := client.GetFindingRetestWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
 	if err != nil {
 		return nil, err
 	}
@@ -225,7 +240,7 @@ func newFindingUpdateCmd(name, flag string, update findingUpdate, short, long st
 }
 
 func acceptFindingRisk(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, reason string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.AcceptFindingRiskWithResponse(ctx, id, heist.AcceptFindingRiskJSONRequestBody{Reason: reason})
+	res, err := client.AcceptFindingRiskWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.AcceptFindingRiskJSONRequestBody{Reason: reason})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -236,7 +251,7 @@ func acceptFindingRisk(ctx context.Context, client *heist.ClientWithResponses, i
 }
 
 func applyCompensatingControl(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, reason string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.ApplyCompensatingControlWithResponse(ctx, id, heist.ApplyCompensatingControlJSONRequestBody{Reason: reason})
+	res, err := client.ApplyCompensatingControlWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.ApplyCompensatingControlJSONRequestBody{Reason: reason})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -247,7 +262,7 @@ func applyCompensatingControl(ctx context.Context, client *heist.ClientWithRespo
 }
 
 func reportFalsePositive(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, comment string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.ReportFalsePositiveWithResponse(ctx, id, heist.ReportFalsePositiveJSONRequestBody{Comment: comment})
+	res, err := client.ReportFalsePositiveWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.ReportFalsePositiveJSONRequestBody{Comment: comment})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -293,7 +308,7 @@ func newFindingsHistoryCmd() *cobra.Command {
 // getStatusHistory returns a finding's status changes, oldest first. The
 // response has a 200 body.
 func getStatusHistory(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (*heist.GetFindingStatusHistoryResponse, error) {
-	res, err := client.GetFindingStatusHistoryWithResponse(ctx, id)
+	res, err := client.GetFindingStatusHistoryWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
 	if err != nil {
 		return nil, err
 	}

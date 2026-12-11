@@ -297,7 +297,7 @@ repository, and route.
 			}
 			var res *heist.GetFindingResponse
 			err = withProgress(cmd, "Fetching finding", func(ctx context.Context, _ progressFunc) error {
-				res, err = client.GetFindingWithResponse(ctx, id)
+				res, err = client.GetFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
 				return err
 			})
 			if err != nil {
