@@ -318,9 +318,6 @@ F-012.
 	return cmd
 }
 
-// writeFindingDetail writes a finding's fields and text sections. Styled
-// output puts the severity and title first, then the colored status with the
-// other metadata dim on one line.
 // reference returns a finding's reference, such as F-012, or "" before the
 // finding is first published.
 func reference(r *string) string {
@@ -330,6 +327,9 @@ func reference(r *string) string {
 	return *r
 }
 
+// writeFindingDetail writes a finding's fields and text sections. Styled
+// output puts the severity and title first, then the colored status with the
+// other metadata dim on one line.
 func writeFindingDetail(w io.Writer, s styles, f *heist.FindingDetail) error {
 	fields := fieldWriter{s: s}
 	field := fields.add
