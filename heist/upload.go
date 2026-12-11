@@ -20,7 +20,7 @@ import (
 //
 // Deprecated: send the file's text as Content to AddApplicationDocumentation
 // or as DocumentationContent to CreateApplication instead. The upload route is
-// removed in the API's next major version.
+// removed at its sunset date.
 func (c *ClientWithResponses) UploadApplicationDocumentation(ctx context.Context, filename string, content []byte) (string, error) {
 	res, err := c.CreateApplicationDocumentationUploadUrlWithResponse(ctx, CreateApplicationDocumentationUploadUrlJSONRequestBody{
 		Filename:      filename,

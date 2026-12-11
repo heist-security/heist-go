@@ -1,11 +1,12 @@
-// Command update-openapi downloads the published Heist OpenAPI contract for a
-// major version and records its version, source URL, and SHA-256 checksum.
+// Command update-openapi downloads the published Heist OpenAPI contract and
+// records its source URL and SHA-256 checksum.
 //
 // Usage (from the repository root):
 //
-//	go run ./internal/cmd/update-openapi 4
+//	go run ./internal/cmd/update-openapi
 //
-// Run go generate ./... afterwards to regenerate the SDK.
+// Set APIVersion in heist/client.go to the snapshot's info.version and run
+// go generate ./... afterwards to regenerate the SDK.
 package main
 
 import (
@@ -21,30 +22,28 @@ import (
 )
 
 const (
-	urlTemplate  = "https://openapi.heist.security/%s.json"
+	contractURL  = "https://openapi.heist.security/latest.json"
 	snapshotPath = "api/openapi.json"
 	lockPath     = "api/openapi.lock.json"
 )
 
 type lock struct {
-	Version string `json:"version"`
-	URL     string `json:"url"`
-	SHA256  string `json:"sha256"`
+	URL    string `json:"url"`
+	SHA256 string `json:"sha256"`
 }
 
 func main() {
-	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: update-openapi <major-version>")
+	if len(os.Args) != 1 {
+		fmt.Fprintln(os.Stderr, "usage: update-openapi")
 		os.Exit(2)
 	}
-	if err := run(os.Args[1]); err != nil {
+	if err := run(contractURL); err != nil {
 		fmt.Fprintln(os.Stderr, "update-openapi:", err)
 		os.Exit(1)
 	}
 }
 
-func run(version string) error {
-	url := fmt.Sprintf(urlTemplate, version)
+func run(url string) error {
 	client := http.Client{Timeout: time.Minute}
 	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
 	if err != nil {
@@ -71,17 +70,21 @@ func run(version string) error {
 	if err := json.Unmarshal(body, &doc); err != nil {
 		return fmt.Errorf("parse %s: %w", url, err)
 	}
-	if doc.Info.Version != version {
-		return fmt.Errorf("%s has info.version %q, want %q", url, doc.Info.Version, version)
+	if doc.Info.Version == "" {
+		return fmt.Errorf("%s has no info.version", url)
 	}
 
 	sum := sha256.Sum256(body)
-	record, err := json.MarshalIndent(lock{Version: version, URL: url, SHA256: hex.EncodeToString(sum[:])}, "", "  ")
+	record, err := json.MarshalIndent(lock{URL: url, SHA256: hex.EncodeToString(sum[:])}, "", "  ")
 	if err != nil {
 		return err
 	}
 	if err := os.WriteFile(snapshotPath, body, 0o644); err != nil {
 		return err
 	}
-	return os.WriteFile(lockPath, append(record, '\n'), 0o644)
+	if err := os.WriteFile(lockPath, append(record, '\n'), 0o644); err != nil {
+		return err
+	}
+	fmt.Printf("Updated %s to info.version %s\n", snapshotPath, doc.Info.Version)
+	return nil
 }

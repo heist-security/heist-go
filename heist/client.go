@@ -6,8 +6,10 @@ import (
 	"net/http"
 )
 
-// APIVersion is the published Heist REST contract version this SDK targets.
-// It must match api/openapi.lock.json; a test enforces this.
+// APIVersion is the info.version of the Heist REST contract this SDK was
+// generated from: its release date, or "4" for contracts published before
+// release dates. It identifies the snapshot only and carries no compatibility
+// meaning. It must match api/openapi.json; a test enforces this.
 const APIVersion = "4"
 
 // DefaultServerURL is the production Heist external REST API.
