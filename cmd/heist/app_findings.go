@@ -87,7 +87,7 @@ func newFindingScreen(ctx context.Context, client *heist.ClientWithResponses, id
 		if err != nil {
 			return "", err
 		}
-		res, err := client.GetFindingWithResponse(ctx, parsed)
+		res, err := client.GetFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, parsed))
 		if err != nil {
 			return "", err
 		}
