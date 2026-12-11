@@ -17,6 +17,10 @@ import (
 // PUT goes to that URL, not the Heist API, so it is sent without the Heist
 // access token. Clients built with New send it with the HTTP client from
 // Config; other clients use http.DefaultClient.
+//
+// Deprecated: send the file's text as Content to AddApplicationDocumentation
+// or as DocumentationContent to CreateApplication instead. The upload route is
+// removed in the API's next major version.
 func (c *ClientWithResponses) UploadApplicationDocumentation(ctx context.Context, filename string, content []byte) (string, error) {
 	res, err := c.CreateApplicationDocumentationUploadUrlWithResponse(ctx, CreateApplicationDocumentationUploadUrlJSONRequestBody{
 		Filename:      filename,
