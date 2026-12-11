@@ -665,14 +665,21 @@ type scopeInput struct {
 	json         bool
 }
 
-func (in *scopeInput) addFlags(cmd *cobra.Command) {
-	cmd.Flags().StringVar(&in.name, "name", "", "scope `name` (required)")
-	cmd.Flags().Var(&in.applications, "application", "include this application, comma-separated or\nrepeated (at least one required)")
+// addFlags adds the scope flags; create requires them, update doesn't.
+func (in *scopeInput) addFlags(cmd *cobra.Command, create bool) {
+	name, apps := "scope `name`", "include this application, comma-separated or\nrepeated"
+	if create {
+		name, apps = name+" (required)", apps+" (at least one required)"
+	} else {
+		apps += "; replaces the scope's applications"
+	}
+	cmd.Flags().StringVar(&in.name, "name", "", name)
+	cmd.Flags().Var(&in.applications, "application", apps)
 	cmd.Flags().BoolVar(&in.json, "json", false, "print the API's JSON response")
 }
 
-// body returns the request body. The API requires a name and at least one
-// application for both create and update.
+// body returns the create request body. The API requires a name and at least
+// one application.
 func (in *scopeInput) body() (heist.CreateReportScopeJSONRequestBody, error) {
 	if strings.TrimSpace(in.name) == "" {
 		return heist.CreateReportScopeJSONRequestBody{}, errors.New("--name is required")
@@ -681,6 +688,26 @@ func (in *scopeInput) body() (heist.CreateReportScopeJSONRequestBody, error) {
 		return heist.CreateReportScopeJSONRequestBody{}, errors.New("at least one --application is required")
 	}
 	return heist.CreateReportScopeJSONRequestBody{Name: in.name, ApplicationIds: in.applications}, nil
+}
+
+// updateBody returns the update request body with only the flags given; the
+// API keeps the fields that aren't sent.
+func (in *scopeInput) updateBody(cmd *cobra.Command) (heist.UpdateReportScopeJSONRequestBody, error) {
+	var body heist.UpdateReportScopeJSONRequestBody
+	if cmd.Flags().Changed("name") {
+		if strings.TrimSpace(in.name) == "" {
+			return body, errors.New("--name can't be empty")
+		}
+		body.Name = &in.name
+	}
+	if len(in.applications) > 0 {
+		apps := []openapi_types.UUID(in.applications)
+		body.ApplicationIds = &apps
+	}
+	if body.Name == nil && body.ApplicationIds == nil {
+		return body, errors.New("expected --name or --application")
+	}
+	return body, nil
 }
 
 func newReportScopesCreateCmd() *cobra.Command {
@@ -715,17 +742,17 @@ func newReportScopesCreateCmd() *cobra.Command {
 			})
 		},
 	}
-	in.addFlags(cmd)
+	in.addFlags(cmd, true)
 	return cmd
 }
 
 func newReportScopesUpdateCmd() *cobra.Command {
 	var in scopeInput
 	cmd := &cobra.Command{
-		Use:   "update <id>",
-		Short: "Replace a report scope's name and applications",
-		Long: `Replace a report scope's name and applications. Existing reports keep the scope
-name they were generated with.
+		Use:   "update <id> [--name <name>] [--application <id>...]",
+		Short: "Change a report scope's name or applications",
+		Long: `Change a report scope's name or applications. What isn't given stays
+unchanged. Existing reports keep the scope name they were generated with.
 
 ` + envUsage,
 		Args: oneArg("scope ID"),
@@ -734,7 +761,7 @@ name they were generated with.
 			if err != nil {
 				return usageError{err}
 			}
-			body, err := in.body()
+			body, err := in.updateBody(cmd)
 			if err != nil {
 				return usageError{err}
 			}
@@ -743,7 +770,7 @@ name they were generated with.
 			if err != nil {
 				return err
 			}
-			res, err := client.UpdateReportScopeWithResponse(cmd.Context(), id, heist.UpdateReportScopeJSONRequestBody(body))
+			res, err := client.UpdateReportScopeWithResponse(cmd.Context(), id, body)
 			if err != nil {
 				return err
 			}
@@ -758,7 +785,7 @@ name they were generated with.
 			})
 		},
 	}
-	in.addFlags(cmd)
+	in.addFlags(cmd, false)
 	return cmd
 }
 

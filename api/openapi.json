@@ -5454,6 +5454,77 @@
               "blockedBy"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "readKey": {
+                "type": "string"
+              },
+              "memberIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "string",
+                "const": "monitoring-questions"
+              },
+              "cases": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "severity": {
+                      "type": "string"
+                    },
+                    "question": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "severity",
+                    "question",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "at",
+              "readKey",
+              "memberIds",
+              "kind",
+              "cases"
+            ],
+            "additionalProperties": false
           }
         ]
       },
@@ -6054,7 +6125,7 @@
         "tags": [
           "Applications"
         ],
-        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
+        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -6088,6 +6159,7 @@
                     "format": "uri"
                   },
                   "fileId": {
+                    "deprecated": true,
                     "type": "string",
                     "minLength": 1
                   },
@@ -6397,7 +6469,8 @@
         "tags": [
           "Applications"
         ],
-        "description": "Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.",
+        "description": "Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.",
+        "deprecated": true,
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -6533,7 +6606,7 @@
         "tags": [
           "Applications"
         ],
-        "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
+        "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
         "x-required-role": "EDITOR",
         "parameters": [
           {
@@ -6566,6 +6639,7 @@
                     "format": "uri"
                   },
                   "fileId": {
+                    "deprecated": true,
                     "type": "string",
                     "minLength": 1
                   },
@@ -11399,7 +11473,7 @@
         "tags": [
           "Reports"
         ],
-        "description": "Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.",
+        "description": "Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.",
         "x-required-role": "ADMIN",
         "parameters": [
           {
@@ -11414,7 +11488,7 @@
           }
         ],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -11434,10 +11508,6 @@
                     }
                   }
                 },
-                "required": [
-                  "name",
-                  "applicationIds"
-                ],
                 "additionalProperties": false
               }
             }
@@ -15761,11 +15831,11 @@
         "tags": [
           "Pentests"
         ],
-        "description": "Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.",
+        "description": "Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.",
         "x-required-role": "ADMIN",
         "parameters": [],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -15804,10 +15874,6 @@
                     ]
                   }
                 },
-                "required": [
-                  "grayboxFrequency",
-                  "whiteboxFrequency"
-                ],
                 "additionalProperties": false
               }
             }
@@ -18824,7 +18890,7 @@
         "tags": [
           "Findings"
         ],
-        "description": "Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.",
+        "description": "Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.",
         "x-required-role": "VIEWER",
         "parameters": [],
         "responses": {

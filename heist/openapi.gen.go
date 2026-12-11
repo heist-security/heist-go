@@ -1251,6 +1251,21 @@ func (e InboxItem6Kind) Valid() bool {
 	}
 }
 
+// Defines values for InboxItem7Kind.
+const (
+	MonitoringQuestions InboxItem7Kind = "monitoring-questions"
+)
+
+// Valid indicates whether the value is a known member of the InboxItem7Kind enum.
+func (e InboxItem7Kind) Valid() bool {
+	switch e {
+	case MonitoringQuestions:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InboxTicketBlockerCategory.
 const (
 	InboxTicketBlockerCategoryApplicationMissingOrOutOfScope InboxTicketBlockerCategory = "application_missing_or_out_of_scope"
@@ -4486,6 +4501,26 @@ type InboxItem6BlockedBy string
 // InboxItem6Kind defines model for InboxItem.6.Kind.
 type InboxItem6Kind string
 
+// InboxItem7 defines model for InboxItem.7.
+type InboxItem7 struct {
+	At    string `json:"at"`
+	Cases []struct {
+		CreatedAt   string  `json:"createdAt"`
+		Description string  `json:"description"`
+		Id          string  `json:"id"`
+		Question    *string `json:"question"`
+		Severity    string  `json:"severity"`
+		Title       string  `json:"title"`
+	} `json:"cases"`
+	Id        string         `json:"id"`
+	Kind      InboxItem7Kind `json:"kind"`
+	MemberIds []string       `json:"memberIds"`
+	ReadKey   string         `json:"readKey"`
+}
+
+// InboxItem7Kind defines model for InboxItem.7.Kind.
+type InboxItem7Kind string
+
 // InboxTicket defines model for InboxTicket.
 type InboxTicket struct {
 	AgentName       *string                     `json:"agentName"`
@@ -5166,8 +5201,9 @@ type CreateApplicationJSONBody struct {
 	DocumentationContext    *string                                     `json:"documentationContext,omitempty"`
 	DocumentationType       *CreateApplicationJSONBodyDocumentationType `json:"documentationType,omitempty"`
 	DocumentationUrl        *string                                     `json:"documentationUrl,omitempty"`
-	FileId                  *string                                     `json:"fileId,omitempty"`
-	Url                     string                                      `json:"url"`
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	FileId *string `json:"fileId,omitempty"`
+	Url    string  `json:"url"`
 }
 
 // CreateApplicationJSONBodyDocumentationType defines model for CreateApplicationJSONBody.DocumentationType.
@@ -5192,12 +5228,13 @@ type ReorderApplicationCredentialsJSONBody struct {
 
 // AddApplicationDocumentationJSONBody defines body for AddApplicationDocumentation for application/json ContentType.
 type AddApplicationDocumentationJSONBody struct {
-	Content             *string                                               `json:"content,omitempty"`
-	Context             *string                                               `json:"context,omitempty"`
-	DocumentationType   *AddApplicationDocumentationJSONBodyDocumentationType `json:"documentationType,omitempty"`
-	FileId              *string                                               `json:"fileId,omitempty"`
-	ParentApplicationId *openapi_types.UUID                                   `json:"parentApplicationId,omitempty"`
-	Url                 *string                                               `json:"url,omitempty"`
+	Content           *string                                               `json:"content,omitempty"`
+	Context           *string                                               `json:"context,omitempty"`
+	DocumentationType *AddApplicationDocumentationJSONBodyDocumentationType `json:"documentationType,omitempty"`
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	FileId              *string             `json:"fileId,omitempty"`
+	ParentApplicationId *openapi_types.UUID `json:"parentApplicationId,omitempty"`
+	Url                 *string             `json:"url,omitempty"`
 }
 
 // AddApplicationDocumentationJSONBodyDocumentationType defines model for AddApplicationDocumentationJSONBody.DocumentationType.
@@ -5562,10 +5599,10 @@ type UpdatePentestScheduleJSONBody struct {
 	AssetDiscoveryFrequency *UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency `json:"assetDiscoveryFrequency,omitempty"`
 
 	// GrayboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
-	GrayboxFrequency UpdatePentestScheduleJSONBodyGrayboxFrequency `json:"grayboxFrequency"`
+	GrayboxFrequency *UpdatePentestScheduleJSONBodyGrayboxFrequency `json:"grayboxFrequency,omitempty"`
 
 	// WhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
-	WhiteboxFrequency UpdatePentestScheduleJSONBodyWhiteboxFrequency `json:"whiteboxFrequency"`
+	WhiteboxFrequency *UpdatePentestScheduleJSONBodyWhiteboxFrequency `json:"whiteboxFrequency,omitempty"`
 }
 
 // UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency defines model for UpdatePentestScheduleJSONBody.AssetDiscoveryFrequency.
@@ -5626,8 +5663,8 @@ type DeleteReportScope200JSONResponseBodyOk bool
 
 // UpdateReportScopeJSONBody defines body for UpdateReportScope for application/json ContentType.
 type UpdateReportScopeJSONBody struct {
-	ApplicationIds []openapi_types.UUID `json:"applicationIds"`
-	Name           string               `json:"name"`
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	Name           *string               `json:"name,omitempty"`
 }
 
 // ListReportsParams defines parameters for ListReports.
@@ -5796,6 +5833,8 @@ type AnswerAgentTicketJSONRequestBody AnswerAgentTicketJSONBody
 type CreateApplicationJSONRequestBody CreateApplicationJSONBody
 
 // CreateApplicationDocumentationUploadUrlJSONRequestBody defines body for CreateApplicationDocumentationUploadUrl for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type CreateApplicationDocumentationUploadUrlJSONRequestBody CreateApplicationDocumentationUploadUrlJSONBody
 
 // UpdateApplicationScopesJSONRequestBody defines body for UpdateApplicationScopes for application/json ContentType.
@@ -6089,6 +6128,32 @@ func (t *InboxItem) FromInboxItem6(v InboxItem6) error {
 
 // MergeInboxItem6 performs a merge with any union data inside the InboxItem, using the provided InboxItem6
 func (t *InboxItem) MergeInboxItem6(v InboxItem6) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInboxItem7 returns the union data inside the InboxItem as a InboxItem7
+func (t InboxItem) AsInboxItem7() (InboxItem7, error) {
+	var body InboxItem7
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInboxItem7 overwrites any union data inside the InboxItem as the provided InboxItem7
+func (t *InboxItem) FromInboxItem7(v InboxItem7) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInboxItem7 performs a merge with any union data inside the InboxItem, using the provided InboxItem7
+func (t *InboxItem) MergeInboxItem7(v InboxItem7) error {
 	b, err := runtime.JSONMarshal(v)
 	if err != nil {
 		return err
@@ -6819,25 +6884,29 @@ type ClientInterface interface {
 	// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateApplicationScopesWithBody performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -6872,13 +6941,13 @@ type ClientInterface interface {
 	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -7271,7 +7340,7 @@ type ClientInterface interface {
 
 	// ListInboxItems performs a GET /inbox (the `ListInboxItems` operationId) request.
 	//
-	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.
+	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 	ListInboxItems(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// InboxCount performs a GET /inbox/count (the `InboxCount` operationId) request.
@@ -7356,13 +7425,13 @@ type ClientInterface interface {
 	// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 	UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 	UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
@@ -7464,13 +7533,13 @@ type ClientInterface interface {
 	// UpdateReportScopeWithBody performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 	UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateReportScope performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 	UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListReports performs a GET /reports (the `ListReports` operationId) request.
@@ -7780,7 +7849,7 @@ func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsP
 // CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7796,7 +7865,7 @@ func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType stri
 // CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequest(c.Server, body)
 	if err != nil {
@@ -7812,7 +7881,8 @@ func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJS
 // CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7828,7 +7898,8 @@ func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Con
 // CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequest(c.Server, body)
 	if err != nil {
@@ -7923,7 +7994,7 @@ func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_t
 // AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7939,7 +8010,7 @@ func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id ope
 // AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
 	if err != nil {
@@ -9042,7 +9113,7 @@ func (c *Client) GetFindingStatusHistory(ctx context.Context, id string, reqEdit
 
 // ListInboxItems performs a GET /inbox (the `ListInboxItems` operationId) request.
 //
-// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.
+// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 func (c *Client) ListInboxItems(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListInboxItemsRequest(c.Server)
 	if err != nil {
@@ -9287,7 +9358,7 @@ func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEd
 // UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 // with any type of body and a specified content type.
 //
-// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9303,7 +9374,7 @@ func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType 
 // UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequest(c.Server, body)
 	if err != nil {
@@ -9595,7 +9666,7 @@ func (c *Client) DeleteReportScope(ctx context.Context, id openapi_types.UUID, r
 // UpdateReportScopeWithBody performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
 // with any type of body and a specified content type.
 //
-// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 func (c *Client) UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateReportScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -9611,7 +9682,7 @@ func (c *Client) UpdateReportScopeWithBody(ctx context.Context, id openapi_types
 // UpdateReportScope performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 func (c *Client) UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateReportScopeRequest(c.Server, id, body)
 	if err != nil {
@@ -16002,7 +16073,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
@@ -16010,21 +16081,25 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
 	// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
 	// UpdateApplicationScopesWithBodyWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
@@ -16065,7 +16140,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
@@ -16073,7 +16148,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
 
 	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -16568,7 +16643,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListInboxItemsWithResponse performs a GET /inbox (the `ListInboxItems` operationId) request.
 	//
-	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.
+	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ListInboxItemsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInboxItemsResponse, error)
@@ -16681,7 +16756,7 @@ type ClientWithResponsesInterface interface {
 	// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
@@ -16689,7 +16764,7 @@ type ClientWithResponsesInterface interface {
 	// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 	UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
 	// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
@@ -16821,7 +16896,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateReportScopeWithBodyWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
@@ -16829,7 +16904,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateReportScopeWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 	UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
 
 	// ListReportsWithResponse performs a GET /reports (the `ListReports` operationId) request.
@@ -27253,7 +27328,7 @@ func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, 
 // CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
@@ -27267,7 +27342,7 @@ func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.
 // CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplication(ctx, body, reqEditors...)
 	if err != nil {
@@ -27279,9 +27354,11 @@ func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context,
 // CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrlWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27293,7 +27370,8 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWit
 // CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrl(ctx, body, reqEditors...)
 	if err != nil {
@@ -27370,7 +27448,7 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 // AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
@@ -27384,7 +27462,7 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ct
 // AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28305,7 +28383,7 @@ func (c *ClientWithResponses) GetFindingStatusHistoryWithResponse(ctx context.Co
 
 // ListInboxItemsWithResponse performs a GET /inbox (the `ListInboxItems` operationId) request.
 //
-// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.
+// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ListInboxItemsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInboxItemsResponse, error) {
@@ -28514,7 +28592,7 @@ func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context
 // UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
 // with any type of body and a specified content type.
 //
-// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
@@ -28528,7 +28606,7 @@ func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx cont
 // UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.
+// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
 	rsp, err := c.UpdatePentestSchedule(ctx, body, reqEditors...)
 	if err != nil {
@@ -28774,7 +28852,7 @@ func (c *ClientWithResponses) DeleteReportScopeWithResponse(ctx context.Context,
 // UpdateReportScopeWithBodyWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
 // with any type of body and a specified content type.
 //
-// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
@@ -28788,7 +28866,7 @@ func (c *ClientWithResponses) UpdateReportScopeWithBodyWithResponse(ctx context.
 // UpdateReportScopeWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.
+// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 func (c *ClientWithResponses) UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
 	rsp, err := c.UpdateReportScope(ctx, id, body, reqEditors...)
 	if err != nil {
