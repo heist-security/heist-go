@@ -539,18 +539,20 @@ everything the CLI uses (see [Releases](#releases)).
 ### OpenAPI snapshot
 
 `api/openapi.json` is a byte-for-byte copy of the contract published at
-`https://openapi.heist.security/<major>.json`. Heist replaces that document on
-every service release and changes the major version only for breaking changes,
-so the SHA-256, not the URL, identifies the contract the SDK was generated from.
-`api/openapi.lock.json` records its version, source URL, and SHA-256; a test
-checks them against the file and the `heist.APIVersion` constant. Generation reads only the
-committed file and never fetches a schema.
+`https://openapi.heist.security/latest.json`. Heist replaces that document on
+every service release, so the SHA-256, not the URL, identifies the contract the
+SDK was generated from. There are no major versions: Heist deprecates an
+operation or field with a sunset date before removing it, marked
+`deprecated: true` and `x-sunset` in the contract. `api/openapi.lock.json`
+records the source URL and SHA-256; a test checks them against the file, and
+that the `heist.APIVersion` constant matches the snapshot's `info.version`.
+Generation reads only the committed file and never fetches a schema.
 
-To pick up the latest published contract for a major version:
+To pick up the latest published contract:
 
 ```sh
-go run ./internal/cmd/update-openapi 4
-# set APIVersion in heist/client.go to 4
+go run ./internal/cmd/update-openapi
+# set APIVersion in heist/client.go to the printed info.version
 make generate
 make check
 ```
