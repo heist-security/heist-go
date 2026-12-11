@@ -289,6 +289,7 @@ heist reports generate --wait               # waits, then prints the export stat
 heist reports export-status <export-id>     # exit 3 if the export failed
 heist reports download -o report.pdf <id>   # default <id>.pdf; -o - for stdout
 heist reports scopes create --name Prod --application <id>,<id>
+heist reports scopes update --name Production <scope-id>   # keeps its applications
 ```
 
 `generate` includes all in-scope applications unless `--application` is
