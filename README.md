@@ -338,7 +338,8 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `signup-status` exit with status 3 when the test or signup failed.
 
 `heist code` connects code providers, lists the repositories and branches
-they can access, and manages the repositories enrolled in code review:
+they can access, manages the repositories enrolled in code review, and lists
+the dependencies found in them:
 
 ```sh
 heist code connect-link --provider github   # prints only the URL to open
@@ -349,6 +350,9 @@ heist code review add --provider github acme/api acme/web
 heist code review add --provider azure_devops acme/Platform/api   # organization/project/name
 heist code review set-scope <id> --include '*.ts' --exclude '*.test.ts'
 heist code review remove <id>
+heist code dependencies list --vulnerable --severity critical,high
+heist code dependencies list --repository acme/api --ecosystem npm --search lodash
+heist code dependencies get <id>
 ```
 
 Providers are `github`, `github_enterprise`, `bitbucket` and `azure_devops`;
@@ -358,6 +362,9 @@ connect GitHub Enterprise in the Heist dashboard. Open a connect link within
 and prints every branch unless `--limit` is given. `review add` enrolls
 nothing if any repository isn't available from its provider. `set-scope`
 replaces both pattern lists, so a list that isn't given is cleared.
+`dependencies list` follows pagination and prints every dependency unless
+`--limit` is given; `--vulnerable=false` lists packages without advisories.
+Without filters, it says so when no repository has been scanned yet.
 
 `heist pentests` starts on-demand pentests, shows their check results, and sets
 how often pentests run and the weekly time windows they may start in:
