@@ -5,6 +5,38 @@
     "version": "4",
     "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions. A user's access token from `heist login` in the Heist CLI is also accepted; it acts as that user in their active workspace, with their role."
   },
+  "tags": [
+    {
+      "name": "Findings"
+    },
+    {
+      "name": "Applications"
+    },
+    {
+      "name": "Domains and scope"
+    },
+    {
+      "name": "Credentials"
+    },
+    {
+      "name": "Code"
+    },
+    {
+      "name": "Pentests"
+    },
+    {
+      "name": "Attack surface"
+    },
+    {
+      "name": "Testing activity"
+    },
+    {
+      "name": "Reports"
+    },
+    {
+      "name": "Workspace"
+    }
+  ],
   "servers": [
     {
       "url": "https://api.heisthq.com/external"
@@ -4419,6 +4451,13 @@
           "id": {
             "type": "string"
           },
+          "reference": {
+            "description": "Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "title": {
             "type": "string"
           },
@@ -4537,6 +4576,7 @@
         },
         "required": [
           "id",
+          "reference",
           "title",
           "description",
           "type",
@@ -4556,6 +4596,13 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "reference": {
+            "description": "Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "title": {
             "type": "string"
@@ -4905,6 +4952,7 @@
         },
         "required": [
           "id",
+          "reference",
           "title",
           "description",
           "type",
@@ -5415,6 +5463,13 @@
           "id": {
             "type": "string"
           },
+          "reference": {
+            "description": "Workspace reference shown in the product and reports, e.g. F-012. Null until the finding is first published.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "title": {
             "type": "string"
           },
@@ -5611,6 +5666,7 @@
         },
         "required": [
           "id",
+          "reference",
           "title",
           "description",
           "type",
@@ -5807,6 +5863,9 @@
     "/applications/{id}": {
       "get": {
         "operationId": "get_application",
+        "tags": [
+          "Applications"
+        ],
         "description": "Get an application in the active workspace, including hierarchy, repository, discovery information and documentation processing results.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -5888,6 +5947,9 @@
     "/applications/{id}/security-summary": {
       "get": {
         "operationId": "application_security_summary",
+        "tags": [
+          "Applications"
+        ],
         "description": "Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -5989,6 +6051,9 @@
     "/applications": {
       "post": {
         "operationId": "create_application",
+        "tags": [
+          "Applications"
+        ],
         "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set one of documentationUrl, documentationContent with the JSON/YAML text, or an uploaded fileId), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -6135,6 +6200,9 @@
       },
       "get": {
         "operationId": "list_applications",
+        "tags": [
+          "Applications"
+        ],
         "description": "List applications with finding aggregates in the active workspace.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -6326,6 +6394,9 @@
     "/applications/documentation-upload": {
       "post": {
         "operationId": "create_application_documentation_upload_url",
+        "tags": [
+          "Applications"
+        ],
         "description": "Create an upload target for JSON/YAML application documentation, for browser uploads. PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation. API clients can send the text as content in one call instead.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -6459,6 +6530,9 @@
     "/applications/{id}/documentation": {
       "post": {
         "operationId": "add_application_documentation",
+        "tags": [
+          "Applications"
+        ],
         "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url, content (the JSON/YAML spec text, up to 5 MB) or fileId from create_application_documentation_upload_url; documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -6594,6 +6668,9 @@
     "/applications/{id}/documentation/{documentationId}/retry": {
       "post": {
         "operationId": "retry_application_documentation",
+        "tags": [
+          "Applications"
+        ],
         "description": "Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -6698,6 +6775,9 @@
     "/applications/{id}/documentation/{documentationId}": {
       "delete": {
         "operationId": "delete_application_documentation",
+        "tags": [
+          "Applications"
+        ],
         "description": "Delete documentation from an application and return the application. Routes already discovered from it are kept.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -6789,6 +6869,9 @@
     "/applications/{id}/scope": {
       "post": {
         "operationId": "update_application_scope",
+        "tags": [
+          "Applications"
+        ],
         "description": "Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -6889,6 +6972,9 @@
     "/applications/scope": {
       "post": {
         "operationId": "update_application_scopes",
+        "tags": [
+          "Applications"
+        ],
         "description": "Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -7001,6 +7087,9 @@
     "/applications/{id}/scope-processing": {
       "get": {
         "operationId": "application_scope_processing",
+        "tags": [
+          "Applications"
+        ],
         "description": "Read the latest post-discovery workflow outcome for an application. Returns null when no retained execution exists. Read application details and security summaries for persisted discovery results.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -7127,6 +7216,9 @@
     "/applications/{id}/git-repository": {
       "post": {
         "operationId": "attach_application_git_repository",
+        "tags": [
+          "Applications"
+        ],
         "description": "Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -7253,6 +7345,9 @@
       },
       "delete": {
         "operationId": "detach_application_git_repository",
+        "tags": [
+          "Applications"
+        ],
         "description": "Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -7334,6 +7429,9 @@
     "/scope/rules": {
       "get": {
         "operationId": "list_scope_rules",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "List URL ALLOW/BLOCK scope rules. BLOCK takes precedence; ALLOW expands URL scope.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -7405,6 +7503,9 @@
       },
       "post": {
         "operationId": "create_scope_rule",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -7504,6 +7605,9 @@
     "/scope/rules/{id}": {
       "get": {
         "operationId": "get_scope_rule",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Read a URL scope rule in the active workspace.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -7583,6 +7687,9 @@
       },
       "delete": {
         "operationId": "delete_scope_rule",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Delete a URL scope rule in the active workspace.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -7674,6 +7781,9 @@
     "/domains": {
       "get": {
         "operationId": "list_domains",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -7747,6 +7857,9 @@
     "/domains/verification-status": {
       "get": {
         "operationId": "domain_verification_status",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Check whether all in-scope workspace domains are verified. Out-of-scope domains do not block verification.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -7837,6 +7950,9 @@
     "/domains/{id}": {
       "get": {
         "operationId": "get_domain",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -7918,6 +8034,9 @@
     "/domains/{id}/auto-include": {
       "post": {
         "operationId": "update_domain_auto_include",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -8018,6 +8137,9 @@
     "/domains/{id}/verification-challenge": {
       "get": {
         "operationId": "get_domain_verification_challenge",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Read the existing TXT challenge without issuing or changing it. Returns null when no challenge has been issued.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -8104,6 +8226,9 @@
       },
       "post": {
         "operationId": "request_domain_verification",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Issue or reuse the stable DNS TXT challenge. Publish the returned record with your DNS provider before verifying.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -8185,6 +8310,9 @@
     "/domains/{id}/verify": {
       "post": {
         "operationId": "verify_domain",
+        "tags": [
+          "Domains and scope"
+        ],
         "description": "Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -8266,6 +8394,9 @@
     "/onboarding": {
       "get": {
         "operationId": "get_onboarding_status",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -8389,6 +8520,9 @@
     "/onboarding/complete": {
       "post": {
         "operationId": "complete_onboarding",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -8499,6 +8633,9 @@
     "/credentials": {
       "get": {
         "operationId": "list_credentials",
+        "tags": [
+          "Credentials"
+        ],
         "description": "List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -8570,6 +8707,9 @@
       },
       "post": {
         "operationId": "create_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -8700,6 +8840,9 @@
     "/credentials/options": {
       "get": {
         "operationId": "credential_creation_options",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Get an available Heist email and SMS numbers for credential creation. email is null when all generated mailbox names are used; available SMS numbers are still returned. Repeat applicationIds for selected applications; omit to target all in-scope roots. crossWorkspace selects a second-tenant email. The email is reserved only when saved.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -8828,6 +8971,9 @@
     "/credentials/{id}": {
       "get": {
         "operationId": "get_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Get safe credential metadata and each application's tenant, primary flag and privilege level. Secret values are never returned; reveal them in the Heist dashboard.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -8907,6 +9053,9 @@
       },
       "delete": {
         "operationId": "delete_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Delete a workspace credential and remove all its application links.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -8998,6 +9147,9 @@
     "/credentials/{id}/custom": {
       "post": {
         "operationId": "update_custom_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9132,6 +9284,9 @@
     "/credentials/{id}/password": {
       "post": {
         "operationId": "set_credential_password",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9233,6 +9388,9 @@
     "/credentials/entry-link": {
       "post": {
         "operationId": "create_credential_entry_link",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -9348,6 +9506,9 @@
     "/credentials/{id}/link": {
       "post": {
         "operationId": "link_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9458,6 +9619,9 @@
     "/credentials/{id}/unlink": {
       "post": {
         "operationId": "unlink_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9560,6 +9724,9 @@
     "/applications/{id}/credential-order": {
       "post": {
         "operationId": "reorder_application_credentials",
+        "tags": [
+          "Applications"
+        ],
         "description": "Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9670,6 +9837,9 @@
     "/credentials/{id}/test": {
       "post": {
         "operationId": "test_credential",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -9793,6 +9963,9 @@
       },
       "get": {
         "operationId": "get_credential_test",
+        "tags": [
+          "Credentials"
+        ],
         "description": "Read one credential test attempt by its runId. COMPLETED means sign-in succeeded. FAILED means the test did not confirm sign-in, which can also be caused by a test error rather than the credential; success is null while the test runs or if it was cancelled, terminated or timed out. Returns 404 once Temporal no longer retains the attempt.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -9943,6 +10116,9 @@
     "/applications/{id}/signup": {
       "post": {
         "operationId": "start_credential_signup",
+        "tags": [
+          "Applications"
+        ],
         "description": "Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -10072,6 +10248,9 @@
       },
       "get": {
         "operationId": "get_credential_signup",
+        "tags": [
+          "Applications"
+        ],
         "description": "Read one signup attempt by its runId. result is set once the run is COMPLETED and lists each lane's account; a completed run can still contain failed accounts. Read saved accounts with get_credential; passwords are never returned. Returns 404 once Temporal no longer retains the attempt.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -10262,6 +10441,9 @@
     "/reports": {
       "get": {
         "operationId": "list_reports",
+        "tags": [
+          "Reports"
+        ],
         "description": "List existing workspace reports, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -10419,6 +10601,9 @@
       },
       "post": {
         "operationId": "generate_report",
+        "tags": [
+          "Reports"
+        ],
         "description": "Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -10527,6 +10712,9 @@
     "/reports/{id}": {
       "get": {
         "operationId": "get_report",
+        "tags": [
+          "Reports"
+        ],
         "description": "Read a workspace report and all retained PDF versions, newest first. Canceled customers retain read access.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -10698,6 +10886,9 @@
     "/reports/{id}/download": {
       "get": {
         "operationId": "download_report",
+        "tags": [
+          "Reports"
+        ],
         "description": "Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -10813,6 +11004,9 @@
     "/report-exports/{id}": {
       "get": {
         "operationId": "get_report_export",
+        "tags": [
+          "Reports"
+        ],
         "description": "Observe an export using its exportId and list its reports. COMPLETED means the workflow finished writing all PDFs. NOT_FOUND means no retained workflow exists; persisted reports remain available after workflow history expires. Failed workflows can have partial reports and are never reported as successful. Canceled customers retain read access.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -11025,6 +11219,9 @@
     "/report-scopes": {
       "get": {
         "operationId": "list_report_scopes",
+        "tags": [
+          "Reports"
+        ],
         "description": "List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -11096,6 +11293,9 @@
       },
       "post": {
         "operationId": "create_report_scope",
+        "tags": [
+          "Reports"
+        ],
         "description": "Create a named report scope from in-scope applications of this workspace.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -11196,6 +11396,9 @@
     "/report-scopes/{id}": {
       "post": {
         "operationId": "update_report_scope",
+        "tags": [
+          "Reports"
+        ],
         "description": "Replace a report scope's name and applications. Existing reports keep the scope name they were generated with.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -11305,6 +11508,9 @@
       },
       "delete": {
         "operationId": "delete_report_scope",
+        "tags": [
+          "Reports"
+        ],
         "description": "Delete a report scope. Existing reports generated for it are kept.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -11396,6 +11602,9 @@
     "/code-providers/connect-link": {
       "post": {
         "operationId": "create_code_provider_connect_link",
+        "tags": [
+          "Code"
+        ],
         "description": "Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -11500,6 +11709,9 @@
     "/code-repositories": {
       "get": {
         "operationId": "list_code_repositories",
+        "tags": [
+          "Code"
+        ],
         "description": "List the repositories a connected code provider can access, as shown in the dashboard's repository picker. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -11600,6 +11812,9 @@
     "/code-repositories/branches": {
       "get": {
         "operationId": "list_code_repository_branches",
+        "tags": [
+          "Code"
+        ],
         "description": "List a repository's branches from a connected code provider, optionally filtered by search. Pass nextCursor as cursor to read the next page. project is required for Azure DevOps repositories. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -11769,6 +11984,9 @@
     "/code-review-repositories": {
       "get": {
         "operationId": "list_code_review_repositories",
+        "tags": [
+          "Code"
+        ],
         "description": "List the repositories enrolled in code review, optionally filtered by provider.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -11857,6 +12075,9 @@
       },
       "post": {
         "operationId": "add_code_review_repositories",
+        "tags": [
+          "Code"
+        ],
         "description": "Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -11996,6 +12217,9 @@
     "/code-review-repositories/{id}/review-scope": {
       "post": {
         "operationId": "update_code_review_repository_scope",
+        "tags": [
+          "Code"
+        ],
         "description": "Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -12108,6 +12332,9 @@
     "/code-review-repositories/{id}": {
       "delete": {
         "operationId": "remove_code_review_repository",
+        "tags": [
+          "Code"
+        ],
         "description": "Remove a repository from code review and return it. Applications linked to it are unlinked.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -12189,6 +12416,9 @@
     "/processes": {
       "get": {
         "operationId": "list_processes",
+        "tags": [
+          "Pentests"
+        ],
         "description": "List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -12262,6 +12492,9 @@
     "/processes/past": {
       "get": {
         "operationId": "list_past_processes",
+        "tags": [
+          "Pentests"
+        ],
         "description": "List ended application, route and code review processes, newest first. Pass nextCursor back as cursor for the next page; it is null on the last page. History reaches back as far as workflow retention (30 days by default).",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -12376,6 +12609,9 @@
     "/workspace-run": {
       "get": {
         "operationId": "get_workspace_run_status",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -12455,6 +12691,9 @@
     "/processing": {
       "get": {
         "operationId": "get_processing_status",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Whether workspace processing is paused. While paused, Heist starts no new testing work.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -12534,6 +12773,9 @@
     "/processing/pause": {
       "post": {
         "operationId": "pause_processing",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Pause workspace processing: stops the workspace's workers and cancels running agent pentests and validations. Other workflows wait and continue after resume_processing. Returns once processing has stopped, which can take about a minute; if stopping fails, processing stays paused and you can retry.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -12613,6 +12855,9 @@
     "/processing/resume": {
       "post": {
         "operationId": "resume_processing",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Resume workspace processing so paused workflows continue. Returns the resulting paused state.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -12692,6 +12937,9 @@
     "/routes": {
       "get": {
         "operationId": "list_routes",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -12915,6 +13163,9 @@
     "/routes/{id}": {
       "get": {
         "operationId": "get_route",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Get a discovered route in the active workspace.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -12996,6 +13247,9 @@
     "/routes/archive": {
       "post": {
         "operationId": "archive_routes",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Archive routes so Heist stops testing them. Archives nothing when any route is not found.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -13107,6 +13361,9 @@
     "/routes/scope": {
       "post": {
         "operationId": "update_routes_scope",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -13222,6 +13479,9 @@
     "/routes/delete-archived": {
       "post": {
         "operationId": "delete_archived_routes",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -13333,6 +13593,9 @@
     "/request-log": {
       "get": {
         "operationId": "list_request_log",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -13531,6 +13794,9 @@
     "/request-log/{id}": {
       "get": {
         "operationId": "get_request_log_entry",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -13612,6 +13878,9 @@
     "/network-events": {
       "get": {
         "operationId": "list_network_events",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -13819,6 +14088,9 @@
     "/network-events/{id}": {
       "get": {
         "operationId": "get_network_event",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -13900,6 +14172,9 @@
     "/websocket-messages": {
       "get": {
         "operationId": "list_websocket_messages",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14063,6 +14338,9 @@
     "/websocket-messages/{id}": {
       "get": {
         "operationId": "get_websocket_message",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14144,6 +14422,9 @@
     "/injection-points": {
       "get": {
         "operationId": "list_injection_points",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14242,6 +14523,9 @@
     "/pentest-checks": {
       "get": {
         "operationId": "list_pentest_checks",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14437,6 +14721,9 @@
     "/pentest-checks/summary": {
       "get": {
         "operationId": "pentest_check_summary",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14544,6 +14831,9 @@
     "/pentest-checks/{id}": {
       "get": {
         "operationId": "get_pentest_check",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14625,6 +14915,9 @@
     "/dependency-inventory": {
       "get": {
         "operationId": "has_dependency_inventory",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -14704,6 +14997,9 @@
     "/dependencies": {
       "get": {
         "operationId": "list_dependencies",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -14927,6 +15223,9 @@
     "/dependencies/{id}": {
       "get": {
         "operationId": "get_dependency",
+        "tags": [
+          "Attack surface"
+        ],
         "description": "Get a dependency with its advisories and every manifest it occurs in.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -15008,6 +15307,9 @@
     "/pentest-time-windows": {
       "get": {
         "operationId": "list_pentest_time_windows",
+        "tags": [
+          "Pentests"
+        ],
         "description": "List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -15079,6 +15381,9 @@
       },
       "post": {
         "operationId": "create_pentest_time_window",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -15189,6 +15494,9 @@
       },
       "put": {
         "operationId": "replace_pentest_time_windows",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -15285,6 +15593,9 @@
     "/pentest-time-windows/{id}": {
       "delete": {
         "operationId": "delete_pentest_time_window",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Delete a pentest time window in the active workspace.",
         "x-required-role": "ADMIN",
         "parameters": [
@@ -15376,6 +15687,9 @@
     "/pentest-schedule": {
       "get": {
         "operationId": "get_pentest_schedule",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -15444,6 +15758,9 @@
       },
       "put": {
         "operationId": "update_pentest_schedule",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository. Omit assetDiscoveryFrequency to keep it.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -15563,6 +15880,9 @@
     "/usage/code-review": {
       "get": {
         "operationId": "get_code_review_usage",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -15681,6 +16001,9 @@
     "/usage": {
       "get": {
         "operationId": "get_workspace_usage",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -15751,6 +16074,9 @@
     "/usage/pentest-routes": {
       "get": {
         "operationId": "get_pentest_route_usage",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read pentest route usage for the current UTC calendar month and the monthly route limit.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -15821,6 +16147,9 @@
     "/usage/limits": {
       "post": {
         "operationId": "update_usage_limit",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -15921,6 +16250,9 @@
     "/feedback": {
       "post": {
         "operationId": "submit_feedback",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -16022,6 +16354,9 @@
     "/traces": {
       "get": {
         "operationId": "list_trace_summaries",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -16134,6 +16469,9 @@
     "/traces/agent-names": {
       "get": {
         "operationId": "list_trace_agent_names",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List the agent names that have at least one trace in the active workspace.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -16207,6 +16545,9 @@
     "/traces/{threadId}/events": {
       "get": {
         "operationId": "list_trace_events",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -16331,6 +16672,9 @@
     "/traces/{threadId}/events/{eventId}": {
       "get": {
         "operationId": "get_trace_event",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -16420,6 +16764,9 @@
     "/exploration-steps": {
       "get": {
         "operationId": "list_exploration_steps",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -16546,6 +16893,9 @@
     "/testing-coverage": {
       "get": {
         "operationId": "list_testing_coverage",
+        "tags": [
+          "Testing activity"
+        ],
         "description": "List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -16619,6 +16969,9 @@
     "/workspace-config": {
       "get": {
         "operationId": "get_workspace_config",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -16694,6 +17047,9 @@
       },
       "post": {
         "operationId": "update_workspace_config",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.",
         "x-required-role": "ADMIN",
         "parameters": [],
@@ -16804,6 +17160,9 @@
     "/workspace-context": {
       "get": {
         "operationId": "get_workspace_context",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -16879,6 +17238,9 @@
       },
       "post": {
         "operationId": "upsert_workspace_context",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -16968,6 +17330,9 @@
     "/context-blocks": {
       "get": {
         "operationId": "list_context_blocks",
+        "tags": [
+          "Workspace"
+        ],
         "description": "List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -17041,6 +17406,9 @@
     "/context-blocks/{type}": {
       "post": {
         "operationId": "set_context_block",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -17145,6 +17513,9 @@
     "/pentests/graybox": {
       "post": {
         "operationId": "trigger_graybox_pentest",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -17224,6 +17595,9 @@
     "/pentests/whitebox": {
       "post": {
         "operationId": "trigger_whitebox_pentest",
+        "tags": [
+          "Pentests"
+        ],
         "description": "Start a whitebox pentest of active code review repositories, including when its frequency is On demand. Requires Editor or Admin. Returns 409 if already running. Testing budgets apply.",
         "x-required-role": "EDITOR",
         "parameters": [],
@@ -17313,6 +17687,9 @@
     "/findings": {
       "get": {
         "operationId": "list_findings",
+        "tags": [
+          "Findings"
+        ],
         "description": "List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -17491,6 +17868,9 @@
     "/findings/counts": {
       "get": {
         "operationId": "finding_counts",
+        "tags": [
+          "Findings"
+        ],
         "description": "Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -17693,6 +18073,9 @@
     "/findings/{id}": {
       "get": {
         "operationId": "get_finding",
+        "tags": [
+          "Findings"
+        ],
         "description": "Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -17702,8 +18085,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -17774,6 +18157,9 @@
     "/findings/{id}/status-history": {
       "get": {
         "operationId": "get_finding_status_history",
+        "tags": [
+          "Findings"
+        ],
         "description": "List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -17783,8 +18169,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -17902,6 +18288,9 @@
     "/agent-tickets": {
       "get": {
         "operationId": "list_agent_tickets",
+        "tags": [
+          "Findings"
+        ],
         "description": "List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -17990,6 +18379,9 @@
     "/agent-tickets/{id}": {
       "get": {
         "operationId": "get_agent_ticket",
+        "tags": [
+          "Findings"
+        ],
         "description": "Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -18071,6 +18463,9 @@
     "/agent-tickets/{id}/retry-testing": {
       "post": {
         "operationId": "retry_agent_ticket_testing",
+        "tags": [
+          "Findings"
+        ],
         "description": "Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -18164,6 +18559,9 @@
     "/agent-tickets/{id}/answer": {
       "post": {
         "operationId": "answer_agent_ticket",
+        "tags": [
+          "Findings"
+        ],
         "description": "Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -18423,6 +18821,9 @@
     "/inbox": {
       "get": {
         "operationId": "list_inbox_items",
+        "tags": [
+          "Findings"
+        ],
         "description": "Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, and a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet). Reading does not mark items as read.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -18496,6 +18897,9 @@
     "/inbox/count": {
       "get": {
         "operationId": "inbox_count",
+        "tags": [
+          "Findings"
+        ],
         "description": "Count visible inbox rows in the active workspace, including each bundle as one row and excluding snoozed rows. This is not an unread count.",
         "x-required-role": "VIEWER",
         "parameters": [],
@@ -18577,6 +18981,9 @@
     "/inbox/{id}/snooze": {
       "post": {
         "operationId": "snooze_inbox_item",
+        "tags": [
+          "Findings"
+        ],
         "description": "Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -18693,6 +19100,9 @@
     "/inbox/{id}/unsnooze": {
       "post": {
         "operationId": "unsnooze_inbox_item",
+        "tags": [
+          "Findings"
+        ],
         "description": "Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -18783,6 +19193,9 @@
     "/findings/{id}/retest": {
       "get": {
         "operationId": "get_finding_retest",
+        "tags": [
+          "Findings"
+        ],
         "description": "Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.",
         "x-required-role": "VIEWER",
         "parameters": [
@@ -18792,8 +19205,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -18913,6 +19326,9 @@
       },
       "post": {
         "operationId": "retest_finding",
+        "tags": [
+          "Findings"
+        ],
         "description": "Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -18922,8 +19338,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -19014,6 +19430,9 @@
     "/findings/{id}/accept-risk": {
       "post": {
         "operationId": "accept_finding_risk",
+        "tags": [
+          "Findings"
+        ],
         "description": "Accept a finding's risk with a justification. Requires Editor or Admin.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -19023,8 +19442,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -19115,6 +19534,9 @@
     "/findings/{id}/compensating-control": {
       "post": {
         "operationId": "apply_compensating_control",
+        "tags": [
+          "Findings"
+        ],
         "description": "Record a compensating control with a justification. Requires Editor or Admin.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -19124,8 +19546,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -19216,6 +19638,9 @@
     "/findings/{id}/false-positive": {
       "post": {
         "operationId": "report_false_positive",
+        "tags": [
+          "Findings"
+        ],
         "description": "Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.",
         "x-required-role": "EDITOR",
         "parameters": [
@@ -19225,8 +19650,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
-              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[Ff]-\\d+)$",
+              "description": "Finding id, or its reference such as F-012."
             }
           }
         ],
@@ -19317,6 +19742,9 @@
     "/openapi.json": {
       "get": {
         "operationId": "external_api_openapi",
+        "tags": [
+          "Workspace"
+        ],
         "description": "Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.",
         "x-required-role": "VIEWER",
         "responses": {
