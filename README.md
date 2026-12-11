@@ -66,7 +66,7 @@ To attach a JSON or YAML documentation file, pass its text as `Content` to
 `AddApplicationDocumentation` or as `DocumentationContent` to
 `CreateApplication`, up to 5 MB. `client.UploadApplicationDocumentation(ctx,
 filename, content)` is deprecated and goes away when the upload route reaches
-its sunset date, 2027-03-11: it uploads the file and returns the `fileId` to pass instead. It requests a signed
+its sunset date: it uploads the file and returns the `fileId` to pass instead. It requests a signed
 upload URL from the API, then PUTs the file there with the configured HTTP
 client but without the Heist access token.
 
