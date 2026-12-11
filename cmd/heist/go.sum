@@ -58,8 +58,8 @@ github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
-github.com/heist-security/heist-go v0.12.0 h1:jmcLdHbg57uQgmilG+79CqkiqLxxkd4euh24smbsUmo=
-github.com/heist-security/heist-go v0.12.0/go.mod h1:BkbGCG6gpzrZkyspfDgnY44POIm40ACqPvRDNSgDXBY=
+github.com/heist-security/heist-go v0.13.0 h1:bD2rZL3Kad0DFYh7afcdwrH3LMNlGav/vSLwG5XGu4U=
+github.com/heist-security/heist-go v0.13.0/go.mod h1:8iJRa9xYipS2X0L4CmNnGE105evjwni5zgbQwr8S7Js=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/juju/gnuflag v0.0.0-20171113085948-2ce1bb71843d/go.mod h1:2PavIy+JPciBPrBUjwbNvtwB6RQlve+hkpll6QSNmOE=
