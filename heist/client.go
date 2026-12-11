@@ -10,7 +10,7 @@ import (
 // generated from: its release date, or "4" for contracts published before
 // release dates. It identifies the snapshot only and carries no compatibility
 // meaning. It must match api/openapi.json; a test enforces this.
-const APIVersion = "4"
+const APIVersion = "2026-12-11"
 
 // DefaultServerURL is the production Heist external REST API.
 const DefaultServerURL = "https://api.heisthq.com/external"

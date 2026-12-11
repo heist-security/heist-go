@@ -5119,7 +5119,10 @@ type WorkspaceUsage struct {
 	IncludedPrReviewQuota *int `json:"includedPrReviewQuota"`
 
 	// IncludedRouteQuota Null when the workspace has no allowance configured.
-	IncludedRouteQuota  *int `json:"includedRouteQuota"`
+	IncludedRouteQuota *int `json:"includedRouteQuota"`
+
+	// InitialPentestBurst Always false. Removed after 2027-03-11.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	InitialPentestBurst bool `json:"initialPentestBurst"`
 
 	// MonthlyFileQuota Null when the workspace has no allowance configured.
@@ -6884,19 +6887,19 @@ type ClientInterface interface {
 	// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6904,7 +6907,7 @@ type ClientInterface interface {
 	// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6941,13 +6944,13 @@ type ClientInterface interface {
 	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -7849,7 +7852,7 @@ func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsP
 // CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7865,7 +7868,7 @@ func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType stri
 // CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequest(c.Server, body)
 	if err != nil {
@@ -7881,7 +7884,7 @@ func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJS
 // CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequestWithBody(c.Server, contentType, body)
@@ -7898,7 +7901,7 @@ func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Con
 // CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequest(c.Server, body)
@@ -7994,7 +7997,7 @@ func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_t
 // AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8010,7 +8013,7 @@ func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id ope
 // AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
 	if err != nil {
@@ -16073,7 +16076,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
@@ -16081,13 +16084,13 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
 	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16097,7 +16100,7 @@ type ClientWithResponsesInterface interface {
 	// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
@@ -16140,7 +16143,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
@@ -16148,7 +16151,7 @@ type ClientWithResponsesInterface interface {
 	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
 
 	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
@@ -27328,7 +27331,7 @@ func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, 
 // CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
 // with any type of body and a specified content type.
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
@@ -27342,7 +27345,7 @@ func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.
 // CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplication(ctx, body, reqEditors...)
 	if err != nil {
@@ -27354,7 +27357,7 @@ func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context,
 // CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
 // with any type of body and a specified content type.
 //
-// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -27370,7 +27373,7 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWit
 // CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrl(ctx, body, reqEditors...)
@@ -27448,7 +27451,7 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 // AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
 // with any type of body and a specified content type.
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
@@ -27462,7 +27465,7 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ct
 // AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
 	if err != nil {

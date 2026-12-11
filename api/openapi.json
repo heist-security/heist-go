@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Heist External API",
-    "version": "4",
+    "version": "2026-12-11",
     "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions. A user's access token from `heist login` in the Heist CLI is also accepted; it acts as that user in their active workspace, with their role."
   },
   "tags": [
@@ -3045,7 +3045,10 @@
             "maximum": 9007199254740991
           },
           "initialPentestBurst": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Always false. Removed after 2027-03-11.",
+            "deprecated": true,
+            "x-sunset": "2027-03-11"
           },
           "whiteboxAllowed": {
             "type": "boolean"
@@ -6125,7 +6128,7 @@
         "tags": [
           "Applications"
         ],
-        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
+        "description": "Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -6160,6 +6163,7 @@
                   },
                   "fileId": {
                     "deprecated": true,
+                    "x-sunset": "2027-03-11",
                     "type": "string",
                     "minLength": 1
                   },
@@ -6469,8 +6473,9 @@
         "tags": [
           "Applications"
         ],
-        "description": "Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed in the next major version. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.",
+        "description": "Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.",
         "deprecated": true,
+        "x-sunset": "2027-03-11",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -6606,7 +6611,7 @@
         "tags": [
           "Applications"
         ],
-        "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
+        "description": "Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.",
         "x-required-role": "EDITOR",
         "parameters": [
           {
@@ -6640,6 +6645,7 @@
                   },
                   "fileId": {
                     "deprecated": true,
+                    "x-sunset": "2027-03-11",
                     "type": "string",
                     "minLength": 1
                   },
