@@ -21,9 +21,9 @@ import (
 	"testing"
 	"time"
 
+	"charm.land/cvt"
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/charmbracelet/x/vt"
 	"github.com/creack/pty"
 )
 
@@ -43,7 +43,7 @@ type terminal struct {
 	t      *testing.T
 	ptmx   *os.File // the terminal side: write keys here
 	tty    *os.File // the CLI's stdin, stdout and stderr
-	screen *vt.SafeEmulator
+	screen *cvt.SafeEmulator
 	raw    *syncBuffer // everything the CLI wrote, escape sequences included
 }
 
@@ -57,7 +57,7 @@ func newTerminal(t *testing.T, background color.Color) *terminal {
 	if err := pty.Setsize(ptmx, &pty.Winsize{Cols: cols, Rows: rows}); err != nil {
 		t.Fatal(err)
 	}
-	screen := vt.NewSafeEmulator(cols, rows)
+	screen := cvt.NewSafeEmulator(cols, rows)
 	screen.SetBackgroundColor(background)
 	raw := new(syncBuffer)
 	go io.Copy(io.MultiWriter(screen, raw), ptmx) // the CLI's output
