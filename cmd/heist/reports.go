@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/json"
@@ -691,23 +692,23 @@ func (in *scopeInput) body() (heist.CreateReportScopeJSONRequestBody, error) {
 }
 
 // updateBody returns the update request body with only the flags given; the
-// API keeps the fields that aren't sent.
-func (in *scopeInput) updateBody(cmd *cobra.Command) (heist.UpdateReportScopeJSONRequestBody, error) {
-	var body heist.UpdateReportScopeJSONRequestBody
+// API keeps the fields that aren't sent. The body is untyped so the CLI builds
+// against SDK versions from before and after these fields became optional.
+func (in *scopeInput) updateBody(cmd *cobra.Command) ([]byte, error) {
+	body := map[string]any{}
 	if cmd.Flags().Changed("name") {
 		if strings.TrimSpace(in.name) == "" {
-			return body, errors.New("--name can't be empty")
+			return nil, errors.New("--name can't be empty")
 		}
-		body.Name = &in.name
+		body["name"] = in.name
 	}
 	if len(in.applications) > 0 {
-		apps := []openapi_types.UUID(in.applications)
-		body.ApplicationIds = &apps
+		body["applicationIds"] = in.applications
 	}
-	if body.Name == nil && body.ApplicationIds == nil {
-		return body, errors.New("expected --name or --application")
+	if len(body) == 0 {
+		return nil, errors.New("expected --name or --application")
 	}
-	return body, nil
+	return json.Marshal(body)
 }
 
 func newReportScopesCreateCmd() *cobra.Command {
@@ -770,7 +771,7 @@ unchanged. Existing reports keep the scope name they were generated with.
 			if err != nil {
 				return err
 			}
-			res, err := client.UpdateReportScopeWithResponse(cmd.Context(), id, body)
+			res, err := client.UpdateReportScopeWithBodyWithResponse(cmd.Context(), id, "application/json", bytes.NewReader(body))
 			if err != nil {
 				return err
 			}
