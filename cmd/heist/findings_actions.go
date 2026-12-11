@@ -5,27 +5,28 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/heist-security/heist-go/heist"
-	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/spf13/cobra"
 )
 
-// findingIDParam returns id as the type the SDK's finding methods take:
-// openapi_types.UUID in SDK v0.13.0, which release builds use, and string in
-// later versions. getFinding only supplies that type; every finding method
-// takes the same one. Pass the id directly once the CLI requires the newer SDK.
-func findingIDParam[ID, R any](getFinding func(context.Context, ID, ...heist.RequestEditorFn) (R, error), id openapi_types.UUID) ID {
-	var v ID
-	switch p := any(&v).(type) {
-	case *string:
-		*p = id.String()
-	case *openapi_types.UUID:
-		*p = id
+// findingReference matches a finding's workspace reference, such as F-012.
+var findingReference = regexp.MustCompile(`^[Ff]-\d+$`)
+
+// parseFindingID accepts a finding's UUID or its reference, such as F-012,
+// which the API resolves to the finding. Anything else is rejected locally.
+func parseFindingID(s string) (string, error) {
+	if findingReference.MatchString(s) {
+		return strings.ToUpper(s), nil
 	}
-	return v
+	id, err := parseUUID(s)
+	if err != nil {
+		return "", fmt.Errorf("invalid finding ID %q: use its UUID or reference, such as F-012", s)
+	}
+	return id.String(), nil
 }
 
 // exitRetestFailed is the exit status of `heist findings retest-status` when
@@ -69,7 +70,7 @@ Requires the Editor or Admin role.
 ` + envUsage,
 		Args: oneArg("finding ID"),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			id, err := parseUUID(args[0])
+			id, err := parseFindingID(args[0])
 			if err != nil {
 				return usageError{err}
 			}
@@ -86,7 +87,7 @@ Requires the Editor or Admin role.
 				return writeJSON(cmd.OutOrStdout(), body)
 			}
 			return printStyled(cmd, func(w io.Writer, s styles) error {
-				return writeStarted(w, s, "Retest started.", "heist findings retest-status "+id.String())
+				return writeStarted(w, s, "Retest started.", "heist findings retest-status "+id)
 			})
 		},
 	}
@@ -96,8 +97,8 @@ Requires the Editor or Admin role.
 
 // startRetest starts a retest of a finding and returns the API's response
 // body.
-func startRetest(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (json.RawMessage, error) {
-	res, err := client.RetestFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
+func startRetest(ctx context.Context, client *heist.ClientWithResponses, id string) (json.RawMessage, error) {
+	res, err := client.RetestFindingWithResponse(ctx, id)
 	if err != nil {
 		return nil, err
 	}
@@ -126,7 +127,7 @@ Exit status:
 ` + envUsage,
 		Args: oneArg("finding ID"),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			id, err := parseUUID(args[0])
+			id, err := parseFindingID(args[0])
 			if err != nil {
 				return usageError{err}
 			}
@@ -161,8 +162,8 @@ Exit status:
 
 // getRetestStatus returns a finding's latest retest. The response has a 200
 // body.
-func getRetestStatus(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (*heist.GetFindingRetestResponse, error) {
-	res, err := client.GetFindingRetestWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
+func getRetestStatus(ctx context.Context, client *heist.ClientWithResponses, id string) (*heist.GetFindingRetestResponse, error) {
+	res, err := client.GetFindingRetestWithResponse(ctx, id)
 	if err != nil {
 		return nil, err
 	}
@@ -197,7 +198,7 @@ func writeRetestStatus(w io.Writer, s styles, res *heist.GetFindingRetestRespons
 
 // findingUpdate changes a finding's status with a justification and returns
 // the API's response body and the updated finding.
-type findingUpdate func(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, text string) (json.RawMessage, *heist.FindingDetail, error)
+type findingUpdate func(ctx context.Context, client *heist.ClientWithResponses, id string, text string) (json.RawMessage, *heist.FindingDetail, error)
 
 // newFindingUpdateCmd returns a command that runs update with the text of a
 // required flag, and prints the updated finding.
@@ -210,7 +211,7 @@ func newFindingUpdateCmd(name, flag string, update findingUpdate, short, long st
 		Long:  long + "\nRequires the Editor or Admin role.\n\n" + envUsage,
 		Args:  oneArg("finding ID"),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			id, err := parseUUID(args[0])
+			id, err := parseFindingID(args[0])
 			if err != nil {
 				return usageError{err}
 			}
@@ -239,8 +240,8 @@ func newFindingUpdateCmd(name, flag string, update findingUpdate, short, long st
 	return cmd
 }
 
-func acceptFindingRisk(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, reason string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.AcceptFindingRiskWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.AcceptFindingRiskJSONRequestBody{Reason: reason})
+func acceptFindingRisk(ctx context.Context, client *heist.ClientWithResponses, id string, reason string) (json.RawMessage, *heist.FindingDetail, error) {
+	res, err := client.AcceptFindingRiskWithResponse(ctx, id, heist.AcceptFindingRiskJSONRequestBody{Reason: reason})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -250,8 +251,8 @@ func acceptFindingRisk(ctx context.Context, client *heist.ClientWithResponses, i
 	return res.Body, res.JSON200, nil
 }
 
-func applyCompensatingControl(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, reason string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.ApplyCompensatingControlWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.ApplyCompensatingControlJSONRequestBody{Reason: reason})
+func applyCompensatingControl(ctx context.Context, client *heist.ClientWithResponses, id string, reason string) (json.RawMessage, *heist.FindingDetail, error) {
+	res, err := client.ApplyCompensatingControlWithResponse(ctx, id, heist.ApplyCompensatingControlJSONRequestBody{Reason: reason})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -261,8 +262,8 @@ func applyCompensatingControl(ctx context.Context, client *heist.ClientWithRespo
 	return res.Body, res.JSON200, nil
 }
 
-func reportFalsePositive(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID, comment string) (json.RawMessage, *heist.FindingDetail, error) {
-	res, err := client.ReportFalsePositiveWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id), heist.ReportFalsePositiveJSONRequestBody{Comment: comment})
+func reportFalsePositive(ctx context.Context, client *heist.ClientWithResponses, id string, comment string) (json.RawMessage, *heist.FindingDetail, error) {
+	res, err := client.ReportFalsePositiveWithResponse(ctx, id, heist.ReportFalsePositiveJSONRequestBody{Comment: comment})
 	if err != nil {
 		return nil, nil, err
 	}
@@ -280,7 +281,7 @@ func newFindingsHistoryCmd() *cobra.Command {
 		Long:  "Show a finding's status changes, oldest first.\n\n" + envUsage,
 		Args:  oneArg("finding ID"),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			id, err := parseUUID(args[0])
+			id, err := parseFindingID(args[0])
 			if err != nil {
 				return usageError{err}
 			}
@@ -307,8 +308,8 @@ func newFindingsHistoryCmd() *cobra.Command {
 
 // getStatusHistory returns a finding's status changes, oldest first. The
 // response has a 200 body.
-func getStatusHistory(ctx context.Context, client *heist.ClientWithResponses, id openapi_types.UUID) (*heist.GetFindingStatusHistoryResponse, error) {
-	res, err := client.GetFindingStatusHistoryWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, id))
+func getStatusHistory(ctx context.Context, client *heist.ClientWithResponses, id string) (*heist.GetFindingStatusHistoryResponse, error) {
+	res, err := client.GetFindingStatusHistoryWithResponse(ctx, id)
 	if err != nil {
 		return nil, err
 	}

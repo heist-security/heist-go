@@ -150,6 +150,9 @@ heist findings false-positive <id> --comment "Input is never rendered"
 heist findings history <id>          # status changes, oldest first
 ```
 
+`<id>` is a finding's UUID or its reference, such as `F-012`, the same one the
+Heist app and reports show. `list` and `get` print it.
+
 `list` follows pagination and prints every matching finding unless `--limit`
 is given. `--fail-on <severity>` exits with status 3 when any finding matching
 the filters is at or above that severity. It only counts open (`PUBLISHED`)

@@ -83,11 +83,11 @@ func (m findingsScreen) Update(msg tea.Msg) (tui.Screen, tea.Cmd) {
 // and retests it.
 func newFindingScreen(ctx context.Context, client *heist.ClientWithResponses, id, title string) detailScreen {
 	render := func(s styles) (string, error) {
-		parsed, err := parseUUID(id)
+		parsed, err := parseFindingID(id)
 		if err != nil {
 			return "", err
 		}
-		res, err := client.GetFindingWithResponse(ctx, findingIDParam(client.GetFindingWithResponse, parsed))
+		res, err := client.GetFindingWithResponse(ctx, parsed)
 		if err != nil {
 			return "", err
 		}
@@ -100,7 +100,7 @@ func newFindingScreen(ctx context.Context, client *heist.ClientWithResponses, id
 	}
 	retest := func() tea.Cmd {
 		return tui.Confirm("Retest this finding?", tui.Request(func() (tea.Msg, error) {
-			parsed, err := parseUUID(id)
+			parsed, err := parseFindingID(id)
 			if err != nil {
 				return nil, err
 			}
