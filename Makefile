@@ -1,4 +1,4 @@
-.PHONY: check check-sdk check-cli check-generated lint generate build deps vulncheck
+.PHONY: check check-sdk check-cli check-generated lint generate build deps vulncheck pin-sdk
 
 # Run every offline check CI runs. CI also runs vulncheck.
 check: check-generated check-sdk check-cli lint
@@ -50,3 +50,24 @@ generate:
 
 build:
 	cd cmd/heist && go build -o ../../dist/heist .
+
+# Make the CLI require the SDK version in .release-please-manifest.json, so a
+# release PR releases the CLI against the SDK released with it. Before that
+# version's tag exists, tools/localsdk serves the SDK at HEAD from a local
+# GOPROXY directory, built as the Go module proxy will build it from the tag,
+# so go.sum matches the published module. A temporary module cache keeps that
+# local copy out of the real one. Needs the network and jq.
+pin-sdk:
+	@set -e; \
+	version="v$$(jq -r '.["."]' .release-please-manifest.json)"; \
+	tmp="$$(mktemp -d)"; trap 'rm -rf "$$tmp"' EXIT; \
+	proxy=https://proxy.golang.org; \
+	if ! git ls-remote --exit-code --tags origin "refs/tags/$$version" >/dev/null; then \
+		(cd tools && go run ./localsdk -repo .. -rev HEAD -version "$$version" -dir "$$tmp/proxy"); \
+		proxy="file://$$tmp/proxy,$$proxy"; \
+	fi; \
+	cd cmd/heist; \
+	export GOWORK=off GOFLAGS=-modcacherw GOMODCACHE="$$tmp/modcache" GOPROXY="$$proxy" \
+		GONOSUMDB=github.com/heist-security/heist-go; \
+	go get "github.com/heist-security/heist-go@$$version"; \
+	go mod tidy

@@ -599,18 +599,20 @@ Don't push release tags by hand. If the workflow fails after creating the
 drafts, use **Re-run failed jobs**: a full re-run finds no new release and
 skips the build.
 
-A CLI release builds against the SDK version in `cmd/heist/go.mod`, not the
-SDK released alongside it. After each SDK release, Renovate opens a PR that
-bumps that requirement and merges it when checks pass; the next release PR
-then includes a CLI release. When the CLI needs SDK changes that aren't
-released yet, release the SDK first and wait for that bump, or update the
-requirement by hand:
+A CLI release builds against the SDK version in `cmd/heist/go.mod`.
+release-please rebuilds the release PR on every push to `main`
+(`always-update`), and each time the **Release** workflow runs
+`make pin-sdk` and commits the result to it. That sets the requirement to
+the SDK version in the release PR, so the CLI is released against the SDK
+released with it. The new SDK version has no tag yet, so `tools/localsdk`
+builds the module from the PR's commit, the way the Go module proxy builds it
+from the tag. That gives `go.sum` the hashes of the module the tag will
+publish. If they didn't match, the release's CLI build would fail before the
+CLI release was published. The SDK release would already be out, so the fix
+is another release.
 
-```sh
-cd cmd/heist
-GOWORK=off go get github.com/heist-security/heist-go@v0.4.0
-GOWORK=off go mod tidy
-```
+A release with only SDK changes still updates `cmd/heist/go.mod`. The CLI
+releases that change with its next release.
 
 Verify a downloaded binary with:
 
