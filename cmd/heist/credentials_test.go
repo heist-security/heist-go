@@ -168,14 +168,14 @@ func TestCredentialsCreate(t *testing.T) {
 				`"oauth2":{"clientAuthMethod":"BASIC","clientId":"cid","clientSecret":"file-pass","tokenUrl":"https://id.example.com/token"},"type":"OAUTH2_CLIENT_CREDENTIALS"}`,
 		},
 		{
+			name: "fields the type doesn't take are left to the API",
+			args: []string{"--type", "EMAIL", "--email", "a@tester.heisthq.com", "--password-file", password},
+			want: `{"email":{"email":"a@tester.heisthq.com","password":"file-pass"},"type":"EMAIL"}`,
+		},
+		{
 			name: "GOOGLE",
 			args: []string{"--type", "GOOGLE"},
 			want: `{"type":"GOOGLE"}`,
-		},
-		{
-			name: "ANON",
-			args: []string{"--type", "ANON"},
-			want: `{"anon":{},"type":"ANON"}`,
 		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -204,9 +204,7 @@ func TestCredentialsCreateUsageErrors(t *testing.T) {
 		want string
 	}{
 		{[]string{}, "--type is required"},
-		{[]string{"--type", "PASSKEY"}, `--type: unknown type "PASSKEY"`},
-		{[]string{"--type", "BASIC", "--username", "u"}, "BASIC credentials require --password-file"},
-		{[]string{"--type", "EMAIL", "--email", "a@tester.heisthq.com", "--password-file", password}, "--password-file doesn't apply to EMAIL credentials"},
+		{[]string{"--type", "GOOGLE", "--username", "u"}, "--username doesn't apply to GOOGLE credentials"},
 		{[]string{"--type", "GOOGLE", "--no-applications", "--application", appID}, "--no-applications and --application can't be used together"},
 		{[]string{"--type", "BANK_ID", "--username", "u", "--password-file", "-", "--otp-file", "-"}, "--otp-file: only one secret can be read from stdin"},
 		{[]string{"--type", "CUSTOM", "--secret-file", "TOKEN"}, `invalid argument "TOKEN" for "--secret-file" flag: expected NAME=FILE`},
@@ -448,8 +446,7 @@ func TestCredentialsTestStatus(t *testing.T) {
 	want := "Run:        run-1\n" +
 		"Status:     FAILED\n" +
 		"Signed in:  no\n" +
-		"Started:    2026-11-01T00:00:00Z\n" +
-		"Failure:    Could not sign in\n"
+		"Started:    2026-11-01T00:00:00Z\n"
 	if stdout != want {
 		t.Errorf("stdout =\n%s\nwant\n%s", stdout, want)
 	}

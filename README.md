@@ -5,7 +5,7 @@ API.
 
 - `heist/`: the SDK package, `github.com/heist-security/heist-go/heist`. It
   provides the REST client and request/response types, authentication, error
-  helpers, pagination, and documentation uploads.
+  helpers, and pagination.
 - `cmd/heist/`: the CLI, built on the SDK.
 - `api/`: the published OpenAPI snapshot the SDK is generated from.
 
@@ -62,9 +62,11 @@ error code and message, so a nil error means the success field (`JSON200`,
 `JSON201` or `JSON202`) is set. `heist.StatusCode(err)` and
 `heist.IsNotFound(err)` inspect errors.
 
-`client.UploadApplicationDocumentation(ctx, filename, content)` uploads a JSON
-or YAML documentation file and returns the `fileId` to pass to
-`AddApplicationDocumentation` or `CreateApplication`. It requests a signed
+To attach a JSON or YAML documentation file, pass its text as `Content` to
+`AddApplicationDocumentation` or as `DocumentationContent` to
+`CreateApplication`, up to 5 MB. `client.UploadApplicationDocumentation(ctx,
+filename, content)` is deprecated and goes away when the upload route reaches
+its sunset date: it uploads the file and returns the `fileId` to pass instead. It requests a signed
 upload URL from the API, then PUTs the file there with the configured HTTP
 client but without the Heist access token.
 
@@ -78,8 +80,10 @@ implement `heist.TokenSource` to supply tokens another way.
 Responses decode leniently: fields and enum values added by later API releases
 are accepted, so a pinned SDK keeps working against a newer service.
 
-`heist.APIVersion` is the API contract version the SDK was generated from. The SDK
-release version is independent of it.
+`heist.APIVersion` is the `info.version` of the API contract the SDK was
+generated from: its release date, or `4` for contracts published before
+release dates. It identifies the contract only and carries no compatibility
+meaning. The SDK release version is independent of it.
 
 ## Installing the CLI
 
@@ -99,9 +103,32 @@ go install github.com/heist-security/heist-go/cmd/heist@latest
 Binaries for Linux, macOS and Windows are attached to each
 [CLI release](https://github.com/heist-security/heist-go/releases).
 
+Sign in with your Heist account in the browser:
+
+```sh
+heist login    # opens the browser; stores your sign-in for later commands
+heist logout   # removes it
+```
+
+Commands then act as you in your active workspace, with your role. After
+switching workspaces in Heist, run `heist login` again. `heist login` receives
+the browser's response on `127.0.0.1:8977`, and stores the tokens in
+`credentials.json` in the CLI's configuration directory (for example
+`~/.config/heist` on Linux), readable only by you. The CLI refreshes the access
+token as needed.
+
+If the browser runs on another machine, as in a sandbox or over SSH, or the
+port is taken, open the printed link in any browser and sign in. The browser
+then fails to load `http://127.0.0.1:8977/callback?...`; paste that URL from its
+address bar into `heist login`.
+
+Scripts and CI use an OAuth app instead: set `HEIST_CLIENT_ID` and
+`HEIST_CLIENT_SECRET`. When they are set, they take precedence over the sign-in.
+`heist login` needs a terminal and a browser, so it exits with a usage error
+under `--no-input`, `HEIST_NO_INPUT` or `CI`.
+
 `heist api` sends an authenticated request to any API path and writes the
-response body to stdout. It reads the OAuth app credentials from
-`HEIST_CLIENT_ID` and `HEIST_CLIENT_SECRET`:
+response body to stdout:
 
 ```sh
 heist api '/findings?severity=high'
@@ -123,6 +150,9 @@ heist findings compensating-control <id> --reason "WAF rule 1234"
 heist findings false-positive <id> --comment "Input is never rendered"
 heist findings history <id>          # status changes, oldest first
 ```
+
+`<id>` is a finding's UUID or its reference, such as `F-012`, the same one the
+Heist app and reports show. `list` and `get` print it.
 
 `list` follows pagination and prints every matching finding unless `--limit`
 is given. `--fail-on <severity>` exits with status 3 when any finding matching
@@ -259,6 +289,7 @@ heist reports generate --wait               # waits, then prints the export stat
 heist reports export-status <export-id>     # exit 3 if the export failed
 heist reports download -o report.pdf <id>   # default <id>.pdf; -o - for stdout
 heist reports scopes create --name Prod --application <id>,<id>
+heist reports scopes update --name Production <scope-id>   # keeps its applications
 ```
 
 `generate` includes all in-scope applications unless `--application` is
@@ -307,7 +338,8 @@ application's tenant lanes. `test` and `signup` return as soon as they start;
 `signup-status` exit with status 3 when the test or signup failed.
 
 `heist code` connects code providers, lists the repositories and branches
-they can access, and manages the repositories enrolled in code review:
+they can access, manages the repositories enrolled in code review, and lists
+the dependencies found in them:
 
 ```sh
 heist code connect-link --provider github   # prints only the URL to open
@@ -318,6 +350,9 @@ heist code review add --provider github acme/api acme/web
 heist code review add --provider azure_devops acme/Platform/api   # organization/project/name
 heist code review set-scope <id> --include '*.ts' --exclude '*.test.ts'
 heist code review remove <id>
+heist code dependencies list --vulnerable --severity critical,high
+heist code dependencies list --repository acme/api --ecosystem npm --search lodash
+heist code dependencies get <id>
 ```
 
 Providers are `github`, `github_enterprise`, `bitbucket` and `azure_devops`;
@@ -327,6 +362,9 @@ connect GitHub Enterprise in the Heist dashboard. Open a connect link within
 and prints every branch unless `--limit` is given. `review add` enrolls
 nothing if any repository isn't available from its provider. `set-scope`
 replaces both pattern lists, so a list that isn't given is cleared.
+`dependencies list` follows pagination and prints every dependency unless
+`--limit` is given; `--vulnerable=false` lists packages without advisories.
+Without filters, it says so when no repository has been scanned yet.
 
 `heist pentests` starts on-demand pentests, shows their check results, and sets
 how often pentests run and the weekly time windows they may start in:
@@ -451,6 +489,14 @@ require the Editor role. Pass `--json` to any code, pentests, processes,
 processing, coverage, traces, exploration, workspace or usage command that
 prints data for the API's JSON response.
 
+`heist feedback` sends product feedback or a feature request to the Heist
+team, 1 to 2,000 characters; `-` reads it from stdin:
+
+```sh
+heist feedback "The findings list needs a filter by application"
+heist feedback - < feedback.txt
+```
+
 In a terminal, output is formatted for reading: lists lead with severity and
 title, statuses read as `open` or `fixed`, IDs and other details are dimmed,
 and output taller than the terminal opens in `$PAGER` (default `less`; set
@@ -501,17 +547,21 @@ everything the CLI uses (see [Releases](#releases)).
 
 ### OpenAPI snapshot
 
-`api/openapi.json` is a byte-for-byte copy of a published, immutable contract
-from `https://openapi.heist.security/<version>/openapi.json`.
-`api/openapi.lock.json` records its version, source URL, and SHA-256; a test
-checks them against the file and the `heist.APIVersion` constant. Generation reads only the
-committed file and never fetches a schema.
+`api/openapi.json` is a byte-for-byte copy of the contract published at
+`https://openapi.heist.security/latest.json`. Heist replaces that document on
+every service release, so the SHA-256, not the URL, identifies the contract the
+SDK was generated from. There are no major versions: Heist deprecates an
+operation or field with a sunset date before removing it, marked
+`deprecated: true` and `x-sunset` in the contract. `api/openapi.lock.json`
+records the source URL and SHA-256; a test checks them against the file, and
+that the `heist.APIVersion` constant matches the snapshot's `info.version`.
+Generation reads only the committed file and never fetches a schema.
 
-To target a newer published version:
+To pick up the latest published contract:
 
 ```sh
-go run ./internal/cmd/update-openapi 2.5.0
-# set APIVersion in heist/client.go to 2.5.0
+go run ./internal/cmd/update-openapi
+# set APIVersion in heist/client.go to the printed info.version
 make generate
 make check
 ```

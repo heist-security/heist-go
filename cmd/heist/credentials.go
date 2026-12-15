@@ -2,9 +2,9 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -147,7 +147,7 @@ func writeCredentialDetail(w io.Writer, s styles, c *heist.Credential) error {
 	}
 	rows := make([][]string, len(c.Applications))
 	for i, a := range c.Applications {
-		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), orDash(a.EntityId)}
+		rows[i] = []string{a.Id, a.Url, yesNo(a.IsPrimary), roleLevel(a.RoleLevel), orDash(&a.EntityId)}
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err
@@ -407,41 +407,46 @@ func (f namedFilesFlag) readAll(flag string, secrets *secretFiles) ([]map[string
 	return out, nil
 }
 
-// credentialTypeFlags lists, for each credential type, the type-specific
-// create flags it requires and accepts. Other type-specific flags are
-// rejected.
-var credentialTypeFlags = map[string]struct{ required, optional []string }{
-	"BASIC":                     {required: []string{"username", "password-file"}},
-	"HTTP_BASIC":                {required: []string{"username", "password-file"}},
-	"EMAIL":                     {required: []string{"email"}},
-	"SMS":                       {required: []string{"phone"}, optional: []string{"phone-prefix"}},
-	"BANK_ID":                   {required: []string{"username", "password-file", "otp-file"}},
-	"MICROSOFT":                 {required: []string{"email"}},
-	"GOOGLE":                    {},
-	"API_KEY":                   {required: []string{"api-key-file", "header-name"}, optional: []string{"header-prefix"}},
-	"OAUTH2_CLIENT_CREDENTIALS": {required: []string{"client-id", "client-secret-file", "token-url"}, optional: []string{"client-auth-method", "scope", "header-name", "header-prefix"}},
-	"CUSTOM":                    {optional: []string{"email", "phone", "secret-file"}},
-	"STATIC_COOKIE":             {required: []string{"cookie-name", "cookie-value-file"}},
-	"ANON":                      {optional: []string{"username"}},
+// payloadKeys names the request field that carries each credential type's
+// sign-in details. GOOGLE takes none.
+var payloadKeys = map[string]string{
+	"BASIC": "basic", "HTTP_BASIC": "basic", "EMAIL": "email", "SMS": "sms",
+	"BANK_ID": "bankId", "MICROSOFT": "microsoft", "API_KEY": "apiKey",
+	"OAUTH2_CLIENT_CREDENTIALS": "oauth2", "CUSTOM": "custom", "STATIC_COOKIE": "staticCookie",
 }
 
-// credentialTypeNames are the credential types in the order the API lists
-// them.
-var credentialTypeNames = []string{
-	"BASIC", "HTTP_BASIC", "EMAIL", "SMS", "BANK_ID", "MICROSOFT", "GOOGLE",
-	"API_KEY", "OAUTH2_CLIENT_CREDENTIALS", "CUSTOM", "STATIC_COOKIE", "ANON",
+// payloadFlags maps each type-specific flag to its field in the payload. A
+// secret flag names a file to read the value from. The API checks which
+// fields each type requires and accepts.
+var payloadFlags = []struct {
+	flag, field string
+	secret      bool
+}{
+	{"username", "username", false},
+	{"password-file", "password", true},
+	{"otp-file", "otp", true},
+	{"email", "email", false},
+	{"phone", "phone", false},
+	{"phone-prefix", "phonePrefix", false},
+	{"api-key-file", "apiKey", true},
+	{"header-name", "headerName", false},
+	{"header-prefix", "headerPrefix", false},
+	{"client-id", "clientId", false},
+	{"client-secret-file", "clientSecret", true},
+	{"token-url", "tokenUrl", false},
+	{"client-auth-method", "clientAuthMethod", false},
+	{"scope", "scope", false},
+	{"cookie-name", "name", false},
+	{"cookie-value-file", "value", true},
 }
 
 // createInput holds the flags of `heist credentials create`.
 type createInput struct {
-	typ, entityID, loginURL, instructions                string
-	applications                                         uuidsFlag
-	noApplications, crossWorkspace, json                 bool
-	headers, secrets                                     namedFilesFlag
-	username, email, phone, phonePrefix                  string
-	passwordFile, otpFile, apiKeyFile, clientSecretFile  string
-	headerName, headerPrefix, clientID, tokenURL         string
-	clientAuthMethod, scope, cookieName, cookieValueFile string
+	typ, entityID, loginURL, instructions string
+	applications                          uuidsFlag
+	noApplications, crossWorkspace, json  bool
+	headers, secrets                      namedFilesFlag
+	clientAuthMethod                      string
 }
 
 func (in *createInput) addFlags(cmd *cobra.Command) {
@@ -454,53 +459,36 @@ func (in *createInput) addFlags(cmd *cobra.Command) {
 	f.StringVar(&in.loginURL, "login-url", "", "sign-in page `url`")
 	f.StringVar(&in.instructions, "instructions", "", "sign-in `instructions`")
 	f.Var(&in.headers, "header-file", "send a custom header whose value is in `name=file`, repeated")
-	f.StringVar(&in.username, "username", "", "`username` (BASIC, HTTP_BASIC, BANK_ID, ANON)")
-	f.StringVar(&in.passwordFile, "password-file", "", "read the password from `file` (BASIC, HTTP_BASIC, BANK_ID)")
-	f.StringVar(&in.otpFile, "otp-file", "", "read the OTP secret from `file` (BANK_ID)")
-	f.StringVar(&in.email, "email", "", "`email` address (EMAIL, MICROSOFT, CUSTOM)")
-	f.StringVar(&in.phone, "phone", "", "`phone` number (SMS, CUSTOM)")
-	f.StringVar(&in.phonePrefix, "phone-prefix", "", "phone number `prefix` (SMS)")
-	f.StringVar(&in.apiKeyFile, "api-key-file", "", "read the API key from `file` (API_KEY)")
-	f.StringVar(&in.headerName, "header-name", "", "header `name` to send the key or token in (API_KEY,\nOAUTH2_CLIENT_CREDENTIALS)")
-	f.StringVar(&in.headerPrefix, "header-prefix", "", "header value `prefix` (API_KEY, OAUTH2_CLIENT_CREDENTIALS)")
-	f.StringVar(&in.clientID, "client-id", "", "OAuth client `id` (OAUTH2_CLIENT_CREDENTIALS)")
-	f.StringVar(&in.clientSecretFile, "client-secret-file", "", "read the OAuth client secret from `file`\n(OAUTH2_CLIENT_CREDENTIALS)")
-	f.StringVar(&in.tokenURL, "token-url", "", "OAuth token `url` (OAUTH2_CLIENT_CREDENTIALS)")
+	f.String("username", "", "`username` (BASIC, HTTP_BASIC, BANK_ID)")
+	f.String("password-file", "", "read the password from `file` (BASIC, HTTP_BASIC, BANK_ID)")
+	f.String("otp-file", "", "read the OTP secret from `file` (BANK_ID)")
+	f.String("email", "", "`email` address (EMAIL, MICROSOFT, CUSTOM)")
+	f.String("phone", "", "`phone` number (SMS, CUSTOM)")
+	f.String("phone-prefix", "", "phone number `prefix` (SMS)")
+	f.String("api-key-file", "", "read the API key from `file` (API_KEY)")
+	f.String("header-name", "", "header `name` to send the key or token in (API_KEY,\nOAUTH2_CLIENT_CREDENTIALS)")
+	f.String("header-prefix", "", "header value `prefix` (API_KEY, OAUTH2_CLIENT_CREDENTIALS)")
+	f.String("client-id", "", "OAuth client `id` (OAUTH2_CLIENT_CREDENTIALS)")
+	f.String("client-secret-file", "", "read the OAuth client secret from `file`\n(OAUTH2_CLIENT_CREDENTIALS)")
+	f.String("token-url", "", "OAuth token `url` (OAUTH2_CLIENT_CREDENTIALS)")
 	f.StringVar(&in.clientAuthMethod, "client-auth-method", "", "send the client credentials in the request BODY or with\nBASIC authentication (OAUTH2_CLIENT_CREDENTIALS)")
-	f.StringVar(&in.scope, "scope", "", "OAuth `scope` (OAUTH2_CLIENT_CREDENTIALS)")
+	f.String("scope", "", "OAuth `scope` (OAUTH2_CLIENT_CREDENTIALS)")
 	f.Var(&in.secrets, "secret-file", "add a secret whose value is in `name=file`, repeated (CUSTOM)")
-	f.StringVar(&in.cookieName, "cookie-name", "", "cookie `name` (STATIC_COOKIE)")
-	f.StringVar(&in.cookieValueFile, "cookie-value-file", "", "read the cookie value from `file` (STATIC_COOKIE)")
+	f.String("cookie-name", "", "cookie `name` (STATIC_COOKIE)")
+	f.String("cookie-value-file", "", "read the cookie value from `file` (STATIC_COOKIE)")
 	f.BoolVar(&in.json, "json", false, "print the API's JSON response")
 }
 
 // body checks the flags and returns the request body, reading secrets from
 // their files. It builds the JSON itself because the generated request type
-// declares each type's payload as an anonymous struct, which would have to be
-// restated here with its JSON tags.
+// is a union of one struct per credential type, which would have to be
+// chosen and filled per type here.
 func (in *createInput) body(cmd *cobra.Command, secrets *secretFiles) ([]byte, error) {
+	if in.typ == "" {
+		return nil, usageErrorf("--type is required")
+	}
 	typ := strings.ToUpper(in.typ)
-	spec, ok := credentialTypeFlags[typ]
-	if !ok {
-		if in.typ == "" {
-			return nil, usageErrorf("--type is required")
-		}
-		return nil, usageErrorf("--type: unknown type %q; want one of %s", in.typ, strings.Join(credentialTypeNames, ", "))
-	}
 	set := cmd.Flags().Changed
-	for _, other := range credentialTypeNames {
-		s := credentialTypeFlags[other]
-		for _, name := range slices.Concat(s.required, s.optional) {
-			if set(name) && !slices.Contains(spec.required, name) && !slices.Contains(spec.optional, name) {
-				return nil, usageErrorf("--%s doesn't apply to %s credentials", name, typ)
-			}
-		}
-	}
-	for _, name := range spec.required {
-		if !set(name) {
-			return nil, usageErrorf("%s credentials require --%s", typ, name)
-		}
-	}
 	if in.noApplications && len(in.applications) > 0 {
 		return nil, usageErrorf("--no-applications and --application can't be used together")
 	}
@@ -545,72 +533,38 @@ func (in *createInput) body(cmd *cobra.Command, secrets *secretFiles) ([]byte, e
 		body["customHeaders"] = headers
 	}
 
-	// payload holds the type-specific fields. Optional flags are included
-	// only when set, so that unset fields are omitted rather than sent empty.
+	// payload holds the type-specific flags that are set, so unset fields are
+	// omitted rather than sent empty.
 	payload := map[string]any{}
-	optional := func(key, flag, value string) {
-		if set(flag) {
-			payload[key] = value
+	var first string
+	for _, f := range payloadFlags {
+		if !set(f.flag) {
+			continue
 		}
-	}
-	secret := func(key, flag, path string) error {
-		v, err := secrets.read("--"+flag, path)
-		payload[key] = v
-		return err
-	}
-	var err error
-	switch typ {
-	case "BASIC", "HTTP_BASIC":
-		payload["username"] = in.username
-		err = secret("password", "password-file", in.passwordFile)
-		body["basic"] = payload
-	case "EMAIL":
-		payload["email"] = in.email
-		body["email"] = payload
-	case "MICROSOFT":
-		payload["email"] = in.email
-		body["microsoft"] = payload
-	case "SMS":
-		payload["phone"] = in.phone
-		optional("phonePrefix", "phone-prefix", in.phonePrefix)
-		body["sms"] = payload
-	case "BANK_ID":
-		payload["username"] = in.username
-		err = errors.Join(
-			secret("password", "password-file", in.passwordFile),
-			secret("otp", "otp-file", in.otpFile))
-		body["bankId"] = payload
-	case "API_KEY":
-		payload["headerName"] = in.headerName
-		optional("headerPrefix", "header-prefix", in.headerPrefix)
-		err = secret("apiKey", "api-key-file", in.apiKeyFile)
-		body["apiKey"] = payload
-	case "OAUTH2_CLIENT_CREDENTIALS":
-		payload["clientId"] = in.clientID
-		payload["tokenUrl"] = in.tokenURL
-		optional("clientAuthMethod", "client-auth-method", in.clientAuthMethod)
-		optional("scope", "scope", in.scope)
-		optional("headerName", "header-name", in.headerName)
-		optional("headerPrefix", "header-prefix", in.headerPrefix)
-		err = secret("clientSecret", "client-secret-file", in.clientSecretFile)
-		body["oauth2"] = payload
-	case "CUSTOM":
-		optional("email", "email", in.email)
-		optional("phone", "phone", in.phone)
-		if len(in.secrets) > 0 {
-			payload["secrets"], err = in.secrets.readAll("--secret-file", secrets)
+		first = cmp.Or(first, f.flag)
+		value := cmd.Flags().Lookup(f.flag).Value.String()
+		if f.secret {
+			v, err := secrets.read("--"+f.flag, value)
+			if err != nil {
+				return nil, err
+			}
+			value = v
 		}
-		body["custom"] = payload
-	case "STATIC_COOKIE":
-		payload["name"] = in.cookieName
-		err = secret("value", "cookie-value-file", in.cookieValueFile)
-		body["staticCookie"] = payload
-	case "ANON":
-		optional("username", "username", in.username)
-		body["anon"] = payload
+		payload[f.field] = value
 	}
-	if err != nil {
-		return nil, err
+	if len(in.secrets) > 0 {
+		first = cmp.Or(first, "secret-file")
+		v, err := in.secrets.readAll("--secret-file", secrets)
+		if err != nil {
+			return nil, err
+		}
+		payload["secrets"] = v
+	}
+	// An unknown type has no payload key either; the API reports the type.
+	if key, ok := payloadKeys[typ]; ok && len(payload) > 0 {
+		body[key] = payload
+	} else if typ == "GOOGLE" && len(payload) > 0 {
+		return nil, usageErrorf("--%s doesn't apply to GOOGLE credentials", first)
 	}
 	return json.Marshal(body)
 }
@@ -622,7 +576,6 @@ func newCredentialsCreateCmd() *cobra.Command {
 		Short: "Create a credential",
 		Long: `Create a credential and show it.
 
-The type is one of ` + strings.Join(credentialTypeNames, ", ") + `.
 Each type takes its own flags, listed below:
 
   BASIC, HTTP_BASIC          --username, --password-file
@@ -640,7 +593,6 @@ Each type takes its own flags, listed below:
                              --header-name, --header-prefix
   CUSTOM                     optionally --email, --phone, --secret-file
   STATIC_COOKIE              --cookie-name, --cookie-value-file
-  ANON                       optionally --username
 
 heist credentials options shows the Heist email and SMS numbers available.
 
@@ -1075,7 +1027,7 @@ func writeLane(w io.Writer, s styles, app string, creds []heist.Credential) erro
 			if strings.EqualFold(a.Id, app) {
 				rows[i][3] = yesNo(a.IsPrimary)
 				rows[i][4] = roleLevel(a.RoleLevel)
-				rows[i][5] = orDash(a.EntityId)
+				rows[i][5] = orDash(&a.EntityId)
 			}
 		}
 	}
@@ -1092,10 +1044,9 @@ func newCredentialsTestCmd() *cobra.Command {
 print the test's run ID and return; check it with heist credentials
 test-status. With --wait, wait for the test to finish and show its outcome.
 
-API_KEY, HTTP_BASIC, OAUTH2_CLIENT_CREDENTIALS, STATIC_COOKIE and ANON
-credentials are not tested. Fails if the credential is already being tested on
-the application. Requires the Editor or Admin role and a plan that can run
-pentests.
+API_KEY, HTTP_BASIC, OAUTH2_CLIENT_CREDENTIALS and STATIC_COOKIE credentials
+are not tested. Fails if the credential is already being tested on the
+application. Requires the Editor or Admin role and a plan that can run pentests.
 
 Exit status:
   0   Success; with --wait, the test signed in
@@ -1233,11 +1184,6 @@ func writeCredentialTestResult(cmd *cobra.Command, asJSON, finished bool, res *h
 func writeCredentialTest(w io.Writer, s styles, res *heist.GetCredentialTestResponse) error {
 	r := res.JSON200
 	fields := fieldWriter{s: s}
-	field := func(label string, value *string) {
-		if value != nil {
-			fields.add(label, oneLine(*value))
-		}
-	}
 	fields.add("Run", oneLine(r.RunId))
 	fields.add("Status", string(r.Status))
 	if r.Success != nil {
@@ -1247,7 +1193,6 @@ func writeCredentialTest(w io.Writer, s styles, res *heist.GetCredentialTestResp
 	if r.ClosedAt != nil {
 		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
 	}
-	field("Failure", r.Failure)
 	return fields.write(w)
 }
 
@@ -1467,9 +1412,6 @@ func writeSignup(w io.Writer, s styles, res *heist.GetCredentialSignupResponse) 
 	fields.add("Started", s.time(oneLine(r.StartedAt)))
 	if r.ClosedAt != nil {
 		fields.add("Closed", s.time(oneLine(*r.ClosedAt)))
-	}
-	if r.Failure != nil {
-		fields.add("Failure", oneLine(*r.Failure))
 	}
 	if err := fields.write(w); err != nil {
 		return err

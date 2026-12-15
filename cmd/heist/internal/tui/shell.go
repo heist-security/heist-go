@@ -343,11 +343,12 @@ func (m Model) header(theme Theme) string {
 			tabs[i] = dim.Render(s.Title())
 		}
 	}
-	header := "  " + strings.Join(tabs, "   ")
+	var header strings.Builder
+	header.WriteString("  " + strings.Join(tabs, "   "))
 	for _, s := range m.stack {
-		header += dim.Render(" › ") + s.Title()
+		header.WriteString(dim.Render(" › ") + s.Title())
 	}
-	return header
+	return header.String()
 }
 
 // globalKeys are the shell's keys that apply now.

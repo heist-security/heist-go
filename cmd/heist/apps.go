@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -492,25 +491,18 @@ heist apps get.
 			if docContext != "" {
 				body.DocumentationContext = &docContext
 			}
-			var content []byte
 			if docFile != "" {
-				var err error
-				if content, err = os.ReadFile(docFile); err != nil {
+				content, err := os.ReadFile(docFile)
+				if err != nil {
 					return err
 				}
+				t := heist.CreateApplicationJSONBodyDocumentationType("file")
+				body.DocumentationType, body.DocumentationContent = &t, new(string(content))
 			}
 
 			client, err := newClient()
 			if err != nil {
 				return err
-			}
-			if docFile != "" {
-				fileID, err := client.UploadApplicationDocumentation(cmd.Context(), filepath.Base(docFile), content)
-				if err != nil {
-					return err
-				}
-				t := heist.CreateApplicationJSONBodyDocumentationType("file")
-				body.DocumentationType, body.FileId = &t, &fileID
 			}
 			res, err := createApplication(cmd.Context(), client, body)
 			if err != nil {
@@ -528,7 +520,7 @@ heist apps get.
 	f.StringVar(&url, "url", "", "the application's `url` (required)")
 	f.StringVar(&credential, "credential", "", "link the credential with this `id` as primary")
 	f.StringVar(&docURL, "documentation-url", "", "attach documentation from this `url`")
-	f.StringVar(&docFile, "documentation-file", "", "upload and attach this JSON or YAML documentation `file`")
+	f.StringVar(&docFile, "documentation-file", "", "attach this JSON or YAML documentation `file`")
 	f.StringVar(&docContext, "documentation-context", "", "describe the documentation in `text` (at most 1000\ncharacters)")
 	f.BoolVar(&autoInclude, "auto-include", false, "include future discoveries on the application's domain\nautomatically; --auto-include=false turns it off\n(default the API's setting)")
 	f.BoolVar(&asJSON, "json", false, "print the API's JSON response")

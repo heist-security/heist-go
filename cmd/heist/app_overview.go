@@ -60,7 +60,7 @@ func (m overviewScreen) Init() tea.Cmd {
 	ctx, client := m.ctx, m.client
 	return tea.Batch(
 		tui.Request(func() (tea.Msg, error) {
-			counts, err := countBySeverity(ctx, client, heist.ListFindingsParams{Status: &openStatuses}, nil)
+			counts, err := countBySeverity(ctx, client, heist.ListFindingsParams{Status: &openStatuses})
 			return overviewFindingsMsg{counts}, err
 		}),
 		tui.Request(func() (tea.Msg, error) {
@@ -179,7 +179,10 @@ func (m overviewScreen) rows() []*overviewRow {
 	if m.inbox != nil {
 		inbox = cell{text: fmt.Sprintf("%d item(s)", *m.inbox)}
 	}
-	rows = append(rows, nil, &overviewRow{cells: []cell{label("Inbox"), inbox}})
+	rows = append(rows, nil, &overviewRow{
+		cells: []cell{label("Inbox"), inbox},
+		open:  func() tea.Cmd { return tui.Push(newInboxScreen(m.ctx, m.client)) },
+	})
 
 	rows = append(rows, nil)
 	if m.runs == nil {

@@ -21,8 +21,9 @@ func newCodeCmd() *cobra.Command {
 		Use:   "code",
 		Short: "Connect code providers and manage code review repositories",
 		Long: `Connect code providers, list the repositories and branches they can access,
-and manage the repositories enrolled in code review. Providers are github,
-github_enterprise, bitbucket and azure_devops.
+manage the repositories enrolled in code review, and list the dependencies
+found in them. Providers are github, github_enterprise, bitbucket and
+azure_devops.
 
 ` + envUsage,
 	})
@@ -31,6 +32,7 @@ github_enterprise, bitbucket and azure_devops.
 		newCodeBranchesCmd(),
 		newCodeConnectLinkCmd(),
 		newCodeReviewCmd(),
+		newCodeDependenciesCmd(),
 	)
 	return cmd
 }

@@ -140,8 +140,8 @@ func TestMessagesReachHiddenScreens(t *testing.T) {
 func TestRequest(t *testing.T) {
 	a := &fakeScreen{title: "A"}
 	var m tea.Model = New(testTheme, a)
-	m, cmd := m.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
-	m, cmd = m.Update(Request(func() (tea.Msg, error) { return initMsg{"done"}, nil })())
+	m, _ = m.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
+	m, cmd := m.Update(Request(func() (tea.Msg, error) { return initMsg{"done"}, nil })())
 	if !strings.Contains(view(m), "Loading") {
 		t.Errorf("no loading indicator during a request:\n%s", view(m))
 	}

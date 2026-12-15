@@ -9,12 +9,11 @@ import (
 )
 
 // TestSnapshotMatchesLock checks that the committed OpenAPI snapshot matches
-// its recorded checksum and version, and that the generated code targets it.
+// its recorded checksum and source, and that APIVersion names it.
 func TestSnapshotMatchesLock(t *testing.T) {
 	var lock struct {
-		Version string `json:"version"`
-		URL     string `json:"url"`
-		SHA256  string `json:"sha256"`
+		URL    string `json:"url"`
+		SHA256 string `json:"sha256"`
 	}
 	readJSON(t, "../api/openapi.lock.json", &lock)
 
@@ -35,11 +34,11 @@ func TestSnapshotMatchesLock(t *testing.T) {
 	if err := json.Unmarshal(snapshot, &doc); err != nil {
 		t.Fatal(err)
 	}
-	if doc.Info.Version != lock.Version {
-		t.Errorf("snapshot info.version = %q, lock records %q", doc.Info.Version, lock.Version)
+	if want := "https://openapi.heist.security/latest.json"; lock.URL != want {
+		t.Errorf("lock url = %q, want %q", lock.URL, want)
 	}
-	if APIVersion != lock.Version {
-		t.Errorf("APIVersion = %q, lock records %q; run go generate ./...", APIVersion, lock.Version)
+	if APIVersion != doc.Info.Version {
+		t.Errorf("APIVersion = %q, snapshot info.version is %q", APIVersion, doc.Info.Version)
 	}
 }
 

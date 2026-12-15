@@ -270,6 +270,8 @@ func TestReportScopes(t *testing.T) {
 		{[]string{"list"}, table},
 		{[]string{"create", "--name", "Prod", "--application", appID, "--application", app2ID}, table},
 		{[]string{"update", "--name", "Prod", "--application", appID + "," + app2ID, scopeID}, table},
+		{[]string{"update", "--name", "Prod", scopeID}, table},
+		{[]string{"update", "--application", appID, scopeID}, table},
 		{[]string{"delete", scopeID}, ""},
 	} {
 		code, stdout, stderr := runCLI(t, append([]string{"reports", "scopes"}, tt.args...)...)
@@ -282,6 +284,8 @@ func TestReportScopes(t *testing.T) {
 		"GET /external/report-scopes ",
 		"POST /external/report-scopes " + body,
 		"POST /external/report-scopes/" + scopeID + " " + body,
+		"POST /external/report-scopes/" + scopeID + ` {"name":"Prod"}`,
+		"POST /external/report-scopes/" + scopeID + ` {"applicationIds":["` + appID + `"]}`,
 		"DELETE /external/report-scopes/" + scopeID + " ",
 	}
 	if strings.Join(requests, "\n") != strings.Join(want, "\n") {
@@ -313,7 +317,8 @@ func TestReportsUsageErrors(t *testing.T) {
 		{[]string{"reports", "download", "--version", "x", reportID}, `heist reports download: --version: invalid ID "x"`},
 		{[]string{"reports", "scopes", "nope"}, `heist reports scopes: unknown command "nope"`},
 		{[]string{"reports", "scopes", "create", "--application", appID}, "heist reports scopes create: --name is required"},
-		{[]string{"reports", "scopes", "update", "--name", "n", scopeID}, "heist reports scopes update: at least one --application is required"},
+		{[]string{"reports", "scopes", "update", scopeID}, "heist reports scopes update: expected --name or --application"},
+		{[]string{"reports", "scopes", "update", "--name", " ", scopeID}, "heist reports scopes update: --name can't be empty"},
 		{[]string{"reports", "scopes", "update", "--name", "n", "--application", appID}, "heist reports scopes update: expected one scope ID"},
 		{[]string{"reports", "scopes", "delete"}, "heist reports scopes delete: expected one scope ID"},
 	} {

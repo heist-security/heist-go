@@ -43,8 +43,7 @@ func newAPIError(resp *http.Response) *APIError {
 // StatusCode returns the HTTP status of an *APIError, or 0 when err is not
 // one (for example, a network or decoding error).
 func StatusCode(err error) int {
-	var apiErr *APIError
-	if errors.As(err, &apiErr) {
+	if apiErr, ok := errors.AsType[*APIError](err); ok {
 		return apiErr.StatusCode
 	}
 	return 0

@@ -105,7 +105,7 @@ func runPager(out []byte, stdout, stderr io.Writer) bool {
 	if _, err := exec.LookPath(pager[0]); err != nil {
 		return false
 	}
-	c := exec.Command(pager[0], pager[1:]...)
+	c := exec.CommandContext(context.Background(), pager[0], pager[1:]...)
 	c.Stdin, c.Stdout, c.Stderr = bytes.NewReader(out), stdout, stderr
 	if os.Getenv("LESS") == "" {
 		c.Env = append(os.Environ(), "LESS=FRX")

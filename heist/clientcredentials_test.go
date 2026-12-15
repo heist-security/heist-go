@@ -124,7 +124,7 @@ func TestClientCredentialsAuthenticatesClient(t *testing.T) {
 		}
 		writeJSON(w, http.StatusOK, `{"all":0,"open":0,"closed":0,"accepted":0,"compensatingControl":0}`)
 	})
-	if _, err := client.FindingCountsWithResponse(context.Background()); err != nil {
+	if _, err := client.FindingCountsWithResponse(context.Background(), nil); err != nil {
 		t.Fatal(err)
 	}
 }

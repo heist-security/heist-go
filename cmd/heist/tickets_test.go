@@ -4,6 +4,8 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/heist-security/heist-go/heist"
 )
 
 const (
@@ -176,5 +178,16 @@ func TestTicketsRetry(t *testing.T) {
 	code, _, stderr = runCLI(t, "tickets", "retry", ticket2ID)
 	if code != 3 || !strings.Contains(stderr, "1 of 2 retests couldn't be requested") {
 		t.Errorf("exit %d, stderr %q", code, stderr)
+	}
+}
+
+func TestTicketAnswerBody(t *testing.T) {
+	body := ticketAnswerBody("", "", false)
+	if body.Answer != nil || body.RequestHash != nil || body.ResponseKind != nil {
+		t.Errorf("empty body = %+v", body)
+	}
+	body = ticketAnswerBody("Wrong app", "hash1", true)
+	if *body.Answer != "Wrong app" || *body.RequestHash != "hash1" || *body.ResponseKind != heist.AnswerAgentTicketJSONBodyResponseKindIncorrect {
+		t.Errorf("incorrect body = %+v", body)
 	}
 }
