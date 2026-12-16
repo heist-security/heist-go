@@ -602,6 +602,9 @@ The new credential is linked to every in-scope root application unless
 --application or --no-applications is given. It joins the least privileged
 position of its tenant lane; change the order with heist credentials reorder.
 
+A credential that signs in is tested on its first application right away; the
+output shows how to check the test.
+
 ` + secretFileUsage + `
 
 ` + envUsage,
@@ -620,7 +623,26 @@ position of its tenant lane; change the order with heist credentials reorder.
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd, in.json, resBody, cred)
+			if in.json {
+				return writeJSON(cmd.OutOrStdout(), resBody)
+			}
+			// The pinned SDK predates test, so read it from the response.
+			var started struct {
+				Test *struct{ ApplicationId, RunId string }
+			}
+			if err := json.Unmarshal(resBody, &started); err != nil {
+				return err
+			}
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				if err := writeCredentialDetail(w, s, cred); err != nil || started.Test == nil {
+					return err
+				}
+				if _, err := fmt.Fprintln(w); err != nil {
+					return err
+				}
+				check := fmt.Sprintf("heist credentials test-status %s --application %s --run %s", cred.Id, started.Test.ApplicationId, started.Test.RunId)
+				return writeStarted(w, s, "Sign-in test started.", check)
+			})
 		},
 	}
 	in.addFlags(cmd)
