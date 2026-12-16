@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.15.2](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.15.1...cmd/heist/v0.15.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **cli:** clearer --fail-on help and negative set-limit error ([#78](https://github.com/heist-security/heist-go/issues/78)) ([84de7bf](https://github.com/heist-security/heist-go/commit/84de7bfbfe138985e47fc3af23253a7371713b0f))
+* **deps:** update module charm.land/bubbletea/v2 to v2.3.0 ([#79](https://github.com/heist-security/heist-go/issues/79)) ([90eb398](https://github.com/heist-security/heist-go/commit/90eb398377192228a189fb647c0934ebd4434874))
+* **deps:** update module github.com/heist-security/heist-go to v0.16.1 ([#63](https://github.com/heist-security/heist-go/issues/63)) ([33f21d7](https://github.com/heist-security/heist-go/commit/33f21d701a273feeaf4803d0e9b10672589530de))
+* **deps:** update module github.com/spf13/pflag to v1.1.0 ([#80](https://github.com/heist-security/heist-go/issues/80)) ([75c208f](https://github.com/heist-security/heist-go/commit/75c208f885f698a6189999950d4f4aebd39d86af))
+
 ## [0.15.1](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.15.0...cmd/heist/v0.15.1) (2026-12-15)
 
 
