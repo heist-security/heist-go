@@ -71,18 +71,31 @@ func parseUUIDs(args []string) ([]openapi_types.UUID, error) {
 
 // inScopeFlags returns the inScope query value for --in-scope and
 // --out-of-scope, or nil for neither.
-func inScopeFlags(in, out bool) (*string, error) {
+func inScopeFlags(in, out bool) (*bool, error) {
 	switch {
 	case in && out:
 		return nil, usageErrorf("--in-scope and --out-of-scope can't be used together")
-	case in:
-		v := "true"
-		return &v, nil
-	case out:
-		v := "false"
-		return &v, nil
+	case in, out:
+		return &in, nil
 	}
 	return nil, nil
+}
+
+// setQueryBool sets the boolean query parameter *dst to v, or leaves it unset
+// when v is nil. SDK v0.16 types these parameters as "true"/"false" strings,
+// or a union with them, and later SDKs as bool; decoding the value from JSON
+// builds against both. Assign the *bool directly once the CLI requires the
+// newer SDK.
+func setQueryBool[T any](dst **T, v *bool) {
+	if v == nil {
+		return
+	}
+	s := strconv.FormatBool(*v)
+	var t T
+	if json.Unmarshal([]byte(strconv.Quote(s)), &t) != nil {
+		_ = json.Unmarshal([]byte(s), &t)
+	}
+	*dst = &t
 }
 
 // pageSize returns the page size for printing at most limit items, or nil
@@ -203,14 +216,12 @@ or JSON.
 			if err != nil {
 				return err
 			}
-			params.InScope = (*heist.ListApplicationsParamsInScope)(scope)
+			setQueryBool(&params.InScope, scope)
 			if rootOnly {
-				v := heist.ListApplicationsParamsRootOnly("true")
-				params.RootOnly = &v
+				setQueryBool(&params.RootOnly, &rootOnly)
 			}
 			if requiresReview {
-				v := heist.ListApplicationsParamsRequiresReview("true")
-				params.RequiresReview = &v
+				setQueryBool(&params.RequiresReview, &requiresReview)
 			}
 			if parent != "" {
 				id, err := parseUUID(parent)

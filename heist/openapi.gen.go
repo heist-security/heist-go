@@ -18,6 +18,48 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for AdvisoryScanStatus.
+const (
+	AdvisoryScanStatusComplete AdvisoryScanStatus = "complete"
+	AdvisoryScanStatusFailed   AdvisoryScanStatus = "failed"
+	AdvisoryScanStatusSkipped  AdvisoryScanStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the AdvisoryScanStatus enum.
+func (e AdvisoryScanStatus) Valid() bool {
+	switch e {
+	case AdvisoryScanStatusComplete:
+		return true
+	case AdvisoryScanStatusFailed:
+		return true
+	case AdvisoryScanStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AdvisoryScanDetailStatus.
+const (
+	AdvisoryScanDetailStatusComplete AdvisoryScanDetailStatus = "complete"
+	AdvisoryScanDetailStatusFailed   AdvisoryScanDetailStatus = "failed"
+	AdvisoryScanDetailStatusSkipped  AdvisoryScanDetailStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the AdvisoryScanDetailStatus enum.
+func (e AdvisoryScanDetailStatus) Valid() bool {
+	switch e {
+	case AdvisoryScanDetailStatusComplete:
+		return true
+	case AdvisoryScanDetailStatusFailed:
+		return true
+	case AdvisoryScanDetailStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentTicketBlockerCategory.
 const (
 	AgentTicketBlockerCategoryApplicationMissingOrOutOfScope AgentTicketBlockerCategory = "application_missing_or_out_of_scope"
@@ -431,6 +473,7 @@ const (
 	ContextBlockTypeAUTHENTICATION        ContextBlockType = "AUTHENTICATION"
 	ContextBlockTypeCROSSWORKSPACETESTING ContextBlockType = "CROSS_WORKSPACE_TESTING"
 	ContextBlockTypeEXPLORATION           ContextBlockType = "EXPLORATION"
+	ContextBlockTypeSYSTEM                ContextBlockType = "SYSTEM"
 )
 
 // Valid indicates whether the value is a known member of the ContextBlockType enum.
@@ -441,6 +484,8 @@ func (e ContextBlockType) Valid() bool {
 	case ContextBlockTypeCROSSWORKSPACETESTING:
 		return true
 	case ContextBlockTypeEXPLORATION:
+		return true
+	case ContextBlockTypeSYSTEM:
 		return true
 	default:
 		return false
@@ -1035,6 +1080,36 @@ func (e FindingDetailValidationStatus) Valid() bool {
 	}
 }
 
+// Defines values for InboxApplicationsItemKind.
+const (
+	Applications InboxApplicationsItemKind = "applications"
+)
+
+// Valid indicates whether the value is a known member of the InboxApplicationsItemKind enum.
+func (e InboxApplicationsItemKind) Valid() bool {
+	switch e {
+	case Applications:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InboxDomainVerificationItemKind.
+const (
+	DomainVerification InboxDomainVerificationItemKind = "domain-verification"
+)
+
+// Valid indicates whether the value is a known member of the InboxDomainVerificationItemKind enum.
+func (e InboxDomainVerificationItemKind) Valid() bool {
+	switch e {
+	case DomainVerification:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InboxFindingRuntimeValidationOutcome.
 const (
 	InboxFindingRuntimeValidationOutcomeBLOCKED       InboxFindingRuntimeValidationOutcome = "BLOCKED"
@@ -1131,103 +1206,28 @@ func (e InboxFindingValidationStatus) Valid() bool {
 	}
 }
 
-// Defines values for InboxItem0Kind.
+// Defines values for InboxFindingItemKind.
 const (
-	InboxItem0KindFinding InboxItem0Kind = "finding"
+	InboxFindingItemKindFinding InboxFindingItemKind = "finding"
 )
 
-// Valid indicates whether the value is a known member of the InboxItem0Kind enum.
-func (e InboxItem0Kind) Valid() bool {
+// Valid indicates whether the value is a known member of the InboxFindingItemKind enum.
+func (e InboxFindingItemKind) Valid() bool {
 	switch e {
-	case InboxItem0KindFinding:
+	case InboxFindingItemKindFinding:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for InboxItem1Kind.
+// Defines values for InboxFirstPentestItemBlockedBy.
 const (
-	MinorFindings InboxItem1Kind = "minor-findings"
+	CredentialInvitePending InboxFirstPentestItemBlockedBy = "credential_invite_pending"
 )
 
-// Valid indicates whether the value is a known member of the InboxItem1Kind enum.
-func (e InboxItem1Kind) Valid() bool {
-	switch e {
-	case MinorFindings:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InboxItem2Kind.
-const (
-	Applications InboxItem2Kind = "applications"
-)
-
-// Valid indicates whether the value is a known member of the InboxItem2Kind enum.
-func (e InboxItem2Kind) Valid() bool {
-	switch e {
-	case Applications:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InboxItem3Kind.
-const (
-	DomainVerification InboxItem3Kind = "domain-verification"
-)
-
-// Valid indicates whether the value is a known member of the InboxItem3Kind enum.
-func (e InboxItem3Kind) Valid() bool {
-	switch e {
-	case DomainVerification:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InboxItem4Kind.
-const (
-	Tickets InboxItem4Kind = "tickets"
-)
-
-// Valid indicates whether the value is a known member of the InboxItem4Kind enum.
-func (e InboxItem4Kind) Valid() bool {
-	switch e {
-	case Tickets:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InboxItem5Kind.
-const (
-	GithubAccess InboxItem5Kind = "github-access"
-)
-
-// Valid indicates whether the value is a known member of the InboxItem5Kind enum.
-func (e InboxItem5Kind) Valid() bool {
-	switch e {
-	case GithubAccess:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InboxItem6BlockedBy.
-const (
-	CredentialInvitePending InboxItem6BlockedBy = "credential_invite_pending"
-)
-
-// Valid indicates whether the value is a known member of the InboxItem6BlockedBy enum.
-func (e InboxItem6BlockedBy) Valid() bool {
+// Valid indicates whether the value is a known member of the InboxFirstPentestItemBlockedBy enum.
+func (e InboxFirstPentestItemBlockedBy) Valid() bool {
 	switch e {
 	case CredentialInvitePending:
 		return true
@@ -1236,13 +1236,13 @@ func (e InboxItem6BlockedBy) Valid() bool {
 	}
 }
 
-// Defines values for InboxItem6Kind.
+// Defines values for InboxFirstPentestItemKind.
 const (
-	FirstPentest InboxItem6Kind = "first-pentest"
+	FirstPentest InboxFirstPentestItemKind = "first-pentest"
 )
 
-// Valid indicates whether the value is a known member of the InboxItem6Kind enum.
-func (e InboxItem6Kind) Valid() bool {
+// Valid indicates whether the value is a known member of the InboxFirstPentestItemKind enum.
+func (e InboxFirstPentestItemKind) Valid() bool {
 	switch e {
 	case FirstPentest:
 		return true
@@ -1251,13 +1251,43 @@ func (e InboxItem6Kind) Valid() bool {
 	}
 }
 
-// Defines values for InboxItem7Kind.
+// Defines values for InboxGithubAccessItemKind.
 const (
-	MonitoringQuestions InboxItem7Kind = "monitoring-questions"
+	GithubAccess InboxGithubAccessItemKind = "github-access"
 )
 
-// Valid indicates whether the value is a known member of the InboxItem7Kind enum.
-func (e InboxItem7Kind) Valid() bool {
+// Valid indicates whether the value is a known member of the InboxGithubAccessItemKind enum.
+func (e InboxGithubAccessItemKind) Valid() bool {
+	switch e {
+	case GithubAccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InboxMinorFindingsItemKind.
+const (
+	MinorFindings InboxMinorFindingsItemKind = "minor-findings"
+)
+
+// Valid indicates whether the value is a known member of the InboxMinorFindingsItemKind enum.
+func (e InboxMinorFindingsItemKind) Valid() bool {
+	switch e {
+	case MinorFindings:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InboxMonitoringQuestionsItemKind.
+const (
+	MonitoringQuestions InboxMonitoringQuestionsItemKind = "monitoring-questions"
+)
+
+// Valid indicates whether the value is a known member of the InboxMonitoringQuestionsItemKind enum.
+func (e InboxMonitoringQuestionsItemKind) Valid() bool {
 	switch e {
 	case MonitoringQuestions:
 		return true
@@ -1350,6 +1380,21 @@ func (e InboxTicketStatus) Valid() bool {
 	case InboxTicketStatusAnswered:
 		return true
 	case InboxTicketStatusOpen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InboxTicketsItemKind.
+const (
+	Tickets InboxTicketsItemKind = "tickets"
+)
+
+// Valid indicates whether the value is a known member of the InboxTicketsItemKind enum.
+func (e InboxTicketsItemKind) Valid() bool {
+	switch e {
+	case Tickets:
 		return true
 	default:
 		return false
@@ -1619,6 +1664,7 @@ func (e PentestCheckDetailStatus) Valid() bool {
 
 // Defines values for PentestScheduleAssetDiscoveryFrequency.
 const (
+	PentestScheduleAssetDiscoveryFrequencyBIWEEKLY  PentestScheduleAssetDiscoveryFrequency = "BIWEEKLY"
 	PentestScheduleAssetDiscoveryFrequencyDAILY     PentestScheduleAssetDiscoveryFrequency = "DAILY"
 	PentestScheduleAssetDiscoveryFrequencyMONTHLY   PentestScheduleAssetDiscoveryFrequency = "MONTHLY"
 	PentestScheduleAssetDiscoveryFrequencyONDEMAND  PentestScheduleAssetDiscoveryFrequency = "ON_DEMAND"
@@ -1629,6 +1675,8 @@ const (
 // Valid indicates whether the value is a known member of the PentestScheduleAssetDiscoveryFrequency enum.
 func (e PentestScheduleAssetDiscoveryFrequency) Valid() bool {
 	switch e {
+	case PentestScheduleAssetDiscoveryFrequencyBIWEEKLY:
+		return true
 	case PentestScheduleAssetDiscoveryFrequencyDAILY:
 		return true
 	case PentestScheduleAssetDiscoveryFrequencyMONTHLY:
@@ -1646,6 +1694,7 @@ func (e PentestScheduleAssetDiscoveryFrequency) Valid() bool {
 
 // Defines values for PentestScheduleGrayboxFrequency.
 const (
+	PentestScheduleGrayboxFrequencyBIWEEKLY  PentestScheduleGrayboxFrequency = "BIWEEKLY"
 	PentestScheduleGrayboxFrequencyDAILY     PentestScheduleGrayboxFrequency = "DAILY"
 	PentestScheduleGrayboxFrequencyMONTHLY   PentestScheduleGrayboxFrequency = "MONTHLY"
 	PentestScheduleGrayboxFrequencyONDEMAND  PentestScheduleGrayboxFrequency = "ON_DEMAND"
@@ -1656,6 +1705,8 @@ const (
 // Valid indicates whether the value is a known member of the PentestScheduleGrayboxFrequency enum.
 func (e PentestScheduleGrayboxFrequency) Valid() bool {
 	switch e {
+	case PentestScheduleGrayboxFrequencyBIWEEKLY:
+		return true
 	case PentestScheduleGrayboxFrequencyDAILY:
 		return true
 	case PentestScheduleGrayboxFrequencyMONTHLY:
@@ -1673,6 +1724,7 @@ func (e PentestScheduleGrayboxFrequency) Valid() bool {
 
 // Defines values for PentestScheduleWhiteboxFrequency.
 const (
+	PentestScheduleWhiteboxFrequencyBIWEEKLY  PentestScheduleWhiteboxFrequency = "BIWEEKLY"
 	PentestScheduleWhiteboxFrequencyDAILY     PentestScheduleWhiteboxFrequency = "DAILY"
 	PentestScheduleWhiteboxFrequencyMONTHLY   PentestScheduleWhiteboxFrequency = "MONTHLY"
 	PentestScheduleWhiteboxFrequencyONDEMAND  PentestScheduleWhiteboxFrequency = "ON_DEMAND"
@@ -1683,6 +1735,8 @@ const (
 // Valid indicates whether the value is a known member of the PentestScheduleWhiteboxFrequency enum.
 func (e PentestScheduleWhiteboxFrequency) Valid() bool {
 	switch e {
+	case PentestScheduleWhiteboxFrequencyBIWEEKLY:
+		return true
 	case PentestScheduleWhiteboxFrequencyDAILY:
 		return true
 	case PentestScheduleWhiteboxFrequencyMONTHLY:
@@ -1719,6 +1773,45 @@ func (e ProcessStatus) Valid() bool {
 	case ProcessStatusSTOPPED:
 		return true
 	case ProcessStatusUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportReportType.
+const (
+	ReportReportTypeAttestationLetter ReportReportType = "attestation_letter"
+	ReportReportTypeCustomerFacing    ReportReportType = "customer_facing"
+	ReportReportTypeInternal          ReportReportType = "internal"
+)
+
+// Valid indicates whether the value is a known member of the ReportReportType enum.
+func (e ReportReportType) Valid() bool {
+	switch e {
+	case ReportReportTypeAttestationLetter:
+		return true
+	case ReportReportTypeCustomerFacing:
+		return true
+	case ReportReportTypeInternal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReportStatus.
+const (
+	ReportStatusDraft     ReportStatus = "draft"
+	ReportStatusFinalized ReportStatus = "finalized"
+)
+
+// Valid indicates whether the value is a known member of the ReportStatus enum.
+func (e ReportStatus) Valid() bool {
+	switch e {
+	case ReportStatusDraft:
+		return true
+	case ReportStatusFinalized:
 		return true
 	default:
 		return false
@@ -2160,60 +2253,6 @@ func (e AnswerAgentTicket200JSONResponseBodyStatus) Valid() bool {
 	}
 }
 
-// Defines values for ListApplicationsParamsInScope.
-const (
-	ListApplicationsParamsInScopeFalse ListApplicationsParamsInScope = "false"
-	ListApplicationsParamsInScopeTrue  ListApplicationsParamsInScope = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListApplicationsParamsInScope enum.
-func (e ListApplicationsParamsInScope) Valid() bool {
-	switch e {
-	case ListApplicationsParamsInScopeFalse:
-		return true
-	case ListApplicationsParamsInScopeTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListApplicationsParamsRootOnly.
-const (
-	ListApplicationsParamsRootOnlyFalse ListApplicationsParamsRootOnly = "false"
-	ListApplicationsParamsRootOnlyTrue  ListApplicationsParamsRootOnly = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListApplicationsParamsRootOnly enum.
-func (e ListApplicationsParamsRootOnly) Valid() bool {
-	switch e {
-	case ListApplicationsParamsRootOnlyFalse:
-		return true
-	case ListApplicationsParamsRootOnlyTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListApplicationsParamsRequiresReview.
-const (
-	ListApplicationsParamsRequiresReviewFalse ListApplicationsParamsRequiresReview = "false"
-	ListApplicationsParamsRequiresReviewTrue  ListApplicationsParamsRequiresReview = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListApplicationsParamsRequiresReview enum.
-func (e ListApplicationsParamsRequiresReview) Valid() bool {
-	switch e {
-	case ListApplicationsParamsRequiresReviewFalse:
-		return true
-	case ListApplicationsParamsRequiresReviewTrue:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateApplicationJSONBodyDocumentationType.
 const (
 	CreateApplicationJSONBodyDocumentationTypeFile CreateApplicationJSONBodyDocumentationType = "file"
@@ -2520,11 +2559,36 @@ func (e AddCodeReviewRepositoriesJSONBodyRepositoriesProvider) Valid() bool {
 	}
 }
 
+// Defines values for GetContextBlockParamsType.
+const (
+	GetContextBlockParamsTypeAUTHENTICATION        GetContextBlockParamsType = "AUTHENTICATION"
+	GetContextBlockParamsTypeCROSSWORKSPACETESTING GetContextBlockParamsType = "CROSS_WORKSPACE_TESTING"
+	GetContextBlockParamsTypeEXPLORATION           GetContextBlockParamsType = "EXPLORATION"
+	GetContextBlockParamsTypeSYSTEM                GetContextBlockParamsType = "SYSTEM"
+)
+
+// Valid indicates whether the value is a known member of the GetContextBlockParamsType enum.
+func (e GetContextBlockParamsType) Valid() bool {
+	switch e {
+	case GetContextBlockParamsTypeAUTHENTICATION:
+		return true
+	case GetContextBlockParamsTypeCROSSWORKSPACETESTING:
+		return true
+	case GetContextBlockParamsTypeEXPLORATION:
+		return true
+	case GetContextBlockParamsTypeSYSTEM:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SetContextBlockParamsType.
 const (
 	SetContextBlockParamsTypeAUTHENTICATION        SetContextBlockParamsType = "AUTHENTICATION"
 	SetContextBlockParamsTypeCROSSWORKSPACETESTING SetContextBlockParamsType = "CROSS_WORKSPACE_TESTING"
 	SetContextBlockParamsTypeEXPLORATION           SetContextBlockParamsType = "EXPLORATION"
+	SetContextBlockParamsTypeSYSTEM                SetContextBlockParamsType = "SYSTEM"
 )
 
 // Valid indicates whether the value is a known member of the SetContextBlockParamsType enum.
@@ -2536,23 +2600,7 @@ func (e SetContextBlockParamsType) Valid() bool {
 		return true
 	case SetContextBlockParamsTypeEXPLORATION:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CredentialCreationOptionsParamsCrossWorkspace1.
-const (
-	CredentialCreationOptionsParamsCrossWorkspace1False CredentialCreationOptionsParamsCrossWorkspace1 = "false"
-	CredentialCreationOptionsParamsCrossWorkspace1True  CredentialCreationOptionsParamsCrossWorkspace1 = "true"
-)
-
-// Valid indicates whether the value is a known member of the CredentialCreationOptionsParamsCrossWorkspace1 enum.
-func (e CredentialCreationOptionsParamsCrossWorkspace1) Valid() bool {
-	switch e {
-	case CredentialCreationOptionsParamsCrossWorkspace1False:
-		return true
-	case CredentialCreationOptionsParamsCrossWorkspace1True:
+	case SetContextBlockParamsTypeSYSTEM:
 		return true
 	default:
 		return false
@@ -2637,24 +2685,6 @@ func (e ListDependenciesParamsSeverities) Valid() bool {
 	case ListDependenciesParamsSeveritiesMEDIUM:
 		return true
 	case ListDependenciesParamsSeveritiesUNKNOWN:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListDependenciesParamsVulnerable1.
-const (
-	ListDependenciesParamsVulnerable1False ListDependenciesParamsVulnerable1 = "false"
-	ListDependenciesParamsVulnerable1True  ListDependenciesParamsVulnerable1 = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListDependenciesParamsVulnerable1 enum.
-func (e ListDependenciesParamsVulnerable1) Valid() bool {
-	switch e {
-	case ListDependenciesParamsVulnerable1False:
-		return true
-	case ListDependenciesParamsVulnerable1True:
 		return true
 	default:
 		return false
@@ -2928,24 +2958,6 @@ func (e UnsnoozeInboxItem200JSONResponseBodyOk) Valid() bool {
 	}
 }
 
-// Defines values for ListNetworkEventsParamsInScope.
-const (
-	ListNetworkEventsParamsInScopeFalse ListNetworkEventsParamsInScope = "false"
-	ListNetworkEventsParamsInScopeTrue  ListNetworkEventsParamsInScope = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListNetworkEventsParamsInScope enum.
-func (e ListNetworkEventsParamsInScope) Valid() bool {
-	switch e {
-	case ListNetworkEventsParamsInScopeFalse:
-		return true
-	case ListNetworkEventsParamsInScopeTrue:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for GetOnboardingStatus200JSONResponseBodyPlan.
 const (
 	Free GetOnboardingStatus200JSONResponseBodyPlan = "free"
@@ -3047,6 +3059,7 @@ func (e ListPentestChecksParamsStatuses) Valid() bool {
 
 // Defines values for UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency.
 const (
+	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyBIWEEKLY  UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "BIWEEKLY"
 	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyDAILY     UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "DAILY"
 	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyMONTHLY   UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "MONTHLY"
 	UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyONDEMAND  UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency = "ON_DEMAND"
@@ -3057,6 +3070,8 @@ const (
 // Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency enum.
 func (e UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency) Valid() bool {
 	switch e {
+	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyBIWEEKLY:
+		return true
 	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyDAILY:
 		return true
 	case UpdatePentestScheduleJSONBodyAssetDiscoveryFrequencyMONTHLY:
@@ -3074,6 +3089,7 @@ func (e UpdatePentestScheduleJSONBodyAssetDiscoveryFrequency) Valid() bool {
 
 // Defines values for UpdatePentestScheduleJSONBodyGrayboxFrequency.
 const (
+	UpdatePentestScheduleJSONBodyGrayboxFrequencyBIWEEKLY  UpdatePentestScheduleJSONBodyGrayboxFrequency = "BIWEEKLY"
 	UpdatePentestScheduleJSONBodyGrayboxFrequencyDAILY     UpdatePentestScheduleJSONBodyGrayboxFrequency = "DAILY"
 	UpdatePentestScheduleJSONBodyGrayboxFrequencyMONTHLY   UpdatePentestScheduleJSONBodyGrayboxFrequency = "MONTHLY"
 	UpdatePentestScheduleJSONBodyGrayboxFrequencyONDEMAND  UpdatePentestScheduleJSONBodyGrayboxFrequency = "ON_DEMAND"
@@ -3084,6 +3100,8 @@ const (
 // Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyGrayboxFrequency enum.
 func (e UpdatePentestScheduleJSONBodyGrayboxFrequency) Valid() bool {
 	switch e {
+	case UpdatePentestScheduleJSONBodyGrayboxFrequencyBIWEEKLY:
+		return true
 	case UpdatePentestScheduleJSONBodyGrayboxFrequencyDAILY:
 		return true
 	case UpdatePentestScheduleJSONBodyGrayboxFrequencyMONTHLY:
@@ -3101,6 +3119,7 @@ func (e UpdatePentestScheduleJSONBodyGrayboxFrequency) Valid() bool {
 
 // Defines values for UpdatePentestScheduleJSONBodyWhiteboxFrequency.
 const (
+	UpdatePentestScheduleJSONBodyWhiteboxFrequencyBIWEEKLY  UpdatePentestScheduleJSONBodyWhiteboxFrequency = "BIWEEKLY"
 	UpdatePentestScheduleJSONBodyWhiteboxFrequencyDAILY     UpdatePentestScheduleJSONBodyWhiteboxFrequency = "DAILY"
 	UpdatePentestScheduleJSONBodyWhiteboxFrequencyMONTHLY   UpdatePentestScheduleJSONBodyWhiteboxFrequency = "MONTHLY"
 	UpdatePentestScheduleJSONBodyWhiteboxFrequencyONDEMAND  UpdatePentestScheduleJSONBodyWhiteboxFrequency = "ON_DEMAND"
@@ -3111,6 +3130,8 @@ const (
 // Valid indicates whether the value is a known member of the UpdatePentestScheduleJSONBodyWhiteboxFrequency enum.
 func (e UpdatePentestScheduleJSONBodyWhiteboxFrequency) Valid() bool {
 	switch e {
+	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyBIWEEKLY:
+		return true
 	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyDAILY:
 		return true
 	case UpdatePentestScheduleJSONBodyWhiteboxFrequencyMONTHLY:
@@ -3135,45 +3156,6 @@ const (
 func (e DeletePentestTimeWindow200JSONResponseBodyOk) Valid() bool {
 	switch e {
 	case DeletePentestTimeWindow200JSONResponseBodyOkTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetReportExport200JSONResponseBodyReportsReportType.
-const (
-	GetReportExport200JSONResponseBodyReportsReportTypeAttestationLetter GetReportExport200JSONResponseBodyReportsReportType = "attestation_letter"
-	GetReportExport200JSONResponseBodyReportsReportTypeCustomerFacing    GetReportExport200JSONResponseBodyReportsReportType = "customer_facing"
-	GetReportExport200JSONResponseBodyReportsReportTypeInternal          GetReportExport200JSONResponseBodyReportsReportType = "internal"
-)
-
-// Valid indicates whether the value is a known member of the GetReportExport200JSONResponseBodyReportsReportType enum.
-func (e GetReportExport200JSONResponseBodyReportsReportType) Valid() bool {
-	switch e {
-	case GetReportExport200JSONResponseBodyReportsReportTypeAttestationLetter:
-		return true
-	case GetReportExport200JSONResponseBodyReportsReportTypeCustomerFacing:
-		return true
-	case GetReportExport200JSONResponseBodyReportsReportTypeInternal:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetReportExport200JSONResponseBodyReportsStatus.
-const (
-	GetReportExport200JSONResponseBodyReportsStatusDraft     GetReportExport200JSONResponseBodyReportsStatus = "draft"
-	GetReportExport200JSONResponseBodyReportsStatusFinalized GetReportExport200JSONResponseBodyReportsStatus = "finalized"
-)
-
-// Valid indicates whether the value is a known member of the GetReportExport200JSONResponseBodyReportsStatus enum.
-func (e GetReportExport200JSONResponseBodyReportsStatus) Valid() bool {
-	switch e {
-	case GetReportExport200JSONResponseBodyReportsStatusDraft:
-		return true
-	case GetReportExport200JSONResponseBodyReportsStatusFinalized:
 		return true
 	default:
 		return false
@@ -3234,45 +3216,6 @@ const (
 func (e DeleteReportScope200JSONResponseBodyOk) Valid() bool {
 	switch e {
 	case DeleteReportScope200JSONResponseBodyOkTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListReports200JSONResponseBodyReportType.
-const (
-	ListReports200JSONResponseBodyReportTypeAttestationLetter ListReports200JSONResponseBodyReportType = "attestation_letter"
-	ListReports200JSONResponseBodyReportTypeCustomerFacing    ListReports200JSONResponseBodyReportType = "customer_facing"
-	ListReports200JSONResponseBodyReportTypeInternal          ListReports200JSONResponseBodyReportType = "internal"
-)
-
-// Valid indicates whether the value is a known member of the ListReports200JSONResponseBodyReportType enum.
-func (e ListReports200JSONResponseBodyReportType) Valid() bool {
-	switch e {
-	case ListReports200JSONResponseBodyReportTypeAttestationLetter:
-		return true
-	case ListReports200JSONResponseBodyReportTypeCustomerFacing:
-		return true
-	case ListReports200JSONResponseBodyReportTypeInternal:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListReports200JSONResponseBodyStatus.
-const (
-	ListReports200JSONResponseBodyStatusDraft     ListReports200JSONResponseBodyStatus = "draft"
-	ListReports200JSONResponseBodyStatusFinalized ListReports200JSONResponseBodyStatus = "finalized"
-)
-
-// Valid indicates whether the value is a known member of the ListReports200JSONResponseBodyStatus enum.
-func (e ListReports200JSONResponseBodyStatus) Valid() bool {
-	switch e {
-	case ListReports200JSONResponseBodyStatusDraft:
-		return true
-	case ListReports200JSONResponseBodyStatusFinalized:
 		return true
 	default:
 		return false
@@ -3348,42 +3291,6 @@ func (e ListRoutesParamsRouteTypes) Valid() bool {
 	case ListRoutesParamsRouteTypesWebpage:
 		return true
 	case ListRoutesParamsRouteTypesWebsocketEndpoint:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListRoutesParamsInScope.
-const (
-	ListRoutesParamsInScopeFalse ListRoutesParamsInScope = "false"
-	ListRoutesParamsInScopeTrue  ListRoutesParamsInScope = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListRoutesParamsInScope enum.
-func (e ListRoutesParamsInScope) Valid() bool {
-	switch e {
-	case ListRoutesParamsInScopeFalse:
-		return true
-	case ListRoutesParamsInScopeTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListRoutesParamsArchived.
-const (
-	ListRoutesParamsArchivedFalse ListRoutesParamsArchived = "false"
-	ListRoutesParamsArchivedTrue  ListRoutesParamsArchived = "true"
-)
-
-// Valid indicates whether the value is a known member of the ListRoutesParamsArchived enum.
-func (e ListRoutesParamsArchived) Valid() bool {
-	switch e {
-	case ListRoutesParamsArchivedFalse:
-		return true
-	case ListRoutesParamsArchivedTrue:
 		return true
 	default:
 		return false
@@ -3536,6 +3443,65 @@ func (e ListWebsocketMessagesParamsDirection) Valid() bool {
 		return false
 	}
 }
+
+// Advisory defines model for Advisory.
+type Advisory struct {
+	// Id CVE or other advisory identifier.
+	Id        string `json:"id"`
+	Published string `json:"published"`
+	Severity  string `json:"severity"`
+	Title     string `json:"title"`
+	Url       string `json:"url"`
+}
+
+// AdvisoryScan defines model for AdvisoryScan.
+type AdvisoryScan struct {
+	// AdvisoryCount Number of security advisories whose check ran.
+	AdvisoryCount  int     `json:"advisoryCount"`
+	ApplicationId  string  `json:"applicationId"`
+	ApplicationUrl *string `json:"applicationUrl"`
+	Error          *string `json:"error"`
+
+	// Findings Findings the scan reported that are visible to this caller. Matches stay hidden until validated.
+	Findings []struct {
+		Id    string `json:"id"`
+		Title string `json:"title"`
+	} `json:"findings"`
+	Id        string `json:"id"`
+	ScannedAt string `json:"scannedAt"`
+
+	// Status complete: every check ran. failed: the scan did not finish, which is not evidence the application is unaffected. skipped: the application could not be scanned, e.g. out of scope or unverified.
+	Status AdvisoryScanStatus `json:"status"`
+}
+
+// AdvisoryScanStatus complete: every check ran. failed: the scan did not finish, which is not evidence the application is unaffected. skipped: the application could not be scanned, e.g. out of scope or unverified.
+type AdvisoryScanStatus string
+
+// AdvisoryScanDetail defines model for AdvisoryScanDetail.
+type AdvisoryScanDetail struct {
+	// Advisories The security advisories whose check ran, newest first.
+	Advisories []Advisory `json:"advisories"`
+
+	// AdvisoryCount Number of security advisories whose check ran.
+	AdvisoryCount  int     `json:"advisoryCount"`
+	ApplicationId  string  `json:"applicationId"`
+	ApplicationUrl *string `json:"applicationUrl"`
+	Error          *string `json:"error"`
+
+	// Findings Findings the scan reported that are visible to this caller. Matches stay hidden until validated.
+	Findings []struct {
+		Id    string `json:"id"`
+		Title string `json:"title"`
+	} `json:"findings"`
+	Id        string `json:"id"`
+	ScannedAt string `json:"scannedAt"`
+
+	// Status complete: every check ran. failed: the scan did not finish, which is not evidence the application is unaffected. skipped: the application could not be scanned, e.g. out of scope or unverified.
+	Status AdvisoryScanDetailStatus `json:"status"`
+}
+
+// AdvisoryScanDetailStatus complete: every check ran. failed: the scan did not finish, which is not evidence the application is unaffected. skipped: the application could not be scanned, e.g. out of scope or unverified.
+type AdvisoryScanDetailStatus string
 
 // AgentTicket defines model for AgentTicket.
 type AgentTicket struct {
@@ -3927,7 +3893,10 @@ type CreateGoogleCredential struct {
 		Name  string `json:"name"`
 		Value string `json:"value"`
 	} `json:"customHeaders,omitempty"`
-	EntityId         *openapi_types.UUID        `json:"entityId,omitempty"`
+	EntityId *openapi_types.UUID `json:"entityId,omitempty"`
+	Google   *struct {
+		Email string `json:"email"`
+	} `json:"google,omitempty"`
 	Instructions     *string                    `json:"instructions"`
 	IsCrossWorkspace *bool                      `json:"isCrossWorkspace,omitempty"`
 	LoginUrl         *string                    `json:"loginUrl"`
@@ -4344,6 +4313,34 @@ type InboxApplication struct {
 	UrlsCount      int    `json:"urlsCount"`
 }
 
+// InboxApplicationsItem defines model for InboxApplicationsItem.
+type InboxApplicationsItem struct {
+	Applications []InboxApplication        `json:"applications"`
+	At           string                    `json:"at"`
+	Id           string                    `json:"id"`
+	Kind         InboxApplicationsItemKind `json:"kind"`
+	MemberIds    []string                  `json:"memberIds"`
+	ReadKey      string                    `json:"readKey"`
+}
+
+// InboxApplicationsItemKind defines model for InboxApplicationsItem.Kind.
+type InboxApplicationsItemKind string
+
+// InboxDomainVerificationItem defines model for InboxDomainVerificationItem.
+type InboxDomainVerificationItem struct {
+	Applications []InboxApplication              `json:"applications"`
+	At           string                          `json:"at"`
+	Domain       string                          `json:"domain"`
+	DomainId     string                          `json:"domainId"`
+	Id           string                          `json:"id"`
+	Kind         InboxDomainVerificationItemKind `json:"kind"`
+	MemberIds    []string                        `json:"memberIds"`
+	ReadKey      string                          `json:"readKey"`
+}
+
+// InboxDomainVerificationItemKind defines model for InboxDomainVerificationItem.Kind.
+type InboxDomainVerificationItemKind string
+
 // InboxFinding defines model for InboxFinding.
 type InboxFinding struct {
 	Application *struct {
@@ -4395,85 +4392,42 @@ type InboxFindingSourceKind string
 // InboxFindingValidationStatus defines model for InboxFinding.ValidationStatus.
 type InboxFindingValidationStatus string
 
-// InboxItem defines model for InboxItem.
-type InboxItem struct {
-	union json.RawMessage
+// InboxFindingItem defines model for InboxFindingItem.
+type InboxFindingItem struct {
+	At        string               `json:"at"`
+	Finding   InboxFinding         `json:"finding"`
+	Id        string               `json:"id"`
+	Kind      InboxFindingItemKind `json:"kind"`
+	MemberIds []string             `json:"memberIds"`
+	ReadKey   string               `json:"readKey"`
 }
 
-// InboxItem0 defines model for InboxItem.0.
-type InboxItem0 struct {
-	At        string         `json:"at"`
-	Finding   InboxFinding   `json:"finding"`
-	Id        string         `json:"id"`
-	Kind      InboxItem0Kind `json:"kind"`
-	MemberIds []string       `json:"memberIds"`
-	ReadKey   string         `json:"readKey"`
+// InboxFindingItemKind defines model for InboxFindingItem.Kind.
+type InboxFindingItemKind string
+
+// InboxFirstPentestItem defines model for InboxFirstPentestItem.
+type InboxFirstPentestItem struct {
+	At        string                          `json:"at"`
+	BlockedBy *InboxFirstPentestItemBlockedBy `json:"blockedBy"`
+	Id        string                          `json:"id"`
+	Kind      InboxFirstPentestItemKind       `json:"kind"`
+	MemberIds []string                        `json:"memberIds"`
+	ReadKey   string                          `json:"readKey"`
 }
 
-// InboxItem0Kind defines model for InboxItem.0.Kind.
-type InboxItem0Kind string
+// InboxFirstPentestItemBlockedBy defines model for InboxFirstPentestItem.BlockedBy.
+type InboxFirstPentestItemBlockedBy string
 
-// InboxItem1 defines model for InboxItem.1.
-type InboxItem1 struct {
-	At        string         `json:"at"`
-	Findings  []InboxFinding `json:"findings"`
-	Id        string         `json:"id"`
-	Kind      InboxItem1Kind `json:"kind"`
-	MemberIds []string       `json:"memberIds"`
-	ReadKey   string         `json:"readKey"`
-}
+// InboxFirstPentestItemKind defines model for InboxFirstPentestItem.Kind.
+type InboxFirstPentestItemKind string
 
-// InboxItem1Kind defines model for InboxItem.1.Kind.
-type InboxItem1Kind string
-
-// InboxItem2 defines model for InboxItem.2.
-type InboxItem2 struct {
-	Applications []InboxApplication `json:"applications"`
-	At           string             `json:"at"`
-	Id           string             `json:"id"`
-	Kind         InboxItem2Kind     `json:"kind"`
-	MemberIds    []string           `json:"memberIds"`
-	ReadKey      string             `json:"readKey"`
-}
-
-// InboxItem2Kind defines model for InboxItem.2.Kind.
-type InboxItem2Kind string
-
-// InboxItem3 defines model for InboxItem.3.
-type InboxItem3 struct {
-	Applications []InboxApplication `json:"applications"`
-	At           string             `json:"at"`
-	Domain       string             `json:"domain"`
-	DomainId     string             `json:"domainId"`
-	Id           string             `json:"id"`
-	Kind         InboxItem3Kind     `json:"kind"`
-	MemberIds    []string           `json:"memberIds"`
-	ReadKey      string             `json:"readKey"`
-}
-
-// InboxItem3Kind defines model for InboxItem.3.Kind.
-type InboxItem3Kind string
-
-// InboxItem4 defines model for InboxItem.4.
-type InboxItem4 struct {
-	At        string         `json:"at"`
-	Id        string         `json:"id"`
-	Kind      InboxItem4Kind `json:"kind"`
-	MemberIds []string       `json:"memberIds"`
-	ReadKey   string         `json:"readKey"`
-	Tickets   []InboxTicket  `json:"tickets"`
-}
-
-// InboxItem4Kind defines model for InboxItem.4.Kind.
-type InboxItem4Kind string
-
-// InboxItem5 defines model for InboxItem.5.
-type InboxItem5 struct {
-	At           string         `json:"at"`
-	Id           string         `json:"id"`
-	Kind         InboxItem5Kind `json:"kind"`
-	MemberIds    []string       `json:"memberIds"`
-	ReadKey      string         `json:"readKey"`
+// InboxGithubAccessItem defines model for InboxGithubAccessItem.
+type InboxGithubAccessItem struct {
+	At           string                    `json:"at"`
+	Id           string                    `json:"id"`
+	Kind         InboxGithubAccessItemKind `json:"kind"`
+	MemberIds    []string                  `json:"memberIds"`
+	ReadKey      string                    `json:"readKey"`
 	Repositories []struct {
 		AccessFailed bool   `json:"accessFailed"`
 		Id           string `json:"id"`
@@ -4482,27 +4436,29 @@ type InboxItem5 struct {
 	} `json:"repositories"`
 }
 
-// InboxItem5Kind defines model for InboxItem.5.Kind.
-type InboxItem5Kind string
+// InboxGithubAccessItemKind defines model for InboxGithubAccessItem.Kind.
+type InboxGithubAccessItemKind string
 
-// InboxItem6 defines model for InboxItem.6.
-type InboxItem6 struct {
-	At        string               `json:"at"`
-	BlockedBy *InboxItem6BlockedBy `json:"blockedBy"`
-	Id        string               `json:"id"`
-	Kind      InboxItem6Kind       `json:"kind"`
-	MemberIds []string             `json:"memberIds"`
-	ReadKey   string               `json:"readKey"`
+// InboxItem defines model for InboxItem.
+type InboxItem struct {
+	union json.RawMessage
 }
 
-// InboxItem6BlockedBy defines model for InboxItem.6.BlockedBy.
-type InboxItem6BlockedBy string
+// InboxMinorFindingsItem defines model for InboxMinorFindingsItem.
+type InboxMinorFindingsItem struct {
+	At        string                     `json:"at"`
+	Findings  []InboxFinding             `json:"findings"`
+	Id        string                     `json:"id"`
+	Kind      InboxMinorFindingsItemKind `json:"kind"`
+	MemberIds []string                   `json:"memberIds"`
+	ReadKey   string                     `json:"readKey"`
+}
 
-// InboxItem6Kind defines model for InboxItem.6.Kind.
-type InboxItem6Kind string
+// InboxMinorFindingsItemKind defines model for InboxMinorFindingsItem.Kind.
+type InboxMinorFindingsItemKind string
 
-// InboxItem7 defines model for InboxItem.7.
-type InboxItem7 struct {
+// InboxMonitoringQuestionsItem defines model for InboxMonitoringQuestionsItem.
+type InboxMonitoringQuestionsItem struct {
 	At    string `json:"at"`
 	Cases []struct {
 		CreatedAt   string  `json:"createdAt"`
@@ -4512,14 +4468,14 @@ type InboxItem7 struct {
 		Severity    string  `json:"severity"`
 		Title       string  `json:"title"`
 	} `json:"cases"`
-	Id        string         `json:"id"`
-	Kind      InboxItem7Kind `json:"kind"`
-	MemberIds []string       `json:"memberIds"`
-	ReadKey   string         `json:"readKey"`
+	Id        string                           `json:"id"`
+	Kind      InboxMonitoringQuestionsItemKind `json:"kind"`
+	MemberIds []string                         `json:"memberIds"`
+	ReadKey   string                           `json:"readKey"`
 }
 
-// InboxItem7Kind defines model for InboxItem.7.Kind.
-type InboxItem7Kind string
+// InboxMonitoringQuestionsItemKind defines model for InboxMonitoringQuestionsItem.Kind.
+type InboxMonitoringQuestionsItemKind string
 
 // InboxTicket defines model for InboxTicket.
 type InboxTicket struct {
@@ -4552,6 +4508,19 @@ type InboxTicketResponseMode string
 
 // InboxTicketStatus defines model for InboxTicket.Status.
 type InboxTicketStatus string
+
+// InboxTicketsItem defines model for InboxTicketsItem.
+type InboxTicketsItem struct {
+	At        string               `json:"at"`
+	Id        string               `json:"id"`
+	Kind      InboxTicketsItemKind `json:"kind"`
+	MemberIds []string             `json:"memberIds"`
+	ReadKey   string               `json:"readKey"`
+	Tickets   []InboxTicket        `json:"tickets"`
+}
+
+// InboxTicketsItemKind defines model for InboxTicketsItem.Kind.
+type InboxTicketsItemKind string
 
 // InjectionPoint defines model for InjectionPoint.
 type InjectionPoint struct {
@@ -4767,7 +4736,7 @@ type PentestTimeWindowInput struct {
 	// DayOfWeek Day of the week, 0 = Sunday to 6 = Saturday.
 	DayOfWeek int `json:"dayOfWeek"`
 
-	// EndHour End hour, exclusive. 24 means end of day and is returned as 0. An end before the start runs past midnight.
+	// EndHour End hour, exclusive. 0 and 24 both mean end of day, which is returned as 24. An end before the start runs past midnight.
 	EndHour int `json:"endHour"`
 
 	// StartHour Start hour, 0-23.
@@ -4809,6 +4778,28 @@ type Process struct {
 
 // ProcessStatus defines model for Process.Status.
 type ProcessStatus string
+
+// Report defines model for Report.
+type Report struct {
+	CreatedAt           string           `json:"createdAt"`
+	ExportFolderId      string           `json:"exportFolderId"`
+	Id                  string           `json:"id"`
+	LastVersionAt       *string          `json:"lastVersionAt"`
+	ReportType          ReportReportType `json:"reportType"`
+	ScopeApplicationId  *string          `json:"scopeApplicationId"`
+	ScopeApplicationIds *[]string        `json:"scopeApplicationIds"`
+
+	// ScopeName Name of the report scope this export was generated for.
+	ScopeName *string      `json:"scopeName"`
+	Status    ReportStatus `json:"status"`
+	Title     string       `json:"title"`
+}
+
+// ReportReportType defines model for Report.ReportType.
+type ReportReportType string
+
+// ReportStatus defines model for Report.Status.
+type ReportStatus string
 
 // ReportScope defines model for ReportScope.
 type ReportScope struct {
@@ -5146,6 +5137,13 @@ type WorkspaceUsage struct {
 	WhiteboxAllowed        bool   `json:"whiteboxAllowed"`
 }
 
+// ListAdvisoryScansParams defines parameters for ListAdvisoryScans.
+type ListAdvisoryScansParams struct {
+	Page          *int                `form:"page,omitempty" json:"page,omitempty"`
+	Size          *int                `form:"size,omitempty" json:"size,omitempty"`
+	ApplicationId *openapi_types.UUID `form:"applicationId,omitempty" json:"applicationId,omitempty"`
+}
+
 // ListAgentTicketsParams defines parameters for ListAgentTickets.
 type ListAgentTicketsParams struct {
 	Status *ListAgentTicketsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
@@ -5178,23 +5176,14 @@ type AnswerAgentTicket200JSONResponseBodyStatus string
 
 // ListApplicationsParams defines parameters for ListApplications.
 type ListApplicationsParams struct {
-	Page                *int                                  `form:"page,omitempty" json:"page,omitempty"`
-	Size                *int                                  `form:"size,omitempty" json:"size,omitempty"`
-	InScope             *ListApplicationsParamsInScope        `form:"inScope,omitempty" json:"inScope,omitempty"`
-	RootOnly            *ListApplicationsParamsRootOnly       `form:"rootOnly,omitempty" json:"rootOnly,omitempty"`
-	RequiresReview      *ListApplicationsParamsRequiresReview `form:"requiresReview,omitempty" json:"requiresReview,omitempty"`
-	ParentApplicationId *openapi_types.UUID                   `form:"parentApplicationId,omitempty" json:"parentApplicationId,omitempty"`
-	Search              *string                               `form:"search,omitempty" json:"search,omitempty"`
+	Page                *int                `form:"page,omitempty" json:"page,omitempty"`
+	Size                *int                `form:"size,omitempty" json:"size,omitempty"`
+	InScope             *bool               `form:"inScope,omitempty" json:"inScope,omitempty"`
+	RootOnly            *bool               `form:"rootOnly,omitempty" json:"rootOnly,omitempty"`
+	RequiresReview      *bool               `form:"requiresReview,omitempty" json:"requiresReview,omitempty"`
+	ParentApplicationId *openapi_types.UUID `form:"parentApplicationId,omitempty" json:"parentApplicationId,omitempty"`
+	Search              *string             `form:"search,omitempty" json:"search,omitempty"`
 }
-
-// ListApplicationsParamsInScope defines parameters for ListApplications.
-type ListApplicationsParamsInScope string
-
-// ListApplicationsParamsRootOnly defines parameters for ListApplications.
-type ListApplicationsParamsRootOnly string
-
-// ListApplicationsParamsRequiresReview defines parameters for ListApplications.
-type ListApplicationsParamsRequiresReview string
 
 // CreateApplicationJSONBody defines body for CreateApplication for application/json ContentType.
 type CreateApplicationJSONBody struct {
@@ -5347,6 +5336,9 @@ type UpdateCodeReviewRepositoryScopeJSONBody struct {
 	Include []string `json:"include"`
 }
 
+// GetContextBlockParamsType defines parameters for GetContextBlock.
+type GetContextBlockParamsType string
+
 // SetContextBlockJSONBody defines body for SetContextBlock for application/json ContentType.
 type SetContextBlockJSONBody struct {
 	Instructions string `json:"instructions"`
@@ -5370,19 +5362,8 @@ type CreateCredentialEntryLinkJSONBody struct {
 
 // CredentialCreationOptionsParams defines parameters for CredentialCreationOptions.
 type CredentialCreationOptionsParams struct {
-	ApplicationIds *[]openapi_types.UUID                          `form:"applicationIds,omitempty" json:"applicationIds,omitempty"`
-	CrossWorkspace *CredentialCreationOptionsParamsCrossWorkspace `form:"crossWorkspace,omitempty" json:"crossWorkspace,omitempty"`
-}
-
-// CredentialCreationOptionsParamsCrossWorkspace0 defines parameters for CredentialCreationOptions.
-type CredentialCreationOptionsParamsCrossWorkspace0 = bool
-
-// CredentialCreationOptionsParamsCrossWorkspace1 defines parameters for CredentialCreationOptions.
-type CredentialCreationOptionsParamsCrossWorkspace1 string
-
-// CredentialCreationOptionsParamsCrossWorkspace defines parameters for CredentialCreationOptions.
-type CredentialCreationOptionsParamsCrossWorkspace struct {
-	union json.RawMessage
+	ApplicationIds *[]openapi_types.UUID `form:"applicationIds,omitempty" json:"applicationIds,omitempty"`
+	CrossWorkspace *bool                 `form:"crossWorkspace,omitempty" json:"crossWorkspace,omitempty"`
 }
 
 // DeleteCredential200JSONResponseBodyOk defines model for DeleteCredential200JSONResponseBody.Ok.
@@ -5438,22 +5419,11 @@ type ListDependenciesParams struct {
 	Repositories *[]string                           `form:"repositories,omitempty" json:"repositories,omitempty"`
 	Ecosystems   *[]string                           `form:"ecosystems,omitempty" json:"ecosystems,omitempty"`
 	Severities   *[]ListDependenciesParamsSeverities `form:"severities,omitempty" json:"severities,omitempty"`
-	Vulnerable   *ListDependenciesParamsVulnerable   `form:"vulnerable,omitempty" json:"vulnerable,omitempty"`
+	Vulnerable   *bool                               `form:"vulnerable,omitempty" json:"vulnerable,omitempty"`
 }
 
 // ListDependenciesParamsSeverities defines parameters for ListDependencies.
 type ListDependenciesParamsSeverities string
-
-// ListDependenciesParamsVulnerable0 defines parameters for ListDependencies.
-type ListDependenciesParamsVulnerable0 = bool
-
-// ListDependenciesParamsVulnerable1 defines parameters for ListDependencies.
-type ListDependenciesParamsVulnerable1 string
-
-// ListDependenciesParamsVulnerable defines parameters for ListDependencies.
-type ListDependenciesParamsVulnerable struct {
-	union json.RawMessage
-}
 
 // UpdateDomainAutoIncludeJSONBody defines body for UpdateDomainAutoInclude for application/json ContentType.
 type UpdateDomainAutoIncludeJSONBody struct {
@@ -5550,18 +5520,15 @@ type ListInjectionPointsParams struct {
 
 // ListNetworkEventsParams defines parameters for ListNetworkEvents.
 type ListNetworkEventsParams struct {
-	Page                *int                            `form:"page,omitempty" json:"page,omitempty"`
-	Size                *int                            `form:"size,omitempty" json:"size,omitempty"`
-	ResourceTypes       *[]string                       `form:"resourceTypes,omitempty" json:"resourceTypes,omitempty"`
-	Methods             *[]string                       `form:"methods,omitempty" json:"methods,omitempty"`
-	ResponseStatusCodes *[]int                          `form:"responseStatusCodes,omitempty" json:"responseStatusCodes,omitempty"`
-	InScope             *ListNetworkEventsParamsInScope `form:"inScope,omitempty" json:"inScope,omitempty"`
-	Search              *string                         `form:"search,omitempty" json:"search,omitempty"`
-	RouteId             *openapi_types.UUID             `form:"routeId,omitempty" json:"routeId,omitempty"`
+	Page                *int                `form:"page,omitempty" json:"page,omitempty"`
+	Size                *int                `form:"size,omitempty" json:"size,omitempty"`
+	ResourceTypes       *[]string           `form:"resourceTypes,omitempty" json:"resourceTypes,omitempty"`
+	Methods             *[]string           `form:"methods,omitempty" json:"methods,omitempty"`
+	ResponseStatusCodes *[]int              `form:"responseStatusCodes,omitempty" json:"responseStatusCodes,omitempty"`
+	InScope             *bool               `form:"inScope,omitempty" json:"inScope,omitempty"`
+	Search              *string             `form:"search,omitempty" json:"search,omitempty"`
+	RouteId             *openapi_types.UUID `form:"routeId,omitempty" json:"routeId,omitempty"`
 }
-
-// ListNetworkEventsParamsInScope defines parameters for ListNetworkEvents.
-type ListNetworkEventsParamsInScope string
 
 // GetOnboardingStatus200JSONResponseBodyPlan defines model for GetOnboardingStatus200JSONResponseBody.Plan.
 type GetOnboardingStatus200JSONResponseBodyPlan string
@@ -5622,7 +5589,7 @@ type CreatePentestTimeWindowJSONBody struct {
 	// DayOfWeek Day of the week, 0 = Sunday to 6 = Saturday.
 	DayOfWeek int `json:"dayOfWeek"`
 
-	// EndHour End hour, exclusive. 24 means end of day and is returned as 0. An end before the start runs past midnight.
+	// EndHour End hour, exclusive. 0 and 24 both mean end of day, which is returned as 24. An end before the start runs past midnight.
 	EndHour int `json:"endHour"`
 
 	// StartHour Start hour, 0-23.
@@ -5646,12 +5613,6 @@ type ListPastProcessesParams struct {
 	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
-// GetReportExport200JSONResponseBodyReportsReportType defines model for GetReportExport200JSONResponseBody.Reports.ReportType.
-type GetReportExport200JSONResponseBodyReportsReportType string
-
-// GetReportExport200JSONResponseBodyReportsStatus defines model for GetReportExport200JSONResponseBody.Reports.Status.
-type GetReportExport200JSONResponseBodyReportsStatus string
-
 // GetReportExport200JSONResponseBodyStatus defines model for GetReportExport200JSONResponseBody.Status.
 type GetReportExport200JSONResponseBodyStatus string
 
@@ -5674,12 +5635,6 @@ type UpdateReportScopeJSONBody struct {
 type ListReportsParams struct {
 	ExportId *openapi_types.UUID `form:"exportId,omitempty" json:"exportId,omitempty"`
 }
-
-// ListReports200JSONResponseBodyReportType defines model for ListReports200JSONResponseBody.ReportType.
-type ListReports200JSONResponseBodyReportType string
-
-// ListReports200JSONResponseBodyStatus defines model for ListReports200JSONResponseBody.Status.
-type ListReports200JSONResponseBodyStatus string
 
 // GenerateReportJSONBody defines body for GenerateReport for application/json ContentType.
 type GenerateReportJSONBody struct {
@@ -5714,21 +5669,15 @@ type ListRoutesParams struct {
 	Page           *int                              `form:"page,omitempty" json:"page,omitempty"`
 	Size           *int                              `form:"size,omitempty" json:"size,omitempty"`
 	RouteTypes     *[]ListRoutesParamsRouteTypes     `form:"routeTypes,omitempty" json:"routeTypes,omitempty"`
-	InScope        *ListRoutesParamsInScope          `form:"inScope,omitempty" json:"inScope,omitempty"`
+	InScope        *bool                             `form:"inScope,omitempty" json:"inScope,omitempty"`
 	ApplicationId  *openapi_types.UUID               `form:"applicationId,omitempty" json:"applicationId,omitempty"`
 	Search         *string                           `form:"search,omitempty" json:"search,omitempty"`
-	Archived       *ListRoutesParamsArchived         `form:"archived,omitempty" json:"archived,omitempty"`
+	Archived       *bool                             `form:"archived,omitempty" json:"archived,omitempty"`
 	SeverityFilter *[]ListRoutesParamsSeverityFilter `form:"severityFilter,omitempty" json:"severityFilter,omitempty"`
 }
 
 // ListRoutesParamsRouteTypes defines parameters for ListRoutes.
 type ListRoutesParamsRouteTypes string
-
-// ListRoutesParamsInScope defines parameters for ListRoutes.
-type ListRoutesParamsInScope string
-
-// ListRoutesParamsArchived defines parameters for ListRoutes.
-type ListRoutesParamsArchived string
 
 // ListRoutesParamsSeverityFilter defines parameters for ListRoutes.
 type ListRoutesParamsSeverityFilter string
@@ -5959,23 +5908,31 @@ type UpdateWorkspaceConfigJSONRequestBody UpdateWorkspaceConfigJSONBody
 // UpsertWorkspaceContextJSONRequestBody defines body for UpsertWorkspaceContext for application/json ContentType.
 type UpsertWorkspaceContextJSONRequestBody UpsertWorkspaceContextJSONBody
 
-// AsInboxItem0 returns the union data inside the InboxItem as a InboxItem0
-func (t InboxItem) AsInboxItem0() (InboxItem0, error) {
-	var body InboxItem0
+// AsInboxFindingItem returns the union data inside the InboxItem as a InboxFindingItem
+func (t InboxItem) AsInboxFindingItem() (InboxFindingItem, error) {
+	var body InboxFindingItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem0 overwrites any union data inside the InboxItem as the provided InboxItem0
-func (t *InboxItem) FromInboxItem0(v InboxItem0) error {
+// FromInboxFindingItem overwrites any union data inside the InboxItem as the provided InboxFindingItem
+func (t *InboxItem) FromInboxFindingItem(v InboxFindingItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"finding"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem0 performs a merge with any union data inside the InboxItem, using the provided InboxItem0
-func (t *InboxItem) MergeInboxItem0(v InboxItem0) error {
+// MergeInboxFindingItem performs a merge with any union data inside the InboxItem, using the provided InboxFindingItem
+func (t *InboxItem) MergeInboxFindingItem(v InboxFindingItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"finding"}`))
 	if err != nil {
 		return err
 	}
@@ -5985,23 +5942,31 @@ func (t *InboxItem) MergeInboxItem0(v InboxItem0) error {
 	return err
 }
 
-// AsInboxItem1 returns the union data inside the InboxItem as a InboxItem1
-func (t InboxItem) AsInboxItem1() (InboxItem1, error) {
-	var body InboxItem1
+// AsInboxMinorFindingsItem returns the union data inside the InboxItem as a InboxMinorFindingsItem
+func (t InboxItem) AsInboxMinorFindingsItem() (InboxMinorFindingsItem, error) {
+	var body InboxMinorFindingsItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem1 overwrites any union data inside the InboxItem as the provided InboxItem1
-func (t *InboxItem) FromInboxItem1(v InboxItem1) error {
+// FromInboxMinorFindingsItem overwrites any union data inside the InboxItem as the provided InboxMinorFindingsItem
+func (t *InboxItem) FromInboxMinorFindingsItem(v InboxMinorFindingsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"minor-findings"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem1 performs a merge with any union data inside the InboxItem, using the provided InboxItem1
-func (t *InboxItem) MergeInboxItem1(v InboxItem1) error {
+// MergeInboxMinorFindingsItem performs a merge with any union data inside the InboxItem, using the provided InboxMinorFindingsItem
+func (t *InboxItem) MergeInboxMinorFindingsItem(v InboxMinorFindingsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"minor-findings"}`))
 	if err != nil {
 		return err
 	}
@@ -6011,23 +5976,31 @@ func (t *InboxItem) MergeInboxItem1(v InboxItem1) error {
 	return err
 }
 
-// AsInboxItem2 returns the union data inside the InboxItem as a InboxItem2
-func (t InboxItem) AsInboxItem2() (InboxItem2, error) {
-	var body InboxItem2
+// AsInboxApplicationsItem returns the union data inside the InboxItem as a InboxApplicationsItem
+func (t InboxItem) AsInboxApplicationsItem() (InboxApplicationsItem, error) {
+	var body InboxApplicationsItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem2 overwrites any union data inside the InboxItem as the provided InboxItem2
-func (t *InboxItem) FromInboxItem2(v InboxItem2) error {
+// FromInboxApplicationsItem overwrites any union data inside the InboxItem as the provided InboxApplicationsItem
+func (t *InboxItem) FromInboxApplicationsItem(v InboxApplicationsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"applications"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem2 performs a merge with any union data inside the InboxItem, using the provided InboxItem2
-func (t *InboxItem) MergeInboxItem2(v InboxItem2) error {
+// MergeInboxApplicationsItem performs a merge with any union data inside the InboxItem, using the provided InboxApplicationsItem
+func (t *InboxItem) MergeInboxApplicationsItem(v InboxApplicationsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"applications"}`))
 	if err != nil {
 		return err
 	}
@@ -6037,23 +6010,31 @@ func (t *InboxItem) MergeInboxItem2(v InboxItem2) error {
 	return err
 }
 
-// AsInboxItem3 returns the union data inside the InboxItem as a InboxItem3
-func (t InboxItem) AsInboxItem3() (InboxItem3, error) {
-	var body InboxItem3
+// AsInboxDomainVerificationItem returns the union data inside the InboxItem as a InboxDomainVerificationItem
+func (t InboxItem) AsInboxDomainVerificationItem() (InboxDomainVerificationItem, error) {
+	var body InboxDomainVerificationItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem3 overwrites any union data inside the InboxItem as the provided InboxItem3
-func (t *InboxItem) FromInboxItem3(v InboxItem3) error {
+// FromInboxDomainVerificationItem overwrites any union data inside the InboxItem as the provided InboxDomainVerificationItem
+func (t *InboxItem) FromInboxDomainVerificationItem(v InboxDomainVerificationItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"domain-verification"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem3 performs a merge with any union data inside the InboxItem, using the provided InboxItem3
-func (t *InboxItem) MergeInboxItem3(v InboxItem3) error {
+// MergeInboxDomainVerificationItem performs a merge with any union data inside the InboxItem, using the provided InboxDomainVerificationItem
+func (t *InboxItem) MergeInboxDomainVerificationItem(v InboxDomainVerificationItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"domain-verification"}`))
 	if err != nil {
 		return err
 	}
@@ -6063,23 +6044,31 @@ func (t *InboxItem) MergeInboxItem3(v InboxItem3) error {
 	return err
 }
 
-// AsInboxItem4 returns the union data inside the InboxItem as a InboxItem4
-func (t InboxItem) AsInboxItem4() (InboxItem4, error) {
-	var body InboxItem4
+// AsInboxTicketsItem returns the union data inside the InboxItem as a InboxTicketsItem
+func (t InboxItem) AsInboxTicketsItem() (InboxTicketsItem, error) {
+	var body InboxTicketsItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem4 overwrites any union data inside the InboxItem as the provided InboxItem4
-func (t *InboxItem) FromInboxItem4(v InboxItem4) error {
+// FromInboxTicketsItem overwrites any union data inside the InboxItem as the provided InboxTicketsItem
+func (t *InboxItem) FromInboxTicketsItem(v InboxTicketsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"tickets"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem4 performs a merge with any union data inside the InboxItem, using the provided InboxItem4
-func (t *InboxItem) MergeInboxItem4(v InboxItem4) error {
+// MergeInboxTicketsItem performs a merge with any union data inside the InboxItem, using the provided InboxTicketsItem
+func (t *InboxItem) MergeInboxTicketsItem(v InboxTicketsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"tickets"}`))
 	if err != nil {
 		return err
 	}
@@ -6089,23 +6078,31 @@ func (t *InboxItem) MergeInboxItem4(v InboxItem4) error {
 	return err
 }
 
-// AsInboxItem5 returns the union data inside the InboxItem as a InboxItem5
-func (t InboxItem) AsInboxItem5() (InboxItem5, error) {
-	var body InboxItem5
+// AsInboxGithubAccessItem returns the union data inside the InboxItem as a InboxGithubAccessItem
+func (t InboxItem) AsInboxGithubAccessItem() (InboxGithubAccessItem, error) {
+	var body InboxGithubAccessItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem5 overwrites any union data inside the InboxItem as the provided InboxItem5
-func (t *InboxItem) FromInboxItem5(v InboxItem5) error {
+// FromInboxGithubAccessItem overwrites any union data inside the InboxItem as the provided InboxGithubAccessItem
+func (t *InboxItem) FromInboxGithubAccessItem(v InboxGithubAccessItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"github-access"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem5 performs a merge with any union data inside the InboxItem, using the provided InboxItem5
-func (t *InboxItem) MergeInboxItem5(v InboxItem5) error {
+// MergeInboxGithubAccessItem performs a merge with any union data inside the InboxItem, using the provided InboxGithubAccessItem
+func (t *InboxItem) MergeInboxGithubAccessItem(v InboxGithubAccessItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"github-access"}`))
 	if err != nil {
 		return err
 	}
@@ -6115,23 +6112,31 @@ func (t *InboxItem) MergeInboxItem5(v InboxItem5) error {
 	return err
 }
 
-// AsInboxItem6 returns the union data inside the InboxItem as a InboxItem6
-func (t InboxItem) AsInboxItem6() (InboxItem6, error) {
-	var body InboxItem6
+// AsInboxFirstPentestItem returns the union data inside the InboxItem as a InboxFirstPentestItem
+func (t InboxItem) AsInboxFirstPentestItem() (InboxFirstPentestItem, error) {
+	var body InboxFirstPentestItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem6 overwrites any union data inside the InboxItem as the provided InboxItem6
-func (t *InboxItem) FromInboxItem6(v InboxItem6) error {
+// FromInboxFirstPentestItem overwrites any union data inside the InboxItem as the provided InboxFirstPentestItem
+func (t *InboxItem) FromInboxFirstPentestItem(v InboxFirstPentestItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"first-pentest"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem6 performs a merge with any union data inside the InboxItem, using the provided InboxItem6
-func (t *InboxItem) MergeInboxItem6(v InboxItem6) error {
+// MergeInboxFirstPentestItem performs a merge with any union data inside the InboxItem, using the provided InboxFirstPentestItem
+func (t *InboxItem) MergeInboxFirstPentestItem(v InboxFirstPentestItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"first-pentest"}`))
 	if err != nil {
 		return err
 	}
@@ -6141,23 +6146,31 @@ func (t *InboxItem) MergeInboxItem6(v InboxItem6) error {
 	return err
 }
 
-// AsInboxItem7 returns the union data inside the InboxItem as a InboxItem7
-func (t InboxItem) AsInboxItem7() (InboxItem7, error) {
-	var body InboxItem7
+// AsInboxMonitoringQuestionsItem returns the union data inside the InboxItem as a InboxMonitoringQuestionsItem
+func (t InboxItem) AsInboxMonitoringQuestionsItem() (InboxMonitoringQuestionsItem, error) {
+	var body InboxMonitoringQuestionsItem
 	err := runtime.JSONUnmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInboxItem7 overwrites any union data inside the InboxItem as the provided InboxItem7
-func (t *InboxItem) FromInboxItem7(v InboxItem7) error {
+// FromInboxMonitoringQuestionsItem overwrites any union data inside the InboxItem as the provided InboxMonitoringQuestionsItem
+func (t *InboxItem) FromInboxMonitoringQuestionsItem(v InboxMonitoringQuestionsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"monitoring-questions"}`))
 	t.union = b
 	return err
 }
 
-// MergeInboxItem7 performs a merge with any union data inside the InboxItem, using the provided InboxItem7
-func (t *InboxItem) MergeInboxItem7(v InboxItem7) error {
+// MergeInboxMonitoringQuestionsItem performs a merge with any union data inside the InboxItem, using the provided InboxMonitoringQuestionsItem
+func (t *InboxItem) MergeInboxMonitoringQuestionsItem(v InboxMonitoringQuestionsItem) error {
 	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"kind":"monitoring-questions"}`))
 	if err != nil {
 		return err
 	}
@@ -6165,6 +6178,41 @@ func (t *InboxItem) MergeInboxItem7(v InboxItem7) error {
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
+}
+
+func (t InboxItem) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"kind"`
+	}
+	err := runtime.JSONUnmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t InboxItem) ValueByDiscriminator() (any, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "applications":
+		return t.AsInboxApplicationsItem()
+	case "domain-verification":
+		return t.AsInboxDomainVerificationItem()
+	case "finding":
+		return t.AsInboxFindingItem()
+	case "first-pentest":
+		return t.AsInboxFirstPentestItem()
+	case "github-access":
+		return t.AsInboxGithubAccessItem()
+	case "minor-findings":
+		return t.AsInboxMinorFindingsItem()
+	case "monitoring-questions":
+		return t.AsInboxMonitoringQuestionsItem()
+	case "tickets":
+		return t.AsInboxTicketsItem()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
 }
 
 func (t InboxItem) MarshalJSON() ([]byte, error) {
@@ -6602,182 +6650,6 @@ func (t *CreateCredentialJSONBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsCredentialCreationOptionsParamsCrossWorkspace0 returns the union data inside the CredentialCreationOptionsParamsCrossWorkspace as a CredentialCreationOptionsParamsCrossWorkspace0
-func (t CredentialCreationOptionsParamsCrossWorkspace) AsCredentialCreationOptionsParamsCrossWorkspace0() (CredentialCreationOptionsParamsCrossWorkspace0, error) {
-	var body CredentialCreationOptionsParamsCrossWorkspace0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCredentialCreationOptionsParamsCrossWorkspace0 overwrites any union data inside the CredentialCreationOptionsParamsCrossWorkspace as the provided CredentialCreationOptionsParamsCrossWorkspace0
-func (t *CredentialCreationOptionsParamsCrossWorkspace) FromCredentialCreationOptionsParamsCrossWorkspace0(v CredentialCreationOptionsParamsCrossWorkspace0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCredentialCreationOptionsParamsCrossWorkspace0 performs a merge with any union data inside the CredentialCreationOptionsParamsCrossWorkspace, using the provided CredentialCreationOptionsParamsCrossWorkspace0
-func (t *CredentialCreationOptionsParamsCrossWorkspace) MergeCredentialCreationOptionsParamsCrossWorkspace0(v CredentialCreationOptionsParamsCrossWorkspace0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCredentialCreationOptionsParamsCrossWorkspace1 returns the union data inside the CredentialCreationOptionsParamsCrossWorkspace as a CredentialCreationOptionsParamsCrossWorkspace1
-func (t CredentialCreationOptionsParamsCrossWorkspace) AsCredentialCreationOptionsParamsCrossWorkspace1() (CredentialCreationOptionsParamsCrossWorkspace1, error) {
-	var body CredentialCreationOptionsParamsCrossWorkspace1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCredentialCreationOptionsParamsCrossWorkspace1 overwrites any union data inside the CredentialCreationOptionsParamsCrossWorkspace as the provided CredentialCreationOptionsParamsCrossWorkspace1
-func (t *CredentialCreationOptionsParamsCrossWorkspace) FromCredentialCreationOptionsParamsCrossWorkspace1(v CredentialCreationOptionsParamsCrossWorkspace1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCredentialCreationOptionsParamsCrossWorkspace1 performs a merge with any union data inside the CredentialCreationOptionsParamsCrossWorkspace, using the provided CredentialCreationOptionsParamsCrossWorkspace1
-func (t *CredentialCreationOptionsParamsCrossWorkspace) MergeCredentialCreationOptionsParamsCrossWorkspace1(v CredentialCreationOptionsParamsCrossWorkspace1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// Text that is exactly a JSON boolean, with nothing around it, is taken as one; anything else is a string.
-func (t *CredentialCreationOptionsParamsCrossWorkspace) UnmarshalText(text []byte) error {
-	var value any
-	decoder := json.NewDecoder(bytes.NewReader(text))
-	decoder.UseNumber()
-	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
-		if _, ok := value.(bool); ok {
-			t.union = append(json.RawMessage(nil), text...)
-			return nil
-		}
-	}
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *CredentialCreationOptionsParamsCrossWorkspace) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t CredentialCreationOptionsParamsCrossWorkspace) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CredentialCreationOptionsParamsCrossWorkspace) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsListDependenciesParamsVulnerable0 returns the union data inside the ListDependenciesParamsVulnerable as a ListDependenciesParamsVulnerable0
-func (t ListDependenciesParamsVulnerable) AsListDependenciesParamsVulnerable0() (ListDependenciesParamsVulnerable0, error) {
-	var body ListDependenciesParamsVulnerable0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromListDependenciesParamsVulnerable0 overwrites any union data inside the ListDependenciesParamsVulnerable as the provided ListDependenciesParamsVulnerable0
-func (t *ListDependenciesParamsVulnerable) FromListDependenciesParamsVulnerable0(v ListDependenciesParamsVulnerable0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeListDependenciesParamsVulnerable0 performs a merge with any union data inside the ListDependenciesParamsVulnerable, using the provided ListDependenciesParamsVulnerable0
-func (t *ListDependenciesParamsVulnerable) MergeListDependenciesParamsVulnerable0(v ListDependenciesParamsVulnerable0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsListDependenciesParamsVulnerable1 returns the union data inside the ListDependenciesParamsVulnerable as a ListDependenciesParamsVulnerable1
-func (t ListDependenciesParamsVulnerable) AsListDependenciesParamsVulnerable1() (ListDependenciesParamsVulnerable1, error) {
-	var body ListDependenciesParamsVulnerable1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromListDependenciesParamsVulnerable1 overwrites any union data inside the ListDependenciesParamsVulnerable as the provided ListDependenciesParamsVulnerable1
-func (t *ListDependenciesParamsVulnerable) FromListDependenciesParamsVulnerable1(v ListDependenciesParamsVulnerable1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeListDependenciesParamsVulnerable1 performs a merge with any union data inside the ListDependenciesParamsVulnerable, using the provided ListDependenciesParamsVulnerable1
-func (t *ListDependenciesParamsVulnerable) MergeListDependenciesParamsVulnerable1(v ListDependenciesParamsVulnerable1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// Text that is exactly a JSON boolean, with nothing around it, is taken as one; anything else is a string.
-func (t *ListDependenciesParamsVulnerable) UnmarshalText(text []byte) error {
-	var value any
-	decoder := json.NewDecoder(bytes.NewReader(text))
-	decoder.UseNumber()
-	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
-		if _, ok := value.(bool); ok {
-			t.union = append(json.RawMessage(nil), text...)
-			return nil
-		}
-	}
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *ListDependenciesParamsVulnerable) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t ListDependenciesParamsVulnerable) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListDependenciesParamsVulnerable) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -6852,914 +6724,1379 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// ListAgentTickets performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
+	// ListAdvisoryScans List advisory scans
+	//
+	// List advisory scans in the active workspace, newest first. Each application is checked about daily against known, externally detectable vulnerabilities from recent security advisories. Read a scan for the advisories it checked.
+	//
+	// Corresponds with GET /advisory-scans (the `ListAdvisoryScans` operationId).
+	ListAdvisoryScans(ctx context.Context, params *ListAdvisoryScansParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAdvisoryScan Get advisory scan
+	//
+	// Get an advisory scan with the security advisories it checked and the findings it reported.
+	//
+	// Corresponds with GET /advisory-scans/{id} (the `GetAdvisoryScan` operationId).
+	GetAdvisoryScan(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAgentTickets List agent tickets
 	//
 	// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
+	//
+	// Corresponds with GET /agent-tickets (the `ListAgentTickets` operationId).
 	ListAgentTickets(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAgentTicket performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
+	// GetAgentTicket Get agent ticket
 	//
 	// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
+	//
+	// Corresponds with GET /agent-tickets/{id} (the `GetAgentTicket` operationId).
 	GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AnswerAgentTicketWithBody performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
-	// with any type of body and a specified content type.
+	// AnswerAgentTicketWithBody Answer agent ticket
 	//
 	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 	AnswerAgentTicketWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AnswerAgentTicket performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// AnswerAgentTicket Answer agent ticket
 	//
 	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
-	AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RetryAgentTicketTesting performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
 	//
-	// Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.
-	RetryAgentTicketTesting(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListApplications performs a GET /applications (the `ListApplications` operationId) request.
-	//
-	// List applications with finding aggregates in the active workspace.
-	ListApplications(ctx context.Context, params *ListApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
-	// with any type of body and a specified content type.
-	//
-	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
-	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
+	// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
+	AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryAgentTicketTesting Retry agent ticket testing
+	//
+	// Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.
+	//
+	// Corresponds with POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId).
+	RetryAgentTicketTesting(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListApplications List applications
+	//
+	// List applications with finding aggregates in the active workspace.
+	//
+	// Corresponds with GET /applications (the `ListApplications` operationId).
+	ListApplications(ctx context.Context, params *ListApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateApplicationWithBody Create application
+	//
 	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications (the `CreateApplication` operationId).
+	CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateApplication Create application
+	//
+	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications (the `CreateApplication` operationId).
 	CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateApplicationDocumentationUploadUrlWithBody Create application documentation upload url
 	//
 	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreateApplicationDocumentationUploadUrl Create application documentation upload url
 	//
 	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateApplicationScopesWithBody performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateApplicationScopesWithBody Update application scopes
 	//
 	// Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 	UpdateApplicationScopesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateApplicationScopes performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateApplicationScopes Update application scopes
 	//
 	// Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 	UpdateApplicationScopes(ctx context.Context, body UpdateApplicationScopesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApplication performs a GET /applications/{id} (the `GetApplication` operationId) request.
+	// GetApplication Get application
 	//
 	// Get an application in the active workspace, including hierarchy, repository, discovery information and documentation processing results.
+	//
+	// Corresponds with GET /applications/{id} (the `GetApplication` operationId).
 	GetApplication(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReorderApplicationCredentialsWithBody performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
-	// with any type of body and a specified content type.
+	// ReorderApplicationCredentialsWithBody Reorder application credentials
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 	ReorderApplicationCredentialsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReorderApplicationCredentials performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// ReorderApplicationCredentials Reorder application credentials
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 	ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
-	// with any type of body and a specified content type.
+	// AddApplicationDocumentationWithBody Add application documentation
 	//
 	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 	AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// AddApplicationDocumentation Add application documentation
 	//
 	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 	AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+	// DeleteApplicationDocumentation Delete application documentation
 	//
 	// Delete documentation from an application and return the application. Routes already discovered from it are kept.
+	//
+	// Corresponds with DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId).
 	DeleteApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RetryApplicationDocumentation performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+	// RetryApplicationDocumentation Retry application documentation
 	//
 	// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+	//
+	// Corresponds with POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId).
 	RetryApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+	// DetachApplicationGitRepository Detach application git repository
 	//
 	// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+	//
+	// Corresponds with DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId).
 	DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
-	// with any type of body and a specified content type.
+	// AttachApplicationGitRepositoryWithBody Attach application git repository
 	//
 	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 	AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// AttachApplicationGitRepository Attach application git repository
 	//
 	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 	AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateApplicationScopeWithBody performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateApplicationScopeWithBody Update application scope
 	//
 	// Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 	UpdateApplicationScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateApplicationScope performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateApplicationScope Update application scope
 	//
 	// Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 	UpdateApplicationScope(ctx context.Context, id openapi_types.UUID, body UpdateApplicationScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ApplicationScopeProcessing performs a GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId) request.
+	// ApplicationScopeProcessing Application scope processing
 	//
 	// Read the latest post-discovery workflow outcome for an application. Returns null when no retained execution exists. Read application details and security summaries for persisted discovery results.
+	//
+	// Corresponds with GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId).
 	ApplicationScopeProcessing(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ApplicationSecuritySummary performs a GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId) request.
+	// ApplicationSecuritySummary Application security summary
 	//
 	// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+	//
+	// Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 	ApplicationSecuritySummary(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCredentialSignup performs a GET /applications/{id}/signup (the `GetCredentialSignup` operationId) request.
+	// GetCredentialSignup Get credential signup
 	//
 	// Read one signup attempt by its runId. result is set once the run is COMPLETED and lists each lane's account; a completed run can still contain failed accounts. Read saved accounts with get_credential; passwords are never returned. Returns 404 once Temporal no longer retains the attempt.
+	//
+	// Corresponds with GET /applications/{id}/signup (the `GetCredentialSignup` operationId).
 	GetCredentialSignup(ctx context.Context, id openapi_types.UUID, params *GetCredentialSignupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// StartCredentialSignupWithBody performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request,
-	// with any type of body and a specified content type.
+	// StartCredentialSignupWithBody Start credential signup
 	//
 	// Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 	StartCredentialSignupWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// StartCredentialSignup performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// StartCredentialSignup Start credential signup
 	//
 	// Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 	StartCredentialSignup(ctx context.Context, id openapi_types.UUID, body StartCredentialSignupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCodeProviderConnectLinkWithBody performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateCodeProviderConnectLinkWithBody Create code provider connect link
 	//
 	// Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 	CreateCodeProviderConnectLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCodeProviderConnectLink performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreateCodeProviderConnectLink Create code provider connect link
 	//
 	// Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 	CreateCodeProviderConnectLink(ctx context.Context, body CreateCodeProviderConnectLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListCodeRepositories performs a GET /code-repositories (the `ListCodeRepositories` operationId) request.
+	// ListCodeRepositories List code repositories
 	//
 	// List the repositories a connected code provider can access, as shown in the dashboard's repository picker. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+	//
+	// Corresponds with GET /code-repositories (the `ListCodeRepositories` operationId).
 	ListCodeRepositories(ctx context.Context, params *ListCodeRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListCodeRepositoryBranches performs a GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId) request.
+	// ListCodeRepositoryBranches List code repository branches
 	//
 	// List a repository's branches from a connected code provider, optionally filtered by search. Pass nextCursor as cursor to read the next page. project is required for Azure DevOps repositories. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+	//
+	// Corresponds with GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId).
 	ListCodeRepositoryBranches(ctx context.Context, params *ListCodeRepositoryBranchesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListCodeReviewRepositories performs a GET /code-review-repositories (the `ListCodeReviewRepositories` operationId) request.
+	// ListCodeReviewRepositories List code review repositories
 	//
 	// List the repositories enrolled in code review, optionally filtered by provider.
+	//
+	// Corresponds with GET /code-review-repositories (the `ListCodeReviewRepositories` operationId).
 	ListCodeReviewRepositories(ctx context.Context, params *ListCodeReviewRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddCodeReviewRepositoriesWithBody performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request,
-	// with any type of body and a specified content type.
+	// AddCodeReviewRepositoriesWithBody Add code review repositories
 	//
 	// Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 	AddCodeReviewRepositoriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddCodeReviewRepositories performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// AddCodeReviewRepositories Add code review repositories
 	//
 	// Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 	AddCodeReviewRepositories(ctx context.Context, body AddCodeReviewRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RemoveCodeReviewRepository performs a DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId) request.
+	// RemoveCodeReviewRepository Remove code review repository
 	//
 	// Remove a repository from code review and return it. Applications linked to it are unlinked.
+	//
+	// Corresponds with DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId).
 	RemoveCodeReviewRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCodeReviewRepositoryScopeWithBody performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateCodeReviewRepositoryScopeWithBody Update code review repository scope
 	//
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 	UpdateCodeReviewRepositoryScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCodeReviewRepositoryScope performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateCodeReviewRepositoryScope Update code review repository scope
 	//
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 	UpdateCodeReviewRepositoryScope(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListContextBlocks performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+	// ListContextBlocks List context blocks
 	//
 	// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+	//
+	// Corresponds with GET /context-blocks (the `ListContextBlocks` operationId).
 	ListContextBlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetContextBlockWithBody performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
-	// with any type of body and a specified content type.
+	// GetContextBlock Get context block
+	//
+	// Read one context block. A block that has never been set has empty instructions.
+	//
+	// Corresponds with GET /context-blocks/{type} (the `GetContextBlock` operationId).
+	GetContextBlock(ctx context.Context, pType GetContextBlockParamsType, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetContextBlockWithBody Set context block
 	//
 	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 	SetContextBlockWithBody(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetContextBlock performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// SetContextBlock Set context block
 	//
 	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 	SetContextBlock(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListCredentials performs a GET /credentials (the `ListCredentials` operationId) request.
+	// ListCredentials List credentials
 	//
 	// List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
+	//
+	// Corresponds with GET /credentials (the `ListCredentials` operationId).
 	ListCredentials(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCredentialWithBody performs a POST /credentials (the `CreateCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateCredentialWithBody Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials (the `CreateCredential` operationId).
 	CreateCredentialWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCredential performs a POST /credentials (the `CreateCredential` operationId) request.
+	// CreateCredential Create credential
+	//
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Corresponds with POST /credentials (the `CreateCredential` operationId).
 	CreateCredential(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCredentialEntryLinkWithBody performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateCredentialEntryLinkWithBody Create credential entry link
 	//
 	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 	CreateCredentialEntryLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCredentialEntryLink performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreateCredentialEntryLink Create credential entry link
 	//
 	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 	CreateCredentialEntryLink(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CredentialCreationOptions performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
+	// CredentialCreationOptions Credential creation options
 	//
 	// Get an available Heist email and SMS numbers for credential creation. email is null when all generated mailbox names are used; available SMS numbers are still returned. Repeat applicationIds for selected applications; omit to target all in-scope roots. crossWorkspace selects a second-tenant email. The email is reserved only when saved.
+	//
+	// Corresponds with GET /credentials/options (the `CredentialCreationOptions` operationId).
 	CredentialCreationOptions(ctx context.Context, params *CredentialCreationOptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteCredential performs a DELETE /credentials/{id} (the `DeleteCredential` operationId) request.
+	// DeleteCredential Delete credential
 	//
 	// Delete a workspace credential and remove all its application links.
+	//
+	// Corresponds with DELETE /credentials/{id} (the `DeleteCredential` operationId).
 	DeleteCredential(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCredential performs a GET /credentials/{id} (the `GetCredential` operationId) request.
+	// GetCredential Get credential
 	//
 	// Get safe credential metadata and each application's tenant, primary flag and privilege level. Secret values are never returned; reveal them in the Heist dashboard.
+	//
+	// Corresponds with GET /credentials/{id} (the `GetCredential` operationId).
 	GetCredential(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCustomCredentialWithBody performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateCustomCredentialWithBody Update custom credential
 	//
 	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 	UpdateCustomCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCustomCredential performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateCustomCredential Update custom credential
 	//
 	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 	UpdateCustomCredential(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// LinkCredentialWithBody performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// LinkCredentialWithBody Link credential
 	//
 	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 	LinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// LinkCredential performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// LinkCredential Link credential
 	//
 	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 	LinkCredential(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetCredentialPasswordWithBody performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
-	// with any type of body and a specified content type.
+	// SetCredentialPasswordWithBody Set credential password
 	//
 	// Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 	SetCredentialPasswordWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SetCredentialPassword performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// SetCredentialPassword Set credential password
 	//
 	// Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 	SetCredentialPassword(ctx context.Context, id openapi_types.UUID, body SetCredentialPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCredentialTest performs a GET /credentials/{id}/test (the `GetCredentialTest` operationId) request.
+	// GetCredentialTest Get credential test
 	//
 	// Read one credential test attempt by its runId. COMPLETED means sign-in succeeded. FAILED means the test did not confirm sign-in, which can also be caused by a test error rather than the credential; success is null while the test runs or if it was cancelled, terminated or timed out. Returns 404 once Temporal no longer retains the attempt.
+	//
+	// Corresponds with GET /credentials/{id}/test (the `GetCredentialTest` operationId).
 	GetCredentialTest(ctx context.Context, id openapi_types.UUID, params *GetCredentialTestParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// TestCredentialWithBody performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// TestCredentialWithBody Test credential
 	//
 	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 	TestCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// TestCredential performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// TestCredential Test credential
 	//
 	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 	TestCredential(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UnlinkCredentialWithBody performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// UnlinkCredentialWithBody Unlink credential
 	//
 	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 	UnlinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UnlinkCredential performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UnlinkCredential Unlink credential
 	//
 	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 	UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListDependencies performs a GET /dependencies (the `ListDependencies` operationId) request.
+	// ListDependencies List dependencies
 	//
 	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+	//
+	// Corresponds with GET /dependencies (the `ListDependencies` operationId).
 	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetDependency performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+	// GetDependency Get dependency
 	//
 	// Get a dependency with its advisories and every manifest it occurs in.
+	//
+	// Corresponds with GET /dependencies/{id} (the `GetDependency` operationId).
 	GetDependency(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// HasDependencyInventory performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+	// HasDependencyInventory Has dependency inventory
 	//
 	// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+	//
+	// Corresponds with GET /dependency-inventory (the `HasDependencyInventory` operationId).
 	HasDependencyInventory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListDomains performs a GET /domains (the `ListDomains` operationId) request.
+	// ListDomains List domains
 	//
 	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
+	//
+	// Corresponds with GET /domains (the `ListDomains` operationId).
 	ListDomains(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DomainVerificationStatus performs a GET /domains/verification-status (the `DomainVerificationStatus` operationId) request.
+	// DomainVerificationStatus Domain verification status
 	//
 	// Check whether all in-scope workspace domains are verified. Out-of-scope domains do not block verification.
+	//
+	// Corresponds with GET /domains/verification-status (the `DomainVerificationStatus` operationId).
 	DomainVerificationStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetDomain performs a GET /domains/{id} (the `GetDomain` operationId) request.
+	// GetDomain Get domain
 	//
 	// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
+	//
+	// Corresponds with GET /domains/{id} (the `GetDomain` operationId).
 	GetDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateDomainAutoIncludeWithBody performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateDomainAutoIncludeWithBody Update domain auto include
 	//
 	// Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 	UpdateDomainAutoIncludeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateDomainAutoInclude performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateDomainAutoInclude Update domain auto include
 	//
 	// Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 	UpdateDomainAutoInclude(ctx context.Context, id openapi_types.UUID, body UpdateDomainAutoIncludeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetDomainVerificationChallenge performs a GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId) request.
+	// GetDomainVerificationChallenge Get domain verification challenge
 	//
-	// Read the existing TXT challenge without issuing or changing it. Returns null when no challenge has been issued.
+	// Read the existing TXT challenge without issuing or changing it. Returns 404 when no challenge has been issued; issue one with request_domain_verification.
+	//
+	// Corresponds with GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId).
 	GetDomainVerificationChallenge(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RequestDomainVerification performs a POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId) request.
+	// RequestDomainVerification Request domain verification
 	//
 	// Issue or reuse the stable DNS TXT challenge. Publish the returned record with your DNS provider before verifying.
+	//
+	// Corresponds with POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId).
 	RequestDomainVerification(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// VerifyDomain performs a POST /domains/{id}/verify (the `VerifyDomain` operationId) request.
+	// VerifyDomain Verify domain
 	//
 	// Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.
+	//
+	// Corresponds with POST /domains/{id}/verify (the `VerifyDomain` operationId).
 	VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+	// ListExplorationSteps List exploration steps
 	//
 	// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+	//
+	// Corresponds with GET /exploration-steps (the `ListExplorationSteps` operationId).
 	ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SubmitFeedbackWithBody performs a POST /feedback (the `SubmitFeedback` operationId) request,
-	// with any type of body and a specified content type.
+	// SubmitFeedbackWithBody Submit feedback
 	//
 	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 	SubmitFeedbackWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SubmitFeedback performs a POST /feedback (the `SubmitFeedback` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// SubmitFeedback Submit feedback
 	//
 	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 	SubmitFeedback(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListFindings performs a GET /findings (the `ListFindings` operationId) request.
+	// ListFindings List findings
 	//
 	// List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
+	//
+	// Corresponds with GET /findings (the `ListFindings` operationId).
 	ListFindings(ctx context.Context, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
+	// FindingCounts Finding counts
 	//
 	// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
+	//
+	// Corresponds with GET /findings/counts (the `FindingCounts` operationId).
 	FindingCounts(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
+	// GetFinding Get finding
 	//
 	// Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
+	//
+	// Corresponds with GET /findings/{id} (the `GetFinding` operationId).
 	GetFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AcceptFindingRiskWithBody performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
-	// with any type of body and a specified content type.
+	// AcceptFindingRiskWithBody Accept finding risk
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 	AcceptFindingRiskWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AcceptFindingRisk performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// AcceptFindingRisk Accept finding risk
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 	AcceptFindingRisk(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ApplyCompensatingControlWithBody performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
-	// with any type of body and a specified content type.
+	// ApplyCompensatingControlWithBody Apply compensating control
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 	ApplyCompensatingControlWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ApplyCompensatingControl performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// ApplyCompensatingControl Apply compensating control
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 	ApplyCompensatingControl(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReportFalsePositiveWithBody performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
-	// with any type of body and a specified content type.
+	// ReportFalsePositiveWithBody Report false positive
 	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 	ReportFalsePositiveWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReportFalsePositive performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// ReportFalsePositive Report false positive
 	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 	ReportFalsePositive(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFindingRetest performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
+	// GetFindingRetest Get finding retest
 	//
 	// Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
+	//
+	// Corresponds with GET /findings/{id}/retest (the `GetFindingRetest` operationId).
 	GetFindingRetest(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RetestFinding performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
+	// RetestFinding Retest finding
 	//
 	// Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
+	//
+	// Corresponds with POST /findings/{id}/retest (the `RetestFinding` operationId).
 	RetestFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetFindingStatusHistory performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
+	// GetFindingStatusHistory Get finding status history
 	//
 	// List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
+	//
+	// Corresponds with GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId).
 	GetFindingStatusHistory(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListInboxItems performs a GET /inbox (the `ListInboxItems` operationId) request.
+	// ListInboxItems List inbox items
 	//
 	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
+	//
+	// Corresponds with GET /inbox (the `ListInboxItems` operationId).
 	ListInboxItems(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// InboxCount performs a GET /inbox/count (the `InboxCount` operationId) request.
+	// InboxCount Inbox count
 	//
 	// Count visible inbox rows in the active workspace, including each bundle as one row and excluding snoozed rows. This is not an unread count.
+	//
+	// Corresponds with GET /inbox/count (the `InboxCount` operationId).
 	InboxCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SnoozeInboxItemWithBody performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request,
-	// with any type of body and a specified content type.
+	// SnoozeInboxItemWithBody Snooze inbox item
 	//
 	// Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 	SnoozeInboxItemWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// SnoozeInboxItem performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// SnoozeInboxItem Snooze inbox item
 	//
 	// Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 	SnoozeInboxItem(ctx context.Context, id string, body SnoozeInboxItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UnsnoozeInboxItem performs a POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId) request.
+	// UnsnoozeInboxItem Unsnooze inbox item
 	//
 	// Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.
+	//
+	// Corresponds with POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId).
 	UnsnoozeInboxItem(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListInjectionPoints performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+	// ListInjectionPoints List injection points
 	//
 	// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+	//
+	// Corresponds with GET /injection-points (the `ListInjectionPoints` operationId).
 	ListInjectionPoints(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListNetworkEvents performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+	// ListNetworkEvents List network events
 	//
 	// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+	//
+	// Corresponds with GET /network-events (the `ListNetworkEvents` operationId).
 	ListNetworkEvents(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetNetworkEvent performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+	// GetNetworkEvent Get network event
 	//
 	// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	//
+	// Corresponds with GET /network-events/{id} (the `GetNetworkEvent` operationId).
 	GetNetworkEvent(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetOnboardingStatus performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+	// GetOnboardingStatus Get onboarding status
 	//
 	// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+	//
+	// Corresponds with GET /onboarding (the `GetOnboardingStatus` operationId).
 	GetOnboardingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CompleteOnboardingWithBody performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
-	// with any type of body and a specified content type.
+	// CompleteOnboardingWithBody Complete onboarding
 	//
 	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 	CompleteOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CompleteOnboarding performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CompleteOnboarding Complete onboarding
 	//
 	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 	CompleteOnboarding(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ExternalApiOpenapi performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
+	// ExternalApiOpenapi Get OpenAPI document
 	//
 	// Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
+	//
+	// Corresponds with GET /openapi.json (the `ExternalApiOpenapi` operationId).
 	ExternalApiOpenapi(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPentestChecks performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+	// ListPentestChecks List pentest checks
 	//
 	// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+	//
+	// Corresponds with GET /pentest-checks (the `ListPentestChecks` operationId).
 	ListPentestChecks(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PentestCheckSummary performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+	// PentestCheckSummary Pentest check summary
 	//
 	// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+	//
+	// Corresponds with GET /pentest-checks/summary (the `PentestCheckSummary` operationId).
 	PentestCheckSummary(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetPentestCheck performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+	// GetPentestCheck Get pentest check
 	//
 	// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+	//
+	// Corresponds with GET /pentest-checks/{id} (the `GetPentestCheck` operationId).
 	GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+	// GetPentestSchedule Get pentest schedule
 	//
 	// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
+	//
+	// Corresponds with GET /pentest-schedule (the `GetPentestSchedule` operationId).
 	GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdatePentestScheduleWithBody Update pentest schedule
 	//
 	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdatePentestSchedule Update pentest schedule
 	//
 	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+	// ListPentestTimeWindows List pentest time windows
 	//
 	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Corresponds with GET /pentest-time-windows (the `ListPentestTimeWindows` operationId).
 	ListPentestTimeWindows(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreatePentestTimeWindowWithBody performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
-	// with any type of body and a specified content type.
+	// CreatePentestTimeWindowWithBody Create pentest time window
 	//
 	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 	CreatePentestTimeWindowWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreatePentestTimeWindow performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreatePentestTimeWindow Create pentest time window
 	//
 	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 	CreatePentestTimeWindow(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReplacePentestTimeWindowsWithBody performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
-	// with any type of body and a specified content type.
+	// ReplacePentestTimeWindowsWithBody Replace pentest time windows
 	//
 	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 	ReplacePentestTimeWindowsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReplacePentestTimeWindows performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// ReplacePentestTimeWindows Replace pentest time windows
 	//
 	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 	ReplacePentestTimeWindows(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeletePentestTimeWindow performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+	// DeletePentestTimeWindow Delete pentest time window
 	//
 	// Delete a pentest time window in the active workspace.
+	//
+	// Corresponds with DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId).
 	DeletePentestTimeWindow(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// TriggerGrayboxPentest performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
+	// TriggerGrayboxPentest Trigger graybox pentest
 	//
 	// Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
+	//
+	// Corresponds with POST /pentests/graybox (the `TriggerGrayboxPentest` operationId).
 	TriggerGrayboxPentest(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// TriggerWhiteboxPentest performs a POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId) request.
+	// TriggerWhiteboxPentest Trigger whitebox pentest
 	//
 	// Start a whitebox pentest of active code review repositories, including when its frequency is On demand. Requires Editor or Admin. Returns 409 if already running. Testing budgets apply.
+	//
+	// Corresponds with POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId).
 	TriggerWhiteboxPentest(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListProcesses performs a GET /processes (the `ListProcesses` operationId) request.
+	// ListProcesses List processes
 	//
 	// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
+	//
+	// Corresponds with GET /processes (the `ListProcesses` operationId).
 	ListProcesses(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListPastProcesses performs a GET /processes/past (the `ListPastProcesses` operationId) request.
+	// ListPastProcesses List past processes
 	//
 	// List ended application, route and code review processes, newest first. Pass nextCursor back as cursor for the next page; it is null on the last page. History reaches back as far as workflow retention (30 days by default).
+	//
+	// Corresponds with GET /processes/past (the `ListPastProcesses` operationId).
 	ListPastProcesses(ctx context.Context, params *ListPastProcessesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetProcessingStatus performs a GET /processing (the `GetProcessingStatus` operationId) request.
+	// GetProcessingStatus Get processing status
 	//
 	// Whether workspace processing is paused. While paused, Heist starts no new testing work.
+	//
+	// Corresponds with GET /processing (the `GetProcessingStatus` operationId).
 	GetProcessingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PauseProcessing performs a POST /processing/pause (the `PauseProcessing` operationId) request.
+	// PauseProcessing Pause processing
 	//
 	// Pause workspace processing: stops the workspace's workers and cancels running agent pentests and validations. Other workflows wait and continue after resume_processing. Returns once processing has stopped, which can take about a minute; if stopping fails, processing stays paused and you can retry.
+	//
+	// Corresponds with POST /processing/pause (the `PauseProcessing` operationId).
 	PauseProcessing(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ResumeProcessing performs a POST /processing/resume (the `ResumeProcessing` operationId) request.
+	// ResumeProcessing Resume processing
 	//
 	// Resume workspace processing so paused workflows continue. Returns the resulting paused state.
+	//
+	// Corresponds with POST /processing/resume (the `ResumeProcessing` operationId).
 	ResumeProcessing(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetReportExport performs a GET /report-exports/{id} (the `GetReportExport` operationId) request.
+	// GetReportExport Get report export
 	//
 	// Observe an export using its exportId and list its reports. COMPLETED means the workflow finished writing all PDFs. NOT_FOUND means no retained workflow exists; persisted reports remain available after workflow history expires. Failed workflows can have partial reports and are never reported as successful. Canceled customers retain read access.
+	//
+	// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 	GetReportExport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListReportScopes performs a GET /report-scopes (the `ListReportScopes` operationId) request.
+	// ListReportScopes List report scopes
 	//
 	// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
+	//
+	// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
 	ListReportScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateReportScopeWithBody performs a POST /report-scopes (the `CreateReportScope` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateReportScopeWithBody Create report scope
 	//
 	// Create a named report scope from in-scope applications of this workspace.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 	CreateReportScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateReportScope performs a POST /report-scopes (the `CreateReportScope` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreateReportScope Create report scope
 	//
 	// Create a named report scope from in-scope applications of this workspace.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 	CreateReportScope(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteReportScope performs a DELETE /report-scopes/{id} (the `DeleteReportScope` operationId) request.
+	// DeleteReportScope Delete report scope
 	//
 	// Delete a report scope. Existing reports generated for it are kept.
+	//
+	// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
 	DeleteReportScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateReportScopeWithBody performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateReportScopeWithBody Update report scope
 	//
 	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 	UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateReportScope performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateReportScope Update report scope
 	//
 	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 	UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListReports performs a GET /reports (the `ListReports` operationId) request.
+	// ListReports List reports
 	//
-	// List existing workspace reports, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+	// List existing workspace reports, newest first, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+	//
+	// Corresponds with GET /reports (the `ListReports` operationId).
 	ListReports(ctx context.Context, params *ListReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GenerateReportWithBody performs a POST /reports (the `GenerateReport` operationId) request,
-	// with any type of body and a specified content type.
+	// GenerateReportWithBody Generate report
 	//
 	// Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /reports (the `GenerateReport` operationId).
 	GenerateReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GenerateReport performs a POST /reports (the `GenerateReport` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// GenerateReport Generate report
 	//
 	// Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /reports (the `GenerateReport` operationId).
 	GenerateReport(ctx context.Context, body GenerateReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetReport performs a GET /reports/{id} (the `GetReport` operationId) request.
+	// GetReport Get report
 	//
 	// Read a workspace report and all retained PDF versions, newest first. Canceled customers retain read access.
+	//
+	// Corresponds with GET /reports/{id} (the `GetReport` operationId).
 	GetReport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DownloadReport performs a GET /reports/{id}/download (the `DownloadReport` operationId) request.
+	// DownloadReport Download report
 	//
 	// Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.
+	//
+	// Corresponds with GET /reports/{id}/download (the `DownloadReport` operationId).
 	DownloadReport(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
+	// ListRequestLog List request log
 	//
 	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+	//
+	// Corresponds with GET /request-log (the `ListRequestLog` operationId).
 	ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetRequestLogEntry performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+	// GetRequestLogEntry Get request log entry
 	//
 	// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+	//
+	// Corresponds with GET /request-log/{id} (the `GetRequestLogEntry` operationId).
 	GetRequestLogEntry(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListRoutes performs a GET /routes (the `ListRoutes` operationId) request.
+	// ListRoutes List routes
 	//
 	// List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
+	//
+	// Corresponds with GET /routes (the `ListRoutes` operationId).
 	ListRoutes(ctx context.Context, params *ListRoutesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveRoutesWithBody performs a POST /routes/archive (the `ArchiveRoutes` operationId) request,
-	// with any type of body and a specified content type.
+	// ArchiveRoutesWithBody Archive routes
 	//
 	// Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 	ArchiveRoutesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ArchiveRoutes performs a POST /routes/archive (the `ArchiveRoutes` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// ArchiveRoutes Archive routes
 	//
 	// Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 	ArchiveRoutes(ctx context.Context, body ArchiveRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteArchivedRoutesWithBody performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request,
-	// with any type of body and a specified content type.
+	// DeleteArchivedRoutesWithBody Delete archived routes
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 	DeleteArchivedRoutesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteArchivedRoutes performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// DeleteArchivedRoutes Delete archived routes
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 	DeleteArchivedRoutes(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateRoutesScopeWithBody performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateRoutesScopeWithBody Update routes scope
 	//
 	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 	UpdateRoutesScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateRoutesScope performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateRoutesScope Update routes scope
 	//
 	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 	UpdateRoutesScope(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetRoute performs a GET /routes/{id} (the `GetRoute` operationId) request.
+	// GetRoute Get route
 	//
 	// Get a discovered route in the active workspace.
+	//
+	// Corresponds with GET /routes/{id} (the `GetRoute` operationId).
 	GetRoute(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListScopeRules performs a GET /scope/rules (the `ListScopeRules` operationId) request.
+	// ListScopeRules List scope rules
 	//
 	// List URL ALLOW/BLOCK scope rules. BLOCK takes precedence; ALLOW expands URL scope.
+	//
+	// Corresponds with GET /scope/rules (the `ListScopeRules` operationId).
 	ListScopeRules(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateScopeRuleWithBody performs a POST /scope/rules (the `CreateScopeRule` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateScopeRuleWithBody Create scope rule
 	//
 	// Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 	CreateScopeRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateScopeRule performs a POST /scope/rules (the `CreateScopeRule` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// CreateScopeRule Create scope rule
 	//
 	// Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 	CreateScopeRule(ctx context.Context, body CreateScopeRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteScopeRule performs a DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId) request.
+	// DeleteScopeRule Delete scope rule
 	//
 	// Delete a URL scope rule in the active workspace.
+	//
+	// Corresponds with DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId).
 	DeleteScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetScopeRule performs a GET /scope/rules/{id} (the `GetScopeRule` operationId) request.
+	// GetScopeRule Get scope rule
 	//
 	// Read a URL scope rule in the active workspace.
+	//
+	// Corresponds with GET /scope/rules/{id} (the `GetScopeRule` operationId).
 	GetScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListTestingCoverage performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+	// ListTestingCoverage List testing coverage
 	//
 	// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+	//
+	// Corresponds with GET /testing-coverage (the `ListTestingCoverage` operationId).
 	ListTestingCoverage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListTraceSummaries performs a GET /traces (the `ListTraceSummaries` operationId) request.
+	// ListTraceSummaries List trace summaries
 	//
 	// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+	//
+	// Corresponds with GET /traces (the `ListTraceSummaries` operationId).
 	ListTraceSummaries(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListTraceAgentNames performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+	// ListTraceAgentNames List trace agent names
 	//
 	// List the agent names that have at least one trace in the active workspace.
+	//
+	// Corresponds with GET /traces/agent-names (the `ListTraceAgentNames` operationId).
 	ListTraceAgentNames(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListTraceEvents performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+	// ListTraceEvents List trace events
 	//
 	// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+	//
+	// Corresponds with GET /traces/{threadId}/events (the `ListTraceEvents` operationId).
 	ListTraceEvents(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetTraceEvent performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+	// GetTraceEvent Get trace event
 	//
 	// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+	//
+	// Corresponds with GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId).
 	GetTraceEvent(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+	// GetWorkspaceUsage Get workspace usage
 	//
 	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+	//
+	// Corresponds with GET /usage (the `GetWorkspaceUsage` operationId).
 	GetWorkspaceUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCodeReviewUsage performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+	// GetCodeReviewUsage Get code review usage
 	//
 	// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+	//
+	// Corresponds with GET /usage/code-review (the `GetCodeReviewUsage` operationId).
 	GetCodeReviewUsage(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateUsageLimitWithBody performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateUsageLimitWithBody Update usage limit
 	//
 	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 	UpdateUsageLimitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateUsageLimit performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateUsageLimit Update usage limit
 	//
 	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 	UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetPentestRouteUsage performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+	// GetPentestRouteUsage Get pentest route usage
 	//
 	// Read pentest route usage for the current UTC calendar month and the monthly route limit.
+	//
+	// Corresponds with GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId).
 	GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListWebsocketMessages performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+	// ListWebsocketMessages List websocket messages
 	//
 	// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+	//
+	// Corresponds with GET /websocket-messages (the `ListWebsocketMessages` operationId).
 	ListWebsocketMessages(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWebsocketMessage performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+	// GetWebsocketMessage Get websocket message
 	//
 	// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+	//
+	// Corresponds with GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId).
 	GetWebsocketMessage(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWorkspaceConfig performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+	// GetWorkspaceConfig Get workspace config
 	//
 	// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+	//
+	// Corresponds with GET /workspace-config (the `GetWorkspaceConfig` operationId).
 	GetWorkspaceConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateWorkspaceConfigWithBody performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateWorkspaceConfigWithBody Update workspace config
 	//
 	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 	UpdateWorkspaceConfigWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateWorkspaceConfig performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
-	// Takes a body of the `application/json` content type.
+	// UpdateWorkspaceConfig Update workspace config
 	//
 	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
-	UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetWorkspaceContext performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
 	//
-	// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
-	GetWorkspaceContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpsertWorkspaceContextWithBody performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
-	// with any type of body and a specified content type.
-	//
-	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
-	UpsertWorkspaceContextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpsertWorkspaceContext performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
 	// Takes a body of the `application/json` content type.
 	//
+	// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
+	UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWorkspaceContext Get workspace context
+	//
+	// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+	//
+	// Corresponds with GET /workspace-context (the `GetWorkspaceContext` operationId).
+	GetWorkspaceContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertWorkspaceContextWithBody Upsert workspace context
+	//
 	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
+	UpsertWorkspaceContextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpsertWorkspaceContext Upsert workspace context
+	//
+	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 	UpsertWorkspaceContext(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetWorkspaceRunStatus performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
+	// GetWorkspaceRunStatus Get workspace run status
 	//
 	// Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.
+	//
+	// Corresponds with GET /workspace-run (the `GetWorkspaceRunStatus` operationId).
 	GetWorkspaceRunStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
-// ListAgentTickets performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
+// ListAdvisoryScans List advisory scans
+//
+// List advisory scans in the active workspace, newest first. Each application is checked about daily against known, externally detectable vulnerabilities from recent security advisories. Read a scan for the advisories it checked.
+//
+// Corresponds with GET /advisory-scans (the `ListAdvisoryScans` operationId).
+func (c *Client) ListAdvisoryScans(ctx context.Context, params *ListAdvisoryScansParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAdvisoryScansRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAdvisoryScan Get advisory scan
+//
+// Get an advisory scan with the security advisories it checked and the findings it reported.
+//
+// Corresponds with GET /advisory-scans/{id} (the `GetAdvisoryScan` operationId).
+func (c *Client) GetAdvisoryScan(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAdvisoryScanRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAgentTickets List agent tickets
 //
 // List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
+//
+// Corresponds with GET /agent-tickets (the `ListAgentTickets` operationId).
 func (c *Client) ListAgentTickets(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAgentTicketsRequest(c.Server, params)
 	if err != nil {
@@ -7772,9 +8109,11 @@ func (c *Client) ListAgentTickets(ctx context.Context, params *ListAgentTicketsP
 	return c.Client.Do(req)
 }
 
-// GetAgentTicket performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
+// GetAgentTicket Get agent ticket
 //
 // Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
+//
+// Corresponds with GET /agent-tickets/{id} (the `GetAgentTicket` operationId).
 func (c *Client) GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAgentTicketRequest(c.Server, id)
 	if err != nil {
@@ -7787,10 +8126,13 @@ func (c *Client) GetAgentTicket(ctx context.Context, id openapi_types.UUID, reqE
 	return c.Client.Do(req)
 }
 
-// AnswerAgentTicketWithBody performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
-// with any type of body and a specified content type.
+// AnswerAgentTicketWithBody Answer agent ticket
 //
 // Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 func (c *Client) AnswerAgentTicketWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAnswerAgentTicketRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7803,10 +8145,13 @@ func (c *Client) AnswerAgentTicketWithBody(ctx context.Context, id openapi_types
 	return c.Client.Do(req)
 }
 
-// AnswerAgentTicket performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
-// Takes a body of the `application/json` content type.
+// AnswerAgentTicket Answer agent ticket
 //
 // Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 func (c *Client) AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAnswerAgentTicketRequest(c.Server, id, body)
 	if err != nil {
@@ -7819,9 +8164,11 @@ func (c *Client) AnswerAgentTicket(ctx context.Context, id openapi_types.UUID, b
 	return c.Client.Do(req)
 }
 
-// RetryAgentTicketTesting performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
+// RetryAgentTicketTesting Retry agent ticket testing
 //
 // Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.
+//
+// Corresponds with POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId).
 func (c *Client) RetryAgentTicketTesting(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetryAgentTicketTestingRequest(c.Server, id)
 	if err != nil {
@@ -7834,9 +8181,11 @@ func (c *Client) RetryAgentTicketTesting(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
-// ListApplications performs a GET /applications (the `ListApplications` operationId) request.
+// ListApplications List applications
 //
 // List applications with finding aggregates in the active workspace.
+//
+// Corresponds with GET /applications (the `ListApplications` operationId).
 func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListApplicationsRequest(c.Server, params)
 	if err != nil {
@@ -7849,10 +8198,13 @@ func (c *Client) ListApplications(ctx context.Context, params *ListApplicationsP
 	return c.Client.Do(req)
 }
 
-// CreateApplicationWithBody performs a POST /applications (the `CreateApplication` operationId) request,
-// with any type of body and a specified content type.
+// CreateApplicationWithBody Create application
 //
 // Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications (the `CreateApplication` operationId).
 func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7865,10 +8217,13 @@ func (c *Client) CreateApplicationWithBody(ctx context.Context, contentType stri
 	return c.Client.Do(req)
 }
 
-// CreateApplication performs a POST /applications (the `CreateApplication` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateApplication Create application
 //
 // Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications (the `CreateApplication` operationId).
 func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationRequest(c.Server, body)
 	if err != nil {
@@ -7881,10 +8236,13 @@ func (c *Client) CreateApplication(ctx context.Context, body CreateApplicationJS
 	return c.Client.Do(req)
 }
 
-// CreateApplicationDocumentationUploadUrlWithBody performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
-// with any type of body and a specified content type.
+// CreateApplicationDocumentationUploadUrlWithBody Create application documentation upload url
 //
 // Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequestWithBody(c.Server, contentType, body)
@@ -7898,10 +8256,13 @@ func (c *Client) CreateApplicationDocumentationUploadUrlWithBody(ctx context.Con
 	return c.Client.Do(req)
 }
 
-// CreateApplicationDocumentationUploadUrl performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateApplicationDocumentationUploadUrl Create application documentation upload url
 //
 // Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateApplicationDocumentationUploadUrlRequest(c.Server, body)
@@ -7915,10 +8276,13 @@ func (c *Client) CreateApplicationDocumentationUploadUrl(ctx context.Context, bo
 	return c.Client.Do(req)
 }
 
-// UpdateApplicationScopesWithBody performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
-// with any type of body and a specified content type.
+// UpdateApplicationScopesWithBody Update application scopes
 //
 // Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 func (c *Client) UpdateApplicationScopesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateApplicationScopesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -7931,10 +8295,13 @@ func (c *Client) UpdateApplicationScopesWithBody(ctx context.Context, contentTyp
 	return c.Client.Do(req)
 }
 
-// UpdateApplicationScopes performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateApplicationScopes Update application scopes
 //
 // Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 func (c *Client) UpdateApplicationScopes(ctx context.Context, body UpdateApplicationScopesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateApplicationScopesRequest(c.Server, body)
 	if err != nil {
@@ -7947,9 +8314,11 @@ func (c *Client) UpdateApplicationScopes(ctx context.Context, body UpdateApplica
 	return c.Client.Do(req)
 }
 
-// GetApplication performs a GET /applications/{id} (the `GetApplication` operationId) request.
+// GetApplication Get application
 //
 // Get an application in the active workspace, including hierarchy, repository, discovery information and documentation processing results.
+//
+// Corresponds with GET /applications/{id} (the `GetApplication` operationId).
 func (c *Client) GetApplication(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApplicationRequest(c.Server, id)
 	if err != nil {
@@ -7962,10 +8331,13 @@ func (c *Client) GetApplication(ctx context.Context, id openapi_types.UUID, reqE
 	return c.Client.Do(req)
 }
 
-// ReorderApplicationCredentialsWithBody performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
-// with any type of body and a specified content type.
+// ReorderApplicationCredentialsWithBody Reorder application credentials
 //
 // Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 func (c *Client) ReorderApplicationCredentialsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReorderApplicationCredentialsRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -7978,10 +8350,13 @@ func (c *Client) ReorderApplicationCredentialsWithBody(ctx context.Context, id o
 	return c.Client.Do(req)
 }
 
-// ReorderApplicationCredentials performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
-// Takes a body of the `application/json` content type.
+// ReorderApplicationCredentials Reorder application credentials
 //
 // Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReorderApplicationCredentialsRequest(c.Server, id, body)
 	if err != nil {
@@ -7994,10 +8369,13 @@ func (c *Client) ReorderApplicationCredentials(ctx context.Context, id openapi_t
 	return c.Client.Do(req)
 }
 
-// AddApplicationDocumentationWithBody performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
-// with any type of body and a specified content type.
+// AddApplicationDocumentationWithBody Add application documentation
 //
 // Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8010,10 +8388,13 @@ func (c *Client) AddApplicationDocumentationWithBody(ctx context.Context, id ope
 	return c.Client.Do(req)
 }
 
-// AddApplicationDocumentation performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
-// Takes a body of the `application/json` content type.
+// AddApplicationDocumentation Add application documentation
 //
 // Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddApplicationDocumentationRequest(c.Server, id, body)
 	if err != nil {
@@ -8026,9 +8407,11 @@ func (c *Client) AddApplicationDocumentation(ctx context.Context, id openapi_typ
 	return c.Client.Do(req)
 }
 
-// DeleteApplicationDocumentation performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+// DeleteApplicationDocumentation Delete application documentation
 //
 // Delete documentation from an application and return the application. Routes already discovered from it are kept.
+//
+// Corresponds with DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId).
 func (c *Client) DeleteApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApplicationDocumentationRequest(c.Server, id, documentationId)
 	if err != nil {
@@ -8041,9 +8424,11 @@ func (c *Client) DeleteApplicationDocumentation(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// RetryApplicationDocumentation performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+// RetryApplicationDocumentation Retry application documentation
 //
 // Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
+//
+// Corresponds with POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId).
 func (c *Client) RetryApplicationDocumentation(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetryApplicationDocumentationRequest(c.Server, id, documentationId)
 	if err != nil {
@@ -8056,9 +8441,11 @@ func (c *Client) RetryApplicationDocumentation(ctx context.Context, id openapi_t
 	return c.Client.Do(req)
 }
 
-// DetachApplicationGitRepository performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+// DetachApplicationGitRepository Detach application git repository
 //
 // Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
+//
+// Corresponds with DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId).
 func (c *Client) DetachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDetachApplicationGitRepositoryRequest(c.Server, id)
 	if err != nil {
@@ -8071,10 +8458,13 @@ func (c *Client) DetachApplicationGitRepository(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// AttachApplicationGitRepositoryWithBody performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
-// with any type of body and a specified content type.
+// AttachApplicationGitRepositoryWithBody Attach application git repository
 //
 // Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 func (c *Client) AttachApplicationGitRepositoryWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAttachApplicationGitRepositoryRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8087,10 +8477,13 @@ func (c *Client) AttachApplicationGitRepositoryWithBody(ctx context.Context, id 
 	return c.Client.Do(req)
 }
 
-// AttachApplicationGitRepository performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
-// Takes a body of the `application/json` content type.
+// AttachApplicationGitRepository Attach application git repository
 //
 // Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 func (c *Client) AttachApplicationGitRepository(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAttachApplicationGitRepositoryRequest(c.Server, id, body)
 	if err != nil {
@@ -8103,10 +8496,13 @@ func (c *Client) AttachApplicationGitRepository(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// UpdateApplicationScopeWithBody performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateApplicationScopeWithBody Update application scope
 //
 // Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 func (c *Client) UpdateApplicationScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateApplicationScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8119,10 +8515,13 @@ func (c *Client) UpdateApplicationScopeWithBody(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// UpdateApplicationScope performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateApplicationScope Update application scope
 //
 // Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 func (c *Client) UpdateApplicationScope(ctx context.Context, id openapi_types.UUID, body UpdateApplicationScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateApplicationScopeRequest(c.Server, id, body)
 	if err != nil {
@@ -8135,9 +8534,11 @@ func (c *Client) UpdateApplicationScope(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// ApplicationScopeProcessing performs a GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId) request.
+// ApplicationScopeProcessing Application scope processing
 //
 // Read the latest post-discovery workflow outcome for an application. Returns null when no retained execution exists. Read application details and security summaries for persisted discovery results.
+//
+// Corresponds with GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId).
 func (c *Client) ApplicationScopeProcessing(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplicationScopeProcessingRequest(c.Server, id)
 	if err != nil {
@@ -8150,9 +8551,11 @@ func (c *Client) ApplicationScopeProcessing(ctx context.Context, id openapi_type
 	return c.Client.Do(req)
 }
 
-// ApplicationSecuritySummary performs a GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId) request.
+// ApplicationSecuritySummary Application security summary
 //
 // Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+//
+// Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 func (c *Client) ApplicationSecuritySummary(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplicationSecuritySummaryRequest(c.Server, id)
 	if err != nil {
@@ -8165,9 +8568,11 @@ func (c *Client) ApplicationSecuritySummary(ctx context.Context, id openapi_type
 	return c.Client.Do(req)
 }
 
-// GetCredentialSignup performs a GET /applications/{id}/signup (the `GetCredentialSignup` operationId) request.
+// GetCredentialSignup Get credential signup
 //
 // Read one signup attempt by its runId. result is set once the run is COMPLETED and lists each lane's account; a completed run can still contain failed accounts. Read saved accounts with get_credential; passwords are never returned. Returns 404 once Temporal no longer retains the attempt.
+//
+// Corresponds with GET /applications/{id}/signup (the `GetCredentialSignup` operationId).
 func (c *Client) GetCredentialSignup(ctx context.Context, id openapi_types.UUID, params *GetCredentialSignupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCredentialSignupRequest(c.Server, id, params)
 	if err != nil {
@@ -8180,10 +8585,13 @@ func (c *Client) GetCredentialSignup(ctx context.Context, id openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
-// StartCredentialSignupWithBody performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request,
-// with any type of body and a specified content type.
+// StartCredentialSignupWithBody Start credential signup
 //
 // Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 func (c *Client) StartCredentialSignupWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStartCredentialSignupRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8196,10 +8604,13 @@ func (c *Client) StartCredentialSignupWithBody(ctx context.Context, id openapi_t
 	return c.Client.Do(req)
 }
 
-// StartCredentialSignup performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request.
-// Takes a body of the `application/json` content type.
+// StartCredentialSignup Start credential signup
 //
 // Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 func (c *Client) StartCredentialSignup(ctx context.Context, id openapi_types.UUID, body StartCredentialSignupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStartCredentialSignupRequest(c.Server, id, body)
 	if err != nil {
@@ -8212,10 +8623,13 @@ func (c *Client) StartCredentialSignup(ctx context.Context, id openapi_types.UUI
 	return c.Client.Do(req)
 }
 
-// CreateCodeProviderConnectLinkWithBody performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request,
-// with any type of body and a specified content type.
+// CreateCodeProviderConnectLinkWithBody Create code provider connect link
 //
 // Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 func (c *Client) CreateCodeProviderConnectLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCodeProviderConnectLinkRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8228,10 +8642,13 @@ func (c *Client) CreateCodeProviderConnectLinkWithBody(ctx context.Context, cont
 	return c.Client.Do(req)
 }
 
-// CreateCodeProviderConnectLink performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateCodeProviderConnectLink Create code provider connect link
 //
 // Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 func (c *Client) CreateCodeProviderConnectLink(ctx context.Context, body CreateCodeProviderConnectLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCodeProviderConnectLinkRequest(c.Server, body)
 	if err != nil {
@@ -8244,9 +8661,11 @@ func (c *Client) CreateCodeProviderConnectLink(ctx context.Context, body CreateC
 	return c.Client.Do(req)
 }
 
-// ListCodeRepositories performs a GET /code-repositories (the `ListCodeRepositories` operationId) request.
+// ListCodeRepositories List code repositories
 //
 // List the repositories a connected code provider can access, as shown in the dashboard's repository picker. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+//
+// Corresponds with GET /code-repositories (the `ListCodeRepositories` operationId).
 func (c *Client) ListCodeRepositories(ctx context.Context, params *ListCodeRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCodeRepositoriesRequest(c.Server, params)
 	if err != nil {
@@ -8259,9 +8678,11 @@ func (c *Client) ListCodeRepositories(ctx context.Context, params *ListCodeRepos
 	return c.Client.Do(req)
 }
 
-// ListCodeRepositoryBranches performs a GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId) request.
+// ListCodeRepositoryBranches List code repository branches
 //
 // List a repository's branches from a connected code provider, optionally filtered by search. Pass nextCursor as cursor to read the next page. project is required for Azure DevOps repositories. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+//
+// Corresponds with GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId).
 func (c *Client) ListCodeRepositoryBranches(ctx context.Context, params *ListCodeRepositoryBranchesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCodeRepositoryBranchesRequest(c.Server, params)
 	if err != nil {
@@ -8274,9 +8695,11 @@ func (c *Client) ListCodeRepositoryBranches(ctx context.Context, params *ListCod
 	return c.Client.Do(req)
 }
 
-// ListCodeReviewRepositories performs a GET /code-review-repositories (the `ListCodeReviewRepositories` operationId) request.
+// ListCodeReviewRepositories List code review repositories
 //
 // List the repositories enrolled in code review, optionally filtered by provider.
+//
+// Corresponds with GET /code-review-repositories (the `ListCodeReviewRepositories` operationId).
 func (c *Client) ListCodeReviewRepositories(ctx context.Context, params *ListCodeReviewRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCodeReviewRepositoriesRequest(c.Server, params)
 	if err != nil {
@@ -8289,10 +8712,13 @@ func (c *Client) ListCodeReviewRepositories(ctx context.Context, params *ListCod
 	return c.Client.Do(req)
 }
 
-// AddCodeReviewRepositoriesWithBody performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request,
-// with any type of body and a specified content type.
+// AddCodeReviewRepositoriesWithBody Add code review repositories
 //
 // Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 func (c *Client) AddCodeReviewRepositoriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddCodeReviewRepositoriesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8305,10 +8731,13 @@ func (c *Client) AddCodeReviewRepositoriesWithBody(ctx context.Context, contentT
 	return c.Client.Do(req)
 }
 
-// AddCodeReviewRepositories performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request.
-// Takes a body of the `application/json` content type.
+// AddCodeReviewRepositories Add code review repositories
 //
 // Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 func (c *Client) AddCodeReviewRepositories(ctx context.Context, body AddCodeReviewRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddCodeReviewRepositoriesRequest(c.Server, body)
 	if err != nil {
@@ -8321,9 +8750,11 @@ func (c *Client) AddCodeReviewRepositories(ctx context.Context, body AddCodeRevi
 	return c.Client.Do(req)
 }
 
-// RemoveCodeReviewRepository performs a DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId) request.
+// RemoveCodeReviewRepository Remove code review repository
 //
 // Remove a repository from code review and return it. Applications linked to it are unlinked.
+//
+// Corresponds with DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId).
 func (c *Client) RemoveCodeReviewRepository(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRemoveCodeReviewRepositoryRequest(c.Server, id)
 	if err != nil {
@@ -8336,10 +8767,13 @@ func (c *Client) RemoveCodeReviewRepository(ctx context.Context, id openapi_type
 	return c.Client.Do(req)
 }
 
-// UpdateCodeReviewRepositoryScopeWithBody performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateCodeReviewRepositoryScopeWithBody Update code review repository scope
 //
 // Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 func (c *Client) UpdateCodeReviewRepositoryScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCodeReviewRepositoryScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8352,10 +8786,13 @@ func (c *Client) UpdateCodeReviewRepositoryScopeWithBody(ctx context.Context, id
 	return c.Client.Do(req)
 }
 
-// UpdateCodeReviewRepositoryScope performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateCodeReviewRepositoryScope Update code review repository scope
 //
 // Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 func (c *Client) UpdateCodeReviewRepositoryScope(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCodeReviewRepositoryScopeRequest(c.Server, id, body)
 	if err != nil {
@@ -8368,9 +8805,11 @@ func (c *Client) UpdateCodeReviewRepositoryScope(ctx context.Context, id openapi
 	return c.Client.Do(req)
 }
 
-// ListContextBlocks performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+// ListContextBlocks List context blocks
 //
 // List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
+//
+// Corresponds with GET /context-blocks (the `ListContextBlocks` operationId).
 func (c *Client) ListContextBlocks(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListContextBlocksRequest(c.Server)
 	if err != nil {
@@ -8383,10 +8822,30 @@ func (c *Client) ListContextBlocks(ctx context.Context, reqEditors ...RequestEdi
 	return c.Client.Do(req)
 }
 
-// SetContextBlockWithBody performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
-// with any type of body and a specified content type.
+// GetContextBlock Get context block
+//
+// Read one context block. A block that has never been set has empty instructions.
+//
+// Corresponds with GET /context-blocks/{type} (the `GetContextBlock` operationId).
+func (c *Client) GetContextBlock(ctx context.Context, pType GetContextBlockParamsType, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetContextBlockRequest(c.Server, pType)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetContextBlockWithBody Set context block
 //
 // Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 func (c *Client) SetContextBlockWithBody(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetContextBlockRequestWithBody(c.Server, pType, contentType, body)
 	if err != nil {
@@ -8399,10 +8858,13 @@ func (c *Client) SetContextBlockWithBody(ctx context.Context, pType SetContextBl
 	return c.Client.Do(req)
 }
 
-// SetContextBlock performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
-// Takes a body of the `application/json` content type.
+// SetContextBlock Set context block
 //
 // Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 func (c *Client) SetContextBlock(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetContextBlockRequest(c.Server, pType, body)
 	if err != nil {
@@ -8415,9 +8877,11 @@ func (c *Client) SetContextBlock(ctx context.Context, pType SetContextBlockParam
 	return c.Client.Do(req)
 }
 
-// ListCredentials performs a GET /credentials (the `ListCredentials` operationId) request.
+// ListCredentials List credentials
 //
 // List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
+//
+// Corresponds with GET /credentials (the `ListCredentials` operationId).
 func (c *Client) ListCredentials(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListCredentialsRequest(c.Server)
 	if err != nil {
@@ -8430,10 +8894,13 @@ func (c *Client) ListCredentials(ctx context.Context, reqEditors ...RequestEdito
 	return c.Client.Do(req)
 }
 
-// CreateCredentialWithBody performs a POST /credentials (the `CreateCredential` operationId) request,
-// with any type of body and a specified content type.
+// CreateCredentialWithBody Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials (the `CreateCredential` operationId).
 func (c *Client) CreateCredentialWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8446,10 +8913,13 @@ func (c *Client) CreateCredentialWithBody(ctx context.Context, contentType strin
 	return c.Client.Do(req)
 }
 
-// CreateCredential performs a POST /credentials (the `CreateCredential` operationId) request.
+// CreateCredential Create credential
+//
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+//
 // Takes a body of the `application/json` content type.
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Corresponds with POST /credentials (the `CreateCredential` operationId).
 func (c *Client) CreateCredential(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialRequest(c.Server, body)
 	if err != nil {
@@ -8462,10 +8932,13 @@ func (c *Client) CreateCredential(ctx context.Context, body CreateCredentialJSON
 	return c.Client.Do(req)
 }
 
-// CreateCredentialEntryLinkWithBody performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
-// with any type of body and a specified content type.
+// CreateCredentialEntryLinkWithBody Create credential entry link
 //
 // Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 func (c *Client) CreateCredentialEntryLinkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialEntryLinkRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8478,10 +8951,13 @@ func (c *Client) CreateCredentialEntryLinkWithBody(ctx context.Context, contentT
 	return c.Client.Do(req)
 }
 
-// CreateCredentialEntryLink performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateCredentialEntryLink Create credential entry link
 //
 // Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 func (c *Client) CreateCredentialEntryLink(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCredentialEntryLinkRequest(c.Server, body)
 	if err != nil {
@@ -8494,9 +8970,11 @@ func (c *Client) CreateCredentialEntryLink(ctx context.Context, body CreateCrede
 	return c.Client.Do(req)
 }
 
-// CredentialCreationOptions performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
+// CredentialCreationOptions Credential creation options
 //
 // Get an available Heist email and SMS numbers for credential creation. email is null when all generated mailbox names are used; available SMS numbers are still returned. Repeat applicationIds for selected applications; omit to target all in-scope roots. crossWorkspace selects a second-tenant email. The email is reserved only when saved.
+//
+// Corresponds with GET /credentials/options (the `CredentialCreationOptions` operationId).
 func (c *Client) CredentialCreationOptions(ctx context.Context, params *CredentialCreationOptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCredentialCreationOptionsRequest(c.Server, params)
 	if err != nil {
@@ -8509,9 +8987,11 @@ func (c *Client) CredentialCreationOptions(ctx context.Context, params *Credenti
 	return c.Client.Do(req)
 }
 
-// DeleteCredential performs a DELETE /credentials/{id} (the `DeleteCredential` operationId) request.
+// DeleteCredential Delete credential
 //
 // Delete a workspace credential and remove all its application links.
+//
+// Corresponds with DELETE /credentials/{id} (the `DeleteCredential` operationId).
 func (c *Client) DeleteCredential(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteCredentialRequest(c.Server, id)
 	if err != nil {
@@ -8524,9 +9004,11 @@ func (c *Client) DeleteCredential(ctx context.Context, id openapi_types.UUID, re
 	return c.Client.Do(req)
 }
 
-// GetCredential performs a GET /credentials/{id} (the `GetCredential` operationId) request.
+// GetCredential Get credential
 //
 // Get safe credential metadata and each application's tenant, primary flag and privilege level. Secret values are never returned; reveal them in the Heist dashboard.
+//
+// Corresponds with GET /credentials/{id} (the `GetCredential` operationId).
 func (c *Client) GetCredential(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCredentialRequest(c.Server, id)
 	if err != nil {
@@ -8539,10 +9021,13 @@ func (c *Client) GetCredential(ctx context.Context, id openapi_types.UUID, reqEd
 	return c.Client.Do(req)
 }
 
-// UpdateCustomCredentialWithBody performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
-// with any type of body and a specified content type.
+// UpdateCustomCredentialWithBody Update custom credential
 //
 // Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 func (c *Client) UpdateCustomCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCustomCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8555,10 +9040,13 @@ func (c *Client) UpdateCustomCredentialWithBody(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// UpdateCustomCredential performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateCustomCredential Update custom credential
 //
 // Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 func (c *Client) UpdateCustomCredential(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCustomCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -8571,10 +9059,13 @@ func (c *Client) UpdateCustomCredential(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// LinkCredentialWithBody performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
-// with any type of body and a specified content type.
+// LinkCredentialWithBody Link credential
 //
 // Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 func (c *Client) LinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewLinkCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8587,10 +9078,13 @@ func (c *Client) LinkCredentialWithBody(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// LinkCredential performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
-// Takes a body of the `application/json` content type.
+// LinkCredential Link credential
 //
 // Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 func (c *Client) LinkCredential(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewLinkCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -8603,10 +9097,13 @@ func (c *Client) LinkCredential(ctx context.Context, id openapi_types.UUID, body
 	return c.Client.Do(req)
 }
 
-// SetCredentialPasswordWithBody performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
-// with any type of body and a specified content type.
+// SetCredentialPasswordWithBody Set credential password
 //
 // Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 func (c *Client) SetCredentialPasswordWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetCredentialPasswordRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8619,10 +9116,13 @@ func (c *Client) SetCredentialPasswordWithBody(ctx context.Context, id openapi_t
 	return c.Client.Do(req)
 }
 
-// SetCredentialPassword performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request.
-// Takes a body of the `application/json` content type.
+// SetCredentialPassword Set credential password
 //
 // Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 func (c *Client) SetCredentialPassword(ctx context.Context, id openapi_types.UUID, body SetCredentialPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetCredentialPasswordRequest(c.Server, id, body)
 	if err != nil {
@@ -8635,9 +9135,11 @@ func (c *Client) SetCredentialPassword(ctx context.Context, id openapi_types.UUI
 	return c.Client.Do(req)
 }
 
-// GetCredentialTest performs a GET /credentials/{id}/test (the `GetCredentialTest` operationId) request.
+// GetCredentialTest Get credential test
 //
 // Read one credential test attempt by its runId. COMPLETED means sign-in succeeded. FAILED means the test did not confirm sign-in, which can also be caused by a test error rather than the credential; success is null while the test runs or if it was cancelled, terminated or timed out. Returns 404 once Temporal no longer retains the attempt.
+//
+// Corresponds with GET /credentials/{id}/test (the `GetCredentialTest` operationId).
 func (c *Client) GetCredentialTest(ctx context.Context, id openapi_types.UUID, params *GetCredentialTestParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCredentialTestRequest(c.Server, id, params)
 	if err != nil {
@@ -8650,10 +9152,13 @@ func (c *Client) GetCredentialTest(ctx context.Context, id openapi_types.UUID, p
 	return c.Client.Do(req)
 }
 
-// TestCredentialWithBody performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
-// with any type of body and a specified content type.
+// TestCredentialWithBody Test credential
 //
 // Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 func (c *Client) TestCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8666,10 +9171,13 @@ func (c *Client) TestCredentialWithBody(ctx context.Context, id openapi_types.UU
 	return c.Client.Do(req)
 }
 
-// TestCredential performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
-// Takes a body of the `application/json` content type.
+// TestCredential Test credential
 //
 // Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 func (c *Client) TestCredential(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -8682,10 +9190,13 @@ func (c *Client) TestCredential(ctx context.Context, id openapi_types.UUID, body
 	return c.Client.Do(req)
 }
 
-// UnlinkCredentialWithBody performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
-// with any type of body and a specified content type.
+// UnlinkCredentialWithBody Unlink credential
 //
 // Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 func (c *Client) UnlinkCredentialWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkCredentialRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8698,10 +9209,13 @@ func (c *Client) UnlinkCredentialWithBody(ctx context.Context, id openapi_types.
 	return c.Client.Do(req)
 }
 
-// UnlinkCredential performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
-// Takes a body of the `application/json` content type.
+// UnlinkCredential Unlink credential
 //
 // Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 func (c *Client) UnlinkCredential(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnlinkCredentialRequest(c.Server, id, body)
 	if err != nil {
@@ -8714,9 +9228,11 @@ func (c *Client) UnlinkCredential(ctx context.Context, id openapi_types.UUID, bo
 	return c.Client.Do(req)
 }
 
-// ListDependencies performs a GET /dependencies (the `ListDependencies` operationId) request.
+// ListDependencies List dependencies
 //
 // List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+//
+// Corresponds with GET /dependencies (the `ListDependencies` operationId).
 func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDependenciesRequest(c.Server, params)
 	if err != nil {
@@ -8729,9 +9245,11 @@ func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesP
 	return c.Client.Do(req)
 }
 
-// GetDependency performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+// GetDependency Get dependency
 //
 // Get a dependency with its advisories and every manifest it occurs in.
+//
+// Corresponds with GET /dependencies/{id} (the `GetDependency` operationId).
 func (c *Client) GetDependency(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDependencyRequest(c.Server, id)
 	if err != nil {
@@ -8744,9 +9262,11 @@ func (c *Client) GetDependency(ctx context.Context, id openapi_types.UUID, reqEd
 	return c.Client.Do(req)
 }
 
-// HasDependencyInventory performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+// HasDependencyInventory Has dependency inventory
 //
 // Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
+//
+// Corresponds with GET /dependency-inventory (the `HasDependencyInventory` operationId).
 func (c *Client) HasDependencyInventory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHasDependencyInventoryRequest(c.Server)
 	if err != nil {
@@ -8759,9 +9279,11 @@ func (c *Client) HasDependencyInventory(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// ListDomains performs a GET /domains (the `ListDomains` operationId) request.
+// ListDomains List domains
 //
 // List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
+//
+// Corresponds with GET /domains (the `ListDomains` operationId).
 func (c *Client) ListDomains(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListDomainsRequest(c.Server)
 	if err != nil {
@@ -8774,9 +9296,11 @@ func (c *Client) ListDomains(ctx context.Context, reqEditors ...RequestEditorFn)
 	return c.Client.Do(req)
 }
 
-// DomainVerificationStatus performs a GET /domains/verification-status (the `DomainVerificationStatus` operationId) request.
+// DomainVerificationStatus Domain verification status
 //
 // Check whether all in-scope workspace domains are verified. Out-of-scope domains do not block verification.
+//
+// Corresponds with GET /domains/verification-status (the `DomainVerificationStatus` operationId).
 func (c *Client) DomainVerificationStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDomainVerificationStatusRequest(c.Server)
 	if err != nil {
@@ -8789,9 +9313,11 @@ func (c *Client) DomainVerificationStatus(ctx context.Context, reqEditors ...Req
 	return c.Client.Do(req)
 }
 
-// GetDomain performs a GET /domains/{id} (the `GetDomain` operationId) request.
+// GetDomain Get domain
 //
 // Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
+//
+// Corresponds with GET /domains/{id} (the `GetDomain` operationId).
 func (c *Client) GetDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDomainRequest(c.Server, id)
 	if err != nil {
@@ -8804,10 +9330,13 @@ func (c *Client) GetDomain(ctx context.Context, id openapi_types.UUID, reqEditor
 	return c.Client.Do(req)
 }
 
-// UpdateDomainAutoIncludeWithBody performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request,
-// with any type of body and a specified content type.
+// UpdateDomainAutoIncludeWithBody Update domain auto include
 //
 // Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 func (c *Client) UpdateDomainAutoIncludeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateDomainAutoIncludeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8820,10 +9349,13 @@ func (c *Client) UpdateDomainAutoIncludeWithBody(ctx context.Context, id openapi
 	return c.Client.Do(req)
 }
 
-// UpdateDomainAutoInclude performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateDomainAutoInclude Update domain auto include
 //
 // Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 func (c *Client) UpdateDomainAutoInclude(ctx context.Context, id openapi_types.UUID, body UpdateDomainAutoIncludeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateDomainAutoIncludeRequest(c.Server, id, body)
 	if err != nil {
@@ -8836,9 +9368,11 @@ func (c *Client) UpdateDomainAutoInclude(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
-// GetDomainVerificationChallenge performs a GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId) request.
+// GetDomainVerificationChallenge Get domain verification challenge
 //
-// Read the existing TXT challenge without issuing or changing it. Returns null when no challenge has been issued.
+// Read the existing TXT challenge without issuing or changing it. Returns 404 when no challenge has been issued; issue one with request_domain_verification.
+//
+// Corresponds with GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId).
 func (c *Client) GetDomainVerificationChallenge(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDomainVerificationChallengeRequest(c.Server, id)
 	if err != nil {
@@ -8851,9 +9385,11 @@ func (c *Client) GetDomainVerificationChallenge(ctx context.Context, id openapi_
 	return c.Client.Do(req)
 }
 
-// RequestDomainVerification performs a POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId) request.
+// RequestDomainVerification Request domain verification
 //
 // Issue or reuse the stable DNS TXT challenge. Publish the returned record with your DNS provider before verifying.
+//
+// Corresponds with POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId).
 func (c *Client) RequestDomainVerification(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRequestDomainVerificationRequest(c.Server, id)
 	if err != nil {
@@ -8866,9 +9402,11 @@ func (c *Client) RequestDomainVerification(ctx context.Context, id openapi_types
 	return c.Client.Do(req)
 }
 
-// VerifyDomain performs a POST /domains/{id}/verify (the `VerifyDomain` operationId) request.
+// VerifyDomain Verify domain
 //
 // Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.
+//
+// Corresponds with POST /domains/{id}/verify (the `VerifyDomain` operationId).
 func (c *Client) VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVerifyDomainRequest(c.Server, id)
 	if err != nil {
@@ -8881,9 +9419,11 @@ func (c *Client) VerifyDomain(ctx context.Context, id openapi_types.UUID, reqEdi
 	return c.Client.Do(req)
 }
 
-// ListExplorationSteps performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+// ListExplorationSteps List exploration steps
 //
 // List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
+//
+// Corresponds with GET /exploration-steps (the `ListExplorationSteps` operationId).
 func (c *Client) ListExplorationSteps(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListExplorationStepsRequest(c.Server, params)
 	if err != nil {
@@ -8896,10 +9436,13 @@ func (c *Client) ListExplorationSteps(ctx context.Context, params *ListExplorati
 	return c.Client.Do(req)
 }
 
-// SubmitFeedbackWithBody performs a POST /feedback (the `SubmitFeedback` operationId) request,
-// with any type of body and a specified content type.
+// SubmitFeedbackWithBody Submit feedback
 //
 // Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 func (c *Client) SubmitFeedbackWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubmitFeedbackRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -8912,10 +9455,13 @@ func (c *Client) SubmitFeedbackWithBody(ctx context.Context, contentType string,
 	return c.Client.Do(req)
 }
 
-// SubmitFeedback performs a POST /feedback (the `SubmitFeedback` operationId) request.
-// Takes a body of the `application/json` content type.
+// SubmitFeedback Submit feedback
 //
 // Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 func (c *Client) SubmitFeedback(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubmitFeedbackRequest(c.Server, body)
 	if err != nil {
@@ -8928,9 +9474,11 @@ func (c *Client) SubmitFeedback(ctx context.Context, body SubmitFeedbackJSONRequ
 	return c.Client.Do(req)
 }
 
-// ListFindings performs a GET /findings (the `ListFindings` operationId) request.
+// ListFindings List findings
 //
 // List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
+//
+// Corresponds with GET /findings (the `ListFindings` operationId).
 func (c *Client) ListFindings(ctx context.Context, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListFindingsRequest(c.Server, params)
 	if err != nil {
@@ -8943,9 +9491,11 @@ func (c *Client) ListFindings(ctx context.Context, params *ListFindingsParams, r
 	return c.Client.Do(req)
 }
 
-// FindingCounts performs a GET /findings/counts (the `FindingCounts` operationId) request.
+// FindingCounts Finding counts
 //
 // Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
+//
+// Corresponds with GET /findings/counts (the `FindingCounts` operationId).
 func (c *Client) FindingCounts(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewFindingCountsRequest(c.Server, params)
 	if err != nil {
@@ -8958,9 +9508,11 @@ func (c *Client) FindingCounts(ctx context.Context, params *FindingCountsParams,
 	return c.Client.Do(req)
 }
 
-// GetFinding performs a GET /findings/{id} (the `GetFinding` operationId) request.
+// GetFinding Get finding
 //
 // Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
+//
+// Corresponds with GET /findings/{id} (the `GetFinding` operationId).
 func (c *Client) GetFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingRequest(c.Server, id)
 	if err != nil {
@@ -8973,10 +9525,13 @@ func (c *Client) GetFinding(ctx context.Context, id string, reqEditors ...Reques
 	return c.Client.Do(req)
 }
 
-// AcceptFindingRiskWithBody performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
-// with any type of body and a specified content type.
+// AcceptFindingRiskWithBody Accept finding risk
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 func (c *Client) AcceptFindingRiskWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAcceptFindingRiskRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -8989,10 +9544,13 @@ func (c *Client) AcceptFindingRiskWithBody(ctx context.Context, id string, conte
 	return c.Client.Do(req)
 }
 
-// AcceptFindingRisk performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
-// Takes a body of the `application/json` content type.
+// AcceptFindingRisk Accept finding risk
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 func (c *Client) AcceptFindingRisk(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAcceptFindingRiskRequest(c.Server, id, body)
 	if err != nil {
@@ -9005,10 +9563,13 @@ func (c *Client) AcceptFindingRisk(ctx context.Context, id string, body AcceptFi
 	return c.Client.Do(req)
 }
 
-// ApplyCompensatingControlWithBody performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
-// with any type of body and a specified content type.
+// ApplyCompensatingControlWithBody Apply compensating control
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 func (c *Client) ApplyCompensatingControlWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplyCompensatingControlRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -9021,10 +9582,13 @@ func (c *Client) ApplyCompensatingControlWithBody(ctx context.Context, id string
 	return c.Client.Do(req)
 }
 
-// ApplyCompensatingControl performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
-// Takes a body of the `application/json` content type.
+// ApplyCompensatingControl Apply compensating control
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 func (c *Client) ApplyCompensatingControl(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApplyCompensatingControlRequest(c.Server, id, body)
 	if err != nil {
@@ -9037,10 +9601,13 @@ func (c *Client) ApplyCompensatingControl(ctx context.Context, id string, body A
 	return c.Client.Do(req)
 }
 
-// ReportFalsePositiveWithBody performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
-// with any type of body and a specified content type.
+// ReportFalsePositiveWithBody Report false positive
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 func (c *Client) ReportFalsePositiveWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReportFalsePositiveRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -9053,10 +9620,13 @@ func (c *Client) ReportFalsePositiveWithBody(ctx context.Context, id string, con
 	return c.Client.Do(req)
 }
 
-// ReportFalsePositive performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
-// Takes a body of the `application/json` content type.
+// ReportFalsePositive Report false positive
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 func (c *Client) ReportFalsePositive(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReportFalsePositiveRequest(c.Server, id, body)
 	if err != nil {
@@ -9069,9 +9639,11 @@ func (c *Client) ReportFalsePositive(ctx context.Context, id string, body Report
 	return c.Client.Do(req)
 }
 
-// GetFindingRetest performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
+// GetFindingRetest Get finding retest
 //
 // Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
+//
+// Corresponds with GET /findings/{id}/retest (the `GetFindingRetest` operationId).
 func (c *Client) GetFindingRetest(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingRetestRequest(c.Server, id)
 	if err != nil {
@@ -9084,9 +9656,11 @@ func (c *Client) GetFindingRetest(ctx context.Context, id string, reqEditors ...
 	return c.Client.Do(req)
 }
 
-// RetestFinding performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
+// RetestFinding Retest finding
 //
 // Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
+//
+// Corresponds with POST /findings/{id}/retest (the `RetestFinding` operationId).
 func (c *Client) RetestFinding(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetestFindingRequest(c.Server, id)
 	if err != nil {
@@ -9099,9 +9673,11 @@ func (c *Client) RetestFinding(ctx context.Context, id string, reqEditors ...Req
 	return c.Client.Do(req)
 }
 
-// GetFindingStatusHistory performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
+// GetFindingStatusHistory Get finding status history
 //
 // List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
+//
+// Corresponds with GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId).
 func (c *Client) GetFindingStatusHistory(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetFindingStatusHistoryRequest(c.Server, id)
 	if err != nil {
@@ -9114,9 +9690,11 @@ func (c *Client) GetFindingStatusHistory(ctx context.Context, id string, reqEdit
 	return c.Client.Do(req)
 }
 
-// ListInboxItems performs a GET /inbox (the `ListInboxItems` operationId) request.
+// ListInboxItems List inbox items
 //
 // Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
+//
+// Corresponds with GET /inbox (the `ListInboxItems` operationId).
 func (c *Client) ListInboxItems(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListInboxItemsRequest(c.Server)
 	if err != nil {
@@ -9129,9 +9707,11 @@ func (c *Client) ListInboxItems(ctx context.Context, reqEditors ...RequestEditor
 	return c.Client.Do(req)
 }
 
-// InboxCount performs a GET /inbox/count (the `InboxCount` operationId) request.
+// InboxCount Inbox count
 //
 // Count visible inbox rows in the active workspace, including each bundle as one row and excluding snoozed rows. This is not an unread count.
+//
+// Corresponds with GET /inbox/count (the `InboxCount` operationId).
 func (c *Client) InboxCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewInboxCountRequest(c.Server)
 	if err != nil {
@@ -9144,10 +9724,13 @@ func (c *Client) InboxCount(ctx context.Context, reqEditors ...RequestEditorFn) 
 	return c.Client.Do(req)
 }
 
-// SnoozeInboxItemWithBody performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request,
-// with any type of body and a specified content type.
+// SnoozeInboxItemWithBody Snooze inbox item
 //
 // Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 func (c *Client) SnoozeInboxItemWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSnoozeInboxItemRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -9160,10 +9743,13 @@ func (c *Client) SnoozeInboxItemWithBody(ctx context.Context, id string, content
 	return c.Client.Do(req)
 }
 
-// SnoozeInboxItem performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request.
-// Takes a body of the `application/json` content type.
+// SnoozeInboxItem Snooze inbox item
 //
 // Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 func (c *Client) SnoozeInboxItem(ctx context.Context, id string, body SnoozeInboxItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSnoozeInboxItemRequest(c.Server, id, body)
 	if err != nil {
@@ -9176,9 +9762,11 @@ func (c *Client) SnoozeInboxItem(ctx context.Context, id string, body SnoozeInbo
 	return c.Client.Do(req)
 }
 
-// UnsnoozeInboxItem performs a POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId) request.
+// UnsnoozeInboxItem Unsnooze inbox item
 //
 // Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.
+//
+// Corresponds with POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId).
 func (c *Client) UnsnoozeInboxItem(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUnsnoozeInboxItemRequest(c.Server, id)
 	if err != nil {
@@ -9191,9 +9779,11 @@ func (c *Client) UnsnoozeInboxItem(ctx context.Context, id string, reqEditors ..
 	return c.Client.Do(req)
 }
 
-// ListInjectionPoints performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+// ListInjectionPoints List injection points
 //
 // List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
+//
+// Corresponds with GET /injection-points (the `ListInjectionPoints` operationId).
 func (c *Client) ListInjectionPoints(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListInjectionPointsRequest(c.Server, params)
 	if err != nil {
@@ -9206,9 +9796,11 @@ func (c *Client) ListInjectionPoints(ctx context.Context, params *ListInjectionP
 	return c.Client.Do(req)
 }
 
-// ListNetworkEvents performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+// ListNetworkEvents List network events
 //
 // List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
+//
+// Corresponds with GET /network-events (the `ListNetworkEvents` operationId).
 func (c *Client) ListNetworkEvents(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListNetworkEventsRequest(c.Server, params)
 	if err != nil {
@@ -9221,9 +9813,11 @@ func (c *Client) ListNetworkEvents(ctx context.Context, params *ListNetworkEvent
 	return c.Client.Do(req)
 }
 
-// GetNetworkEvent performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+// GetNetworkEvent Get network event
 //
 // Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+//
+// Corresponds with GET /network-events/{id} (the `GetNetworkEvent` operationId).
 func (c *Client) GetNetworkEvent(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetNetworkEventRequest(c.Server, id)
 	if err != nil {
@@ -9236,9 +9830,11 @@ func (c *Client) GetNetworkEvent(ctx context.Context, id openapi_types.UUID, req
 	return c.Client.Do(req)
 }
 
-// GetOnboardingStatus performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+// GetOnboardingStatus Get onboarding status
 //
 // Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
+//
+// Corresponds with GET /onboarding (the `GetOnboardingStatus` operationId).
 func (c *Client) GetOnboardingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOnboardingStatusRequest(c.Server)
 	if err != nil {
@@ -9251,10 +9847,13 @@ func (c *Client) GetOnboardingStatus(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// CompleteOnboardingWithBody performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
-// with any type of body and a specified content type.
+// CompleteOnboardingWithBody Complete onboarding
 //
 // Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 func (c *Client) CompleteOnboardingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCompleteOnboardingRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9267,10 +9866,13 @@ func (c *Client) CompleteOnboardingWithBody(ctx context.Context, contentType str
 	return c.Client.Do(req)
 }
 
-// CompleteOnboarding performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
-// Takes a body of the `application/json` content type.
+// CompleteOnboarding Complete onboarding
 //
 // Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 func (c *Client) CompleteOnboarding(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCompleteOnboardingRequest(c.Server, body)
 	if err != nil {
@@ -9283,9 +9885,11 @@ func (c *Client) CompleteOnboarding(ctx context.Context, body CompleteOnboarding
 	return c.Client.Do(req)
 }
 
-// ExternalApiOpenapi performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
+// ExternalApiOpenapi Get OpenAPI document
 //
 // Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
+//
+// Corresponds with GET /openapi.json (the `ExternalApiOpenapi` operationId).
 func (c *Client) ExternalApiOpenapi(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExternalApiOpenapiRequest(c.Server)
 	if err != nil {
@@ -9298,9 +9902,11 @@ func (c *Client) ExternalApiOpenapi(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-// ListPentestChecks performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+// ListPentestChecks List pentest checks
 //
 // List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
+//
+// Corresponds with GET /pentest-checks (the `ListPentestChecks` operationId).
 func (c *Client) ListPentestChecks(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListPentestChecksRequest(c.Server, params)
 	if err != nil {
@@ -9313,9 +9919,11 @@ func (c *Client) ListPentestChecks(ctx context.Context, params *ListPentestCheck
 	return c.Client.Do(req)
 }
 
-// PentestCheckSummary performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+// PentestCheckSummary Pentest check summary
 //
 // Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
+//
+// Corresponds with GET /pentest-checks/summary (the `PentestCheckSummary` operationId).
 func (c *Client) PentestCheckSummary(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPentestCheckSummaryRequest(c.Server, params)
 	if err != nil {
@@ -9328,9 +9936,11 @@ func (c *Client) PentestCheckSummary(ctx context.Context, params *PentestCheckSu
 	return c.Client.Do(req)
 }
 
-// GetPentestCheck performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+// GetPentestCheck Get pentest check
 //
 // Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
+//
+// Corresponds with GET /pentest-checks/{id} (the `GetPentestCheck` operationId).
 func (c *Client) GetPentestCheck(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestCheckRequest(c.Server, id)
 	if err != nil {
@@ -9343,9 +9953,11 @@ func (c *Client) GetPentestCheck(ctx context.Context, id openapi_types.UUID, req
 	return c.Client.Do(req)
 }
 
-// GetPentestSchedule performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+// GetPentestSchedule Get pentest schedule
 //
 // Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
+//
+// Corresponds with GET /pentest-schedule (the `GetPentestSchedule` operationId).
 func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestScheduleRequest(c.Server)
 	if err != nil {
@@ -9358,10 +9970,13 @@ func (c *Client) GetPentestSchedule(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-// UpdatePentestScheduleWithBody performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
-// with any type of body and a specified content type.
+// UpdatePentestScheduleWithBody Update pentest schedule
 //
 // Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9374,10 +9989,13 @@ func (c *Client) UpdatePentestScheduleWithBody(ctx context.Context, contentType 
 	return c.Client.Do(req)
 }
 
-// UpdatePentestSchedule performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdatePentestSchedule Update pentest schedule
 //
 // Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePentestScheduleRequest(c.Server, body)
 	if err != nil {
@@ -9390,9 +10008,11 @@ func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestSc
 	return c.Client.Do(req)
 }
 
-// ListPentestTimeWindows performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+// ListPentestTimeWindows List pentest time windows
 //
 // List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Corresponds with GET /pentest-time-windows (the `ListPentestTimeWindows` operationId).
 func (c *Client) ListPentestTimeWindows(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListPentestTimeWindowsRequest(c.Server)
 	if err != nil {
@@ -9405,10 +10025,13 @@ func (c *Client) ListPentestTimeWindows(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// CreatePentestTimeWindowWithBody performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
-// with any type of body and a specified content type.
+// CreatePentestTimeWindowWithBody Create pentest time window
 //
 // Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 func (c *Client) CreatePentestTimeWindowWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePentestTimeWindowRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9421,10 +10044,13 @@ func (c *Client) CreatePentestTimeWindowWithBody(ctx context.Context, contentTyp
 	return c.Client.Do(req)
 }
 
-// CreatePentestTimeWindow performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreatePentestTimeWindow Create pentest time window
 //
 // Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 func (c *Client) CreatePentestTimeWindow(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePentestTimeWindowRequest(c.Server, body)
 	if err != nil {
@@ -9437,10 +10063,13 @@ func (c *Client) CreatePentestTimeWindow(ctx context.Context, body CreatePentest
 	return c.Client.Do(req)
 }
 
-// ReplacePentestTimeWindowsWithBody performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
-// with any type of body and a specified content type.
+// ReplacePentestTimeWindowsWithBody Replace pentest time windows
 //
 // Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 func (c *Client) ReplacePentestTimeWindowsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReplacePentestTimeWindowsRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9453,10 +10082,13 @@ func (c *Client) ReplacePentestTimeWindowsWithBody(ctx context.Context, contentT
 	return c.Client.Do(req)
 }
 
-// ReplacePentestTimeWindows performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
-// Takes a body of the `application/json` content type.
+// ReplacePentestTimeWindows Replace pentest time windows
 //
 // Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 func (c *Client) ReplacePentestTimeWindows(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReplacePentestTimeWindowsRequest(c.Server, body)
 	if err != nil {
@@ -9469,9 +10101,11 @@ func (c *Client) ReplacePentestTimeWindows(ctx context.Context, body ReplacePent
 	return c.Client.Do(req)
 }
 
-// DeletePentestTimeWindow performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+// DeletePentestTimeWindow Delete pentest time window
 //
 // Delete a pentest time window in the active workspace.
+//
+// Corresponds with DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId).
 func (c *Client) DeletePentestTimeWindow(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeletePentestTimeWindowRequest(c.Server, id)
 	if err != nil {
@@ -9484,9 +10118,11 @@ func (c *Client) DeletePentestTimeWindow(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
-// TriggerGrayboxPentest performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
+// TriggerGrayboxPentest Trigger graybox pentest
 //
 // Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
+//
+// Corresponds with POST /pentests/graybox (the `TriggerGrayboxPentest` operationId).
 func (c *Client) TriggerGrayboxPentest(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTriggerGrayboxPentestRequest(c.Server)
 	if err != nil {
@@ -9499,9 +10135,11 @@ func (c *Client) TriggerGrayboxPentest(ctx context.Context, reqEditors ...Reques
 	return c.Client.Do(req)
 }
 
-// TriggerWhiteboxPentest performs a POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId) request.
+// TriggerWhiteboxPentest Trigger whitebox pentest
 //
 // Start a whitebox pentest of active code review repositories, including when its frequency is On demand. Requires Editor or Admin. Returns 409 if already running. Testing budgets apply.
+//
+// Corresponds with POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId).
 func (c *Client) TriggerWhiteboxPentest(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTriggerWhiteboxPentestRequest(c.Server)
 	if err != nil {
@@ -9514,9 +10152,11 @@ func (c *Client) TriggerWhiteboxPentest(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
-// ListProcesses performs a GET /processes (the `ListProcesses` operationId) request.
+// ListProcesses List processes
 //
 // List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
+//
+// Corresponds with GET /processes (the `ListProcesses` operationId).
 func (c *Client) ListProcesses(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListProcessesRequest(c.Server)
 	if err != nil {
@@ -9529,9 +10169,11 @@ func (c *Client) ListProcesses(ctx context.Context, reqEditors ...RequestEditorF
 	return c.Client.Do(req)
 }
 
-// ListPastProcesses performs a GET /processes/past (the `ListPastProcesses` operationId) request.
+// ListPastProcesses List past processes
 //
 // List ended application, route and code review processes, newest first. Pass nextCursor back as cursor for the next page; it is null on the last page. History reaches back as far as workflow retention (30 days by default).
+//
+// Corresponds with GET /processes/past (the `ListPastProcesses` operationId).
 func (c *Client) ListPastProcesses(ctx context.Context, params *ListPastProcessesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListPastProcessesRequest(c.Server, params)
 	if err != nil {
@@ -9544,9 +10186,11 @@ func (c *Client) ListPastProcesses(ctx context.Context, params *ListPastProcesse
 	return c.Client.Do(req)
 }
 
-// GetProcessingStatus performs a GET /processing (the `GetProcessingStatus` operationId) request.
+// GetProcessingStatus Get processing status
 //
 // Whether workspace processing is paused. While paused, Heist starts no new testing work.
+//
+// Corresponds with GET /processing (the `GetProcessingStatus` operationId).
 func (c *Client) GetProcessingStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetProcessingStatusRequest(c.Server)
 	if err != nil {
@@ -9559,9 +10203,11 @@ func (c *Client) GetProcessingStatus(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// PauseProcessing performs a POST /processing/pause (the `PauseProcessing` operationId) request.
+// PauseProcessing Pause processing
 //
 // Pause workspace processing: stops the workspace's workers and cancels running agent pentests and validations. Other workflows wait and continue after resume_processing. Returns once processing has stopped, which can take about a minute; if stopping fails, processing stays paused and you can retry.
+//
+// Corresponds with POST /processing/pause (the `PauseProcessing` operationId).
 func (c *Client) PauseProcessing(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPauseProcessingRequest(c.Server)
 	if err != nil {
@@ -9574,9 +10220,11 @@ func (c *Client) PauseProcessing(ctx context.Context, reqEditors ...RequestEdito
 	return c.Client.Do(req)
 }
 
-// ResumeProcessing performs a POST /processing/resume (the `ResumeProcessing` operationId) request.
+// ResumeProcessing Resume processing
 //
 // Resume workspace processing so paused workflows continue. Returns the resulting paused state.
+//
+// Corresponds with POST /processing/resume (the `ResumeProcessing` operationId).
 func (c *Client) ResumeProcessing(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewResumeProcessingRequest(c.Server)
 	if err != nil {
@@ -9589,9 +10237,11 @@ func (c *Client) ResumeProcessing(ctx context.Context, reqEditors ...RequestEdit
 	return c.Client.Do(req)
 }
 
-// GetReportExport performs a GET /report-exports/{id} (the `GetReportExport` operationId) request.
+// GetReportExport Get report export
 //
 // Observe an export using its exportId and list its reports. COMPLETED means the workflow finished writing all PDFs. NOT_FOUND means no retained workflow exists; persisted reports remain available after workflow history expires. Failed workflows can have partial reports and are never reported as successful. Canceled customers retain read access.
+//
+// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 func (c *Client) GetReportExport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetReportExportRequest(c.Server, id)
 	if err != nil {
@@ -9604,9 +10254,11 @@ func (c *Client) GetReportExport(ctx context.Context, id openapi_types.UUID, req
 	return c.Client.Do(req)
 }
 
-// ListReportScopes performs a GET /report-scopes (the `ListReportScopes` operationId) request.
+// ListReportScopes List report scopes
 //
 // List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
+//
+// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
 func (c *Client) ListReportScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListReportScopesRequest(c.Server)
 	if err != nil {
@@ -9619,10 +10271,13 @@ func (c *Client) ListReportScopes(ctx context.Context, reqEditors ...RequestEdit
 	return c.Client.Do(req)
 }
 
-// CreateReportScopeWithBody performs a POST /report-scopes (the `CreateReportScope` operationId) request,
-// with any type of body and a specified content type.
+// CreateReportScopeWithBody Create report scope
 //
 // Create a named report scope from in-scope applications of this workspace.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 func (c *Client) CreateReportScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateReportScopeRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9635,10 +10290,13 @@ func (c *Client) CreateReportScopeWithBody(ctx context.Context, contentType stri
 	return c.Client.Do(req)
 }
 
-// CreateReportScope performs a POST /report-scopes (the `CreateReportScope` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateReportScope Create report scope
 //
 // Create a named report scope from in-scope applications of this workspace.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 func (c *Client) CreateReportScope(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateReportScopeRequest(c.Server, body)
 	if err != nil {
@@ -9651,9 +10309,11 @@ func (c *Client) CreateReportScope(ctx context.Context, body CreateReportScopeJS
 	return c.Client.Do(req)
 }
 
-// DeleteReportScope performs a DELETE /report-scopes/{id} (the `DeleteReportScope` operationId) request.
+// DeleteReportScope Delete report scope
 //
 // Delete a report scope. Existing reports generated for it are kept.
+//
+// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
 func (c *Client) DeleteReportScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteReportScopeRequest(c.Server, id)
 	if err != nil {
@@ -9666,10 +10326,13 @@ func (c *Client) DeleteReportScope(ctx context.Context, id openapi_types.UUID, r
 	return c.Client.Do(req)
 }
 
-// UpdateReportScopeWithBody performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateReportScopeWithBody Update report scope
 //
 // Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 func (c *Client) UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateReportScopeRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -9682,10 +10345,13 @@ func (c *Client) UpdateReportScopeWithBody(ctx context.Context, id openapi_types
 	return c.Client.Do(req)
 }
 
-// UpdateReportScope performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateReportScope Update report scope
 //
 // Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 func (c *Client) UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateReportScopeRequest(c.Server, id, body)
 	if err != nil {
@@ -9698,9 +10364,11 @@ func (c *Client) UpdateReportScope(ctx context.Context, id openapi_types.UUID, b
 	return c.Client.Do(req)
 }
 
-// ListReports performs a GET /reports (the `ListReports` operationId) request.
+// ListReports List reports
 //
-// List existing workspace reports, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+// List existing workspace reports, newest first, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+//
+// Corresponds with GET /reports (the `ListReports` operationId).
 func (c *Client) ListReports(ctx context.Context, params *ListReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListReportsRequest(c.Server, params)
 	if err != nil {
@@ -9713,10 +10381,13 @@ func (c *Client) ListReports(ctx context.Context, params *ListReportsParams, req
 	return c.Client.Do(req)
 }
 
-// GenerateReportWithBody performs a POST /reports (the `GenerateReport` operationId) request,
-// with any type of body and a specified content type.
+// GenerateReportWithBody Generate report
 //
 // Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /reports (the `GenerateReport` operationId).
 func (c *Client) GenerateReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGenerateReportRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9729,10 +10400,13 @@ func (c *Client) GenerateReportWithBody(ctx context.Context, contentType string,
 	return c.Client.Do(req)
 }
 
-// GenerateReport performs a POST /reports (the `GenerateReport` operationId) request.
-// Takes a body of the `application/json` content type.
+// GenerateReport Generate report
 //
 // Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /reports (the `GenerateReport` operationId).
 func (c *Client) GenerateReport(ctx context.Context, body GenerateReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGenerateReportRequest(c.Server, body)
 	if err != nil {
@@ -9745,9 +10419,11 @@ func (c *Client) GenerateReport(ctx context.Context, body GenerateReportJSONRequ
 	return c.Client.Do(req)
 }
 
-// GetReport performs a GET /reports/{id} (the `GetReport` operationId) request.
+// GetReport Get report
 //
 // Read a workspace report and all retained PDF versions, newest first. Canceled customers retain read access.
+//
+// Corresponds with GET /reports/{id} (the `GetReport` operationId).
 func (c *Client) GetReport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetReportRequest(c.Server, id)
 	if err != nil {
@@ -9760,9 +10436,11 @@ func (c *Client) GetReport(ctx context.Context, id openapi_types.UUID, reqEditor
 	return c.Client.Do(req)
 }
 
-// DownloadReport performs a GET /reports/{id}/download (the `DownloadReport` operationId) request.
+// DownloadReport Download report
 //
 // Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.
+//
+// Corresponds with GET /reports/{id}/download (the `DownloadReport` operationId).
 func (c *Client) DownloadReport(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDownloadReportRequest(c.Server, id, params)
 	if err != nil {
@@ -9775,9 +10453,11 @@ func (c *Client) DownloadReport(ctx context.Context, id openapi_types.UUID, para
 	return c.Client.Do(req)
 }
 
-// ListRequestLog performs a GET /request-log (the `ListRequestLog` operationId) request.
+// ListRequestLog List request log
 //
 // List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
+//
+// Corresponds with GET /request-log (the `ListRequestLog` operationId).
 func (c *Client) ListRequestLog(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRequestLogRequest(c.Server, params)
 	if err != nil {
@@ -9790,9 +10470,11 @@ func (c *Client) ListRequestLog(ctx context.Context, params *ListRequestLogParam
 	return c.Client.Do(req)
 }
 
-// GetRequestLogEntry performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+// GetRequestLogEntry Get request log entry
 //
 // Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
+//
+// Corresponds with GET /request-log/{id} (the `GetRequestLogEntry` operationId).
 func (c *Client) GetRequestLogEntry(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRequestLogEntryRequest(c.Server, id)
 	if err != nil {
@@ -9805,9 +10487,11 @@ func (c *Client) GetRequestLogEntry(ctx context.Context, id openapi_types.UUID, 
 	return c.Client.Do(req)
 }
 
-// ListRoutes performs a GET /routes (the `ListRoutes` operationId) request.
+// ListRoutes List routes
 //
 // List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
+//
+// Corresponds with GET /routes (the `ListRoutes` operationId).
 func (c *Client) ListRoutes(ctx context.Context, params *ListRoutesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRoutesRequest(c.Server, params)
 	if err != nil {
@@ -9820,10 +10504,13 @@ func (c *Client) ListRoutes(ctx context.Context, params *ListRoutesParams, reqEd
 	return c.Client.Do(req)
 }
 
-// ArchiveRoutesWithBody performs a POST /routes/archive (the `ArchiveRoutes` operationId) request,
-// with any type of body and a specified content type.
+// ArchiveRoutesWithBody Archive routes
 //
 // Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 func (c *Client) ArchiveRoutesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewArchiveRoutesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9836,10 +10523,13 @@ func (c *Client) ArchiveRoutesWithBody(ctx context.Context, contentType string, 
 	return c.Client.Do(req)
 }
 
-// ArchiveRoutes performs a POST /routes/archive (the `ArchiveRoutes` operationId) request.
-// Takes a body of the `application/json` content type.
+// ArchiveRoutes Archive routes
 //
 // Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 func (c *Client) ArchiveRoutes(ctx context.Context, body ArchiveRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewArchiveRoutesRequest(c.Server, body)
 	if err != nil {
@@ -9852,10 +10542,13 @@ func (c *Client) ArchiveRoutes(ctx context.Context, body ArchiveRoutesJSONReques
 	return c.Client.Do(req)
 }
 
-// DeleteArchivedRoutesWithBody performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request,
-// with any type of body and a specified content type.
+// DeleteArchivedRoutesWithBody Delete archived routes
 //
 // Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 func (c *Client) DeleteArchivedRoutesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteArchivedRoutesRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9868,10 +10561,13 @@ func (c *Client) DeleteArchivedRoutesWithBody(ctx context.Context, contentType s
 	return c.Client.Do(req)
 }
 
-// DeleteArchivedRoutes performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request.
-// Takes a body of the `application/json` content type.
+// DeleteArchivedRoutes Delete archived routes
 //
 // Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 func (c *Client) DeleteArchivedRoutes(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteArchivedRoutesRequest(c.Server, body)
 	if err != nil {
@@ -9884,10 +10580,13 @@ func (c *Client) DeleteArchivedRoutes(ctx context.Context, body DeleteArchivedRo
 	return c.Client.Do(req)
 }
 
-// UpdateRoutesScopeWithBody performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateRoutesScopeWithBody Update routes scope
 //
 // Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 func (c *Client) UpdateRoutesScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateRoutesScopeRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9900,10 +10599,13 @@ func (c *Client) UpdateRoutesScopeWithBody(ctx context.Context, contentType stri
 	return c.Client.Do(req)
 }
 
-// UpdateRoutesScope performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateRoutesScope Update routes scope
 //
 // Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 func (c *Client) UpdateRoutesScope(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateRoutesScopeRequest(c.Server, body)
 	if err != nil {
@@ -9916,9 +10618,11 @@ func (c *Client) UpdateRoutesScope(ctx context.Context, body UpdateRoutesScopeJS
 	return c.Client.Do(req)
 }
 
-// GetRoute performs a GET /routes/{id} (the `GetRoute` operationId) request.
+// GetRoute Get route
 //
 // Get a discovered route in the active workspace.
+//
+// Corresponds with GET /routes/{id} (the `GetRoute` operationId).
 func (c *Client) GetRoute(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetRouteRequest(c.Server, id)
 	if err != nil {
@@ -9931,9 +10635,11 @@ func (c *Client) GetRoute(ctx context.Context, id openapi_types.UUID, reqEditors
 	return c.Client.Do(req)
 }
 
-// ListScopeRules performs a GET /scope/rules (the `ListScopeRules` operationId) request.
+// ListScopeRules List scope rules
 //
 // List URL ALLOW/BLOCK scope rules. BLOCK takes precedence; ALLOW expands URL scope.
+//
+// Corresponds with GET /scope/rules (the `ListScopeRules` operationId).
 func (c *Client) ListScopeRules(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListScopeRulesRequest(c.Server)
 	if err != nil {
@@ -9946,10 +10652,13 @@ func (c *Client) ListScopeRules(ctx context.Context, reqEditors ...RequestEditor
 	return c.Client.Do(req)
 }
 
-// CreateScopeRuleWithBody performs a POST /scope/rules (the `CreateScopeRule` operationId) request,
-// with any type of body and a specified content type.
+// CreateScopeRuleWithBody Create scope rule
 //
 // Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 func (c *Client) CreateScopeRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateScopeRuleRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -9962,10 +10671,13 @@ func (c *Client) CreateScopeRuleWithBody(ctx context.Context, contentType string
 	return c.Client.Do(req)
 }
 
-// CreateScopeRule performs a POST /scope/rules (the `CreateScopeRule` operationId) request.
-// Takes a body of the `application/json` content type.
+// CreateScopeRule Create scope rule
 //
 // Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 func (c *Client) CreateScopeRule(ctx context.Context, body CreateScopeRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateScopeRuleRequest(c.Server, body)
 	if err != nil {
@@ -9978,9 +10690,11 @@ func (c *Client) CreateScopeRule(ctx context.Context, body CreateScopeRuleJSONRe
 	return c.Client.Do(req)
 }
 
-// DeleteScopeRule performs a DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId) request.
+// DeleteScopeRule Delete scope rule
 //
 // Delete a URL scope rule in the active workspace.
+//
+// Corresponds with DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId).
 func (c *Client) DeleteScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteScopeRuleRequest(c.Server, id)
 	if err != nil {
@@ -9993,9 +10707,11 @@ func (c *Client) DeleteScopeRule(ctx context.Context, id openapi_types.UUID, req
 	return c.Client.Do(req)
 }
 
-// GetScopeRule performs a GET /scope/rules/{id} (the `GetScopeRule` operationId) request.
+// GetScopeRule Get scope rule
 //
 // Read a URL scope rule in the active workspace.
+//
+// Corresponds with GET /scope/rules/{id} (the `GetScopeRule` operationId).
 func (c *Client) GetScopeRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetScopeRuleRequest(c.Server, id)
 	if err != nil {
@@ -10008,9 +10724,11 @@ func (c *Client) GetScopeRule(ctx context.Context, id openapi_types.UUID, reqEdi
 	return c.Client.Do(req)
 }
 
-// ListTestingCoverage performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+// ListTestingCoverage List testing coverage
 //
 // List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
+//
+// Corresponds with GET /testing-coverage (the `ListTestingCoverage` operationId).
 func (c *Client) ListTestingCoverage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListTestingCoverageRequest(c.Server)
 	if err != nil {
@@ -10023,9 +10741,11 @@ func (c *Client) ListTestingCoverage(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// ListTraceSummaries performs a GET /traces (the `ListTraceSummaries` operationId) request.
+// ListTraceSummaries List trace summaries
 //
 // List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
+//
+// Corresponds with GET /traces (the `ListTraceSummaries` operationId).
 func (c *Client) ListTraceSummaries(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListTraceSummariesRequest(c.Server, params)
 	if err != nil {
@@ -10038,9 +10758,11 @@ func (c *Client) ListTraceSummaries(ctx context.Context, params *ListTraceSummar
 	return c.Client.Do(req)
 }
 
-// ListTraceAgentNames performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+// ListTraceAgentNames List trace agent names
 //
 // List the agent names that have at least one trace in the active workspace.
+//
+// Corresponds with GET /traces/agent-names (the `ListTraceAgentNames` operationId).
 func (c *Client) ListTraceAgentNames(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListTraceAgentNamesRequest(c.Server)
 	if err != nil {
@@ -10053,9 +10775,11 @@ func (c *Client) ListTraceAgentNames(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// ListTraceEvents performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+// ListTraceEvents List trace events
 //
 // List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
+//
+// Corresponds with GET /traces/{threadId}/events (the `ListTraceEvents` operationId).
 func (c *Client) ListTraceEvents(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListTraceEventsRequest(c.Server, threadId, params)
 	if err != nil {
@@ -10068,9 +10792,11 @@ func (c *Client) ListTraceEvents(ctx context.Context, threadId string, params *L
 	return c.Client.Do(req)
 }
 
-// GetTraceEvent performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+// GetTraceEvent Get trace event
 //
 // Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
+//
+// Corresponds with GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId).
 func (c *Client) GetTraceEvent(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTraceEventRequest(c.Server, threadId, eventId)
 	if err != nil {
@@ -10083,9 +10809,11 @@ func (c *Client) GetTraceEvent(ctx context.Context, threadId string, eventId str
 	return c.Client.Do(req)
 }
 
-// GetWorkspaceUsage performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+// GetWorkspaceUsage Get workspace usage
 //
 // Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
+//
+// Corresponds with GET /usage (the `GetWorkspaceUsage` operationId).
 func (c *Client) GetWorkspaceUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWorkspaceUsageRequest(c.Server)
 	if err != nil {
@@ -10098,9 +10826,11 @@ func (c *Client) GetWorkspaceUsage(ctx context.Context, reqEditors ...RequestEdi
 	return c.Client.Do(req)
 }
 
-// GetCodeReviewUsage performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+// GetCodeReviewUsage Get code review usage
 //
 // Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
+//
+// Corresponds with GET /usage/code-review (the `GetCodeReviewUsage` operationId).
 func (c *Client) GetCodeReviewUsage(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCodeReviewUsageRequest(c.Server, params)
 	if err != nil {
@@ -10113,10 +10843,13 @@ func (c *Client) GetCodeReviewUsage(ctx context.Context, params *GetCodeReviewUs
 	return c.Client.Do(req)
 }
 
-// UpdateUsageLimitWithBody performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
-// with any type of body and a specified content type.
+// UpdateUsageLimitWithBody Update usage limit
 //
 // Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 func (c *Client) UpdateUsageLimitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateUsageLimitRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -10129,10 +10862,13 @@ func (c *Client) UpdateUsageLimitWithBody(ctx context.Context, contentType strin
 	return c.Client.Do(req)
 }
 
-// UpdateUsageLimit performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateUsageLimit Update usage limit
 //
 // Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 func (c *Client) UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateUsageLimitRequest(c.Server, body)
 	if err != nil {
@@ -10145,9 +10881,11 @@ func (c *Client) UpdateUsageLimit(ctx context.Context, body UpdateUsageLimitJSON
 	return c.Client.Do(req)
 }
 
-// GetPentestRouteUsage performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+// GetPentestRouteUsage Get pentest route usage
 //
 // Read pentest route usage for the current UTC calendar month and the monthly route limit.
+//
+// Corresponds with GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId).
 func (c *Client) GetPentestRouteUsage(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPentestRouteUsageRequest(c.Server)
 	if err != nil {
@@ -10160,9 +10898,11 @@ func (c *Client) GetPentestRouteUsage(ctx context.Context, reqEditors ...Request
 	return c.Client.Do(req)
 }
 
-// ListWebsocketMessages performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+// ListWebsocketMessages List websocket messages
 //
 // List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
+//
+// Corresponds with GET /websocket-messages (the `ListWebsocketMessages` operationId).
 func (c *Client) ListWebsocketMessages(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWebsocketMessagesRequest(c.Server, params)
 	if err != nil {
@@ -10175,9 +10915,11 @@ func (c *Client) ListWebsocketMessages(ctx context.Context, params *ListWebsocke
 	return c.Client.Do(req)
 }
 
-// GetWebsocketMessage performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+// GetWebsocketMessage Get websocket message
 //
 // Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
+//
+// Corresponds with GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId).
 func (c *Client) GetWebsocketMessage(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWebsocketMessageRequest(c.Server, id)
 	if err != nil {
@@ -10190,9 +10932,11 @@ func (c *Client) GetWebsocketMessage(ctx context.Context, id openapi_types.UUID,
 	return c.Client.Do(req)
 }
 
-// GetWorkspaceConfig performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+// GetWorkspaceConfig Get workspace config
 //
 // Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
+//
+// Corresponds with GET /workspace-config (the `GetWorkspaceConfig` operationId).
 func (c *Client) GetWorkspaceConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWorkspaceConfigRequest(c.Server)
 	if err != nil {
@@ -10205,10 +10949,13 @@ func (c *Client) GetWorkspaceConfig(ctx context.Context, reqEditors ...RequestEd
 	return c.Client.Do(req)
 }
 
-// UpdateWorkspaceConfigWithBody performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
-// with any type of body and a specified content type.
+// UpdateWorkspaceConfigWithBody Update workspace config
 //
 // Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 func (c *Client) UpdateWorkspaceConfigWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWorkspaceConfigRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -10221,10 +10968,13 @@ func (c *Client) UpdateWorkspaceConfigWithBody(ctx context.Context, contentType 
 	return c.Client.Do(req)
 }
 
-// UpdateWorkspaceConfig performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpdateWorkspaceConfig Update workspace config
 //
 // Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 func (c *Client) UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWorkspaceConfigRequest(c.Server, body)
 	if err != nil {
@@ -10237,9 +10987,11 @@ func (c *Client) UpdateWorkspaceConfig(ctx context.Context, body UpdateWorkspace
 	return c.Client.Do(req)
 }
 
-// GetWorkspaceContext performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+// GetWorkspaceContext Get workspace context
 //
 // Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
+//
+// Corresponds with GET /workspace-context (the `GetWorkspaceContext` operationId).
 func (c *Client) GetWorkspaceContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWorkspaceContextRequest(c.Server)
 	if err != nil {
@@ -10252,10 +11004,13 @@ func (c *Client) GetWorkspaceContext(ctx context.Context, reqEditors ...RequestE
 	return c.Client.Do(req)
 }
 
-// UpsertWorkspaceContextWithBody performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
-// with any type of body and a specified content type.
+// UpsertWorkspaceContextWithBody Upsert workspace context
 //
 // Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 func (c *Client) UpsertWorkspaceContextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpsertWorkspaceContextRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -10268,10 +11023,13 @@ func (c *Client) UpsertWorkspaceContextWithBody(ctx context.Context, contentType
 	return c.Client.Do(req)
 }
 
-// UpsertWorkspaceContext performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
-// Takes a body of the `application/json` content type.
+// UpsertWorkspaceContext Upsert workspace context
 //
 // Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 func (c *Client) UpsertWorkspaceContext(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpsertWorkspaceContextRequest(c.Server, body)
 	if err != nil {
@@ -10284,9 +11042,11 @@ func (c *Client) UpsertWorkspaceContext(ctx context.Context, body UpsertWorkspac
 	return c.Client.Do(req)
 }
 
-// GetWorkspaceRunStatus performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
+// GetWorkspaceRunStatus Get workspace run status
 //
 // Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.
+//
+// Corresponds with GET /workspace-run (the `GetWorkspaceRunStatus` operationId).
 func (c *Client) GetWorkspaceRunStatus(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWorkspaceRunStatusRequest(c.Server)
 	if err != nil {
@@ -10297,6 +11057,118 @@ func (c *Client) GetWorkspaceRunStatus(ctx context.Context, reqEditors ...Reques
 		return nil, err
 	}
 	return c.Client.Do(req)
+}
+
+// NewListAdvisoryScansRequest constructs an http.Request for the ListAdvisoryScans method
+func NewListAdvisoryScansRequest(server string, params *ListAdvisoryScansParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/advisory-scans"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Size != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "size", *params.Size, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApplicationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "applicationId", *params.ApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAdvisoryScanRequest constructs an http.Request for the GetAdvisoryScan method
+func NewGetAdvisoryScanRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/advisory-scans/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
 }
 
 // NewListAgentTicketsRequest constructs an http.Request for the ListAgentTickets method
@@ -10522,7 +11394,7 @@ func NewListApplicationsRequest(server string, params *ListApplicationsParams) (
 
 		if params.InScope != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -10534,7 +11406,7 @@ func NewListApplicationsRequest(server string, params *ListApplicationsParams) (
 
 		if params.RootOnly != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "rootOnly", *params.RootOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "rootOnly", *params.RootOnly, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -10546,7 +11418,7 @@ func NewListApplicationsRequest(server string, params *ListApplicationsParams) (
 
 		if params.RequiresReview != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "requiresReview", *params.RequiresReview, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "requiresReview", *params.RequiresReview, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11618,6 +12490,40 @@ func NewListContextBlocksRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetContextBlockRequest constructs an http.Request for the GetContextBlock method
+func NewGetContextBlockRequest(server string, pType GetContextBlockParamsType) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "type", pType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/context-blocks/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewSetContextBlockRequest calls the generic SetContextBlock builder with application/json body
 func NewSetContextBlockRequest(server string, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -11814,7 +12720,7 @@ func NewCredentialCreationOptionsRequest(server string, params *CredentialCreati
 
 		if params.CrossWorkspace != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "crossWorkspace", *params.CrossWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "crossWorkspace", *params.CrossWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12308,7 +13214,7 @@ func NewListDependenciesRequest(server string, params *ListDependenciesParams) (
 
 		if params.Vulnerable != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "vulnerable", *params.Vulnerable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "vulnerable", *params.Vulnerable, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -13496,7 +14402,7 @@ func NewListNetworkEventsRequest(server string, params *ListNetworkEventsParams)
 
 		if params.InScope != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -14931,7 +15837,7 @@ func NewListRoutesRequest(server string, params *ListRoutesParams) (*http.Reques
 
 		if params.InScope != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inScope", *params.InScope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -14967,7 +15873,7 @@ func NewListRoutesRequest(server string, params *ListRoutesParams) (*http.Reques
 
 		if params.Archived != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived", *params.Archived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived", *params.Archived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -16031,1157 +16937,1674 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// ListAgentTicketsWithResponse performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
+	// ListAdvisoryScansWithResponse List advisory scans
+	//
+	// List advisory scans in the active workspace, newest first. Each application is checked about daily against known, externally detectable vulnerabilities from recent security advisories. Read a scan for the advisories it checked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /advisory-scans (the `ListAdvisoryScans` operationId).
+	ListAdvisoryScansWithResponse(ctx context.Context, params *ListAdvisoryScansParams, reqEditors ...RequestEditorFn) (*ListAdvisoryScansResponse, error)
+
+	// GetAdvisoryScanWithResponse Get advisory scan
+	//
+	// Get an advisory scan with the security advisories it checked and the findings it reported.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /advisory-scans/{id} (the `GetAdvisoryScan` operationId).
+	GetAdvisoryScanWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAdvisoryScanResponse, error)
+
+	// ListAgentTicketsWithResponse List agent tickets
 	//
 	// List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agent-tickets (the `ListAgentTickets` operationId).
 	ListAgentTicketsWithResponse(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*ListAgentTicketsResponse, error)
 
-	// GetAgentTicketWithResponse performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
+	// GetAgentTicketWithResponse Get agent ticket
 	//
 	// Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agent-tickets/{id} (the `GetAgentTicket` operationId).
 	GetAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentTicketResponse, error)
 
-	// AnswerAgentTicketWithBodyWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
-	// with any type of body and a specified content type.
+	// AnswerAgentTicketWithBodyWithResponse Answer agent ticket
 	//
 	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 	AnswerAgentTicketWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error)
 
-	// AnswerAgentTicketWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// AnswerAgentTicketWithResponse Answer agent ticket
 	//
 	// Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 	AnswerAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error)
 
-	// RetryAgentTicketTestingWithResponse performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
+	// RetryAgentTicketTestingWithResponse Retry agent ticket testing
 	//
 	// Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId).
 	RetryAgentTicketTestingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryAgentTicketTestingResponse, error)
 
-	// ListApplicationsWithResponse performs a GET /applications (the `ListApplications` operationId) request.
+	// ListApplicationsWithResponse List applications
 	//
 	// List applications with finding aggregates in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /applications (the `ListApplications` operationId).
 	ListApplicationsWithResponse(ctx context.Context, params *ListApplicationsParams, reqEditors ...RequestEditorFn) (*ListApplicationsResponse, error)
 
-	// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateApplicationWithBodyWithResponse Create application
 	//
 	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications (the `CreateApplication` operationId).
 	CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
-	// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreateApplicationWithResponse Create application
 	//
 	// Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications (the `CreateApplication` operationId).
 	CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error)
 
-	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateApplicationDocumentationUploadUrlWithBodyWithResponse Create application documentation upload url
 	//
 	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
-	// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreateApplicationDocumentationUploadUrlWithResponse Create application documentation upload url
 	//
 	// Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error)
 
-	// UpdateApplicationScopesWithBodyWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateApplicationScopesWithBodyWithResponse Update application scopes
 	//
 	// Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 	UpdateApplicationScopesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateApplicationScopesResponse, error)
 
-	// UpdateApplicationScopesWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateApplicationScopesWithResponse Update application scopes
 	//
 	// Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 	UpdateApplicationScopesWithResponse(ctx context.Context, body UpdateApplicationScopesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateApplicationScopesResponse, error)
 
-	// GetApplicationWithResponse performs a GET /applications/{id} (the `GetApplication` operationId) request.
+	// GetApplicationWithResponse Get application
 	//
 	// Get an application in the active workspace, including hierarchy, repository, discovery information and documentation processing results.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /applications/{id} (the `GetApplication` operationId).
 	GetApplicationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetApplicationResponse, error)
 
-	// ReorderApplicationCredentialsWithBodyWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
-	// with any type of body and a specified content type.
+	// ReorderApplicationCredentialsWithBodyWithResponse Reorder application credentials
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 	ReorderApplicationCredentialsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
 
-	// ReorderApplicationCredentialsWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// ReorderApplicationCredentialsWithResponse Reorder application credentials
 	//
 	// Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
-	ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
-
-	// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
-
-	// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
+	ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error)
+
+	// AddApplicationDocumentationWithBodyWithResponse Add application documentation
+	//
 	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
+	AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
+
+	// AddApplicationDocumentationWithResponse Add application documentation
+	//
+	// Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 	AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error)
 
-	// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+	// DeleteApplicationDocumentationWithResponse Delete application documentation
 	//
 	// Delete documentation from an application and return the application. Routes already discovered from it are kept.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId).
 	DeleteApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApplicationDocumentationResponse, error)
 
-	// RetryApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+	// RetryApplicationDocumentationWithResponse Retry application documentation
 	//
 	// Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId).
 	RetryApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryApplicationDocumentationResponse, error)
 
-	// DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+	// DetachApplicationGitRepositoryWithResponse Detach application git repository
 	//
 	// Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId).
 	DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error)
 
-	// AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
-	// with any type of body and a specified content type.
+	// AttachApplicationGitRepositoryWithBodyWithResponse Attach application git repository
 	//
 	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 	AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
 
-	// AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// AttachApplicationGitRepositoryWithResponse Attach application git repository
 	//
 	// Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
-	AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
-
-	// UpdateApplicationScopeWithBodyWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	UpdateApplicationScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateApplicationScopeResponse, error)
-
-	// UpdateApplicationScopeWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
+	AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error)
+
+	// UpdateApplicationScopeWithBodyWithResponse Update application scope
+	//
 	// Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
+	UpdateApplicationScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateApplicationScopeResponse, error)
+
+	// UpdateApplicationScopeWithResponse Update application scope
+	//
+	// Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 	UpdateApplicationScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateApplicationScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateApplicationScopeResponse, error)
 
-	// ApplicationScopeProcessingWithResponse performs a GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId) request.
+	// ApplicationScopeProcessingWithResponse Application scope processing
 	//
 	// Read the latest post-discovery workflow outcome for an application. Returns null when no retained execution exists. Read application details and security summaries for persisted discovery results.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId).
 	ApplicationScopeProcessingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*ApplicationScopeProcessingResponse, error)
 
-	// ApplicationSecuritySummaryWithResponse performs a GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId) request.
+	// ApplicationSecuritySummaryWithResponse Application security summary
 	//
 	// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 	ApplicationSecuritySummaryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*ApplicationSecuritySummaryResponse, error)
 
-	// GetCredentialSignupWithResponse performs a GET /applications/{id}/signup (the `GetCredentialSignup` operationId) request.
+	// GetCredentialSignupWithResponse Get credential signup
 	//
 	// Read one signup attempt by its runId. result is set once the run is COMPLETED and lists each lane's account; a completed run can still contain failed accounts. Read saved accounts with get_credential; passwords are never returned. Returns 404 once Temporal no longer retains the attempt.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /applications/{id}/signup (the `GetCredentialSignup` operationId).
 	GetCredentialSignupWithResponse(ctx context.Context, id openapi_types.UUID, params *GetCredentialSignupParams, reqEditors ...RequestEditorFn) (*GetCredentialSignupResponse, error)
 
-	// StartCredentialSignupWithBodyWithResponse performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request,
-	// with any type of body and a specified content type.
+	// StartCredentialSignupWithBodyWithResponse Start credential signup
 	//
 	// Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 	StartCredentialSignupWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartCredentialSignupResponse, error)
 
-	// StartCredentialSignupWithResponse performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// StartCredentialSignupWithResponse Start credential signup
 	//
 	// Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
-	StartCredentialSignupWithResponse(ctx context.Context, id openapi_types.UUID, body StartCredentialSignupJSONRequestBody, reqEditors ...RequestEditorFn) (*StartCredentialSignupResponse, error)
-
-	// CreateCodeProviderConnectLinkWithBodyWithResponse performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	CreateCodeProviderConnectLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCodeProviderConnectLinkResponse, error)
-
-	// CreateCodeProviderConnectLinkWithResponse performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
+	StartCredentialSignupWithResponse(ctx context.Context, id openapi_types.UUID, body StartCredentialSignupJSONRequestBody, reqEditors ...RequestEditorFn) (*StartCredentialSignupResponse, error)
+
+	// CreateCodeProviderConnectLinkWithBodyWithResponse Create code provider connect link
+	//
 	// Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
+	CreateCodeProviderConnectLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCodeProviderConnectLinkResponse, error)
+
+	// CreateCodeProviderConnectLinkWithResponse Create code provider connect link
+	//
+	// Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 	CreateCodeProviderConnectLinkWithResponse(ctx context.Context, body CreateCodeProviderConnectLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCodeProviderConnectLinkResponse, error)
 
-	// ListCodeRepositoriesWithResponse performs a GET /code-repositories (the `ListCodeRepositories` operationId) request.
+	// ListCodeRepositoriesWithResponse List code repositories
 	//
 	// List the repositories a connected code provider can access, as shown in the dashboard's repository picker. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /code-repositories (the `ListCodeRepositories` operationId).
 	ListCodeRepositoriesWithResponse(ctx context.Context, params *ListCodeRepositoriesParams, reqEditors ...RequestEditorFn) (*ListCodeRepositoriesResponse, error)
 
-	// ListCodeRepositoryBranchesWithResponse performs a GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId) request.
+	// ListCodeRepositoryBranchesWithResponse List code repository branches
 	//
 	// List a repository's branches from a connected code provider, optionally filtered by search. Pass nextCursor as cursor to read the next page. project is required for Azure DevOps repositories. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId).
 	ListCodeRepositoryBranchesWithResponse(ctx context.Context, params *ListCodeRepositoryBranchesParams, reqEditors ...RequestEditorFn) (*ListCodeRepositoryBranchesResponse, error)
 
-	// ListCodeReviewRepositoriesWithResponse performs a GET /code-review-repositories (the `ListCodeReviewRepositories` operationId) request.
+	// ListCodeReviewRepositoriesWithResponse List code review repositories
 	//
 	// List the repositories enrolled in code review, optionally filtered by provider.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /code-review-repositories (the `ListCodeReviewRepositories` operationId).
 	ListCodeReviewRepositoriesWithResponse(ctx context.Context, params *ListCodeReviewRepositoriesParams, reqEditors ...RequestEditorFn) (*ListCodeReviewRepositoriesResponse, error)
 
-	// AddCodeReviewRepositoriesWithBodyWithResponse performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request,
-	// with any type of body and a specified content type.
+	// AddCodeReviewRepositoriesWithBodyWithResponse Add code review repositories
 	//
 	// Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 	AddCodeReviewRepositoriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddCodeReviewRepositoriesResponse, error)
 
-	// AddCodeReviewRepositoriesWithResponse performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// AddCodeReviewRepositoriesWithResponse Add code review repositories
 	//
 	// Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 	AddCodeReviewRepositoriesWithResponse(ctx context.Context, body AddCodeReviewRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddCodeReviewRepositoriesResponse, error)
 
-	// RemoveCodeReviewRepositoryWithResponse performs a DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId) request.
+	// RemoveCodeReviewRepositoryWithResponse Remove code review repository
 	//
 	// Remove a repository from code review and return it. Applications linked to it are unlinked.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId).
 	RemoveCodeReviewRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveCodeReviewRepositoryResponse, error)
 
-	// UpdateCodeReviewRepositoryScopeWithBodyWithResponse performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateCodeReviewRepositoryScopeWithBodyWithResponse Update code review repository scope
 	//
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 	UpdateCodeReviewRepositoryScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCodeReviewRepositoryScopeResponse, error)
 
-	// UpdateCodeReviewRepositoryScopeWithResponse performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateCodeReviewRepositoryScopeWithResponse Update code review repository scope
 	//
 	// Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 	UpdateCodeReviewRepositoryScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCodeReviewRepositoryScopeResponse, error)
 
-	// ListContextBlocksWithResponse performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+	// ListContextBlocksWithResponse List context blocks
 	//
 	// List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /context-blocks (the `ListContextBlocks` operationId).
 	ListContextBlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContextBlocksResponse, error)
 
-	// SetContextBlockWithBodyWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
-	// with any type of body and a specified content type.
+	// GetContextBlockWithResponse Get context block
 	//
-	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	// Read one context block. A block that has never been set has empty instructions.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	SetContextBlockWithBodyWithResponse(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error)
+	//
+	// Corresponds with GET /context-blocks/{type} (the `GetContextBlock` operationId).
+	GetContextBlockWithResponse(ctx context.Context, pType GetContextBlockParamsType, reqEditors ...RequestEditorFn) (*GetContextBlockResponse, error)
 
-	// SetContextBlockWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// SetContextBlockWithBodyWithResponse Set context block
 	//
 	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
+	SetContextBlockWithBodyWithResponse(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error)
+
+	// SetContextBlockWithResponse Set context block
+	//
+	// Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 	SetContextBlockWithResponse(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error)
 
-	// ListCredentialsWithResponse performs a GET /credentials (the `ListCredentials` operationId) request.
+	// ListCredentialsWithResponse List credentials
 	//
 	// List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /credentials (the `ListCredentials` operationId).
 	ListCredentialsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCredentialsResponse, error)
 
-	// CreateCredentialWithBodyWithResponse performs a POST /credentials (the `CreateCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateCredentialWithBodyWithResponse Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials (the `CreateCredential` operationId).
 	CreateCredentialWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error)
 
-	// CreateCredentialWithResponse performs a POST /credentials (the `CreateCredential` operationId) request.
+	// CreateCredentialWithResponse Create credential
+	//
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Corresponds with POST /credentials (the `CreateCredential` operationId).
 	CreateCredentialWithResponse(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error)
 
-	// CreateCredentialEntryLinkWithBodyWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateCredentialEntryLinkWithBodyWithResponse Create credential entry link
 	//
 	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 	CreateCredentialEntryLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error)
 
-	// CreateCredentialEntryLinkWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreateCredentialEntryLinkWithResponse Create credential entry link
 	//
 	// Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 	CreateCredentialEntryLinkWithResponse(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error)
 
-	// CredentialCreationOptionsWithResponse performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
+	// CredentialCreationOptionsWithResponse Credential creation options
 	//
 	// Get an available Heist email and SMS numbers for credential creation. email is null when all generated mailbox names are used; available SMS numbers are still returned. Repeat applicationIds for selected applications; omit to target all in-scope roots. crossWorkspace selects a second-tenant email. The email is reserved only when saved.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /credentials/options (the `CredentialCreationOptions` operationId).
 	CredentialCreationOptionsWithResponse(ctx context.Context, params *CredentialCreationOptionsParams, reqEditors ...RequestEditorFn) (*CredentialCreationOptionsResponse, error)
 
-	// DeleteCredentialWithResponse performs a DELETE /credentials/{id} (the `DeleteCredential` operationId) request.
+	// DeleteCredentialWithResponse Delete credential
 	//
 	// Delete a workspace credential and remove all its application links.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /credentials/{id} (the `DeleteCredential` operationId).
 	DeleteCredentialWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteCredentialResponse, error)
 
-	// GetCredentialWithResponse performs a GET /credentials/{id} (the `GetCredential` operationId) request.
+	// GetCredentialWithResponse Get credential
 	//
 	// Get safe credential metadata and each application's tenant, primary flag and privilege level. Secret values are never returned; reveal them in the Heist dashboard.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /credentials/{id} (the `GetCredential` operationId).
 	GetCredentialWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCredentialResponse, error)
 
-	// UpdateCustomCredentialWithBodyWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateCustomCredentialWithBodyWithResponse Update custom credential
 	//
 	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 	UpdateCustomCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error)
 
-	// UpdateCustomCredentialWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateCustomCredentialWithResponse Update custom credential
 	//
 	// Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 	UpdateCustomCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error)
 
-	// LinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// LinkCredentialWithBodyWithResponse Link credential
 	//
 	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 	LinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error)
 
-	// LinkCredentialWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// LinkCredentialWithResponse Link credential
 	//
 	// Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
-	LinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error)
-
-	// SetCredentialPasswordWithBodyWithResponse performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	SetCredentialPasswordWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetCredentialPasswordResponse, error)
-
-	// SetCredentialPasswordWithResponse performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
+	LinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error)
+
+	// SetCredentialPasswordWithBodyWithResponse Set credential password
+	//
 	// Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
+	SetCredentialPasswordWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetCredentialPasswordResponse, error)
+
+	// SetCredentialPasswordWithResponse Set credential password
+	//
+	// Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 	SetCredentialPasswordWithResponse(ctx context.Context, id openapi_types.UUID, body SetCredentialPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*SetCredentialPasswordResponse, error)
 
-	// GetCredentialTestWithResponse performs a GET /credentials/{id}/test (the `GetCredentialTest` operationId) request.
+	// GetCredentialTestWithResponse Get credential test
 	//
 	// Read one credential test attempt by its runId. COMPLETED means sign-in succeeded. FAILED means the test did not confirm sign-in, which can also be caused by a test error rather than the credential; success is null while the test runs or if it was cancelled, terminated or timed out. Returns 404 once Temporal no longer retains the attempt.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /credentials/{id}/test (the `GetCredentialTest` operationId).
 	GetCredentialTestWithResponse(ctx context.Context, id openapi_types.UUID, params *GetCredentialTestParams, reqEditors ...RequestEditorFn) (*GetCredentialTestResponse, error)
 
-	// TestCredentialWithBodyWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
-	// with any type of body and a specified content type.
+	// TestCredentialWithBodyWithResponse Test credential
 	//
 	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 	TestCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error)
 
-	// TestCredentialWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// TestCredentialWithResponse Test credential
 	//
 	// Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
-	TestCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error)
-
-	// UnlinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	UnlinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
-
-	// UnlinkCredentialWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
+	TestCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error)
+
+	// UnlinkCredentialWithBodyWithResponse Unlink credential
+	//
 	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
+	UnlinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
+
+	// UnlinkCredentialWithResponse Unlink credential
+	//
+	// Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 	UnlinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error)
 
-	// ListDependenciesWithResponse performs a GET /dependencies (the `ListDependencies` operationId) request.
+	// ListDependenciesWithResponse List dependencies
 	//
 	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /dependencies (the `ListDependencies` operationId).
 	ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error)
 
-	// GetDependencyWithResponse performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+	// GetDependencyWithResponse Get dependency
 	//
 	// Get a dependency with its advisories and every manifest it occurs in.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /dependencies/{id} (the `GetDependency` operationId).
 	GetDependencyWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDependencyResponse, error)
 
-	// HasDependencyInventoryWithResponse performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+	// HasDependencyInventoryWithResponse Has dependency inventory
 	//
 	// Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /dependency-inventory (the `HasDependencyInventory` operationId).
 	HasDependencyInventoryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HasDependencyInventoryResponse, error)
 
-	// ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
+	// ListDomainsWithResponse List domains
 	//
 	// List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /domains (the `ListDomains` operationId).
 	ListDomainsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainsResponse, error)
 
-	// DomainVerificationStatusWithResponse performs a GET /domains/verification-status (the `DomainVerificationStatus` operationId) request.
+	// DomainVerificationStatusWithResponse Domain verification status
 	//
 	// Check whether all in-scope workspace domains are verified. Out-of-scope domains do not block verification.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /domains/verification-status (the `DomainVerificationStatus` operationId).
 	DomainVerificationStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DomainVerificationStatusResponse, error)
 
-	// GetDomainWithResponse performs a GET /domains/{id} (the `GetDomain` operationId) request.
+	// GetDomainWithResponse Get domain
 	//
 	// Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /domains/{id} (the `GetDomain` operationId).
 	GetDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainResponse, error)
 
-	// UpdateDomainAutoIncludeWithBodyWithResponse performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateDomainAutoIncludeWithBodyWithResponse Update domain auto include
 	//
 	// Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 	UpdateDomainAutoIncludeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDomainAutoIncludeResponse, error)
 
-	// UpdateDomainAutoIncludeWithResponse performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateDomainAutoIncludeWithResponse Update domain auto include
 	//
 	// Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 	UpdateDomainAutoIncludeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateDomainAutoIncludeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDomainAutoIncludeResponse, error)
 
-	// GetDomainVerificationChallengeWithResponse performs a GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId) request.
+	// GetDomainVerificationChallengeWithResponse Get domain verification challenge
 	//
-	// Read the existing TXT challenge without issuing or changing it. Returns null when no challenge has been issued.
+	// Read the existing TXT challenge without issuing or changing it. Returns 404 when no challenge has been issued; issue one with request_domain_verification.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId).
 	GetDomainVerificationChallengeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainVerificationChallengeResponse, error)
 
-	// RequestDomainVerificationWithResponse performs a POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId) request.
+	// RequestDomainVerificationWithResponse Request domain verification
 	//
 	// Issue or reuse the stable DNS TXT challenge. Publish the returned record with your DNS provider before verifying.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId).
 	RequestDomainVerificationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RequestDomainVerificationResponse, error)
 
-	// VerifyDomainWithResponse performs a POST /domains/{id}/verify (the `VerifyDomain` operationId) request.
+	// VerifyDomainWithResponse Verify domain
 	//
 	// Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /domains/{id}/verify (the `VerifyDomain` operationId).
 	VerifyDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*VerifyDomainResponse, error)
 
-	// ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+	// ListExplorationStepsWithResponse List exploration steps
 	//
 	// List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /exploration-steps (the `ListExplorationSteps` operationId).
 	ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error)
 
-	// SubmitFeedbackWithBodyWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request,
-	// with any type of body and a specified content type.
+	// SubmitFeedbackWithBodyWithResponse Submit feedback
 	//
 	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 	SubmitFeedbackWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error)
 
-	// SubmitFeedbackWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// SubmitFeedbackWithResponse Submit feedback
 	//
 	// Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 	SubmitFeedbackWithResponse(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error)
 
-	// ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
+	// ListFindingsWithResponse List findings
 	//
 	// List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /findings (the `ListFindings` operationId).
 	ListFindingsWithResponse(ctx context.Context, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*ListFindingsResponse, error)
 
-	// FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
+	// FindingCountsWithResponse Finding counts
 	//
 	// Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /findings/counts (the `FindingCounts` operationId).
 	FindingCountsWithResponse(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error)
 
-	// GetFindingWithResponse performs a GET /findings/{id} (the `GetFinding` operationId) request.
+	// GetFindingWithResponse Get finding
 	//
 	// Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /findings/{id} (the `GetFinding` operationId).
 	GetFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingResponse, error)
 
-	// AcceptFindingRiskWithBodyWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
-	// with any type of body and a specified content type.
+	// AcceptFindingRiskWithBodyWithResponse Accept finding risk
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 	AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
 
-	// AcceptFindingRiskWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// AcceptFindingRiskWithResponse Accept finding risk
 	//
 	// Accept a finding's risk with a justification. Requires Editor or Admin.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 	AcceptFindingRiskWithResponse(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error)
 
-	// ApplyCompensatingControlWithBodyWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
-	// with any type of body and a specified content type.
+	// ApplyCompensatingControlWithBodyWithResponse Apply compensating control
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 	ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
 
-	// ApplyCompensatingControlWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// ApplyCompensatingControlWithResponse Apply compensating control
 	//
 	// Record a compensating control with a justification. Requires Editor or Admin.
-	ApplyCompensatingControlWithResponse(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
-
-	// ReportFalsePositiveWithBodyWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
-
-	// ReportFalsePositiveWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
+	ApplyCompensatingControlWithResponse(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error)
+
+	// ReportFalsePositiveWithBodyWithResponse Report false positive
+	//
 	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
+	ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
+
+	// ReportFalsePositiveWithResponse Report false positive
+	//
+	// Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 	ReportFalsePositiveWithResponse(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error)
 
-	// GetFindingRetestWithResponse performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
+	// GetFindingRetestWithResponse Get finding retest
 	//
 	// Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /findings/{id}/retest (the `GetFindingRetest` operationId).
 	GetFindingRetestWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error)
 
-	// RetestFindingWithResponse performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
+	// RetestFindingWithResponse Retest finding
 	//
 	// Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /findings/{id}/retest (the `RetestFinding` operationId).
 	RetestFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error)
 
-	// GetFindingStatusHistoryWithResponse performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
+	// GetFindingStatusHistoryWithResponse Get finding status history
 	//
 	// List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId).
 	GetFindingStatusHistoryWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error)
 
-	// ListInboxItemsWithResponse performs a GET /inbox (the `ListInboxItems` operationId) request.
+	// ListInboxItemsWithResponse List inbox items
 	//
 	// Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /inbox (the `ListInboxItems` operationId).
 	ListInboxItemsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInboxItemsResponse, error)
 
-	// InboxCountWithResponse performs a GET /inbox/count (the `InboxCount` operationId) request.
+	// InboxCountWithResponse Inbox count
 	//
 	// Count visible inbox rows in the active workspace, including each bundle as one row and excluding snoozed rows. This is not an unread count.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /inbox/count (the `InboxCount` operationId).
 	InboxCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*InboxCountResponse, error)
 
-	// SnoozeInboxItemWithBodyWithResponse performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request,
-	// with any type of body and a specified content type.
+	// SnoozeInboxItemWithBodyWithResponse Snooze inbox item
 	//
 	// Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 	SnoozeInboxItemWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SnoozeInboxItemResponse, error)
 
-	// SnoozeInboxItemWithResponse performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// SnoozeInboxItemWithResponse Snooze inbox item
 	//
 	// Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 	SnoozeInboxItemWithResponse(ctx context.Context, id string, body SnoozeInboxItemJSONRequestBody, reqEditors ...RequestEditorFn) (*SnoozeInboxItemResponse, error)
 
-	// UnsnoozeInboxItemWithResponse performs a POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId) request.
+	// UnsnoozeInboxItemWithResponse Unsnooze inbox item
 	//
 	// Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId).
 	UnsnoozeInboxItemWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnsnoozeInboxItemResponse, error)
 
-	// ListInjectionPointsWithResponse performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+	// ListInjectionPointsWithResponse List injection points
 	//
 	// List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /injection-points (the `ListInjectionPoints` operationId).
 	ListInjectionPointsWithResponse(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*ListInjectionPointsResponse, error)
 
-	// ListNetworkEventsWithResponse performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+	// ListNetworkEventsWithResponse List network events
 	//
 	// List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /network-events (the `ListNetworkEvents` operationId).
 	ListNetworkEventsWithResponse(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*ListNetworkEventsResponse, error)
 
-	// GetNetworkEventWithResponse performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+	// GetNetworkEventWithResponse Get network event
 	//
 	// Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /network-events/{id} (the `GetNetworkEvent` operationId).
 	GetNetworkEventWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetNetworkEventResponse, error)
 
-	// GetOnboardingStatusWithResponse performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+	// GetOnboardingStatusWithResponse Get onboarding status
 	//
 	// Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /onboarding (the `GetOnboardingStatus` operationId).
 	GetOnboardingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOnboardingStatusResponse, error)
 
-	// CompleteOnboardingWithBodyWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
-	// with any type of body and a specified content type.
+	// CompleteOnboardingWithBodyWithResponse Complete onboarding
 	//
 	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 	CompleteOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error)
 
-	// CompleteOnboardingWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CompleteOnboardingWithResponse Complete onboarding
 	//
 	// Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 	CompleteOnboardingWithResponse(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error)
 
-	// ExternalApiOpenapiWithResponse performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
+	// ExternalApiOpenapiWithResponse Get OpenAPI document
 	//
 	// Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /openapi.json (the `ExternalApiOpenapi` operationId).
 	ExternalApiOpenapiWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExternalApiOpenapiResponse, error)
 
-	// ListPentestChecksWithResponse performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+	// ListPentestChecksWithResponse List pentest checks
 	//
 	// List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-checks (the `ListPentestChecks` operationId).
 	ListPentestChecksWithResponse(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*ListPentestChecksResponse, error)
 
-	// PentestCheckSummaryWithResponse performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+	// PentestCheckSummaryWithResponse Pentest check summary
 	//
 	// Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-checks/summary (the `PentestCheckSummary` operationId).
 	PentestCheckSummaryWithResponse(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*PentestCheckSummaryResponse, error)
 
-	// GetPentestCheckWithResponse performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+	// GetPentestCheckWithResponse Get pentest check
 	//
 	// Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-checks/{id} (the `GetPentestCheck` operationId).
 	GetPentestCheckWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPentestCheckResponse, error)
 
-	// GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+	// GetPentestScheduleWithResponse Get pentest schedule
 	//
 	// Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-schedule (the `GetPentestSchedule` operationId).
 	GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error)
 
-	// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdatePentestScheduleWithBodyWithResponse Update pentest schedule
 	//
 	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
-	// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdatePentestScheduleWithResponse Update pentest schedule
 	//
 	// Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
-	// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+	// ListPentestTimeWindowsWithResponse List pentest time windows
 	//
 	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-time-windows (the `ListPentestTimeWindows` operationId).
 	ListPentestTimeWindowsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestTimeWindowsResponse, error)
 
-	// CreatePentestTimeWindowWithBodyWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
-	// with any type of body and a specified content type.
+	// CreatePentestTimeWindowWithBodyWithResponse Create pentest time window
 	//
 	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 	CreatePentestTimeWindowWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error)
 
-	// CreatePentestTimeWindowWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreatePentestTimeWindowWithResponse Create pentest time window
 	//
 	// Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
-	CreatePentestTimeWindowWithResponse(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error)
-
-	// ReplacePentestTimeWindowsWithBodyWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ReplacePentestTimeWindowsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error)
-
-	// ReplacePentestTimeWindowsWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
+	CreatePentestTimeWindowWithResponse(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error)
+
+	// ReplacePentestTimeWindowsWithBodyWithResponse Replace pentest time windows
+	//
 	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
+	ReplacePentestTimeWindowsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error)
+
+	// ReplacePentestTimeWindowsWithResponse Replace pentest time windows
+	//
+	// Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 	ReplacePentestTimeWindowsWithResponse(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error)
 
-	// DeletePentestTimeWindowWithResponse performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+	// DeletePentestTimeWindowWithResponse Delete pentest time window
 	//
 	// Delete a pentest time window in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId).
 	DeletePentestTimeWindowWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestTimeWindowResponse, error)
 
-	// TriggerGrayboxPentestWithResponse performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
+	// TriggerGrayboxPentestWithResponse Trigger graybox pentest
 	//
 	// Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentests/graybox (the `TriggerGrayboxPentest` operationId).
 	TriggerGrayboxPentestWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*TriggerGrayboxPentestResponse, error)
 
-	// TriggerWhiteboxPentestWithResponse performs a POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId) request.
+	// TriggerWhiteboxPentestWithResponse Trigger whitebox pentest
 	//
 	// Start a whitebox pentest of active code review repositories, including when its frequency is On demand. Requires Editor or Admin. Returns 409 if already running. Testing budgets apply.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId).
 	TriggerWhiteboxPentestWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*TriggerWhiteboxPentestResponse, error)
 
-	// ListProcessesWithResponse performs a GET /processes (the `ListProcesses` operationId) request.
+	// ListProcessesWithResponse List processes
 	//
 	// List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /processes (the `ListProcesses` operationId).
 	ListProcessesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListProcessesResponse, error)
 
-	// ListPastProcessesWithResponse performs a GET /processes/past (the `ListPastProcesses` operationId) request.
+	// ListPastProcessesWithResponse List past processes
 	//
 	// List ended application, route and code review processes, newest first. Pass nextCursor back as cursor for the next page; it is null on the last page. History reaches back as far as workflow retention (30 days by default).
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /processes/past (the `ListPastProcesses` operationId).
 	ListPastProcessesWithResponse(ctx context.Context, params *ListPastProcessesParams, reqEditors ...RequestEditorFn) (*ListPastProcessesResponse, error)
 
-	// GetProcessingStatusWithResponse performs a GET /processing (the `GetProcessingStatus` operationId) request.
+	// GetProcessingStatusWithResponse Get processing status
 	//
 	// Whether workspace processing is paused. While paused, Heist starts no new testing work.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /processing (the `GetProcessingStatus` operationId).
 	GetProcessingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetProcessingStatusResponse, error)
 
-	// PauseProcessingWithResponse performs a POST /processing/pause (the `PauseProcessing` operationId) request.
+	// PauseProcessingWithResponse Pause processing
 	//
 	// Pause workspace processing: stops the workspace's workers and cancels running agent pentests and validations. Other workflows wait and continue after resume_processing. Returns once processing has stopped, which can take about a minute; if stopping fails, processing stays paused and you can retry.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /processing/pause (the `PauseProcessing` operationId).
 	PauseProcessingWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PauseProcessingResponse, error)
 
-	// ResumeProcessingWithResponse performs a POST /processing/resume (the `ResumeProcessing` operationId) request.
+	// ResumeProcessingWithResponse Resume processing
 	//
 	// Resume workspace processing so paused workflows continue. Returns the resulting paused state.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /processing/resume (the `ResumeProcessing` operationId).
 	ResumeProcessingWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ResumeProcessingResponse, error)
 
-	// GetReportExportWithResponse performs a GET /report-exports/{id} (the `GetReportExport` operationId) request.
+	// GetReportExportWithResponse Get report export
 	//
 	// Observe an export using its exportId and list its reports. COMPLETED means the workflow finished writing all PDFs. NOT_FOUND means no retained workflow exists; persisted reports remain available after workflow history expires. Failed workflows can have partial reports and are never reported as successful. Canceled customers retain read access.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 	GetReportExportWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportExportResponse, error)
 
-	// ListReportScopesWithResponse performs a GET /report-scopes (the `ListReportScopes` operationId) request.
+	// ListReportScopesWithResponse List report scopes
 	//
 	// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
 	ListReportScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListReportScopesResponse, error)
 
-	// CreateReportScopeWithBodyWithResponse performs a POST /report-scopes (the `CreateReportScope` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateReportScopeWithBodyWithResponse Create report scope
 	//
 	// Create a named report scope from in-scope applications of this workspace.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 	CreateReportScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error)
 
-	// CreateReportScopeWithResponse performs a POST /report-scopes (the `CreateReportScope` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreateReportScopeWithResponse Create report scope
 	//
 	// Create a named report scope from in-scope applications of this workspace.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 	CreateReportScopeWithResponse(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error)
 
-	// DeleteReportScopeWithResponse performs a DELETE /report-scopes/{id} (the `DeleteReportScope` operationId) request.
+	// DeleteReportScopeWithResponse Delete report scope
 	//
 	// Delete a report scope. Existing reports generated for it are kept.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
 	DeleteReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteReportScopeResponse, error)
 
-	// UpdateReportScopeWithBodyWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateReportScopeWithBodyWithResponse Update report scope
 	//
 	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 	UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
 
-	// UpdateReportScopeWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateReportScopeWithResponse Update report scope
 	//
 	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-	UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
-
-	// ListReportsWithResponse performs a GET /reports (the `ListReports` operationId) request.
 	//
-	// List existing workspace reports, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	ListReportsWithResponse(ctx context.Context, params *ListReportsParams, reqEditors ...RequestEditorFn) (*ListReportsResponse, error)
-
-	// GenerateReportWithBodyWithResponse performs a POST /reports (the `GenerateReport` operationId) request,
-	// with any type of body and a specified content type.
-	//
-	// Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	GenerateReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GenerateReportResponse, error)
-
-	// GenerateReportWithResponse performs a POST /reports (the `GenerateReport` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
+	UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
+
+	// ListReportsWithResponse List reports
+	//
+	// List existing workspace reports, newest first, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /reports (the `ListReports` operationId).
+	ListReportsWithResponse(ctx context.Context, params *ListReportsParams, reqEditors ...RequestEditorFn) (*ListReportsResponse, error)
+
+	// GenerateReportWithBodyWithResponse Generate report
+	//
 	// Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /reports (the `GenerateReport` operationId).
+	GenerateReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GenerateReportResponse, error)
+
+	// GenerateReportWithResponse Generate report
+	//
+	// Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /reports (the `GenerateReport` operationId).
 	GenerateReportWithResponse(ctx context.Context, body GenerateReportJSONRequestBody, reqEditors ...RequestEditorFn) (*GenerateReportResponse, error)
 
-	// GetReportWithResponse performs a GET /reports/{id} (the `GetReport` operationId) request.
+	// GetReportWithResponse Get report
 	//
 	// Read a workspace report and all retained PDF versions, newest first. Canceled customers retain read access.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /reports/{id} (the `GetReport` operationId).
 	GetReportWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportResponse, error)
 
-	// DownloadReportWithResponse performs a GET /reports/{id}/download (the `DownloadReport` operationId) request.
+	// DownloadReportWithResponse Download report
 	//
 	// Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /reports/{id}/download (the `DownloadReport` operationId).
 	DownloadReportWithResponse(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*DownloadReportResponse, error)
 
-	// ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
+	// ListRequestLogWithResponse List request log
 	//
 	// List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /request-log (the `ListRequestLog` operationId).
 	ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error)
 
-	// GetRequestLogEntryWithResponse performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+	// GetRequestLogEntryWithResponse Get request log entry
 	//
 	// Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /request-log/{id} (the `GetRequestLogEntry` operationId).
 	GetRequestLogEntryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRequestLogEntryResponse, error)
 
-	// ListRoutesWithResponse performs a GET /routes (the `ListRoutes` operationId) request.
+	// ListRoutesWithResponse List routes
 	//
 	// List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /routes (the `ListRoutes` operationId).
 	ListRoutesWithResponse(ctx context.Context, params *ListRoutesParams, reqEditors ...RequestEditorFn) (*ListRoutesResponse, error)
 
-	// ArchiveRoutesWithBodyWithResponse performs a POST /routes/archive (the `ArchiveRoutes` operationId) request,
-	// with any type of body and a specified content type.
+	// ArchiveRoutesWithBodyWithResponse Archive routes
 	//
 	// Archive routes so Heist stops testing them. Archives nothing when any route is not found.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 	ArchiveRoutesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveRoutesResponse, error)
 
-	// ArchiveRoutesWithResponse performs a POST /routes/archive (the `ArchiveRoutes` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// ArchiveRoutesWithResponse Archive routes
 	//
 	// Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 	ArchiveRoutesWithResponse(ctx context.Context, body ArchiveRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveRoutesResponse, error)
 
-	// DeleteArchivedRoutesWithBodyWithResponse performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request,
-	// with any type of body and a specified content type.
+	// DeleteArchivedRoutesWithBodyWithResponse Delete archived routes
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 	DeleteArchivedRoutesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error)
 
-	// DeleteArchivedRoutesWithResponse performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// DeleteArchivedRoutesWithResponse Delete archived routes
 	//
 	// Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
-	DeleteArchivedRoutesWithResponse(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error)
-
-	// UpdateRoutesScopeWithBodyWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
-	// with any type of body and a specified content type.
 	//
-	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	UpdateRoutesScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error)
-
-	// UpdateRoutesScopeWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
+	// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
+	DeleteArchivedRoutesWithResponse(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error)
+
+	// UpdateRoutesScopeWithBodyWithResponse Update routes scope
+	//
 	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
+	UpdateRoutesScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error)
+
+	// UpdateRoutesScopeWithResponse Update routes scope
+	//
+	// Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 	UpdateRoutesScopeWithResponse(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error)
 
-	// GetRouteWithResponse performs a GET /routes/{id} (the `GetRoute` operationId) request.
+	// GetRouteWithResponse Get route
 	//
 	// Get a discovered route in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /routes/{id} (the `GetRoute` operationId).
 	GetRouteWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRouteResponse, error)
 
-	// ListScopeRulesWithResponse performs a GET /scope/rules (the `ListScopeRules` operationId) request.
+	// ListScopeRulesWithResponse List scope rules
 	//
 	// List URL ALLOW/BLOCK scope rules. BLOCK takes precedence; ALLOW expands URL scope.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /scope/rules (the `ListScopeRules` operationId).
 	ListScopeRulesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScopeRulesResponse, error)
 
-	// CreateScopeRuleWithBodyWithResponse performs a POST /scope/rules (the `CreateScopeRule` operationId) request,
-	// with any type of body and a specified content type.
+	// CreateScopeRuleWithBodyWithResponse Create scope rule
 	//
 	// Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 	CreateScopeRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScopeRuleResponse, error)
 
-	// CreateScopeRuleWithResponse performs a POST /scope/rules (the `CreateScopeRule` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// CreateScopeRuleWithResponse Create scope rule
 	//
 	// Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 	CreateScopeRuleWithResponse(ctx context.Context, body CreateScopeRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScopeRuleResponse, error)
 
-	// DeleteScopeRuleWithResponse performs a DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId) request.
+	// DeleteScopeRuleWithResponse Delete scope rule
 	//
 	// Delete a URL scope rule in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId).
 	DeleteScopeRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteScopeRuleResponse, error)
 
-	// GetScopeRuleWithResponse performs a GET /scope/rules/{id} (the `GetScopeRule` operationId) request.
+	// GetScopeRuleWithResponse Get scope rule
 	//
 	// Read a URL scope rule in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /scope/rules/{id} (the `GetScopeRule` operationId).
 	GetScopeRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetScopeRuleResponse, error)
 
-	// ListTestingCoverageWithResponse performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+	// ListTestingCoverageWithResponse List testing coverage
 	//
 	// List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /testing-coverage (the `ListTestingCoverage` operationId).
 	ListTestingCoverageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTestingCoverageResponse, error)
 
-	// ListTraceSummariesWithResponse performs a GET /traces (the `ListTraceSummaries` operationId) request.
+	// ListTraceSummariesWithResponse List trace summaries
 	//
 	// List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /traces (the `ListTraceSummaries` operationId).
 	ListTraceSummariesWithResponse(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*ListTraceSummariesResponse, error)
 
-	// ListTraceAgentNamesWithResponse performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+	// ListTraceAgentNamesWithResponse List trace agent names
 	//
 	// List the agent names that have at least one trace in the active workspace.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /traces/agent-names (the `ListTraceAgentNames` operationId).
 	ListTraceAgentNamesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTraceAgentNamesResponse, error)
 
-	// ListTraceEventsWithResponse performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+	// ListTraceEventsWithResponse List trace events
 	//
 	// List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /traces/{threadId}/events (the `ListTraceEvents` operationId).
 	ListTraceEventsWithResponse(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*ListTraceEventsResponse, error)
 
-	// GetTraceEventWithResponse performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+	// GetTraceEventWithResponse Get trace event
 	//
 	// Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId).
 	GetTraceEventWithResponse(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*GetTraceEventResponse, error)
 
-	// GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+	// GetWorkspaceUsageWithResponse Get workspace usage
 	//
 	// Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /usage (the `GetWorkspaceUsage` operationId).
 	GetWorkspaceUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceUsageResponse, error)
 
-	// GetCodeReviewUsageWithResponse performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+	// GetCodeReviewUsageWithResponse Get code review usage
 	//
 	// Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /usage/code-review (the `GetCodeReviewUsage` operationId).
 	GetCodeReviewUsageWithResponse(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*GetCodeReviewUsageResponse, error)
 
-	// UpdateUsageLimitWithBodyWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateUsageLimitWithBodyWithResponse Update usage limit
 	//
 	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 	UpdateUsageLimitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error)
 
-	// UpdateUsageLimitWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateUsageLimitWithResponse Update usage limit
 	//
 	// Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 	UpdateUsageLimitWithResponse(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error)
 
-	// GetPentestRouteUsageWithResponse performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+	// GetPentestRouteUsageWithResponse Get pentest route usage
 	//
 	// Read pentest route usage for the current UTC calendar month and the monthly route limit.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId).
 	GetPentestRouteUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestRouteUsageResponse, error)
 
-	// ListWebsocketMessagesWithResponse performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+	// ListWebsocketMessagesWithResponse List websocket messages
 	//
 	// List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /websocket-messages (the `ListWebsocketMessages` operationId).
 	ListWebsocketMessagesWithResponse(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*ListWebsocketMessagesResponse, error)
 
-	// GetWebsocketMessageWithResponse performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+	// GetWebsocketMessageWithResponse Get websocket message
 	//
 	// Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId).
 	GetWebsocketMessageWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebsocketMessageResponse, error)
 
-	// GetWorkspaceConfigWithResponse performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+	// GetWorkspaceConfigWithResponse Get workspace config
 	//
 	// Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /workspace-config (the `GetWorkspaceConfig` operationId).
 	GetWorkspaceConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceConfigResponse, error)
 
-	// UpdateWorkspaceConfigWithBodyWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
-	// with any type of body and a specified content type.
+	// UpdateWorkspaceConfigWithBodyWithResponse Update workspace config
 	//
 	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 	UpdateWorkspaceConfigWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error)
 
-	// UpdateWorkspaceConfigWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpdateWorkspaceConfigWithResponse Update workspace config
 	//
 	// Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 	UpdateWorkspaceConfigWithResponse(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error)
 
-	// GetWorkspaceContextWithResponse performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+	// GetWorkspaceContextWithResponse Get workspace context
 	//
 	// Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /workspace-context (the `GetWorkspaceContext` operationId).
 	GetWorkspaceContextWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceContextResponse, error)
 
-	// UpsertWorkspaceContextWithBodyWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
-	// with any type of body and a specified content type.
+	// UpsertWorkspaceContextWithBodyWithResponse Upsert workspace context
 	//
 	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 	UpsertWorkspaceContextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error)
 
-	// UpsertWorkspaceContextWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// UpsertWorkspaceContextWithResponse Upsert workspace context
 	//
 	// Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 	UpsertWorkspaceContextWithResponse(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error)
 
-	// GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
+	// GetWorkspaceRunStatusWithResponse Get workspace run status
 	//
 	// Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.
 	//
 	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /workspace-run (the `GetWorkspaceRunStatus` operationId).
 	GetWorkspaceRunStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceRunStatusResponse, error)
+}
+
+type ListAdvisoryScansResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Items []AdvisoryScan `json:"items"`
+		Page  int            `json:"page"`
+		Size  int            `json:"size"`
+		Total int            `json:"total"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON200() *struct {
+	Items []AdvisoryScan `json:"items"`
+	Page  int            `json:"page"`
+	Size  int            `json:"size"`
+	Total int            `json:"total"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListAdvisoryScansResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAdvisoryScansResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAdvisoryScansResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAdvisoryScansResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAdvisoryScansResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAdvisoryScanResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdvisoryScanDetail
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON200() *AdvisoryScanDetail {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetAdvisoryScanResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAdvisoryScanResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAdvisoryScanResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAdvisoryScanResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAdvisoryScanResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
 }
 
 type ListAgentTicketsResponse struct {
@@ -19504,6 +20927,82 @@ func (r ListContextBlocksResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListContextBlocksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetContextBlockResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ContextBlock
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetContextBlockResponse) GetJSON200() *ContextBlock {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetContextBlockResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetContextBlockResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetContextBlockResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetContextBlockResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetContextBlockResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetContextBlockResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetContextBlockResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetContextBlockResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetContextBlockResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24323,22 +25822,9 @@ type GetReportExportResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		ClosedAt *string `json:"closedAt"`
-		ExportId string  `json:"exportId"`
-		Reports  []struct {
-			CreatedAt           string                                              `json:"createdAt"`
-			ExportFolderId      string                                              `json:"exportFolderId"`
-			Id                  string                                              `json:"id"`
-			LastVersionAt       *string                                             `json:"lastVersionAt"`
-			ReportType          GetReportExport200JSONResponseBodyReportsReportType `json:"reportType"`
-			ScopeApplicationId  *string                                             `json:"scopeApplicationId"`
-			ScopeApplicationIds *[]string                                           `json:"scopeApplicationIds"`
-
-			// ScopeName Name of the report scope this export was generated for.
-			ScopeName *string                                         `json:"scopeName"`
-			Status    GetReportExport200JSONResponseBodyReportsStatus `json:"status"`
-			Title     string                                          `json:"title"`
-		} `json:"reports"`
+		ClosedAt   *string                                  `json:"closedAt"`
+		ExportId   string                                   `json:"exportId"`
+		Reports    []Report                                 `json:"reports"`
 		RunId      *string                                  `json:"runId"`
 		StartedAt  *string                                  `json:"startedAt"`
 		Status     GetReportExport200JSONResponseBodyStatus `json:"status"`
@@ -24358,22 +25844,9 @@ type GetReportExportResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetReportExportResponse) GetJSON200() *struct {
-	ClosedAt *string `json:"closedAt"`
-	ExportId string  `json:"exportId"`
-	Reports  []struct {
-		CreatedAt           string                                              `json:"createdAt"`
-		ExportFolderId      string                                              `json:"exportFolderId"`
-		Id                  string                                              `json:"id"`
-		LastVersionAt       *string                                             `json:"lastVersionAt"`
-		ReportType          GetReportExport200JSONResponseBodyReportsReportType `json:"reportType"`
-		ScopeApplicationId  *string                                             `json:"scopeApplicationId"`
-		ScopeApplicationIds *[]string                                           `json:"scopeApplicationIds"`
-
-		// ScopeName Name of the report scope this export was generated for.
-		ScopeName *string                                         `json:"scopeName"`
-		Status    GetReportExport200JSONResponseBodyReportsStatus `json:"status"`
-		Title     string                                          `json:"title"`
-	} `json:"reports"`
+	ClosedAt   *string                                  `json:"closedAt"`
+	ExportId   string                                   `json:"exportId"`
+	Reports    []Report                                 `json:"reports"`
 	RunId      *string                                  `json:"runId"`
 	StartedAt  *string                                  `json:"startedAt"`
 	Status     GetReportExport200JSONResponseBodyStatus `json:"status"`
@@ -24748,20 +26221,7 @@ type ListReportsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]struct {
-		CreatedAt           string                                   `json:"createdAt"`
-		ExportFolderId      string                                   `json:"exportFolderId"`
-		Id                  string                                   `json:"id"`
-		LastVersionAt       *string                                  `json:"lastVersionAt"`
-		ReportType          ListReports200JSONResponseBodyReportType `json:"reportType"`
-		ScopeApplicationId  *string                                  `json:"scopeApplicationId"`
-		ScopeApplicationIds *[]string                                `json:"scopeApplicationIds"`
-
-		// ScopeName Name of the report scope this export was generated for.
-		ScopeName *string                              `json:"scopeName"`
-		Status    ListReports200JSONResponseBodyStatus `json:"status"`
-		Title     string                               `json:"title"`
-	}
+	JSON200 *[]Report
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -24775,20 +26235,7 @@ type ListReportsResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListReportsResponse) GetJSON200() *[]struct {
-	CreatedAt           string                                   `json:"createdAt"`
-	ExportFolderId      string                                   `json:"exportFolderId"`
-	Id                  string                                   `json:"id"`
-	LastVersionAt       *string                                  `json:"lastVersionAt"`
-	ReportType          ListReports200JSONResponseBodyReportType `json:"reportType"`
-	ScopeApplicationId  *string                                  `json:"scopeApplicationId"`
-	ScopeApplicationIds *[]string                                `json:"scopeApplicationIds"`
-
-	// ScopeName Name of the report scope this export was generated for.
-	ScopeName *string                              `json:"scopeName"`
-	Status    ListReports200JSONResponseBodyStatus `json:"status"`
-	Title     string                               `json:"title"`
-} {
+func (r ListReportsResponse) GetJSON200() *[]Report {
 	return r.JSON200
 }
 
@@ -27250,11 +28697,43 @@ func (r GetWorkspaceRunStatusResponse) ContentType() string {
 	return ""
 }
 
-// ListAgentTicketsWithResponse performs a GET /agent-tickets (the `ListAgentTickets` operationId) request.
+// ListAdvisoryScansWithResponse List advisory scans
+//
+// List advisory scans in the active workspace, newest first. Each application is checked about daily against known, externally detectable vulnerabilities from recent security advisories. Read a scan for the advisories it checked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /advisory-scans (the `ListAdvisoryScans` operationId).
+func (c *ClientWithResponses) ListAdvisoryScansWithResponse(ctx context.Context, params *ListAdvisoryScansParams, reqEditors ...RequestEditorFn) (*ListAdvisoryScansResponse, error) {
+	rsp, err := c.ListAdvisoryScans(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAdvisoryScansResponse(rsp)
+}
+
+// GetAdvisoryScanWithResponse Get advisory scan
+//
+// Get an advisory scan with the security advisories it checked and the findings it reported.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /advisory-scans/{id} (the `GetAdvisoryScan` operationId).
+func (c *ClientWithResponses) GetAdvisoryScanWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAdvisoryScanResponse, error) {
+	rsp, err := c.GetAdvisoryScan(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAdvisoryScanResponse(rsp)
+}
+
+// ListAgentTicketsWithResponse List agent tickets
 //
 // List customer-visible agent tickets in the active workspace, including their full questions, response mode (text, confirmation, or none), and saved response kind (normal, or incorrect when the customer reported the request as incorrect). Optionally filter by open or answered status; omitting status returns both.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agent-tickets (the `ListAgentTickets` operationId).
 func (c *ClientWithResponses) ListAgentTicketsWithResponse(ctx context.Context, params *ListAgentTicketsParams, reqEditors ...RequestEditorFn) (*ListAgentTicketsResponse, error) {
 	rsp, err := c.ListAgentTickets(ctx, params, reqEditors...)
 	if err != nil {
@@ -27263,11 +28742,13 @@ func (c *ClientWithResponses) ListAgentTicketsWithResponse(ctx context.Context, 
 	return ParseListAgentTicketsResponse(rsp)
 }
 
-// GetAgentTicketWithResponse performs a GET /agent-tickets/{id} (the `GetAgentTicket` operationId) request.
+// GetAgentTicketWithResponse Get agent ticket
 //
 // Get a customer-visible ticket with linked findings, response mode, saved response kind, current request hash, and retry eligibility.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agent-tickets/{id} (the `GetAgentTicket` operationId).
 func (c *ClientWithResponses) GetAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAgentTicketResponse, error) {
 	rsp, err := c.GetAgentTicket(ctx, id, reqEditors...)
 	if err != nil {
@@ -27276,12 +28757,13 @@ func (c *ClientWithResponses) GetAgentTicketWithResponse(ctx context.Context, id
 	return ParseGetAgentTicketResponse(rsp)
 }
 
-// AnswerAgentTicketWithBodyWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request,
-// with any type of body and a specified content type.
+// AnswerAgentTicketWithBodyWithResponse Answer agent ticket
 //
 // Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 func (c *ClientWithResponses) AnswerAgentTicketWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error) {
 	rsp, err := c.AnswerAgentTicketWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27290,10 +28772,13 @@ func (c *ClientWithResponses) AnswerAgentTicketWithBodyWithResponse(ctx context.
 	return ParseAnswerAgentTicketResponse(rsp)
 }
 
-// AnswerAgentTicketWithResponse performs a POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// AnswerAgentTicketWithResponse Answer agent ticket
 //
 // Save or replace a ticket's single response and mark it answered. Requires Editor or Admin. With the default responseKind normal: text tickets require a nonblank answer; confirmation tickets require the requestHash from the viewed ticket and accept an omitted or null answer, and changed wording must be reviewed before confirming again; tickets with responseMode none cannot be answered. Answering an open ticket requests eligible retests and returns their status; editing an answered ticket does not request retests. Set responseKind to incorrect to report a customer-visible categorized blocker request as incorrect, in any responseMode including none and whether open or answered: it requires the viewed requestHash and a reason in answer of 1-2,000 characters after trimming. An incorrect response is sent to the Heist team for review and never confirms the prerequisite; retests receive the reason as context.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /agent-tickets/{id}/answer (the `AnswerAgentTicket` operationId).
 func (c *ClientWithResponses) AnswerAgentTicketWithResponse(ctx context.Context, id openapi_types.UUID, body AnswerAgentTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*AnswerAgentTicketResponse, error) {
 	rsp, err := c.AnswerAgentTicket(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27302,11 +28787,13 @@ func (c *ClientWithResponses) AnswerAgentTicketWithResponse(ctx context.Context,
 	return ParseAnswerAgentTicketResponse(rsp)
 }
 
-// RetryAgentTicketTestingWithResponse performs a POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId) request.
+// RetryAgentTicketTestingWithResponse Retry agent ticket testing
 //
 // Retry eligible tests linked to an answered customer-visible ticket without editing its saved answer. Returns per-finding asynchronous retest outcomes; read each finding's retest endpoint for progress and results.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /agent-tickets/{id}/retry-testing (the `RetryAgentTicketTesting` operationId).
 func (c *ClientWithResponses) RetryAgentTicketTestingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryAgentTicketTestingResponse, error) {
 	rsp, err := c.RetryAgentTicketTesting(ctx, id, reqEditors...)
 	if err != nil {
@@ -27315,11 +28802,13 @@ func (c *ClientWithResponses) RetryAgentTicketTestingWithResponse(ctx context.Co
 	return ParseRetryAgentTicketTestingResponse(rsp)
 }
 
-// ListApplicationsWithResponse performs a GET /applications (the `ListApplications` operationId) request.
+// ListApplicationsWithResponse List applications
 //
 // List applications with finding aggregates in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /applications (the `ListApplications` operationId).
 func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, params *ListApplicationsParams, reqEditors ...RequestEditorFn) (*ListApplicationsResponse, error) {
 	rsp, err := c.ListApplications(ctx, params, reqEditors...)
 	if err != nil {
@@ -27328,12 +28817,13 @@ func (c *ClientWithResponses) ListApplicationsWithResponse(ctx context.Context, 
 	return ParseListApplicationsResponse(rsp)
 }
 
-// CreateApplicationWithBodyWithResponse performs a POST /applications (the `CreateApplication` operationId) request,
-// with any type of body and a specified content type.
+// CreateApplicationWithBodyWithResponse Create application
 //
 // Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications (the `CreateApplication` operationId).
 func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplicationWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27342,10 +28832,13 @@ func (c *ClientWithResponses) CreateApplicationWithBodyWithResponse(ctx context.
 	return ParseCreateApplicationResponse(rsp)
 }
 
-// CreateApplicationWithResponse performs a POST /applications (the `CreateApplication` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateApplicationWithResponse Create application
 //
 // Add an in-scope main target. Optionally link an existing workspace credential as primary, attach documentation (set documentationUrl or documentationContent with the JSON/YAML text; fileId is deprecated and removed after 2027-03-11), and configure future domain auto-inclusion. The application joins its registrable domain (see list_domains), which is created if new. Documentation processing starts asynchronously; read the application for persisted status/results.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications (the `CreateApplication` operationId).
 func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context, body CreateApplicationJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationResponse, error) {
 	rsp, err := c.CreateApplication(ctx, body, reqEditors...)
 	if err != nil {
@@ -27354,12 +28847,13 @@ func (c *ClientWithResponses) CreateApplicationWithResponse(ctx context.Context,
 	return ParseCreateApplicationResponse(rsp)
 }
 
-// CreateApplicationDocumentationUploadUrlWithBodyWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request,
-// with any type of body and a specified content type.
+// CreateApplicationDocumentationUploadUrlWithBodyWithResponse Create application documentation upload url
 //
 // Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 //
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
@@ -27370,10 +28864,13 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithBodyWit
 	return ParseCreateApplicationDocumentationUploadUrlResponse(rsp)
 }
 
-// CreateApplicationDocumentationUploadUrlWithResponse performs a POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateApplicationDocumentationUploadUrlWithResponse Create application documentation upload url
 //
 // Deprecated: send the JSON/YAML text as content on add_application_documentation or documentationContent on create_application instead. Removed after 2027-03-11. Creates an upload target for application documentation: PUT the file to uploadUrl with requiredHeaders, then supply fileId to create_application or add_application_documentation.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/documentation-upload (the `CreateApplicationDocumentationUploadUrl` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithResponse(ctx context.Context, body CreateApplicationDocumentationUploadUrlJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateApplicationDocumentationUploadUrlResponse, error) {
 	rsp, err := c.CreateApplicationDocumentationUploadUrl(ctx, body, reqEditors...)
@@ -27383,12 +28880,13 @@ func (c *ClientWithResponses) CreateApplicationDocumentationUploadUrlWithRespons
 	return ParseCreateApplicationDocumentationUploadUrlResponse(rsp)
 }
 
-// UpdateApplicationScopesWithBodyWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request,
-// with any type of body and a specified content type.
+// UpdateApplicationScopesWithBodyWithResponse Update application scopes
 //
 // Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 func (c *ClientWithResponses) UpdateApplicationScopesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateApplicationScopesResponse, error) {
 	rsp, err := c.UpdateApplicationScopesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27397,10 +28895,13 @@ func (c *ClientWithResponses) UpdateApplicationScopesWithBodyWithResponse(ctx co
 	return ParseUpdateApplicationScopesResponse(rsp)
 }
 
-// UpdateApplicationScopesWithResponse performs a POST /applications/scope (the `UpdateApplicationScopes` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateApplicationScopesWithResponse Update application scopes
 //
 // Apply the same scope decision to up to 100 applications. Checks workspace ownership of all IDs before updating. Decisions run sequentially; a processing failure may leave earlier decisions applied.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/scope (the `UpdateApplicationScopes` operationId).
 func (c *ClientWithResponses) UpdateApplicationScopesWithResponse(ctx context.Context, body UpdateApplicationScopesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateApplicationScopesResponse, error) {
 	rsp, err := c.UpdateApplicationScopes(ctx, body, reqEditors...)
 	if err != nil {
@@ -27409,11 +28910,13 @@ func (c *ClientWithResponses) UpdateApplicationScopesWithResponse(ctx context.Co
 	return ParseUpdateApplicationScopesResponse(rsp)
 }
 
-// GetApplicationWithResponse performs a GET /applications/{id} (the `GetApplication` operationId) request.
+// GetApplicationWithResponse Get application
 //
 // Get an application in the active workspace, including hierarchy, repository, discovery information and documentation processing results.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /applications/{id} (the `GetApplication` operationId).
 func (c *ClientWithResponses) GetApplicationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetApplicationResponse, error) {
 	rsp, err := c.GetApplication(ctx, id, reqEditors...)
 	if err != nil {
@@ -27422,12 +28925,13 @@ func (c *ClientWithResponses) GetApplicationWithResponse(ctx context.Context, id
 	return ParseGetApplicationResponse(rsp)
 }
 
-// ReorderApplicationCredentialsWithBodyWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request,
-// with any type of body and a specified content type.
+// ReorderApplicationCredentialsWithBodyWithResponse Reorder application credentials
 //
 // Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 func (c *ClientWithResponses) ReorderApplicationCredentialsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error) {
 	rsp, err := c.ReorderApplicationCredentialsWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27436,10 +28940,13 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithBodyWithResponse(
 	return ParseReorderApplicationCredentialsResponse(rsp)
 }
 
-// ReorderApplicationCredentialsWithResponse performs a POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// ReorderApplicationCredentialsWithResponse Reorder application credentials
 //
 // Order one application's complete credential tenant lane from most to least privileged, updating privilege levels. Reordering the main lane makes its first credential primary; other lanes never take the primary. Supply every credential in exactly one tenant lane; subsets and mixed lanes are rejected. All supplied credentials must be linked to this application.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/credential-order (the `ReorderApplicationCredentials` operationId).
 func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx context.Context, id openapi_types.UUID, body ReorderApplicationCredentialsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderApplicationCredentialsResponse, error) {
 	rsp, err := c.ReorderApplicationCredentials(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27448,12 +28955,13 @@ func (c *ClientWithResponses) ReorderApplicationCredentialsWithResponse(ctx cont
 	return ParseReorderApplicationCredentialsResponse(rsp)
 }
 
-// AddApplicationDocumentationWithBodyWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request,
-// with any type of body and a specified content type.
+// AddApplicationDocumentationWithBodyWithResponse Add application documentation
 //
 // Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentationWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27462,10 +28970,13 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithBodyWithResponse(ct
 	return ParseAddApplicationDocumentationResponse(rsp)
 }
 
-// AddApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// AddApplicationDocumentationWithResponse Add application documentation
 //
 // Attach API documentation to an existing application and start processing it. Set exactly one of url or content (the JSON/YAML spec text, up to 5 MB); fileId from create_application_documentation_upload_url is deprecated and removed after 2027-03-11. documentationType is inferred. Processing signs in with the application's credentials, its own or a parent's, and reads the documentation without signing in when there are none. Pass parentApplicationId to choose whose credentials to use when the application has several parents. Processing runs asynchronously; read the application for persisted status and errors.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/documentation (the `AddApplicationDocumentation` operationId).
 func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, body AddApplicationDocumentationJSONRequestBody, reqEditors ...RequestEditorFn) (*AddApplicationDocumentationResponse, error) {
 	rsp, err := c.AddApplicationDocumentation(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27474,11 +28985,13 @@ func (c *ClientWithResponses) AddApplicationDocumentationWithResponse(ctx contex
 	return ParseAddApplicationDocumentationResponse(rsp)
 }
 
-// DeleteApplicationDocumentationWithResponse performs a DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId) request.
+// DeleteApplicationDocumentationWithResponse Delete application documentation
 //
 // Delete documentation from an application and return the application. Routes already discovered from it are kept.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /applications/{id}/documentation/{documentationId} (the `DeleteApplicationDocumentation` operationId).
 func (c *ClientWithResponses) DeleteApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteApplicationDocumentationResponse, error) {
 	rsp, err := c.DeleteApplicationDocumentation(ctx, id, documentationId, reqEditors...)
 	if err != nil {
@@ -27487,11 +29000,13 @@ func (c *ClientWithResponses) DeleteApplicationDocumentationWithResponse(ctx con
 	return ParseDeleteApplicationDocumentationResponse(rsp)
 }
 
-// RetryApplicationDocumentationWithResponse performs a POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId) request.
+// RetryApplicationDocumentationWithResponse Retry application documentation
 //
 // Process saved application documentation again without another upload, for example after configuring application credentials. Returns 400 while the documentation is pending or processing.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/documentation/{documentationId}/retry (the `RetryApplicationDocumentation` operationId).
 func (c *ClientWithResponses) RetryApplicationDocumentationWithResponse(ctx context.Context, id openapi_types.UUID, documentationId openapi_types.UUID, reqEditors ...RequestEditorFn) (*RetryApplicationDocumentationResponse, error) {
 	rsp, err := c.RetryApplicationDocumentation(ctx, id, documentationId, reqEditors...)
 	if err != nil {
@@ -27500,11 +29015,13 @@ func (c *ClientWithResponses) RetryApplicationDocumentationWithResponse(ctx cont
 	return ParseRetryApplicationDocumentationResponse(rsp)
 }
 
-// DetachApplicationGitRepositoryWithResponse performs a DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId) request.
+// DetachApplicationGitRepositoryWithResponse Detach application git repository
 //
 // Remove every repository link of an application and return the application. The repositories stay enrolled in code review; use remove_code_review_repository to remove it. An application without a repository is returned unchanged.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /applications/{id}/git-repository (the `DetachApplicationGitRepository` operationId).
 func (c *ClientWithResponses) DetachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DetachApplicationGitRepositoryResponse, error) {
 	rsp, err := c.DetachApplicationGitRepository(ctx, id, reqEditors...)
 	if err != nil {
@@ -27513,12 +29030,13 @@ func (c *ClientWithResponses) DetachApplicationGitRepositoryWithResponse(ctx con
 	return ParseDetachApplicationGitRepositoryResponse(rsp)
 }
 
-// AttachApplicationGitRepositoryWithBodyWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request,
-// with any type of body and a specified content type.
+// AttachApplicationGitRepositoryWithBodyWithResponse Attach application git repository
 //
 // Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 func (c *ClientWithResponses) AttachApplicationGitRepositoryWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
 	rsp, err := c.AttachApplicationGitRepositoryWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27527,10 +29045,13 @@ func (c *ClientWithResponses) AttachApplicationGitRepositoryWithBodyWithResponse
 	return ParseAttachApplicationGitRepositoryResponse(rsp)
 }
 
-// AttachApplicationGitRepositoryWithResponse performs a POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// AttachApplicationGitRepositoryWithResponse Attach application git repository
 //
 // Link a repository to an application so Heist knows which code belongs to it, and return the application. The repository is enrolled in code review first, as add_code_review_repositories does: it must be listed by list_code_repositories, and project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch; subPath scopes the application to a folder of a monorepo. Sets the application's manual link, replacing a previous manual link; links Heist added automatically stay, and the manual link is primary over them. Does not change the workspace's test schedule. Returns 409 when the provider is not connected.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/git-repository (the `AttachApplicationGitRepository` operationId).
 func (c *ClientWithResponses) AttachApplicationGitRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, body AttachApplicationGitRepositoryJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachApplicationGitRepositoryResponse, error) {
 	rsp, err := c.AttachApplicationGitRepository(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27539,12 +29060,13 @@ func (c *ClientWithResponses) AttachApplicationGitRepositoryWithResponse(ctx con
 	return ParseAttachApplicationGitRepositoryResponse(rsp)
 }
 
-// UpdateApplicationScopeWithBodyWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateApplicationScopeWithBodyWithResponse Update application scope
 //
 // Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 func (c *ClientWithResponses) UpdateApplicationScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateApplicationScopeResponse, error) {
 	rsp, err := c.UpdateApplicationScopeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27553,10 +29075,13 @@ func (c *ClientWithResponses) UpdateApplicationScopeWithBodyWithResponse(ctx con
 	return ParseUpdateApplicationScopeResponse(rsp)
 }
 
-// UpdateApplicationScopeWithResponse performs a POST /applications/{id}/scope (the `UpdateApplicationScope` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateApplicationScopeWithResponse Update application scope
 //
 // Include or exclude an application and clear its review flag. Exclusion preserves history and may exclude direct discovered children with no remaining in-scope parent. Inclusion marks gathering pending and starts post-discovery processing; poll the processing endpoint for its outcome.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/scope (the `UpdateApplicationScope` operationId).
 func (c *ClientWithResponses) UpdateApplicationScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateApplicationScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateApplicationScopeResponse, error) {
 	rsp, err := c.UpdateApplicationScope(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27565,11 +29090,13 @@ func (c *ClientWithResponses) UpdateApplicationScopeWithResponse(ctx context.Con
 	return ParseUpdateApplicationScopeResponse(rsp)
 }
 
-// ApplicationScopeProcessingWithResponse performs a GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId) request.
+// ApplicationScopeProcessingWithResponse Application scope processing
 //
 // Read the latest post-discovery workflow outcome for an application. Returns null when no retained execution exists. Read application details and security summaries for persisted discovery results.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /applications/{id}/scope-processing (the `ApplicationScopeProcessing` operationId).
 func (c *ClientWithResponses) ApplicationScopeProcessingWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*ApplicationScopeProcessingResponse, error) {
 	rsp, err := c.ApplicationScopeProcessing(ctx, id, reqEditors...)
 	if err != nil {
@@ -27578,11 +29105,13 @@ func (c *ClientWithResponses) ApplicationScopeProcessingWithResponse(ctx context
 	return ParseApplicationScopeProcessingResponse(rsp)
 }
 
-// ApplicationSecuritySummaryWithResponse performs a GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId) request.
+// ApplicationSecuritySummaryWithResponse Application security summary
 //
 // Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 func (c *ClientWithResponses) ApplicationSecuritySummaryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*ApplicationSecuritySummaryResponse, error) {
 	rsp, err := c.ApplicationSecuritySummary(ctx, id, reqEditors...)
 	if err != nil {
@@ -27591,11 +29120,13 @@ func (c *ClientWithResponses) ApplicationSecuritySummaryWithResponse(ctx context
 	return ParseApplicationSecuritySummaryResponse(rsp)
 }
 
-// GetCredentialSignupWithResponse performs a GET /applications/{id}/signup (the `GetCredentialSignup` operationId) request.
+// GetCredentialSignupWithResponse Get credential signup
 //
 // Read one signup attempt by its runId. result is set once the run is COMPLETED and lists each lane's account; a completed run can still contain failed accounts. Read saved accounts with get_credential; passwords are never returned. Returns 404 once Temporal no longer retains the attempt.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /applications/{id}/signup (the `GetCredentialSignup` operationId).
 func (c *ClientWithResponses) GetCredentialSignupWithResponse(ctx context.Context, id openapi_types.UUID, params *GetCredentialSignupParams, reqEditors ...RequestEditorFn) (*GetCredentialSignupResponse, error) {
 	rsp, err := c.GetCredentialSignup(ctx, id, params, reqEditors...)
 	if err != nil {
@@ -27604,12 +29135,13 @@ func (c *ClientWithResponses) GetCredentialSignupWithResponse(ctx context.Contex
 	return ParseGetCredentialSignupResponse(rsp)
 }
 
-// StartCredentialSignupWithBodyWithResponse performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request,
-// with any type of body and a specified content type.
+// StartCredentialSignupWithBodyWithResponse Start credential signup
 //
 // Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 func (c *ClientWithResponses) StartCredentialSignupWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StartCredentialSignupResponse, error) {
 	rsp, err := c.StartCredentialSignupWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27618,10 +29150,13 @@ func (c *ClientWithResponses) StartCredentialSignupWithBodyWithResponse(ctx cont
 	return ParseStartCredentialSignupResponse(rsp)
 }
 
-// StartCredentialSignupWithResponse performs a POST /applications/{id}/signup (the `StartCredentialSignup` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// StartCredentialSignupWithResponse Start credential signup
 //
 // Let Heist sign up for test accounts on an application and save them as credentials. Requires Editor or Admin and a plan that can run pentests. Choose a lane (PRIMARY, SECOND_TENANT or LOWER_PRIVILEGE) to register one account, or omit it to register all three. Optional instructions help the agent sign up. One signup runs per workspace at a time; returns 409 while another is running. Keep runId to read the accounts with get_credential_signup.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /applications/{id}/signup (the `StartCredentialSignup` operationId).
 func (c *ClientWithResponses) StartCredentialSignupWithResponse(ctx context.Context, id openapi_types.UUID, body StartCredentialSignupJSONRequestBody, reqEditors ...RequestEditorFn) (*StartCredentialSignupResponse, error) {
 	rsp, err := c.StartCredentialSignup(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27630,12 +29165,13 @@ func (c *ClientWithResponses) StartCredentialSignupWithResponse(ctx context.Cont
 	return ParseStartCredentialSignupResponse(rsp)
 }
 
-// CreateCodeProviderConnectLinkWithBodyWithResponse performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request,
-// with any type of body and a specified content type.
+// CreateCodeProviderConnectLinkWithBodyWithResponse Create code provider connect link
 //
 // Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 func (c *ClientWithResponses) CreateCodeProviderConnectLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCodeProviderConnectLinkResponse, error) {
 	rsp, err := c.CreateCodeProviderConnectLinkWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27644,10 +29180,13 @@ func (c *ClientWithResponses) CreateCodeProviderConnectLinkWithBodyWithResponse(
 	return ParseCreateCodeProviderConnectLinkResponse(rsp)
 }
 
-// CreateCodeProviderConnectLinkWithResponse performs a POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateCodeProviderConnectLinkWithResponse Create code provider connect link
 //
 // Create a link that connects a code provider to the active workspace: github installs the Heist GitHub App; bitbucket and azure_devops sign in with OAuth. GitHub Enterprise is connected in the dashboard. Give the link to the user: they must open it within 10 minutes, signed in to Heist as an Editor or Admin with this workspace active. Once they finish, list_code_repositories works for that provider.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-providers/connect-link (the `CreateCodeProviderConnectLink` operationId).
 func (c *ClientWithResponses) CreateCodeProviderConnectLinkWithResponse(ctx context.Context, body CreateCodeProviderConnectLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCodeProviderConnectLinkResponse, error) {
 	rsp, err := c.CreateCodeProviderConnectLink(ctx, body, reqEditors...)
 	if err != nil {
@@ -27656,11 +29195,13 @@ func (c *ClientWithResponses) CreateCodeProviderConnectLinkWithResponse(ctx cont
 	return ParseCreateCodeProviderConnectLinkResponse(rsp)
 }
 
-// ListCodeRepositoriesWithResponse performs a GET /code-repositories (the `ListCodeRepositories` operationId) request.
+// ListCodeRepositoriesWithResponse List code repositories
 //
 // List the repositories a connected code provider can access, as shown in the dashboard's repository picker. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /code-repositories (the `ListCodeRepositories` operationId).
 func (c *ClientWithResponses) ListCodeRepositoriesWithResponse(ctx context.Context, params *ListCodeRepositoriesParams, reqEditors ...RequestEditorFn) (*ListCodeRepositoriesResponse, error) {
 	rsp, err := c.ListCodeRepositories(ctx, params, reqEditors...)
 	if err != nil {
@@ -27669,11 +29210,13 @@ func (c *ClientWithResponses) ListCodeRepositoriesWithResponse(ctx context.Conte
 	return ParseListCodeRepositoriesResponse(rsp)
 }
 
-// ListCodeRepositoryBranchesWithResponse performs a GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId) request.
+// ListCodeRepositoryBranchesWithResponse List code repository branches
 //
 // List a repository's branches from a connected code provider, optionally filtered by search. Pass nextCursor as cursor to read the next page. project is required for Azure DevOps repositories. Returns 409 when the provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /code-repositories/branches (the `ListCodeRepositoryBranches` operationId).
 func (c *ClientWithResponses) ListCodeRepositoryBranchesWithResponse(ctx context.Context, params *ListCodeRepositoryBranchesParams, reqEditors ...RequestEditorFn) (*ListCodeRepositoryBranchesResponse, error) {
 	rsp, err := c.ListCodeRepositoryBranches(ctx, params, reqEditors...)
 	if err != nil {
@@ -27682,11 +29225,13 @@ func (c *ClientWithResponses) ListCodeRepositoryBranchesWithResponse(ctx context
 	return ParseListCodeRepositoryBranchesResponse(rsp)
 }
 
-// ListCodeReviewRepositoriesWithResponse performs a GET /code-review-repositories (the `ListCodeReviewRepositories` operationId) request.
+// ListCodeReviewRepositoriesWithResponse List code review repositories
 //
 // List the repositories enrolled in code review, optionally filtered by provider.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /code-review-repositories (the `ListCodeReviewRepositories` operationId).
 func (c *ClientWithResponses) ListCodeReviewRepositoriesWithResponse(ctx context.Context, params *ListCodeReviewRepositoriesParams, reqEditors ...RequestEditorFn) (*ListCodeReviewRepositoriesResponse, error) {
 	rsp, err := c.ListCodeReviewRepositories(ctx, params, reqEditors...)
 	if err != nil {
@@ -27695,12 +29240,13 @@ func (c *ClientWithResponses) ListCodeReviewRepositoriesWithResponse(ctx context
 	return ParseListCodeReviewRepositoriesResponse(rsp)
 }
 
-// AddCodeReviewRepositoriesWithBodyWithResponse performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request,
-// with any type of body and a specified content type.
+// AddCodeReviewRepositoriesWithBodyWithResponse Add code review repositories
 //
 // Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 func (c *ClientWithResponses) AddCodeReviewRepositoriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddCodeReviewRepositoriesResponse, error) {
 	rsp, err := c.AddCodeReviewRepositoriesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27709,10 +29255,13 @@ func (c *ClientWithResponses) AddCodeReviewRepositoriesWithBodyWithResponse(ctx 
 	return ParseAddCodeReviewRepositoriesResponse(rsp)
 }
 
-// AddCodeReviewRepositoriesWithResponse performs a POST /code-review-repositories (the `AddCodeReviewRepositories` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// AddCodeReviewRepositoriesWithResponse Add code review repositories
 //
 // Enroll repositories in code review and return them. Each repository must be listed by list_code_repositories; if any is not, nothing is saved and the error names every unavailable repository. project is required for Azure DevOps repositories. defaultBranch defaults to the provider's default branch. Adding an enrolled repository updates it. Returns 409 when a provider is not connected; connect it in the Heist dashboard first, or use create_code_provider_connect_link (not available for GitHub Enterprise).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-review-repositories (the `AddCodeReviewRepositories` operationId).
 func (c *ClientWithResponses) AddCodeReviewRepositoriesWithResponse(ctx context.Context, body AddCodeReviewRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*AddCodeReviewRepositoriesResponse, error) {
 	rsp, err := c.AddCodeReviewRepositories(ctx, body, reqEditors...)
 	if err != nil {
@@ -27721,11 +29270,13 @@ func (c *ClientWithResponses) AddCodeReviewRepositoriesWithResponse(ctx context.
 	return ParseAddCodeReviewRepositoriesResponse(rsp)
 }
 
-// RemoveCodeReviewRepositoryWithResponse performs a DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId) request.
+// RemoveCodeReviewRepositoryWithResponse Remove code review repository
 //
 // Remove a repository from code review and return it. Applications linked to it are unlinked.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /code-review-repositories/{id} (the `RemoveCodeReviewRepository` operationId).
 func (c *ClientWithResponses) RemoveCodeReviewRepositoryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RemoveCodeReviewRepositoryResponse, error) {
 	rsp, err := c.RemoveCodeReviewRepository(ctx, id, reqEditors...)
 	if err != nil {
@@ -27734,12 +29285,13 @@ func (c *ClientWithResponses) RemoveCodeReviewRepositoryWithResponse(ctx context
 	return ParseRemoveCodeReviewRepositoryResponse(rsp)
 }
 
-// UpdateCodeReviewRepositoryScopeWithBodyWithResponse performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateCodeReviewRepositoryScopeWithBodyWithResponse Update code review repository scope
 //
 // Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 func (c *ClientWithResponses) UpdateCodeReviewRepositoryScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCodeReviewRepositoryScopeResponse, error) {
 	rsp, err := c.UpdateCodeReviewRepositoryScopeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27748,10 +29300,13 @@ func (c *ClientWithResponses) UpdateCodeReviewRepositoryScopeWithBodyWithRespons
 	return ParseUpdateCodeReviewRepositoryScopeResponse(rsp)
 }
 
-// UpdateCodeReviewRepositoryScopeWithResponse performs a POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateCodeReviewRepositoryScopeWithResponse Update code review repository scope
 //
 // Replace the files a code review repository's reviews skip or cover, and return the repository. Applies to repository scans and PR reviews started afterwards; findings already reported for excluded files stay. A leading ./ is removed, and blank and duplicate patterns are dropped; each list holds at most 50 patterns of at most 200 characters, without a leading / or .. segment.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /code-review-repositories/{id}/review-scope (the `UpdateCodeReviewRepositoryScope` operationId).
 func (c *ClientWithResponses) UpdateCodeReviewRepositoryScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCodeReviewRepositoryScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCodeReviewRepositoryScopeResponse, error) {
 	rsp, err := c.UpdateCodeReviewRepositoryScope(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27760,11 +29315,13 @@ func (c *ClientWithResponses) UpdateCodeReviewRepositoryScopeWithResponse(ctx co
 	return ParseUpdateCodeReviewRepositoryScopeResponse(rsp)
 }
 
-// ListContextBlocksWithResponse performs a GET /context-blocks (the `ListContextBlocks` operationId) request.
+// ListContextBlocksWithResponse List context blocks
 //
 // List the context library: one block of additional agent instructions per type. Blocks that have never been set have empty instructions.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /context-blocks (the `ListContextBlocks` operationId).
 func (c *ClientWithResponses) ListContextBlocksWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListContextBlocksResponse, error) {
 	rsp, err := c.ListContextBlocks(ctx, reqEditors...)
 	if err != nil {
@@ -27773,12 +29330,28 @@ func (c *ClientWithResponses) ListContextBlocksWithResponse(ctx context.Context,
 	return ParseListContextBlocksResponse(rsp)
 }
 
-// SetContextBlockWithBodyWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request,
-// with any type of body and a specified content type.
+// GetContextBlockWithResponse Get context block
+//
+// Read one context block. A block that has never been set has empty instructions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /context-blocks/{type} (the `GetContextBlock` operationId).
+func (c *ClientWithResponses) GetContextBlockWithResponse(ctx context.Context, pType GetContextBlockParamsType, reqEditors ...RequestEditorFn) (*GetContextBlockResponse, error) {
+	rsp, err := c.GetContextBlock(ctx, pType, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetContextBlockResponse(rsp)
+}
+
+// SetContextBlockWithBodyWithResponse Set context block
 //
 // Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 func (c *ClientWithResponses) SetContextBlockWithBodyWithResponse(ctx context.Context, pType SetContextBlockParamsType, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error) {
 	rsp, err := c.SetContextBlockWithBody(ctx, pType, contentType, body, reqEditors...)
 	if err != nil {
@@ -27787,10 +29360,13 @@ func (c *ClientWithResponses) SetContextBlockWithBodyWithResponse(ctx context.Co
 	return ParseSetContextBlockResponse(rsp)
 }
 
-// SetContextBlockWithResponse performs a POST /context-blocks/{type} (the `SetContextBlock` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// SetContextBlockWithResponse Set context block
 //
 // Replace one context block's instructions and return the block. Surrounding whitespace is trimmed; an empty string clears it. Up to 50,000 characters.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /context-blocks/{type} (the `SetContextBlock` operationId).
 func (c *ClientWithResponses) SetContextBlockWithResponse(ctx context.Context, pType SetContextBlockParamsType, body SetContextBlockJSONRequestBody, reqEditors ...RequestEditorFn) (*SetContextBlockResponse, error) {
 	rsp, err := c.SetContextBlock(ctx, pType, body, reqEditors...)
 	if err != nil {
@@ -27799,11 +29375,13 @@ func (c *ClientWithResponses) SetContextBlockWithResponse(ctx context.Context, p
 	return ParseSetContextBlockResponse(rsp)
 }
 
-// ListCredentialsWithResponse performs a GET /credentials (the `ListCredentials` operationId) request.
+// ListCredentialsWithResponse List credentials
 //
 // List safe credential metadata and application links in the active workspace. Secrets and custom header values are excluded.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /credentials (the `ListCredentials` operationId).
 func (c *ClientWithResponses) ListCredentialsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListCredentialsResponse, error) {
 	rsp, err := c.ListCredentials(ctx, reqEditors...)
 	if err != nil {
@@ -27812,12 +29390,13 @@ func (c *ClientWithResponses) ListCredentialsWithResponse(ctx context.Context, r
 	return ParseListCredentialsResponse(rsp)
 }
 
-// CreateCredentialWithBodyWithResponse performs a POST /credentials (the `CreateCredential` operationId) request,
-// with any type of body and a specified content type.
+// CreateCredentialWithBodyWithResponse Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials (the `CreateCredential` operationId).
 func (c *ClientWithResponses) CreateCredentialWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error) {
 	rsp, err := c.CreateCredentialWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27826,10 +29405,13 @@ func (c *ClientWithResponses) CreateCredentialWithBodyWithResponse(ctx context.C
 	return ParseCreateCredentialResponse(rsp)
 }
 
-// CreateCredentialWithResponse performs a POST /credentials (the `CreateCredential` operationId) request.
+// CreateCredentialWithResponse Create credential
+//
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload; GOOGLE needs none. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Corresponds with POST /credentials (the `CreateCredential` operationId).
 func (c *ClientWithResponses) CreateCredentialWithResponse(ctx context.Context, body CreateCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialResponse, error) {
 	rsp, err := c.CreateCredential(ctx, body, reqEditors...)
 	if err != nil {
@@ -27838,12 +29420,13 @@ func (c *ClientWithResponses) CreateCredentialWithResponse(ctx context.Context, 
 	return ParseCreateCredentialResponse(rsp)
 }
 
-// CreateCredentialEntryLinkWithBodyWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request,
-// with any type of body and a specified content type.
+// CreateCredentialEntryLinkWithBodyWithResponse Create credential entry link
 //
 // Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 func (c *ClientWithResponses) CreateCredentialEntryLinkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error) {
 	rsp, err := c.CreateCredentialEntryLinkWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -27852,10 +29435,13 @@ func (c *ClientWithResponses) CreateCredentialEntryLinkWithBodyWithResponse(ctx 
 	return ParseCreateCredentialEntryLinkResponse(rsp)
 }
 
-// CreateCredentialEntryLinkWithResponse performs a POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateCredentialEntryLinkWithResponse Create credential entry link
 //
 // Create a link to the Heist dashboard form where the user types a credential's secret values themselves, so a password, API key, token or cookie never passes through this conversation. Use it whenever a login needs a secret the user knows. Without credentialId, the form adds a credential that Heist's authentication agent signs in with by following instructions: it is linked to applicationId, or to all in-scope roots when omitted, and Heist assigns it a generated email and, while one is free, an SMS number for verification messages. Prefill the form with instructions, which refer to secrets as @NAME and to the assigned channels as @EMAIL and @PHONE, and with secretNames, the names of the secrets the user must type. For a username and password login, pass instructions such as 'Sign in at https://app.example.com/login with @USERNAME and @PASSWORD.' and secretNames ['USERNAME', 'PASSWORD']. With credentialId alone, the form edits that CUSTOM credential, where the user can set, replace or add secret values. Never put a secret value in any argument. Give the link to the user: they must open it signed in to Heist as an Editor or Admin with this workspace active. When they say they are done, confirm with list_credentials.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/entry-link (the `CreateCredentialEntryLink` operationId).
 func (c *ClientWithResponses) CreateCredentialEntryLinkWithResponse(ctx context.Context, body CreateCredentialEntryLinkJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCredentialEntryLinkResponse, error) {
 	rsp, err := c.CreateCredentialEntryLink(ctx, body, reqEditors...)
 	if err != nil {
@@ -27864,11 +29450,13 @@ func (c *ClientWithResponses) CreateCredentialEntryLinkWithResponse(ctx context.
 	return ParseCreateCredentialEntryLinkResponse(rsp)
 }
 
-// CredentialCreationOptionsWithResponse performs a GET /credentials/options (the `CredentialCreationOptions` operationId) request.
+// CredentialCreationOptionsWithResponse Credential creation options
 //
 // Get an available Heist email and SMS numbers for credential creation. email is null when all generated mailbox names are used; available SMS numbers are still returned. Repeat applicationIds for selected applications; omit to target all in-scope roots. crossWorkspace selects a second-tenant email. The email is reserved only when saved.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /credentials/options (the `CredentialCreationOptions` operationId).
 func (c *ClientWithResponses) CredentialCreationOptionsWithResponse(ctx context.Context, params *CredentialCreationOptionsParams, reqEditors ...RequestEditorFn) (*CredentialCreationOptionsResponse, error) {
 	rsp, err := c.CredentialCreationOptions(ctx, params, reqEditors...)
 	if err != nil {
@@ -27877,11 +29465,13 @@ func (c *ClientWithResponses) CredentialCreationOptionsWithResponse(ctx context.
 	return ParseCredentialCreationOptionsResponse(rsp)
 }
 
-// DeleteCredentialWithResponse performs a DELETE /credentials/{id} (the `DeleteCredential` operationId) request.
+// DeleteCredentialWithResponse Delete credential
 //
 // Delete a workspace credential and remove all its application links.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /credentials/{id} (the `DeleteCredential` operationId).
 func (c *ClientWithResponses) DeleteCredentialWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteCredentialResponse, error) {
 	rsp, err := c.DeleteCredential(ctx, id, reqEditors...)
 	if err != nil {
@@ -27890,11 +29480,13 @@ func (c *ClientWithResponses) DeleteCredentialWithResponse(ctx context.Context, 
 	return ParseDeleteCredentialResponse(rsp)
 }
 
-// GetCredentialWithResponse performs a GET /credentials/{id} (the `GetCredential` operationId) request.
+// GetCredentialWithResponse Get credential
 //
 // Get safe credential metadata and each application's tenant, primary flag and privilege level. Secret values are never returned; reveal them in the Heist dashboard.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /credentials/{id} (the `GetCredential` operationId).
 func (c *ClientWithResponses) GetCredentialWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCredentialResponse, error) {
 	rsp, err := c.GetCredential(ctx, id, reqEditors...)
 	if err != nil {
@@ -27903,12 +29495,13 @@ func (c *ClientWithResponses) GetCredentialWithResponse(ctx context.Context, id 
 	return ParseGetCredentialResponse(rsp)
 }
 
-// UpdateCustomCredentialWithBodyWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request,
-// with any type of body and a specified content type.
+// UpdateCustomCredentialWithBodyWithResponse Update custom credential
 //
 // Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 func (c *ClientWithResponses) UpdateCustomCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error) {
 	rsp, err := c.UpdateCustomCredentialWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27917,10 +29510,13 @@ func (c *ClientWithResponses) UpdateCustomCredentialWithBodyWithResponse(ctx con
 	return ParseUpdateCustomCredentialResponse(rsp)
 }
 
-// UpdateCustomCredentialWithResponse performs a POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateCustomCredentialWithResponse Update custom credential
 //
 // Edit custom authentication or convert another method to custom authentication, retaining its ID and links. Supply existing secret names without values to preserve them; omit secrets to keep all of them. Omitted, null or blank instructions clear the stored instructions. Refer to the email, phone and secrets in instructions as @EMAIL, @PHONE and @NAME, and never put secret values in instructions. Conversion requires a generated Heist email; a Heist phone is optional. Existing CUSTOM contact channels stay unchanged. Do not ask the user for secret values in chat; give them a create_credential_entry_link link with credentialId instead.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/custom (the `UpdateCustomCredential` operationId).
 func (c *ClientWithResponses) UpdateCustomCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateCustomCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomCredentialResponse, error) {
 	rsp, err := c.UpdateCustomCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27929,12 +29525,13 @@ func (c *ClientWithResponses) UpdateCustomCredentialWithResponse(ctx context.Con
 	return ParseUpdateCustomCredentialResponse(rsp)
 }
 
-// LinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request,
-// with any type of body and a specified content type.
+// LinkCredentialWithBodyWithResponse Link credential
 //
 // Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 func (c *ClientWithResponses) LinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error) {
 	rsp, err := c.LinkCredentialWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27943,10 +29540,13 @@ func (c *ClientWithResponses) LinkCredentialWithBodyWithResponse(ctx context.Con
 	return ParseLinkCredentialResponse(rsp)
 }
 
-// LinkCredentialWithResponse performs a POST /credentials/{id}/link (the `LinkCredential` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// LinkCredentialWithResponse Link credential
 //
 // Link an existing workspace credential to an application at the least privileged position of its lane. By default it joins the main lane; isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane and returns 400 if that lane is not on the application. The first link becomes primary. Linking an already linked credential returns the existing link unchanged, ignoring isCrossWorkspace and entityId.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/link (the `LinkCredential` operationId).
 func (c *ClientWithResponses) LinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body LinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*LinkCredentialResponse, error) {
 	rsp, err := c.LinkCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27955,12 +29555,13 @@ func (c *ClientWithResponses) LinkCredentialWithResponse(ctx context.Context, id
 	return ParseLinkCredentialResponse(rsp)
 }
 
-// SetCredentialPasswordWithBodyWithResponse performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request,
-// with any type of body and a specified content type.
+// SetCredentialPasswordWithBodyWithResponse Set credential password
 //
 // Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 func (c *ClientWithResponses) SetCredentialPasswordWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetCredentialPasswordResponse, error) {
 	rsp, err := c.SetCredentialPasswordWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -27969,10 +29570,13 @@ func (c *ClientWithResponses) SetCredentialPasswordWithBodyWithResponse(ctx cont
 	return ParseSetCredentialPasswordResponse(rsp)
 }
 
-// SetCredentialPasswordWithResponse performs a POST /credentials/{id}/password (the `SetCredentialPassword` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// SetCredentialPasswordWithResponse Set credential password
 //
 // Set an EMAIL credential's password, converting it to BASIC, or replace a BASIC or HTTP_BASIC password. For CUSTOM credentials, set a PASSWORD secret with update_custom_credential instead. The updated credential metadata excludes the password.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/password (the `SetCredentialPassword` operationId).
 func (c *ClientWithResponses) SetCredentialPasswordWithResponse(ctx context.Context, id openapi_types.UUID, body SetCredentialPasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*SetCredentialPasswordResponse, error) {
 	rsp, err := c.SetCredentialPassword(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -27981,11 +29585,13 @@ func (c *ClientWithResponses) SetCredentialPasswordWithResponse(ctx context.Cont
 	return ParseSetCredentialPasswordResponse(rsp)
 }
 
-// GetCredentialTestWithResponse performs a GET /credentials/{id}/test (the `GetCredentialTest` operationId) request.
+// GetCredentialTestWithResponse Get credential test
 //
 // Read one credential test attempt by its runId. COMPLETED means sign-in succeeded. FAILED means the test did not confirm sign-in, which can also be caused by a test error rather than the credential; success is null while the test runs or if it was cancelled, terminated or timed out. Returns 404 once Temporal no longer retains the attempt.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /credentials/{id}/test (the `GetCredentialTest` operationId).
 func (c *ClientWithResponses) GetCredentialTestWithResponse(ctx context.Context, id openapi_types.UUID, params *GetCredentialTestParams, reqEditors ...RequestEditorFn) (*GetCredentialTestResponse, error) {
 	rsp, err := c.GetCredentialTest(ctx, id, params, reqEditors...)
 	if err != nil {
@@ -27994,12 +29600,13 @@ func (c *ClientWithResponses) GetCredentialTestWithResponse(ctx context.Context,
 	return ParseGetCredentialTestResponse(rsp)
 }
 
-// TestCredentialWithBodyWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request,
-// with any type of body and a specified content type.
+// TestCredentialWithBodyWithResponse Test credential
 //
 // Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 func (c *ClientWithResponses) TestCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error) {
 	rsp, err := c.TestCredentialWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28008,10 +29615,13 @@ func (c *ClientWithResponses) TestCredentialWithBodyWithResponse(ctx context.Con
 	return ParseTestCredentialResponse(rsp)
 }
 
-// TestCredentialWithResponse performs a POST /credentials/{id}/test (the `TestCredential` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// TestCredentialWithResponse Test credential
 //
 // Test a credential's sign-in on an application it is linked to. Requires Editor or Admin and a plan that can run pentests. API key, HTTP basic, OAuth2 client credentials and static cookie credentials are not tested. Returns 409 if this credential is already being tested on the application. Keep runId to read this attempt's outcome with get_credential_test.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/test (the `TestCredential` operationId).
 func (c *ClientWithResponses) TestCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body TestCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*TestCredentialResponse, error) {
 	rsp, err := c.TestCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28020,12 +29630,13 @@ func (c *ClientWithResponses) TestCredentialWithResponse(ctx context.Context, id
 	return ParseTestCredentialResponse(rsp)
 }
 
-// UnlinkCredentialWithBodyWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request,
-// with any type of body and a specified content type.
+// UnlinkCredentialWithBodyWithResponse Unlink credential
 //
 // Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 func (c *ClientWithResponses) UnlinkCredentialWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error) {
 	rsp, err := c.UnlinkCredentialWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28034,10 +29645,13 @@ func (c *ClientWithResponses) UnlinkCredentialWithBodyWithResponse(ctx context.C
 	return ParseUnlinkCredentialResponse(rsp)
 }
 
-// UnlinkCredentialWithResponse performs a POST /credentials/{id}/unlink (the `UnlinkCredential` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UnlinkCredentialWithResponse Unlink credential
 //
 // Remove an application link while retaining the credential and its other links. If it was primary, the most privileged remaining credential in the same lane becomes primary, otherwise the most privileged in another lane, which then becomes the main lane.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /credentials/{id}/unlink (the `UnlinkCredential` operationId).
 func (c *ClientWithResponses) UnlinkCredentialWithResponse(ctx context.Context, id openapi_types.UUID, body UnlinkCredentialJSONRequestBody, reqEditors ...RequestEditorFn) (*UnlinkCredentialResponse, error) {
 	rsp, err := c.UnlinkCredential(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28046,11 +29660,13 @@ func (c *ClientWithResponses) UnlinkCredentialWithResponse(ctx context.Context, 
 	return ParseUnlinkCredentialResponse(rsp)
 }
 
-// ListDependenciesWithResponse performs a GET /dependencies (the `ListDependencies` operationId) request.
+// ListDependenciesWithResponse List dependencies
 //
 // List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /dependencies (the `ListDependencies` operationId).
 func (c *ClientWithResponses) ListDependenciesWithResponse(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*ListDependenciesResponse, error) {
 	rsp, err := c.ListDependencies(ctx, params, reqEditors...)
 	if err != nil {
@@ -28059,11 +29675,13 @@ func (c *ClientWithResponses) ListDependenciesWithResponse(ctx context.Context, 
 	return ParseListDependenciesResponse(rsp)
 }
 
-// GetDependencyWithResponse performs a GET /dependencies/{id} (the `GetDependency` operationId) request.
+// GetDependencyWithResponse Get dependency
 //
 // Get a dependency with its advisories and every manifest it occurs in.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /dependencies/{id} (the `GetDependency` operationId).
 func (c *ClientWithResponses) GetDependencyWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDependencyResponse, error) {
 	rsp, err := c.GetDependency(ctx, id, reqEditors...)
 	if err != nil {
@@ -28072,11 +29690,13 @@ func (c *ClientWithResponses) GetDependencyWithResponse(ctx context.Context, id 
 	return ParseGetDependencyResponse(rsp)
 }
 
-// HasDependencyInventoryWithResponse performs a GET /dependency-inventory (the `HasDependencyInventory` operationId) request.
+// HasDependencyInventoryWithResponse Has dependency inventory
 //
 // Check whether the active workspace has a dependency inventory. hasInventory is false until a code review repository has been scanned for dependencies.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /dependency-inventory (the `HasDependencyInventory` operationId).
 func (c *ClientWithResponses) HasDependencyInventoryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HasDependencyInventoryResponse, error) {
 	rsp, err := c.HasDependencyInventory(ctx, reqEditors...)
 	if err != nil {
@@ -28085,11 +29705,13 @@ func (c *ClientWithResponses) HasDependencyInventoryWithResponse(ctx context.Con
 	return ParseHasDependencyInventoryResponse(rsp)
 }
 
-// ListDomainsWithResponse performs a GET /domains (the `ListDomains` operationId) request.
+// ListDomainsWithResponse List domains
 //
 // List workspace domains, DNS verification and automatic scope settings. Scope is derived from linked in-scope applications. Each application belongs to its hostname's registrable domain under the Public Suffix List, private suffixes included, so app.example.com and api.example.com belong to example.com and foo.vercel.app to foo.vercel.app; hosts without one, such as IP addresses, use the hostname.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /domains (the `ListDomains` operationId).
 func (c *ClientWithResponses) ListDomainsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListDomainsResponse, error) {
 	rsp, err := c.ListDomains(ctx, reqEditors...)
 	if err != nil {
@@ -28098,11 +29720,13 @@ func (c *ClientWithResponses) ListDomainsWithResponse(ctx context.Context, reqEd
 	return ParseListDomainsResponse(rsp)
 }
 
-// DomainVerificationStatusWithResponse performs a GET /domains/verification-status (the `DomainVerificationStatus` operationId) request.
+// DomainVerificationStatusWithResponse Domain verification status
 //
 // Check whether all in-scope workspace domains are verified. Out-of-scope domains do not block verification.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /domains/verification-status (the `DomainVerificationStatus` operationId).
 func (c *ClientWithResponses) DomainVerificationStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DomainVerificationStatusResponse, error) {
 	rsp, err := c.DomainVerificationStatus(ctx, reqEditors...)
 	if err != nil {
@@ -28111,11 +29735,13 @@ func (c *ClientWithResponses) DomainVerificationStatusWithResponse(ctx context.C
 	return ParseDomainVerificationStatusResponse(rsp)
 }
 
-// GetDomainWithResponse performs a GET /domains/{id} (the `GetDomain` operationId) request.
+// GetDomainWithResponse Get domain
 //
 // Read a workspace domain and its persisted DNS and automatic scope settings. Domains are registrable domains, not hostnames; see list_domains.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /domains/{id} (the `GetDomain` operationId).
 func (c *ClientWithResponses) GetDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainResponse, error) {
 	rsp, err := c.GetDomain(ctx, id, reqEditors...)
 	if err != nil {
@@ -28124,12 +29750,13 @@ func (c *ClientWithResponses) GetDomainWithResponse(ctx context.Context, id open
 	return ParseGetDomainResponse(rsp)
 }
 
-// UpdateDomainAutoIncludeWithBodyWithResponse performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request,
-// with any type of body and a specified content type.
+// UpdateDomainAutoIncludeWithBodyWithResponse Update domain auto include
 //
 // Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 func (c *ClientWithResponses) UpdateDomainAutoIncludeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDomainAutoIncludeResponse, error) {
 	rsp, err := c.UpdateDomainAutoIncludeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28138,10 +29765,13 @@ func (c *ClientWithResponses) UpdateDomainAutoIncludeWithBodyWithResponse(ctx co
 	return ParseUpdateDomainAutoIncludeResponse(rsp)
 }
 
-// UpdateDomainAutoIncludeWithResponse performs a POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateDomainAutoIncludeWithResponse Update domain auto include
 //
 // Set automatic inclusion for future discoveries on this domain. Existing application scope decisions are preserved.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /domains/{id}/auto-include (the `UpdateDomainAutoInclude` operationId).
 func (c *ClientWithResponses) UpdateDomainAutoIncludeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateDomainAutoIncludeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDomainAutoIncludeResponse, error) {
 	rsp, err := c.UpdateDomainAutoInclude(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28150,11 +29780,13 @@ func (c *ClientWithResponses) UpdateDomainAutoIncludeWithResponse(ctx context.Co
 	return ParseUpdateDomainAutoIncludeResponse(rsp)
 }
 
-// GetDomainVerificationChallengeWithResponse performs a GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId) request.
+// GetDomainVerificationChallengeWithResponse Get domain verification challenge
 //
-// Read the existing TXT challenge without issuing or changing it. Returns null when no challenge has been issued.
+// Read the existing TXT challenge without issuing or changing it. Returns 404 when no challenge has been issued; issue one with request_domain_verification.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /domains/{id}/verification-challenge (the `GetDomainVerificationChallenge` operationId).
 func (c *ClientWithResponses) GetDomainVerificationChallengeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDomainVerificationChallengeResponse, error) {
 	rsp, err := c.GetDomainVerificationChallenge(ctx, id, reqEditors...)
 	if err != nil {
@@ -28163,11 +29795,13 @@ func (c *ClientWithResponses) GetDomainVerificationChallengeWithResponse(ctx con
 	return ParseGetDomainVerificationChallengeResponse(rsp)
 }
 
-// RequestDomainVerificationWithResponse performs a POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId) request.
+// RequestDomainVerificationWithResponse Request domain verification
 //
 // Issue or reuse the stable DNS TXT challenge. Publish the returned record with your DNS provider before verifying.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /domains/{id}/verification-challenge (the `RequestDomainVerification` operationId).
 func (c *ClientWithResponses) RequestDomainVerificationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*RequestDomainVerificationResponse, error) {
 	rsp, err := c.RequestDomainVerification(ctx, id, reqEditors...)
 	if err != nil {
@@ -28176,11 +29810,13 @@ func (c *ClientWithResponses) RequestDomainVerificationWithResponse(ctx context.
 	return ParseRequestDomainVerificationResponse(rsp)
 }
 
-// VerifyDomainWithResponse performs a POST /domains/{id}/verify (the `VerifyDomain` operationId) request.
+// VerifyDomainWithResponse Verify domain
 //
 // Check the DNS TXT challenge and persist successful verification. Missing, incorrect or unpropagated records return verified=false. Verified domains remain verified.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /domains/{id}/verify (the `VerifyDomain` operationId).
 func (c *ClientWithResponses) VerifyDomainWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*VerifyDomainResponse, error) {
 	rsp, err := c.VerifyDomain(ctx, id, reqEditors...)
 	if err != nil {
@@ -28189,11 +29825,13 @@ func (c *ClientWithResponses) VerifyDomainWithResponse(ctx context.Context, id o
 	return ParseVerifyDomainResponse(rsp)
 }
 
-// ListExplorationStepsWithResponse performs a GET /exploration-steps (the `ListExplorationSteps` operationId) request.
+// ListExplorationStepsWithResponse List exploration steps
 //
 // List the pages agents have visited in a browser, oldest first: the exploration map. Terminal requests are not included; list the request log with sources agent_proxy_bash and agent_proxy_browser for agent pentest traffic. sessionId narrows it to one run; without it the whole workspace history is read. Covers the newest 5,000 steps.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /exploration-steps (the `ListExplorationSteps` operationId).
 func (c *ClientWithResponses) ListExplorationStepsWithResponse(ctx context.Context, params *ListExplorationStepsParams, reqEditors ...RequestEditorFn) (*ListExplorationStepsResponse, error) {
 	rsp, err := c.ListExplorationSteps(ctx, params, reqEditors...)
 	if err != nil {
@@ -28202,12 +29840,13 @@ func (c *ClientWithResponses) ListExplorationStepsWithResponse(ctx context.Conte
 	return ParseListExplorationStepsResponse(rsp)
 }
 
-// SubmitFeedbackWithBodyWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request,
-// with any type of body and a specified content type.
+// SubmitFeedbackWithBodyWithResponse Submit feedback
 //
 // Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 func (c *ClientWithResponses) SubmitFeedbackWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error) {
 	rsp, err := c.SubmitFeedbackWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28216,10 +29855,13 @@ func (c *ClientWithResponses) SubmitFeedbackWithBodyWithResponse(ctx context.Con
 	return ParseSubmitFeedbackResponse(rsp)
 }
 
-// SubmitFeedbackWithResponse performs a POST /feedback (the `SubmitFeedback` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// SubmitFeedbackWithResponse Submit feedback
 //
 // Send product feedback or a feature request to the Heist team. The message is read by people, not by the agents testing this workspace.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /feedback (the `SubmitFeedback` operationId).
 func (c *ClientWithResponses) SubmitFeedbackWithResponse(ctx context.Context, body SubmitFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*SubmitFeedbackResponse, error) {
 	rsp, err := c.SubmitFeedback(ctx, body, reqEditors...)
 	if err != nil {
@@ -28228,11 +29870,13 @@ func (c *ClientWithResponses) SubmitFeedbackWithResponse(ctx context.Context, bo
 	return ParseSubmitFeedbackResponse(rsp)
 }
 
-// ListFindingsWithResponse performs a GET /findings (the `ListFindings` operationId) request.
+// ListFindingsWithResponse List findings
 //
 // List findings in the active workspace. Only published, fixed, accepted, and compensating-control findings are listed. Repeat severity/status query parameters to filter on multiple values.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /findings (the `ListFindings` operationId).
 func (c *ClientWithResponses) ListFindingsWithResponse(ctx context.Context, params *ListFindingsParams, reqEditors ...RequestEditorFn) (*ListFindingsResponse, error) {
 	rsp, err := c.ListFindings(ctx, params, reqEditors...)
 	if err != nil {
@@ -28241,11 +29885,13 @@ func (c *ClientWithResponses) ListFindingsWithResponse(ctx context.Context, para
 	return ParseListFindingsResponse(rsp)
 }
 
-// FindingCountsWithResponse performs a GET /findings/counts (the `FindingCounts` operationId) request.
+// FindingCountsWithResponse Finding counts
 //
 // Count visible findings in the active workspace. Takes the same filters as list_findings. Each count matches list_findings with those filters, narrowed to the listed status or severity.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /findings/counts (the `FindingCounts` operationId).
 func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, params *FindingCountsParams, reqEditors ...RequestEditorFn) (*FindingCountsResponse, error) {
 	rsp, err := c.FindingCounts(ctx, params, reqEditors...)
 	if err != nil {
@@ -28254,11 +29900,13 @@ func (c *ClientWithResponses) FindingCountsWithResponse(ctx context.Context, par
 	return ParseFindingCountsResponse(rsp)
 }
 
-// GetFindingWithResponse performs a GET /findings/{id} (the `GetFinding` operationId) request.
+// GetFindingWithResponse Get finding
 //
 // Get a finding with its report and linked application, repository, and route. Like MCP, detail also includes pending reviews and reported false-positive candidates.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /findings/{id} (the `GetFinding` operationId).
 func (c *ClientWithResponses) GetFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingResponse, error) {
 	rsp, err := c.GetFinding(ctx, id, reqEditors...)
 	if err != nil {
@@ -28267,12 +29915,13 @@ func (c *ClientWithResponses) GetFindingWithResponse(ctx context.Context, id str
 	return ParseGetFindingResponse(rsp)
 }
 
-// AcceptFindingRiskWithBodyWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request,
-// with any type of body and a specified content type.
+// AcceptFindingRiskWithBodyWithResponse Accept finding risk
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 func (c *ClientWithResponses) AcceptFindingRiskWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
 	rsp, err := c.AcceptFindingRiskWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28281,10 +29930,13 @@ func (c *ClientWithResponses) AcceptFindingRiskWithBodyWithResponse(ctx context.
 	return ParseAcceptFindingRiskResponse(rsp)
 }
 
-// AcceptFindingRiskWithResponse performs a POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// AcceptFindingRiskWithResponse Accept finding risk
 //
 // Accept a finding's risk with a justification. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/accept-risk (the `AcceptFindingRisk` operationId).
 func (c *ClientWithResponses) AcceptFindingRiskWithResponse(ctx context.Context, id string, body AcceptFindingRiskJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptFindingRiskResponse, error) {
 	rsp, err := c.AcceptFindingRisk(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28293,12 +29945,13 @@ func (c *ClientWithResponses) AcceptFindingRiskWithResponse(ctx context.Context,
 	return ParseAcceptFindingRiskResponse(rsp)
 }
 
-// ApplyCompensatingControlWithBodyWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request,
-// with any type of body and a specified content type.
+// ApplyCompensatingControlWithBodyWithResponse Apply compensating control
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 func (c *ClientWithResponses) ApplyCompensatingControlWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
 	rsp, err := c.ApplyCompensatingControlWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28307,10 +29960,13 @@ func (c *ClientWithResponses) ApplyCompensatingControlWithBodyWithResponse(ctx c
 	return ParseApplyCompensatingControlResponse(rsp)
 }
 
-// ApplyCompensatingControlWithResponse performs a POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// ApplyCompensatingControlWithResponse Apply compensating control
 //
 // Record a compensating control with a justification. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/compensating-control (the `ApplyCompensatingControl` operationId).
 func (c *ClientWithResponses) ApplyCompensatingControlWithResponse(ctx context.Context, id string, body ApplyCompensatingControlJSONRequestBody, reqEditors ...RequestEditorFn) (*ApplyCompensatingControlResponse, error) {
 	rsp, err := c.ApplyCompensatingControl(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28319,12 +29975,13 @@ func (c *ClientWithResponses) ApplyCompensatingControlWithResponse(ctx context.C
 	return ParseApplyCompensatingControlResponse(rsp)
 }
 
-// ReportFalsePositiveWithBodyWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request,
-// with any type of body and a specified content type.
+// ReportFalsePositiveWithBodyWithResponse Report false positive
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 func (c *ClientWithResponses) ReportFalsePositiveWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
 	rsp, err := c.ReportFalsePositiveWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28333,10 +29990,13 @@ func (c *ClientWithResponses) ReportFalsePositiveWithBodyWithResponse(ctx contex
 	return ParseReportFalsePositiveResponse(rsp)
 }
 
-// ReportFalsePositiveWithResponse performs a POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// ReportFalsePositiveWithResponse Report false positive
 //
 // Report a finding as a false positive with a comment. Heist reviews the report before closing the finding. Requires Editor or Admin.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/false-positive (the `ReportFalsePositive` operationId).
 func (c *ClientWithResponses) ReportFalsePositiveWithResponse(ctx context.Context, id string, body ReportFalsePositiveJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportFalsePositiveResponse, error) {
 	rsp, err := c.ReportFalsePositive(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28345,11 +30005,13 @@ func (c *ClientWithResponses) ReportFalsePositiveWithResponse(ctx context.Contex
 	return ParseReportFalsePositiveResponse(rsp)
 }
 
-// GetFindingRetestWithResponse performs a GET /findings/{id}/retest (the `GetFindingRetest` operationId) request.
+// GetFindingRetestWithResponse Get finding retest
 //
 // Observe the latest retained retest execution and current finding detail. NOT_STARTED means no retained execution exists (never started or aged out), not successful completion. Terminal failures are explicit and do not imply a successful finding result.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /findings/{id}/retest (the `GetFindingRetest` operationId).
 func (c *ClientWithResponses) GetFindingRetestWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingRetestResponse, error) {
 	rsp, err := c.GetFindingRetest(ctx, id, reqEditors...)
 	if err != nil {
@@ -28358,11 +30020,13 @@ func (c *ClientWithResponses) GetFindingRetestWithResponse(ctx context.Context, 
 	return ParseGetFindingRetestResponse(rsp)
 }
 
-// RetestFindingWithResponse performs a POST /findings/{id}/retest (the `RetestFinding` operationId) request.
+// RetestFindingWithResponse Retest finding
 //
 // Start an asynchronous retest. Requires Editor or Admin. Returns 409 if a retest is already running.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /findings/{id}/retest (the `RetestFinding` operationId).
 func (c *ClientWithResponses) RetestFindingWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RetestFindingResponse, error) {
 	rsp, err := c.RetestFinding(ctx, id, reqEditors...)
 	if err != nil {
@@ -28371,11 +30035,13 @@ func (c *ClientWithResponses) RetestFindingWithResponse(ctx context.Context, id 
 	return ParseRetestFindingResponse(rsp)
 }
 
-// GetFindingStatusHistoryWithResponse performs a GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId) request.
+// GetFindingStatusHistoryWithResponse Get finding status history
 //
 // List a finding's status changes, oldest first. Transitions through statuses hidden from finding detail are omitted.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /findings/{id}/status-history (the `GetFindingStatusHistory` operationId).
 func (c *ClientWithResponses) GetFindingStatusHistoryWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetFindingStatusHistoryResponse, error) {
 	rsp, err := c.GetFindingStatusHistory(ctx, id, reqEditors...)
 	if err != nil {
@@ -28384,11 +30050,13 @@ func (c *ClientWithResponses) GetFindingStatusHistoryWithResponse(ctx context.Co
 	return ParseGetFindingStatusHistoryResponse(rsp)
 }
 
-// ListInboxItemsWithResponse performs a GET /inbox (the `ListInboxItems` operationId) request.
+// ListInboxItemsWithResponse List inbox items
 //
 // Read the active workspace inbox in priority order, using the same visibility, grouping, and snooze rules as the UI. Items include findings, minor-findings bundles, applications awaiting review, domain verification requests, agent tickets, GitHub repositories that need GitHub reconnected, a first-pentest item while an onboarded workspace has no pentest finished or running (blockedBy says why it cannot start yet), and, for admins, the unanswered cloud monitoring questions. Reading does not mark items as read.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /inbox (the `ListInboxItems` operationId).
 func (c *ClientWithResponses) ListInboxItemsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListInboxItemsResponse, error) {
 	rsp, err := c.ListInboxItems(ctx, reqEditors...)
 	if err != nil {
@@ -28397,11 +30065,13 @@ func (c *ClientWithResponses) ListInboxItemsWithResponse(ctx context.Context, re
 	return ParseListInboxItemsResponse(rsp)
 }
 
-// InboxCountWithResponse performs a GET /inbox/count (the `InboxCount` operationId) request.
+// InboxCountWithResponse Inbox count
 //
 // Count visible inbox rows in the active workspace, including each bundle as one row and excluding snoozed rows. This is not an unread count.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /inbox/count (the `InboxCount` operationId).
 func (c *ClientWithResponses) InboxCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*InboxCountResponse, error) {
 	rsp, err := c.InboxCount(ctx, reqEditors...)
 	if err != nil {
@@ -28410,12 +30080,13 @@ func (c *ClientWithResponses) InboxCountWithResponse(ctx context.Context, reqEdi
 	return ParseInboxCountResponse(rsp)
 }
 
-// SnoozeInboxItemWithBodyWithResponse performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request,
-// with any type of body and a specified content type.
+// SnoozeInboxItemWithBodyWithResponse Snooze inbox item
 //
 // Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 func (c *ClientWithResponses) SnoozeInboxItemWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SnoozeInboxItemResponse, error) {
 	rsp, err := c.SnoozeInboxItemWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28424,10 +30095,13 @@ func (c *ClientWithResponses) SnoozeInboxItemWithBodyWithResponse(ctx context.Co
 	return ParseSnoozeInboxItemResponse(rsp)
 }
 
-// SnoozeInboxItemWithResponse performs a POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// SnoozeInboxItemWithResponse Snooze inbox item
 //
 // Snooze a currently visible inbox row workspace-wide until a future ISO timestamp. Supply the readKey from the viewed row; stale rows must be refreshed. New bundle members can reappear before expiry.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /inbox/{id}/snooze (the `SnoozeInboxItem` operationId).
 func (c *ClientWithResponses) SnoozeInboxItemWithResponse(ctx context.Context, id string, body SnoozeInboxItemJSONRequestBody, reqEditors ...RequestEditorFn) (*SnoozeInboxItemResponse, error) {
 	rsp, err := c.SnoozeInboxItem(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28436,11 +30110,13 @@ func (c *ClientWithResponses) SnoozeInboxItemWithResponse(ctx context.Context, i
 	return ParseSnoozeInboxItemResponse(rsp)
 }
 
-// UnsnoozeInboxItemWithResponse performs a POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId) request.
+// UnsnoozeInboxItemWithResponse Unsnooze inbox item
 //
 // Remove a workspace-wide snooze by inbox row ID. Repeating this action succeeds even when no snooze remains.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /inbox/{id}/unsnooze (the `UnsnoozeInboxItem` operationId).
 func (c *ClientWithResponses) UnsnoozeInboxItemWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*UnsnoozeInboxItemResponse, error) {
 	rsp, err := c.UnsnoozeInboxItem(ctx, id, reqEditors...)
 	if err != nil {
@@ -28449,11 +30125,13 @@ func (c *ClientWithResponses) UnsnoozeInboxItemWithResponse(ctx context.Context,
 	return ParseUnsnoozeInboxItemResponse(rsp)
 }
 
-// ListInjectionPointsWithResponse performs a GET /injection-points (the `ListInjectionPoints` operationId) request.
+// ListInjectionPointsWithResponse List injection points
 //
 // List the injection points Heist found in the active workspace. Filter by routeId or networkEventId; routeId wins when both are given.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /injection-points (the `ListInjectionPoints` operationId).
 func (c *ClientWithResponses) ListInjectionPointsWithResponse(ctx context.Context, params *ListInjectionPointsParams, reqEditors ...RequestEditorFn) (*ListInjectionPointsResponse, error) {
 	rsp, err := c.ListInjectionPoints(ctx, params, reqEditors...)
 	if err != nil {
@@ -28462,11 +30140,13 @@ func (c *ClientWithResponses) ListInjectionPointsWithResponse(ctx context.Contex
 	return ParseListInjectionPointsResponse(rsp)
 }
 
-// ListNetworkEventsWithResponse performs a GET /network-events (the `ListNetworkEvents` operationId) request.
+// ListNetworkEventsWithResponse List network events
 //
 // List network traffic Heist captured while exploring targets. Items omit headers and bodies; get one event for them. Repeat resourceTypes/methods/responseStatusCodes query parameters to filter on multiple values.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /network-events (the `ListNetworkEvents` operationId).
 func (c *ClientWithResponses) ListNetworkEventsWithResponse(ctx context.Context, params *ListNetworkEventsParams, reqEditors ...RequestEditorFn) (*ListNetworkEventsResponse, error) {
 	rsp, err := c.ListNetworkEvents(ctx, params, reqEditors...)
 	if err != nil {
@@ -28475,11 +30155,13 @@ func (c *ClientWithResponses) ListNetworkEventsWithResponse(ctx context.Context,
 	return ParseListNetworkEventsResponse(rsp)
 }
 
-// GetNetworkEventWithResponse performs a GET /network-events/{id} (the `GetNetworkEvent` operationId) request.
+// GetNetworkEventWithResponse Get network event
 //
 // Get one captured network event with its request and response headers and bodies. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /network-events/{id} (the `GetNetworkEvent` operationId).
 func (c *ClientWithResponses) GetNetworkEventWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetNetworkEventResponse, error) {
 	rsp, err := c.GetNetworkEvent(ctx, id, reqEditors...)
 	if err != nil {
@@ -28488,11 +30170,13 @@ func (c *ClientWithResponses) GetNetworkEventWithResponse(ctx context.Context, i
 	return ParseGetNetworkEventResponse(rsp)
 }
 
-// GetOnboardingStatusWithResponse performs a GET /onboarding (the `GetOnboardingStatus` operationId) request.
+// GetOnboardingStatusWithResponse Get onboarding status
 //
 // Read where this workspace's onboarding stands: whether it is in progress or complete, each setup step (targets, code, test-account access, billing, domain ownership) with its status and what is still missing, the current billing plan and the outstanding DNS ownership check.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /onboarding (the `GetOnboardingStatus` operationId).
 func (c *ClientWithResponses) GetOnboardingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetOnboardingStatusResponse, error) {
 	rsp, err := c.GetOnboardingStatus(ctx, reqEditors...)
 	if err != nil {
@@ -28501,12 +30185,13 @@ func (c *ClientWithResponses) GetOnboardingStatusWithResponse(ctx context.Contex
 	return ParseGetOnboardingStatusResponse(rsp)
 }
 
-// CompleteOnboardingWithBodyWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request,
-// with any type of body and a specified content type.
+// CompleteOnboardingWithBodyWithResponse Complete onboarding
 //
 // Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 func (c *ClientWithResponses) CompleteOnboardingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error) {
 	rsp, err := c.CompleteOnboardingWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28515,10 +30200,13 @@ func (c *ClientWithResponses) CompleteOnboardingWithBodyWithResponse(ctx context
 	return ParseCompleteOnboardingResponse(rsp)
 }
 
-// CompleteOnboardingWithResponse performs a POST /onboarding/complete (the `CompleteOnboarding` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CompleteOnboardingWithResponse Complete onboarding
 //
 // Finish onboarding once every target has access configured or invitations sent, code review repositories are added or skipped, billing is active and every in-scope domain is verified. Starts the first code review scan when repositories exist; does not start a pentest. Optionally first records that code review is skipped and that test-account invitations were sent for the given applications. When a step is incomplete, returns it in remainingSteps and leaves onboarding in progress. Does nothing on a completed workspace; returns 409 for a workspace that was never onboarded.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /onboarding/complete (the `CompleteOnboarding` operationId).
 func (c *ClientWithResponses) CompleteOnboardingWithResponse(ctx context.Context, body CompleteOnboardingJSONRequestBody, reqEditors ...RequestEditorFn) (*CompleteOnboardingResponse, error) {
 	rsp, err := c.CompleteOnboarding(ctx, body, reqEditors...)
 	if err != nil {
@@ -28527,11 +30215,13 @@ func (c *ClientWithResponses) CompleteOnboardingWithResponse(ctx context.Context
 	return ParseCompleteOnboardingResponse(rsp)
 }
 
-// ExternalApiOpenapiWithResponse performs a GET /openapi.json (the `ExternalApiOpenapi` operationId) request.
+// ExternalApiOpenapiWithResponse Get OpenAPI document
 //
 // Retrieve this OpenAPI 3.1 document. Requires authenticated workspace membership and returns Cache-Control: no-store.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /openapi.json (the `ExternalApiOpenapi` operationId).
 func (c *ClientWithResponses) ExternalApiOpenapiWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ExternalApiOpenapiResponse, error) {
 	rsp, err := c.ExternalApiOpenapi(ctx, reqEditors...)
 	if err != nil {
@@ -28540,11 +30230,13 @@ func (c *ClientWithResponses) ExternalApiOpenapiWithResponse(ctx context.Context
 	return ParseExternalApiOpenapiResponse(rsp)
 }
 
-// ListPentestChecksWithResponse performs a GET /pentest-checks (the `ListPentestChecks` operationId) request.
+// ListPentestChecksWithResponse List pentest checks
 //
 // List agent-led pentest checks in the active workspace, newest updated first, including pending required coverage. Repeat buckets/statuses query parameters to filter on multiple values. Read a check for its summary, evidence and referenced findings.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-checks (the `ListPentestChecks` operationId).
 func (c *ClientWithResponses) ListPentestChecksWithResponse(ctx context.Context, params *ListPentestChecksParams, reqEditors ...RequestEditorFn) (*ListPentestChecksResponse, error) {
 	rsp, err := c.ListPentestChecks(ctx, params, reqEditors...)
 	if err != nil {
@@ -28553,11 +30245,13 @@ func (c *ClientWithResponses) ListPentestChecksWithResponse(ctx context.Context,
 	return ParseListPentestChecksResponse(rsp)
 }
 
-// PentestCheckSummaryWithResponse performs a GET /pentest-checks/summary (the `PentestCheckSummary` operationId) request.
+// PentestCheckSummaryWithResponse Pentest check summary
 //
 // Count agent-led pentest checks in the active workspace by category bucket, optionally for one application or route. Always returns all six buckets; skipped-only buckets have status unknown and a nonzero totalCount.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-checks/summary (the `PentestCheckSummary` operationId).
 func (c *ClientWithResponses) PentestCheckSummaryWithResponse(ctx context.Context, params *PentestCheckSummaryParams, reqEditors ...RequestEditorFn) (*PentestCheckSummaryResponse, error) {
 	rsp, err := c.PentestCheckSummary(ctx, params, reqEditors...)
 	if err != nil {
@@ -28566,11 +30260,13 @@ func (c *ClientWithResponses) PentestCheckSummaryWithResponse(ctx context.Contex
 	return ParsePentestCheckSummaryResponse(rsp)
 }
 
-// GetPentestCheckWithResponse performs a GET /pentest-checks/{id} (the `GetPentestCheck` operationId) request.
+// GetPentestCheckWithResponse Get pentest check
 //
 // Get an agent-led pentest check with its summary, evidence, skip reason and referenced findings.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-checks/{id} (the `GetPentestCheck` operationId).
 func (c *ClientWithResponses) GetPentestCheckWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetPentestCheckResponse, error) {
 	rsp, err := c.GetPentestCheck(ctx, id, reqEditors...)
 	if err != nil {
@@ -28579,11 +30275,13 @@ func (c *ClientWithResponses) GetPentestCheckWithResponse(ctx context.Context, i
 	return ParseGetPentestCheckResponse(rsp)
 }
 
-// GetPentestScheduleWithResponse performs a GET /pentest-schedule (the `GetPentestSchedule` operationId) request.
+// GetPentestScheduleWithResponse Get pentest schedule
 //
 // Get how often graybox and whitebox pentests and asset discovery run in the active workspace, and when each last started.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-schedule (the `GetPentestSchedule` operationId).
 func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestScheduleResponse, error) {
 	rsp, err := c.GetPentestSchedule(ctx, reqEditors...)
 	if err != nil {
@@ -28592,12 +30290,13 @@ func (c *ClientWithResponses) GetPentestScheduleWithResponse(ctx context.Context
 	return ParseGetPentestScheduleResponse(rsp)
 }
 
-// UpdatePentestScheduleWithBodyWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request,
-// with any type of body and a specified content type.
+// UpdatePentestScheduleWithBodyWithResponse Update pentest schedule
 //
 // Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
 	rsp, err := c.UpdatePentestScheduleWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28606,10 +30305,13 @@ func (c *ClientWithResponses) UpdatePentestScheduleWithBodyWithResponse(ctx cont
 	return ParseUpdatePentestScheduleResponse(rsp)
 }
 
-// UpdatePentestScheduleWithResponse performs a PUT /pentest-schedule (the `UpdatePentestSchedule` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdatePentestScheduleWithResponse Update pentest schedule
 //
 // Set how often graybox and whitebox pentests and asset discovery run. Requires Admin. Omitted frequencies stay unchanged. Changing graybox to a scheduled frequency needs an in-scope root application; changing whitebox needs an active code review repository.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error) {
 	rsp, err := c.UpdatePentestSchedule(ctx, body, reqEditors...)
 	if err != nil {
@@ -28618,11 +30320,13 @@ func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Cont
 	return ParseUpdatePentestScheduleResponse(rsp)
 }
 
-// ListPentestTimeWindowsWithResponse performs a GET /pentest-time-windows (the `ListPentestTimeWindows` operationId) request.
+// ListPentestTimeWindowsWithResponse List pentest time windows
 //
 // List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-time-windows (the `ListPentestTimeWindows` operationId).
 func (c *ClientWithResponses) ListPentestTimeWindowsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestTimeWindowsResponse, error) {
 	rsp, err := c.ListPentestTimeWindows(ctx, reqEditors...)
 	if err != nil {
@@ -28631,12 +30335,13 @@ func (c *ClientWithResponses) ListPentestTimeWindowsWithResponse(ctx context.Con
 	return ParseListPentestTimeWindowsResponse(rsp)
 }
 
-// CreatePentestTimeWindowWithBodyWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request,
-// with any type of body and a specified content type.
+// CreatePentestTimeWindowWithBodyWithResponse Create pentest time window
 //
 // Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 func (c *ClientWithResponses) CreatePentestTimeWindowWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error) {
 	rsp, err := c.CreatePentestTimeWindowWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28645,10 +30350,13 @@ func (c *ClientWithResponses) CreatePentestTimeWindowWithBodyWithResponse(ctx co
 	return ParseCreatePentestTimeWindowResponse(rsp)
 }
 
-// CreatePentestTimeWindowWithResponse performs a POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreatePentestTimeWindowWithResponse Create pentest time window
 //
 // Add a weekly time window in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-time-windows (the `CreatePentestTimeWindow` operationId).
 func (c *ClientWithResponses) CreatePentestTimeWindowWithResponse(ctx context.Context, body CreatePentestTimeWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestTimeWindowResponse, error) {
 	rsp, err := c.CreatePentestTimeWindow(ctx, body, reqEditors...)
 	if err != nil {
@@ -28657,12 +30365,13 @@ func (c *ClientWithResponses) CreatePentestTimeWindowWithResponse(ctx context.Co
 	return ParseCreatePentestTimeWindowResponse(rsp)
 }
 
-// ReplacePentestTimeWindowsWithBodyWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request,
-// with any type of body and a specified content type.
+// ReplacePentestTimeWindowsWithBodyWithResponse Replace pentest time windows
 //
 // Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 func (c *ClientWithResponses) ReplacePentestTimeWindowsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error) {
 	rsp, err := c.ReplacePentestTimeWindowsWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28671,10 +30380,13 @@ func (c *ClientWithResponses) ReplacePentestTimeWindowsWithBodyWithResponse(ctx 
 	return ParseReplacePentestTimeWindowsResponse(rsp)
 }
 
-// ReplacePentestTimeWindowsWithResponse performs a PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// ReplacePentestTimeWindowsWithResponse Replace pentest time windows
 //
 // Replace all pentest time windows with the given set. An empty list removes every window. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /pentest-time-windows (the `ReplacePentestTimeWindows` operationId).
 func (c *ClientWithResponses) ReplacePentestTimeWindowsWithResponse(ctx context.Context, body ReplacePentestTimeWindowsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplacePentestTimeWindowsResponse, error) {
 	rsp, err := c.ReplacePentestTimeWindows(ctx, body, reqEditors...)
 	if err != nil {
@@ -28683,11 +30395,13 @@ func (c *ClientWithResponses) ReplacePentestTimeWindowsWithResponse(ctx context.
 	return ParseReplacePentestTimeWindowsResponse(rsp)
 }
 
-// DeletePentestTimeWindowWithResponse performs a DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId) request.
+// DeletePentestTimeWindowWithResponse Delete pentest time window
 //
 // Delete a pentest time window in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /pentest-time-windows/{id} (the `DeletePentestTimeWindow` operationId).
 func (c *ClientWithResponses) DeletePentestTimeWindowWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestTimeWindowResponse, error) {
 	rsp, err := c.DeletePentestTimeWindow(ctx, id, reqEditors...)
 	if err != nil {
@@ -28696,11 +30410,13 @@ func (c *ClientWithResponses) DeletePentestTimeWindowWithResponse(ctx context.Co
 	return ParseDeletePentestTimeWindowResponse(rsp)
 }
 
-// TriggerGrayboxPentestWithResponse performs a POST /pentests/graybox (the `TriggerGrayboxPentest` operationId) request.
+// TriggerGrayboxPentestWithResponse Trigger graybox pentest
 //
 // Start a graybox pentest of in-scope root applications, including when its frequency is On demand. Requires Editor or Admin. Returns the existing workflow if already running. Testing budgets and pentest windows apply.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentests/graybox (the `TriggerGrayboxPentest` operationId).
 func (c *ClientWithResponses) TriggerGrayboxPentestWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*TriggerGrayboxPentestResponse, error) {
 	rsp, err := c.TriggerGrayboxPentest(ctx, reqEditors...)
 	if err != nil {
@@ -28709,11 +30425,13 @@ func (c *ClientWithResponses) TriggerGrayboxPentestWithResponse(ctx context.Cont
 	return ParseTriggerGrayboxPentestResponse(rsp)
 }
 
-// TriggerWhiteboxPentestWithResponse performs a POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId) request.
+// TriggerWhiteboxPentestWithResponse Trigger whitebox pentest
 //
 // Start a whitebox pentest of active code review repositories, including when its frequency is On demand. Requires Editor or Admin. Returns 409 if already running. Testing budgets apply.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentests/whitebox (the `TriggerWhiteboxPentest` operationId).
 func (c *ClientWithResponses) TriggerWhiteboxPentestWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*TriggerWhiteboxPentestResponse, error) {
 	rsp, err := c.TriggerWhiteboxPentest(ctx, reqEditors...)
 	if err != nil {
@@ -28722,11 +30440,13 @@ func (c *ClientWithResponses) TriggerWhiteboxPentestWithResponse(ctx context.Con
 	return ParseTriggerWhiteboxPentestResponse(rsp)
 }
 
-// ListProcessesWithResponse performs a GET /processes (the `ListProcesses` operationId) request.
+// ListProcessesWithResponse List processes
 //
 // List running application, route, retest, code review and graybox pentest processes. The list can be empty while a workspace run is under way; read get_workspace_run_status to know whether a run is under way.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /processes (the `ListProcesses` operationId).
 func (c *ClientWithResponses) ListProcessesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListProcessesResponse, error) {
 	rsp, err := c.ListProcesses(ctx, reqEditors...)
 	if err != nil {
@@ -28735,11 +30455,13 @@ func (c *ClientWithResponses) ListProcessesWithResponse(ctx context.Context, req
 	return ParseListProcessesResponse(rsp)
 }
 
-// ListPastProcessesWithResponse performs a GET /processes/past (the `ListPastProcesses` operationId) request.
+// ListPastProcessesWithResponse List past processes
 //
 // List ended application, route and code review processes, newest first. Pass nextCursor back as cursor for the next page; it is null on the last page. History reaches back as far as workflow retention (30 days by default).
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /processes/past (the `ListPastProcesses` operationId).
 func (c *ClientWithResponses) ListPastProcessesWithResponse(ctx context.Context, params *ListPastProcessesParams, reqEditors ...RequestEditorFn) (*ListPastProcessesResponse, error) {
 	rsp, err := c.ListPastProcesses(ctx, params, reqEditors...)
 	if err != nil {
@@ -28748,11 +30470,13 @@ func (c *ClientWithResponses) ListPastProcessesWithResponse(ctx context.Context,
 	return ParseListPastProcessesResponse(rsp)
 }
 
-// GetProcessingStatusWithResponse performs a GET /processing (the `GetProcessingStatus` operationId) request.
+// GetProcessingStatusWithResponse Get processing status
 //
 // Whether workspace processing is paused. While paused, Heist starts no new testing work.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /processing (the `GetProcessingStatus` operationId).
 func (c *ClientWithResponses) GetProcessingStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetProcessingStatusResponse, error) {
 	rsp, err := c.GetProcessingStatus(ctx, reqEditors...)
 	if err != nil {
@@ -28761,11 +30485,13 @@ func (c *ClientWithResponses) GetProcessingStatusWithResponse(ctx context.Contex
 	return ParseGetProcessingStatusResponse(rsp)
 }
 
-// PauseProcessingWithResponse performs a POST /processing/pause (the `PauseProcessing` operationId) request.
+// PauseProcessingWithResponse Pause processing
 //
 // Pause workspace processing: stops the workspace's workers and cancels running agent pentests and validations. Other workflows wait and continue after resume_processing. Returns once processing has stopped, which can take about a minute; if stopping fails, processing stays paused and you can retry.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /processing/pause (the `PauseProcessing` operationId).
 func (c *ClientWithResponses) PauseProcessingWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*PauseProcessingResponse, error) {
 	rsp, err := c.PauseProcessing(ctx, reqEditors...)
 	if err != nil {
@@ -28774,11 +30500,13 @@ func (c *ClientWithResponses) PauseProcessingWithResponse(ctx context.Context, r
 	return ParsePauseProcessingResponse(rsp)
 }
 
-// ResumeProcessingWithResponse performs a POST /processing/resume (the `ResumeProcessing` operationId) request.
+// ResumeProcessingWithResponse Resume processing
 //
 // Resume workspace processing so paused workflows continue. Returns the resulting paused state.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /processing/resume (the `ResumeProcessing` operationId).
 func (c *ClientWithResponses) ResumeProcessingWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ResumeProcessingResponse, error) {
 	rsp, err := c.ResumeProcessing(ctx, reqEditors...)
 	if err != nil {
@@ -28787,11 +30515,13 @@ func (c *ClientWithResponses) ResumeProcessingWithResponse(ctx context.Context, 
 	return ParseResumeProcessingResponse(rsp)
 }
 
-// GetReportExportWithResponse performs a GET /report-exports/{id} (the `GetReportExport` operationId) request.
+// GetReportExportWithResponse Get report export
 //
 // Observe an export using its exportId and list its reports. COMPLETED means the workflow finished writing all PDFs. NOT_FOUND means no retained workflow exists; persisted reports remain available after workflow history expires. Failed workflows can have partial reports and are never reported as successful. Canceled customers retain read access.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 func (c *ClientWithResponses) GetReportExportWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportExportResponse, error) {
 	rsp, err := c.GetReportExport(ctx, id, reqEditors...)
 	if err != nil {
@@ -28800,11 +30530,13 @@ func (c *ClientWithResponses) GetReportExportWithResponse(ctx context.Context, i
 	return ParseGetReportExportResponse(rsp)
 }
 
-// ListReportScopesWithResponse performs a GET /report-scopes (the `ListReportScopes` operationId) request.
+// ListReportScopesWithResponse List report scopes
 //
 // List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
 func (c *ClientWithResponses) ListReportScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListReportScopesResponse, error) {
 	rsp, err := c.ListReportScopes(ctx, reqEditors...)
 	if err != nil {
@@ -28813,12 +30545,13 @@ func (c *ClientWithResponses) ListReportScopesWithResponse(ctx context.Context, 
 	return ParseListReportScopesResponse(rsp)
 }
 
-// CreateReportScopeWithBodyWithResponse performs a POST /report-scopes (the `CreateReportScope` operationId) request,
-// with any type of body and a specified content type.
+// CreateReportScopeWithBodyWithResponse Create report scope
 //
 // Create a named report scope from in-scope applications of this workspace.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 func (c *ClientWithResponses) CreateReportScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error) {
 	rsp, err := c.CreateReportScopeWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28827,10 +30560,13 @@ func (c *ClientWithResponses) CreateReportScopeWithBodyWithResponse(ctx context.
 	return ParseCreateReportScopeResponse(rsp)
 }
 
-// CreateReportScopeWithResponse performs a POST /report-scopes (the `CreateReportScope` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateReportScopeWithResponse Create report scope
 //
 // Create a named report scope from in-scope applications of this workspace.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
 func (c *ClientWithResponses) CreateReportScopeWithResponse(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error) {
 	rsp, err := c.CreateReportScope(ctx, body, reqEditors...)
 	if err != nil {
@@ -28839,11 +30575,13 @@ func (c *ClientWithResponses) CreateReportScopeWithResponse(ctx context.Context,
 	return ParseCreateReportScopeResponse(rsp)
 }
 
-// DeleteReportScopeWithResponse performs a DELETE /report-scopes/{id} (the `DeleteReportScope` operationId) request.
+// DeleteReportScopeWithResponse Delete report scope
 //
 // Delete a report scope. Existing reports generated for it are kept.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
 func (c *ClientWithResponses) DeleteReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteReportScopeResponse, error) {
 	rsp, err := c.DeleteReportScope(ctx, id, reqEditors...)
 	if err != nil {
@@ -28852,12 +30590,13 @@ func (c *ClientWithResponses) DeleteReportScopeWithResponse(ctx context.Context,
 	return ParseDeleteReportScopeResponse(rsp)
 }
 
-// UpdateReportScopeWithBodyWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateReportScopeWithBodyWithResponse Update report scope
 //
 // Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 func (c *ClientWithResponses) UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
 	rsp, err := c.UpdateReportScopeWithBody(ctx, id, contentType, body, reqEditors...)
 	if err != nil {
@@ -28866,10 +30605,13 @@ func (c *ClientWithResponses) UpdateReportScopeWithBodyWithResponse(ctx context.
 	return ParseUpdateReportScopeResponse(rsp)
 }
 
-// UpdateReportScopeWithResponse performs a POST /report-scopes/{id} (the `UpdateReportScope` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateReportScopeWithResponse Update report scope
 //
 // Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
 func (c *ClientWithResponses) UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
 	rsp, err := c.UpdateReportScope(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -28878,11 +30620,13 @@ func (c *ClientWithResponses) UpdateReportScopeWithResponse(ctx context.Context,
 	return ParseUpdateReportScopeResponse(rsp)
 }
 
-// ListReportsWithResponse performs a GET /reports (the `ListReports` operationId) request.
+// ListReportsWithResponse List reports
 //
-// List existing workspace reports, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
+// List existing workspace reports, newest first, optionally selecting an exportId returned by generate_report. Report reads require a report-enabled plan; canceled customers retain access to their existing reports.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /reports (the `ListReports` operationId).
 func (c *ClientWithResponses) ListReportsWithResponse(ctx context.Context, params *ListReportsParams, reqEditors ...RequestEditorFn) (*ListReportsResponse, error) {
 	rsp, err := c.ListReports(ctx, params, reqEditors...)
 	if err != nil {
@@ -28891,12 +30635,13 @@ func (c *ClientWithResponses) ListReportsWithResponse(ctx context.Context, param
 	return ParseListReportsResponse(rsp)
 }
 
-// GenerateReportWithBodyWithResponse performs a POST /reports (the `GenerateReport` operationId) request,
-// with any type of body and a specified content type.
+// GenerateReportWithBodyWithResponse Generate report
 //
 // Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /reports (the `GenerateReport` operationId).
 func (c *ClientWithResponses) GenerateReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GenerateReportResponse, error) {
 	rsp, err := c.GenerateReportWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28905,10 +30650,13 @@ func (c *ClientWithResponses) GenerateReportWithBodyWithResponse(ctx context.Con
 	return ParseGenerateReportResponse(rsp)
 }
 
-// GenerateReportWithResponse performs a POST /reports (the `GenerateReport` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// GenerateReportWithResponse Generate report
 //
 // Generate new full, summary, and attestation PDF reports asynchronously, retaining previous exports. Requires Admin and a plan with report generation. Omit applicationIds for all in-scope applications, or select exactly which applications to include. Poll get_report_export with the returned exportId for completion and report IDs.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /reports (the `GenerateReport` operationId).
 func (c *ClientWithResponses) GenerateReportWithResponse(ctx context.Context, body GenerateReportJSONRequestBody, reqEditors ...RequestEditorFn) (*GenerateReportResponse, error) {
 	rsp, err := c.GenerateReport(ctx, body, reqEditors...)
 	if err != nil {
@@ -28917,11 +30665,13 @@ func (c *ClientWithResponses) GenerateReportWithResponse(ctx context.Context, bo
 	return ParseGenerateReportResponse(rsp)
 }
 
-// GetReportWithResponse performs a GET /reports/{id} (the `GetReport` operationId) request.
+// GetReportWithResponse Get report
 //
 // Read a workspace report and all retained PDF versions, newest first. Canceled customers retain read access.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /reports/{id} (the `GetReport` operationId).
 func (c *ClientWithResponses) GetReportWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportResponse, error) {
 	rsp, err := c.GetReport(ctx, id, reqEditors...)
 	if err != nil {
@@ -28930,11 +30680,13 @@ func (c *ClientWithResponses) GetReportWithResponse(ctx context.Context, id open
 	return ParseGetReportResponse(rsp)
 }
 
-// DownloadReportWithResponse performs a GET /reports/{id}/download (the `DownloadReport` operationId) request.
+// DownloadReportWithResponse Download report
 //
 // Get a one-hour signed PDF download URL for a report version without a browser. Omit versionId for the latest version. Canceled customers retain download access.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /reports/{id}/download (the `DownloadReport` operationId).
 func (c *ClientWithResponses) DownloadReportWithResponse(ctx context.Context, id openapi_types.UUID, params *DownloadReportParams, reqEditors ...RequestEditorFn) (*DownloadReportResponse, error) {
 	rsp, err := c.DownloadReport(ctx, id, params, reqEditors...)
 	if err != nil {
@@ -28943,11 +30695,13 @@ func (c *ClientWithResponses) DownloadReportWithResponse(ctx context.Context, id
 	return ParseDownloadReportResponse(rsp)
 }
 
-// ListRequestLogWithResponse performs a GET /request-log (the `ListRequestLog` operationId) request.
+// ListRequestLogWithResponse List request log
 //
 // List requests Heist deliberately sent to targets while testing (probes, exploits, payload injection, replays, and agent terminal and browser traffic captured by the proxy), newest first. Items omit bodies; get one entry for them. Repeat methods/sources query parameters to filter on multiple values.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /request-log (the `ListRequestLog` operationId).
 func (c *ClientWithResponses) ListRequestLogWithResponse(ctx context.Context, params *ListRequestLogParams, reqEditors ...RequestEditorFn) (*ListRequestLogResponse, error) {
 	rsp, err := c.ListRequestLog(ctx, params, reqEditors...)
 	if err != nil {
@@ -28956,11 +30710,13 @@ func (c *ClientWithResponses) ListRequestLogWithResponse(ctx context.Context, pa
 	return ParseListRequestLogResponse(rsp)
 }
 
-// GetRequestLogEntryWithResponse performs a GET /request-log/{id} (the `GetRequestLogEntry` operationId) request.
+// GetRequestLogEntryWithResponse Get request log entry
 //
 // Get one request Heist sent while testing, with its request and response bodies. Headers and cookies are not stored.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /request-log/{id} (the `GetRequestLogEntry` operationId).
 func (c *ClientWithResponses) GetRequestLogEntryWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRequestLogEntryResponse, error) {
 	rsp, err := c.GetRequestLogEntry(ctx, id, reqEditors...)
 	if err != nil {
@@ -28969,11 +30725,13 @@ func (c *ClientWithResponses) GetRequestLogEntryWithResponse(ctx context.Context
 	return ParseGetRequestLogEntryResponse(rsp)
 }
 
-// ListRoutesWithResponse performs a GET /routes (the `ListRoutes` operationId) request.
+// ListRoutesWithResponse List routes
 //
 // List routes Heist has discovered in the active workspace, with published finding aggregates. Returns active routes unless archived is true. Repeat routeTypes/severityFilter query parameters to filter on multiple values; severityFilter NONE matches routes without published findings.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /routes (the `ListRoutes` operationId).
 func (c *ClientWithResponses) ListRoutesWithResponse(ctx context.Context, params *ListRoutesParams, reqEditors ...RequestEditorFn) (*ListRoutesResponse, error) {
 	rsp, err := c.ListRoutes(ctx, params, reqEditors...)
 	if err != nil {
@@ -28982,12 +30740,13 @@ func (c *ClientWithResponses) ListRoutesWithResponse(ctx context.Context, params
 	return ParseListRoutesResponse(rsp)
 }
 
-// ArchiveRoutesWithBodyWithResponse performs a POST /routes/archive (the `ArchiveRoutes` operationId) request,
-// with any type of body and a specified content type.
+// ArchiveRoutesWithBodyWithResponse Archive routes
 //
 // Archive routes so Heist stops testing them. Archives nothing when any route is not found.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 func (c *ClientWithResponses) ArchiveRoutesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArchiveRoutesResponse, error) {
 	rsp, err := c.ArchiveRoutesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -28996,10 +30755,13 @@ func (c *ClientWithResponses) ArchiveRoutesWithBodyWithResponse(ctx context.Cont
 	return ParseArchiveRoutesResponse(rsp)
 }
 
-// ArchiveRoutesWithResponse performs a POST /routes/archive (the `ArchiveRoutes` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// ArchiveRoutesWithResponse Archive routes
 //
 // Archive routes so Heist stops testing them. Archives nothing when any route is not found.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/archive (the `ArchiveRoutes` operationId).
 func (c *ClientWithResponses) ArchiveRoutesWithResponse(ctx context.Context, body ArchiveRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*ArchiveRoutesResponse, error) {
 	rsp, err := c.ArchiveRoutes(ctx, body, reqEditors...)
 	if err != nil {
@@ -29008,12 +30770,13 @@ func (c *ClientWithResponses) ArchiveRoutesWithResponse(ctx context.Context, bod
 	return ParseArchiveRoutesResponse(rsp)
 }
 
-// DeleteArchivedRoutesWithBodyWithResponse performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request,
-// with any type of body and a specified content type.
+// DeleteArchivedRoutesWithBodyWithResponse Delete archived routes
 //
 // Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 func (c *ClientWithResponses) DeleteArchivedRoutesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error) {
 	rsp, err := c.DeleteArchivedRoutesWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29022,10 +30785,13 @@ func (c *ClientWithResponses) DeleteArchivedRoutesWithBodyWithResponse(ctx conte
 	return ParseDeleteArchivedRoutesResponse(rsp)
 }
 
-// DeleteArchivedRoutesWithResponse performs a POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// DeleteArchivedRoutesWithResponse Delete archived routes
 //
 // Permanently delete archived routes and their findings. Routes that are not archived are skipped; deletedCount says how many were deleted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/delete-archived (the `DeleteArchivedRoutes` operationId).
 func (c *ClientWithResponses) DeleteArchivedRoutesWithResponse(ctx context.Context, body DeleteArchivedRoutesJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteArchivedRoutesResponse, error) {
 	rsp, err := c.DeleteArchivedRoutes(ctx, body, reqEditors...)
 	if err != nil {
@@ -29034,12 +30800,13 @@ func (c *ClientWithResponses) DeleteArchivedRoutesWithResponse(ctx context.Conte
 	return ParseDeleteArchivedRoutesResponse(rsp)
 }
 
-// UpdateRoutesScopeWithBodyWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request,
-// with any type of body and a specified content type.
+// UpdateRoutesScopeWithBodyWithResponse Update routes scope
 //
 // Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 func (c *ClientWithResponses) UpdateRoutesScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error) {
 	rsp, err := c.UpdateRoutesScopeWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29048,10 +30815,13 @@ func (c *ClientWithResponses) UpdateRoutesScopeWithBodyWithResponse(ctx context.
 	return ParseUpdateRoutesScopeResponse(rsp)
 }
 
-// UpdateRoutesScopeWithResponse performs a POST /routes/scope (the `UpdateRoutesScope` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateRoutesScopeWithResponse Update routes scope
 //
 // Mark routes in or out of scope. Out-of-scope routes stay listed but are not selected for testing; a route is only tested when its application is also in scope. updatedCount says how many routes were updated.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /routes/scope (the `UpdateRoutesScope` operationId).
 func (c *ClientWithResponses) UpdateRoutesScopeWithResponse(ctx context.Context, body UpdateRoutesScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateRoutesScopeResponse, error) {
 	rsp, err := c.UpdateRoutesScope(ctx, body, reqEditors...)
 	if err != nil {
@@ -29060,11 +30830,13 @@ func (c *ClientWithResponses) UpdateRoutesScopeWithResponse(ctx context.Context,
 	return ParseUpdateRoutesScopeResponse(rsp)
 }
 
-// GetRouteWithResponse performs a GET /routes/{id} (the `GetRoute` operationId) request.
+// GetRouteWithResponse Get route
 //
 // Get a discovered route in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /routes/{id} (the `GetRoute` operationId).
 func (c *ClientWithResponses) GetRouteWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetRouteResponse, error) {
 	rsp, err := c.GetRoute(ctx, id, reqEditors...)
 	if err != nil {
@@ -29073,11 +30845,13 @@ func (c *ClientWithResponses) GetRouteWithResponse(ctx context.Context, id opena
 	return ParseGetRouteResponse(rsp)
 }
 
-// ListScopeRulesWithResponse performs a GET /scope/rules (the `ListScopeRules` operationId) request.
+// ListScopeRulesWithResponse List scope rules
 //
 // List URL ALLOW/BLOCK scope rules. BLOCK takes precedence; ALLOW expands URL scope.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /scope/rules (the `ListScopeRules` operationId).
 func (c *ClientWithResponses) ListScopeRulesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScopeRulesResponse, error) {
 	rsp, err := c.ListScopeRules(ctx, reqEditors...)
 	if err != nil {
@@ -29086,12 +30860,13 @@ func (c *ClientWithResponses) ListScopeRulesWithResponse(ctx context.Context, re
 	return ParseListScopeRulesResponse(rsp)
 }
 
-// CreateScopeRuleWithBodyWithResponse performs a POST /scope/rules (the `CreateScopeRule` operationId) request,
-// with any type of body and a specified content type.
+// CreateScopeRuleWithBodyWithResponse Create scope rule
 //
 // Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 func (c *ClientWithResponses) CreateScopeRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateScopeRuleResponse, error) {
 	rsp, err := c.CreateScopeRuleWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29100,10 +30875,13 @@ func (c *ClientWithResponses) CreateScopeRuleWithBodyWithResponse(ctx context.Co
 	return ParseCreateScopeRuleResponse(rsp)
 }
 
-// CreateScopeRuleWithResponse performs a POST /scope/rules (the `CreateScopeRule` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// CreateScopeRuleWithResponse Create scope rule
 //
 // Create a URL ALLOW/BLOCK scope rule. BLOCK takes precedence; ALLOW expands URL scope.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /scope/rules (the `CreateScopeRule` operationId).
 func (c *ClientWithResponses) CreateScopeRuleWithResponse(ctx context.Context, body CreateScopeRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateScopeRuleResponse, error) {
 	rsp, err := c.CreateScopeRule(ctx, body, reqEditors...)
 	if err != nil {
@@ -29112,11 +30890,13 @@ func (c *ClientWithResponses) CreateScopeRuleWithResponse(ctx context.Context, b
 	return ParseCreateScopeRuleResponse(rsp)
 }
 
-// DeleteScopeRuleWithResponse performs a DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId) request.
+// DeleteScopeRuleWithResponse Delete scope rule
 //
 // Delete a URL scope rule in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /scope/rules/{id} (the `DeleteScopeRule` operationId).
 func (c *ClientWithResponses) DeleteScopeRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteScopeRuleResponse, error) {
 	rsp, err := c.DeleteScopeRule(ctx, id, reqEditors...)
 	if err != nil {
@@ -29125,11 +30905,13 @@ func (c *ClientWithResponses) DeleteScopeRuleWithResponse(ctx context.Context, i
 	return ParseDeleteScopeRuleResponse(rsp)
 }
 
-// GetScopeRuleWithResponse performs a GET /scope/rules/{id} (the `GetScopeRule` operationId) request.
+// GetScopeRuleWithResponse Get scope rule
 //
 // Read a URL scope rule in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /scope/rules/{id} (the `GetScopeRule` operationId).
 func (c *ClientWithResponses) GetScopeRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetScopeRuleResponse, error) {
 	rsp, err := c.GetScopeRule(ctx, id, reqEditors...)
 	if err != nil {
@@ -29138,11 +30920,13 @@ func (c *ClientWithResponses) GetScopeRuleWithResponse(ctx context.Context, id o
 	return ParseGetScopeRuleResponse(rsp)
 }
 
-// ListTestingCoverageWithResponse performs a GET /testing-coverage (the `ListTestingCoverage` operationId) request.
+// ListTestingCoverageWithResponse List testing coverage
 //
 // List saved testing coverage in the active workspace: one entry per code review repository (whitebox) and root application (graybox) from its latest attempt, newest updated first. Targets without saved coverage are omitted.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /testing-coverage (the `ListTestingCoverage` operationId).
 func (c *ClientWithResponses) ListTestingCoverageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTestingCoverageResponse, error) {
 	rsp, err := c.ListTestingCoverage(ctx, reqEditors...)
 	if err != nil {
@@ -29151,11 +30935,13 @@ func (c *ClientWithResponses) ListTestingCoverageWithResponse(ctx context.Contex
 	return ParseListTestingCoverageResponse(rsp)
 }
 
-// ListTraceSummariesWithResponse performs a GET /traces (the `ListTraceSummaries` operationId) request.
+// ListTraceSummariesWithResponse List trace summaries
 //
 // List agent runs (trace threads), most recently updated first, at most 50. sessionId narrows it to one run: the value a pentest or exploration start returned. lookbackMinutes keeps threads updated within that window. Repeat agentNames to filter on several agents; list_trace_agent_names gives the names.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /traces (the `ListTraceSummaries` operationId).
 func (c *ClientWithResponses) ListTraceSummariesWithResponse(ctx context.Context, params *ListTraceSummariesParams, reqEditors ...RequestEditorFn) (*ListTraceSummariesResponse, error) {
 	rsp, err := c.ListTraceSummaries(ctx, params, reqEditors...)
 	if err != nil {
@@ -29164,11 +30950,13 @@ func (c *ClientWithResponses) ListTraceSummariesWithResponse(ctx context.Context
 	return ParseListTraceSummariesResponse(rsp)
 }
 
-// ListTraceAgentNamesWithResponse performs a GET /traces/agent-names (the `ListTraceAgentNames` operationId) request.
+// ListTraceAgentNamesWithResponse List trace agent names
 //
 // List the agent names that have at least one trace in the active workspace.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /traces/agent-names (the `ListTraceAgentNames` operationId).
 func (c *ClientWithResponses) ListTraceAgentNamesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListTraceAgentNamesResponse, error) {
 	rsp, err := c.ListTraceAgentNames(ctx, reqEditors...)
 	if err != nil {
@@ -29177,11 +30965,13 @@ func (c *ClientWithResponses) ListTraceAgentNamesWithResponse(ctx context.Contex
 	return ParseListTraceAgentNamesResponse(rsp)
 }
 
-// ListTraceEventsWithResponse performs a GET /traces/{threadId}/events (the `ListTraceEvents` operationId) request.
+// ListTraceEventsWithResponse List trace events
 //
 // List what one agent run did, in order. Items omit tool arguments, tool results and reasoning; get_trace_event returns them for one event. Pages follow seq, and the cursor is the seq of the last event read, so while the agent is still running, pass the last event's seq as cursor to read only newer events.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /traces/{threadId}/events (the `ListTraceEvents` operationId).
 func (c *ClientWithResponses) ListTraceEventsWithResponse(ctx context.Context, threadId string, params *ListTraceEventsParams, reqEditors ...RequestEditorFn) (*ListTraceEventsResponse, error) {
 	rsp, err := c.ListTraceEvents(ctx, threadId, params, reqEditors...)
 	if err != nil {
@@ -29190,11 +30980,13 @@ func (c *ClientWithResponses) ListTraceEventsWithResponse(ctx context.Context, t
 	return ParseListTraceEventsResponse(rsp)
 }
 
-// GetTraceEventWithResponse performs a GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId) request.
+// GetTraceEventWithResponse Get trace event
 //
 // Read one trace event with its tool arguments, tool result and reasoning. Sensitive values were masked when it was recorded.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /traces/{threadId}/events/{eventId} (the `GetTraceEvent` operationId).
 func (c *ClientWithResponses) GetTraceEventWithResponse(ctx context.Context, threadId string, eventId string, reqEditors ...RequestEditorFn) (*GetTraceEventResponse, error) {
 	rsp, err := c.GetTraceEvent(ctx, threadId, eventId, reqEditors...)
 	if err != nil {
@@ -29203,11 +30995,13 @@ func (c *ClientWithResponses) GetTraceEventWithResponse(ctx context.Context, thr
 	return ParseGetTraceEventResponse(rsp)
 }
 
-// GetWorkspaceUsageWithResponse performs a GET /usage (the `GetWorkspaceUsage` operationId) request.
+// GetWorkspaceUsageWithResponse Get workspace usage
 //
 // Read usage for the current billing period: reviewed files, checked routes and PR reviews with their limits, included allowances, unit prices, overage spend and whether testing is currently allowed.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /usage (the `GetWorkspaceUsage` operationId).
 func (c *ClientWithResponses) GetWorkspaceUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceUsageResponse, error) {
 	rsp, err := c.GetWorkspaceUsage(ctx, reqEditors...)
 	if err != nil {
@@ -29216,11 +31010,13 @@ func (c *ClientWithResponses) GetWorkspaceUsageWithResponse(ctx context.Context,
 	return ParseGetWorkspaceUsageResponse(rsp)
 }
 
-// GetCodeReviewUsageWithResponse performs a GET /usage/code-review (the `GetCodeReviewUsage` operationId) request.
+// GetCodeReviewUsageWithResponse Get code review usage
 //
 // Read file reviews completed from start (inclusive) to end (exclusive), counting repeated reviews in separate scans, with the monthly file limit. Matches the UI for the same range.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /usage/code-review (the `GetCodeReviewUsage` operationId).
 func (c *ClientWithResponses) GetCodeReviewUsageWithResponse(ctx context.Context, params *GetCodeReviewUsageParams, reqEditors ...RequestEditorFn) (*GetCodeReviewUsageResponse, error) {
 	rsp, err := c.GetCodeReviewUsage(ctx, params, reqEditors...)
 	if err != nil {
@@ -29229,12 +31025,13 @@ func (c *ClientWithResponses) GetCodeReviewUsageWithResponse(ctx context.Context
 	return ParseGetCodeReviewUsageResponse(rsp)
 }
 
-// UpdateUsageLimitWithBodyWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request,
-// with any type of body and a specified content type.
+// UpdateUsageLimitWithBodyWithResponse Update usage limit
 //
 // Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 func (c *ClientWithResponses) UpdateUsageLimitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error) {
 	rsp, err := c.UpdateUsageLimitWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29243,10 +31040,13 @@ func (c *ClientWithResponses) UpdateUsageLimitWithBodyWithResponse(ctx context.C
 	return ParseUpdateUsageLimitResponse(rsp)
 }
 
-// UpdateUsageLimitWithResponse performs a POST /usage/limits (the `UpdateUsageLimit` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateUsageLimitWithResponse Update usage limit
 //
 // Set the monthly usage limit for one metric and return the updated usage. Raising a limit above the included allowance requires billing to be set up and enables overage billing.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /usage/limits (the `UpdateUsageLimit` operationId).
 func (c *ClientWithResponses) UpdateUsageLimitWithResponse(ctx context.Context, body UpdateUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateUsageLimitResponse, error) {
 	rsp, err := c.UpdateUsageLimit(ctx, body, reqEditors...)
 	if err != nil {
@@ -29255,11 +31055,13 @@ func (c *ClientWithResponses) UpdateUsageLimitWithResponse(ctx context.Context, 
 	return ParseUpdateUsageLimitResponse(rsp)
 }
 
-// GetPentestRouteUsageWithResponse performs a GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId) request.
+// GetPentestRouteUsageWithResponse Get pentest route usage
 //
 // Read pentest route usage for the current UTC calendar month and the monthly route limit.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /usage/pentest-routes (the `GetPentestRouteUsage` operationId).
 func (c *ClientWithResponses) GetPentestRouteUsageWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetPentestRouteUsageResponse, error) {
 	rsp, err := c.GetPentestRouteUsage(ctx, reqEditors...)
 	if err != nil {
@@ -29268,11 +31070,13 @@ func (c *ClientWithResponses) GetPentestRouteUsageWithResponse(ctx context.Conte
 	return ParseGetPentestRouteUsageResponse(rsp)
 }
 
-// ListWebsocketMessagesWithResponse performs a GET /websocket-messages (the `ListWebsocketMessages` operationId) request.
+// ListWebsocketMessagesWithResponse List websocket messages
 //
 // List WebSocket messages Heist captured while exploring targets. Items omit the payload; get one message for it. search matches the socket URL and page URL.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /websocket-messages (the `ListWebsocketMessages` operationId).
 func (c *ClientWithResponses) ListWebsocketMessagesWithResponse(ctx context.Context, params *ListWebsocketMessagesParams, reqEditors ...RequestEditorFn) (*ListWebsocketMessagesResponse, error) {
 	rsp, err := c.ListWebsocketMessages(ctx, params, reqEditors...)
 	if err != nil {
@@ -29281,11 +31085,13 @@ func (c *ClientWithResponses) ListWebsocketMessagesWithResponse(ctx context.Cont
 	return ParseListWebsocketMessagesResponse(rsp)
 }
 
-// GetWebsocketMessageWithResponse performs a GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId) request.
+// GetWebsocketMessageWithResponse Get websocket message
 //
 // Get one captured WebSocket message with its payload. Network event bodies and WebSocket payloads over 100,000 characters are cut and end with a truncation marker.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /websocket-messages/{id} (the `GetWebsocketMessage` operationId).
 func (c *ClientWithResponses) GetWebsocketMessageWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetWebsocketMessageResponse, error) {
 	rsp, err := c.GetWebsocketMessage(ctx, id, reqEditors...)
 	if err != nil {
@@ -29294,11 +31100,13 @@ func (c *ClientWithResponses) GetWebsocketMessageWithResponse(ctx context.Contex
 	return ParseGetWebsocketMessageResponse(rsp)
 }
 
-// GetWorkspaceConfigWithResponse performs a GET /workspace-config (the `GetWorkspaceConfig` operationId) request.
+// GetWorkspaceConfigWithResponse Get workspace config
 //
 // Read the workspace's worker settings: outbound request rate limit, whether reserved test email domains are allowed, and whether the X-Heist-Agent header is sent. Returns null until the settings have been saved; defaults apply until then.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /workspace-config (the `GetWorkspaceConfig` operationId).
 func (c *ClientWithResponses) GetWorkspaceConfigWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceConfigResponse, error) {
 	rsp, err := c.GetWorkspaceConfig(ctx, reqEditors...)
 	if err != nil {
@@ -29307,12 +31115,13 @@ func (c *ClientWithResponses) GetWorkspaceConfigWithResponse(ctx context.Context
 	return ParseGetWorkspaceConfigResponse(rsp)
 }
 
-// UpdateWorkspaceConfigWithBodyWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request,
-// with any type of body and a specified content type.
+// UpdateWorkspaceConfigWithBodyWithResponse Update workspace config
 //
 // Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 func (c *ClientWithResponses) UpdateWorkspaceConfigWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error) {
 	rsp, err := c.UpdateWorkspaceConfigWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29321,10 +31130,13 @@ func (c *ClientWithResponses) UpdateWorkspaceConfigWithBodyWithResponse(ctx cont
 	return ParseUpdateWorkspaceConfigResponse(rsp)
 }
 
-// UpdateWorkspaceConfigWithResponse performs a POST /workspace-config (the `UpdateWorkspaceConfig` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpdateWorkspaceConfigWithResponse Update workspace config
 //
 // Change the workspace's worker settings and return them. Omitted fields stay unchanged; null clears an override and restores the default. Takes effect the next time the workspace's worker pool is recreated.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /workspace-config (the `UpdateWorkspaceConfig` operationId).
 func (c *ClientWithResponses) UpdateWorkspaceConfigWithResponse(ctx context.Context, body UpdateWorkspaceConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceConfigResponse, error) {
 	rsp, err := c.UpdateWorkspaceConfig(ctx, body, reqEditors...)
 	if err != nil {
@@ -29333,11 +31145,13 @@ func (c *ClientWithResponses) UpdateWorkspaceConfigWithResponse(ctx context.Cont
 	return ParseUpdateWorkspaceConfigResponse(rsp)
 }
 
-// GetWorkspaceContextWithResponse performs a GET /workspace-context (the `GetWorkspaceContext` operationId) request.
+// GetWorkspaceContextWithResponse Get workspace context
 //
 // Read the workspace context: free-text instructions Heist's agents use for every test of this workspace. Returns null until it has been saved.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /workspace-context (the `GetWorkspaceContext` operationId).
 func (c *ClientWithResponses) GetWorkspaceContextWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceContextResponse, error) {
 	rsp, err := c.GetWorkspaceContext(ctx, reqEditors...)
 	if err != nil {
@@ -29346,12 +31160,13 @@ func (c *ClientWithResponses) GetWorkspaceContextWithResponse(ctx context.Contex
 	return ParseGetWorkspaceContextResponse(rsp)
 }
 
-// UpsertWorkspaceContextWithBodyWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request,
-// with any type of body and a specified content type.
+// UpsertWorkspaceContextWithBodyWithResponse Upsert workspace context
 //
 // Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 func (c *ClientWithResponses) UpsertWorkspaceContextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error) {
 	rsp, err := c.UpsertWorkspaceContextWithBody(ctx, contentType, body, reqEditors...)
 	if err != nil {
@@ -29360,10 +31175,13 @@ func (c *ClientWithResponses) UpsertWorkspaceContextWithBodyWithResponse(ctx con
 	return ParseUpsertWorkspaceContextResponse(rsp)
 }
 
-// UpsertWorkspaceContextWithResponse performs a POST /workspace-context (the `UpsertWorkspaceContext` operationId) request.
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// UpsertWorkspaceContextWithResponse Upsert workspace context
 //
 // Replace the workspace context and return it. Surrounding whitespace is trimmed; an empty string clears it. There is no separate length limit, but REST request bodies are limited to 500 KB and MCP requests to 1 MB.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /workspace-context (the `UpsertWorkspaceContext` operationId).
 func (c *ClientWithResponses) UpsertWorkspaceContextWithResponse(ctx context.Context, body UpsertWorkspaceContextJSONRequestBody, reqEditors ...RequestEditorFn) (*UpsertWorkspaceContextResponse, error) {
 	rsp, err := c.UpsertWorkspaceContext(ctx, body, reqEditors...)
 	if err != nil {
@@ -29372,17 +31190,146 @@ func (c *ClientWithResponses) UpsertWorkspaceContextWithResponse(ctx context.Con
 	return ParseUpsertWorkspaceContextResponse(rsp)
 }
 
-// GetWorkspaceRunStatusWithResponse performs a GET /workspace-run (the `GetWorkspaceRunStatus` operationId) request.
+// GetWorkspaceRunStatusWithResponse Get workspace run status
 //
 // Whether a workspace-wide run (information gathering, pentest, graybox pentest or sign-up) is under way.
 //
 // Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /workspace-run (the `GetWorkspaceRunStatus` operationId).
 func (c *ClientWithResponses) GetWorkspaceRunStatusWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWorkspaceRunStatusResponse, error) {
 	rsp, err := c.GetWorkspaceRunStatus(ctx, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseGetWorkspaceRunStatusResponse(rsp)
+}
+
+// ParseListAdvisoryScansResponse parses an HTTP response from a ListAdvisoryScansWithResponse call
+func ParseListAdvisoryScansResponse(rsp *http.Response) (*ListAdvisoryScansResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAdvisoryScansResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Items []AdvisoryScan `json:"items"`
+			Page  int            `json:"page"`
+			Size  int            `json:"size"`
+			Total int            `json:"total"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAdvisoryScanResponse parses an HTTP response from a GetAdvisoryScanWithResponse call
+func ParseGetAdvisoryScanResponse(rsp *http.Response) (*GetAdvisoryScanResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAdvisoryScanResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdvisoryScanDetail
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
 }
 
 // ParseListAgentTicketsResponse parses an HTTP response from a ListAgentTicketsWithResponse call
@@ -31161,6 +33108,67 @@ func ParseListContextBlocksResponse(rsp *http.Response) (*ListContextBlocksRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []ContextBlock
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContextBlockResponse parses an HTTP response from a GetContextBlockWithResponse call
+func ParseGetContextBlockResponse(rsp *http.Response) (*GetContextBlockResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContextBlockResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ContextBlock
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -35006,22 +37014,9 @@ func ParseGetReportExportResponse(rsp *http.Response) (*GetReportExportResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			ClosedAt *string `json:"closedAt"`
-			ExportId string  `json:"exportId"`
-			Reports  []struct {
-				CreatedAt           string                                              `json:"createdAt"`
-				ExportFolderId      string                                              `json:"exportFolderId"`
-				Id                  string                                              `json:"id"`
-				LastVersionAt       *string                                             `json:"lastVersionAt"`
-				ReportType          GetReportExport200JSONResponseBodyReportsReportType `json:"reportType"`
-				ScopeApplicationId  *string                                             `json:"scopeApplicationId"`
-				ScopeApplicationIds *[]string                                           `json:"scopeApplicationIds"`
-
-				// ScopeName Name of the report scope this export was generated for.
-				ScopeName *string                                         `json:"scopeName"`
-				Status    GetReportExport200JSONResponseBodyReportsStatus `json:"status"`
-				Title     string                                          `json:"title"`
-			} `json:"reports"`
+			ClosedAt   *string                                  `json:"closedAt"`
+			ExportId   string                                   `json:"exportId"`
+			Reports    []Report                                 `json:"reports"`
 			RunId      *string                                  `json:"runId"`
 			StartedAt  *string                                  `json:"startedAt"`
 			Status     GetReportExport200JSONResponseBodyStatus `json:"status"`
@@ -35333,20 +37328,7 @@ func ParseListReportsResponse(rsp *http.Response) (*ListReportsResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []struct {
-			CreatedAt           string                                   `json:"createdAt"`
-			ExportFolderId      string                                   `json:"exportFolderId"`
-			Id                  string                                   `json:"id"`
-			LastVersionAt       *string                                  `json:"lastVersionAt"`
-			ReportType          ListReports200JSONResponseBodyReportType `json:"reportType"`
-			ScopeApplicationId  *string                                  `json:"scopeApplicationId"`
-			ScopeApplicationIds *[]string                                `json:"scopeApplicationIds"`
-
-			// ScopeName Name of the report scope this export was generated for.
-			ScopeName *string                              `json:"scopeName"`
-			Status    ListReports200JSONResponseBodyStatus `json:"status"`
-			Title     string                               `json:"title"`
-		}
+		var dest []Report
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
