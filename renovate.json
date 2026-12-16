@@ -9,7 +9,14 @@
   "schedule": ["every weekday"],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 0,
+  "separateMajorMinor": false,
   "packageRules": [
+    {
+      "description": "Bundle every update into one PR. oapi-codegen updates need regenerated code and SDK bumps automerge, so both stay separate.",
+      "groupName": "all dependencies",
+      "groupSlug": "all",
+      "matchPackageNames": ["!github.com/oapi-codegen/**", "!github.com/heist-security/heist-go"]
+    },
     {
       "description": "The go directive sets the minimum Go version for SDK consumers; raise it deliberately, not through dependency updates.",
       "matchManagers": ["gomod"],
@@ -34,10 +41,6 @@
       "matchPackageNames": ["github.com/heist-security/heist-go"],
       "minimumReleaseAge": null,
       "automerge": true
-    },
-    {
-      "groupName": "github-actions",
-      "matchManagers": ["github-actions"]
     },
     {
       "matchUpdateTypes": ["major"],
