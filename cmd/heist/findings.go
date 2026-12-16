@@ -158,7 +158,7 @@ Exit status:
 	f.Var(&status, "status", "only these statuses, comma-separated or repeated:\nPUBLISHED (open), FIXED, ACCEPTED, COMPENSATING_CONTROL")
 	f.StringVar(&search, "search", "", "only findings matching the search `text`")
 	f.IntVar(&limit, "limit", 0, "print at most `n` findings (default all)")
-	f.StringVar(&failOn, "fail-on", "", "exit 3 when a finding is at or above `severity`")
+	f.StringVar(&failOn, "fail-on", "", "exit 3 when any matching finding, printed or not, is at\nor above `severity`")
 	f.BoolVar(&asJSON, "json", false, "print a JSON array of findings")
 	return cmd
 }
