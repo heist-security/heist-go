@@ -17,7 +17,7 @@ require (
 	github.com/heist-security/heist-go v0.16.1
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.9
+	github.com/spf13/pflag v1.1.0
 	golang.org/x/oauth2 v0.38.0
 )
 
