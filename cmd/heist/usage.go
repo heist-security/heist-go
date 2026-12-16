@@ -3,12 +3,14 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"strconv"
 
 	"github.com/heist-security/heist-go/heist"
 	"github.com/spf13/cobra"
+	"github.com/spf13/pflag"
 )
 
 func newUsageCmd() *cobra.Command {
@@ -165,7 +167,7 @@ func newUsageSetLimitCmd() *cobra.Command {
 		Long: `Set the monthly usage limit for one metric, and show the updated usage. The
 metric is FILE_REVIEWS, ENDPOINT_CHECKS or PR_REVIEWS. A limit above the
 included allowance needs billing to be set up, and enables overage billing.
-Requires the Admin role.
+The limit is a whole number, 0 or more. Requires the Admin role.
 
   heist usage set-limit file-reviews 5000
 
@@ -179,7 +181,7 @@ Requires the Admin role.
 		RunE: func(cmd *cobra.Command, args []string) error {
 			limit, err := strconv.Atoi(args[1])
 			if err != nil || limit < 0 {
-				return usageErrorf("invalid limit %q", args[1])
+				return invalidLimit(args[1])
 			}
 			body := heist.UpdateUsageLimitJSONRequestBody{
 				Metric: heist.UpdateUsageLimitJSONBodyMetric(apiEnum(args[0])),
@@ -198,7 +200,21 @@ Requires the Admin role.
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the API's JSON response")
+	// A negative limit such as -1 parses as unknown shorthand flags; report it
+	// as the invalid limit it is.
+	cmd.SetFlagErrorFunc(func(_ *cobra.Command, err error) error {
+		if e, ok := errors.AsType[*pflag.NotExistError](err); ok {
+			if s := e.GetSpecifiedShortnames(); s != "" && s[0] >= '0' && s[0] <= '9' {
+				return invalidLimit("-" + s)
+			}
+		}
+		return usageError{err}
+	})
 	return cmd
+}
+
+func invalidLimit(s string) error {
+	return usageErrorf("invalid limit %q: want a whole number, 0 or more", s)
 }
 
 func setUsageLimit(ctx context.Context, client *heist.ClientWithResponses, body heist.UpdateUsageLimitJSONRequestBody) (json.RawMessage, *heist.WorkspaceUsage, error) {

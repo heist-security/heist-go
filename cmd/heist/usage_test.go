@@ -54,6 +54,18 @@ func TestUsage(t *testing.T) {
 	}
 }
 
+func TestUsageSetLimitNegative(t *testing.T) {
+	for _, args := range [][]string{
+		{"file-reviews", "-1"},
+		{"file-reviews", "--", "-1"},
+	} {
+		code, _, stderr := runCLI(t, append([]string{"usage", "set-limit"}, args...)...)
+		if want := `invalid limit "-1": want a whole number, 0 or more`; code != 2 || !strings.Contains(stderr, want) {
+			t.Errorf("%v: exit %d, stderr %q, want 2 and %q", args, code, stderr, want)
+		}
+	}
+}
+
 func TestUsagePentestRoutes(t *testing.T) {
 	reportsServer(t, map[string]http.HandlerFunc{
 		"GET /usage/pentest-routes": respondJSON(http.StatusOK, `{"start":"2026-12-01T00:00:00Z",`+
