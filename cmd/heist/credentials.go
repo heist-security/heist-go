@@ -602,6 +602,9 @@ The new credential is linked to every in-scope root application unless
 --application or --no-applications is given. It joins the least privileged
 position of its tenant lane; change the order with heist credentials reorder.
 
+A credential that signs in is tested on its first application right away; the
+output shows how to check the test.
+
 ` + secretFileUsage + `
 
 ` + envUsage,
@@ -616,11 +619,32 @@ position of its tenant lane; change the order with heist credentials reorder.
 			if err != nil {
 				return err
 			}
-			resBody, cred, err := createCredential(cmd.Context(), client, body)
+			resBody, created, err := createCredential(cmd.Context(), client, body)
 			if err != nil {
 				return err
 			}
-			return writeCredential(cmd, in.json, resBody, cred)
+			if in.json {
+				return writeJSON(cmd.OutOrStdout(), resBody)
+			}
+			cred := heist.Credential{
+				AcceptedInvite: created.AcceptedInvite,
+				Applications:   created.Applications,
+				Hint:           created.Hint,
+				Id:             created.Id,
+				Instructions:   created.Instructions,
+				LoginUrl:       created.LoginUrl,
+				Type:           heist.CredentialType(created.Type),
+			}
+			return printStyled(cmd, func(w io.Writer, s styles) error {
+				if err := writeCredentialDetail(w, s, &cred); err != nil || created.Test == nil {
+					return err
+				}
+				if _, err := fmt.Fprintln(w); err != nil {
+					return err
+				}
+				check := fmt.Sprintf("heist credentials test-status %s --application %s --run %s", cred.Id, created.Test.ApplicationId, created.Test.RunId)
+				return writeStarted(w, s, "Sign-in test started.", check)
+			})
 		},
 	}
 	in.addFlags(cmd)
@@ -628,7 +652,7 @@ position of its tenant lane; change the order with heist credentials reorder.
 }
 
 // createCredential creates a credential from a JSON request body.
-func createCredential(ctx context.Context, client *heist.ClientWithResponses, body []byte) (json.RawMessage, *heist.Credential, error) {
+func createCredential(ctx context.Context, client *heist.ClientWithResponses, body []byte) (json.RawMessage, *heist.CreatedCredential, error) {
 	res, err := client.CreateCredentialWithBodyWithResponse(ctx, "application/json", bytes.NewReader(body))
 	if err != nil {
 		return nil, nil, err
@@ -636,13 +660,7 @@ func createCredential(ctx context.Context, client *heist.ClientWithResponses, bo
 	if res.JSON201 == nil {
 		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
-	// Decode the body rather than JSON201, whose type changed to
-	// CreatedCredential after the SDK this CLI pins; drop with that pin.
-	var cred heist.Credential
-	if err := json.Unmarshal(res.Body, &cred); err != nil {
-		return nil, nil, err
-	}
-	return res.Body, &cred, nil
+	return res.Body, res.JSON201, nil
 }
 
 func newCredentialsUpdateCustomCmd() *cobra.Command {

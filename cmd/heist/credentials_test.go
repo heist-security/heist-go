@@ -190,10 +190,23 @@ func TestCredentialsCreate(t *testing.T) {
 			if len(bodies) != 1 || bodies[0] != tt.want {
 				t.Errorf("request bodies = %q, want %s", bodies, tt.want)
 			}
-			if !strings.HasPrefix(stdout, "ID:               "+credID+"\n") {
+			if !strings.HasPrefix(stdout, "ID:               "+credID+"\n") || strings.Contains(stdout, "test started") {
 				t.Errorf("stdout =\n%s", stdout)
 			}
 		})
+	}
+}
+
+func TestCredentialsCreateTestStarted(t *testing.T) {
+	created := strings.TrimSuffix(credentialJSON, "}") + `,"test":{"applicationId":"` + appID + `","runId":"run-1"}}`
+	reportsServer(t, map[string]http.HandlerFunc{
+		"POST /credentials": respondJSON(http.StatusCreated, created),
+	})
+	code, stdout, stderr := runCLI(t, "credentials", "create", "--type", "GOOGLE")
+	want := "\nSign-in test started. Check it with: heist credentials test-status " + credID +
+		" --application " + appID + " --run run-1\n"
+	if code != 0 || !strings.HasPrefix(stdout, "ID:               "+credID+"\n") || !strings.HasSuffix(stdout, want) {
+		t.Errorf("exit %d, stderr %q, stdout =\n%s\nwant suffix\n%s", code, stderr, stdout, want)
 	}
 }
 
