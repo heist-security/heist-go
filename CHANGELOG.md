@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.18.0](https://github.com/heist-security/heist-go/compare/v0.17.0...v0.18.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** CreateCredentialResponse.JSON201 is *CreatedCredential instead of *Credential.
+
+### Features
+
+* **sdk:** update the OpenAPI snapshot to 2026-12-17 ([#86](https://github.com/heist-security/heist-go/issues/86)) ([3c073a7](https://github.com/heist-security/heist-go/commit/3c073a71b63075da33e71d63f366bdef9f3e793b))
+
 ## [0.17.0](https://github.com/heist-security/heist-go/compare/v0.16.1...v0.17.0) (2026-12-17)
 
 
