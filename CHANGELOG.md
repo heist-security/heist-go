@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.19.0](https://github.com/heist-security/heist-go/compare/v0.18.0...v0.19.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cli:** `heist reports scopes` is now `heist pentests scopes`, and the SDK's ReportScope types and methods are now PentestScope.
+
+### Features
+
+* **cli:** move scopes to `heist pentests scopes` and add repositories ([#90](https://github.com/heist-security/heist-go/issues/90)) ([454d7ea](https://github.com/heist-security/heist-go/commit/454d7ea9a570df089938b1a19d38bbf69c4e95d2))
+
 ## [0.18.0](https://github.com/heist-security/heist-go/compare/v0.17.0...v0.18.0) (2026-12-17)
 
 
