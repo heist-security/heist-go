@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.18.0...cmd/heist/v0.18.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **cli:** drop workarounds for API inconsistencies fixed in SDK v0.17.0 ([#92](https://github.com/heist-security/heist-go/issues/92)) ([7e5dc03](https://github.com/heist-security/heist-go/commit/7e5dc0321384d417ce76eaf52c27ab86849d7dab))
+
 ## [0.18.0](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.17.0...cmd/heist/v0.18.0) (2026-12-17)
 
 
