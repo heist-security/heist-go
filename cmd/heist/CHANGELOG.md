@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.16.0](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.15.2...cmd/heist/v0.16.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** the *Params* string enum and union types for boolean query parameters are now *bool, and InboxItem0 to InboxItem7 are replaced by named variants such as InboxFindingItem.
+
+### Features
+
+* **sdk:** update the OpenAPI snapshot for the HEI-1102 API fixes ([#82](https://github.com/heist-security/heist-go/issues/82)) ([815aae7](https://github.com/heist-security/heist-go/commit/815aae77c4adbee8f27cd9656738205aa45f7dfc))
+
 ## [0.15.2](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.15.1...cmd/heist/v0.15.2) (2026-12-16)
 
 
