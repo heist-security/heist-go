@@ -3258,6 +3258,21 @@ func (e UpdatePentestScheduleJSONBodyWhiteboxFrequency) Valid() bool {
 	}
 }
 
+// Defines values for DeletePentestScope200JSONResponseBodyOk.
+const (
+	DeletePentestScope200JSONResponseBodyOkTrue DeletePentestScope200JSONResponseBodyOk = true
+)
+
+// Valid indicates whether the value is a known member of the DeletePentestScope200JSONResponseBodyOk enum.
+func (e DeletePentestScope200JSONResponseBodyOk) Valid() bool {
+	switch e {
+	case DeletePentestScope200JSONResponseBodyOkTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeletePentestTimeWindow200JSONResponseBodyOk.
 const (
 	DeletePentestTimeWindow200JSONResponseBodyOkTrue DeletePentestTimeWindow200JSONResponseBodyOk = true
@@ -3312,21 +3327,6 @@ func (e GetReportExport200JSONResponseBodyStatus) Valid() bool {
 	case GetReportExport200JSONResponseBodyStatusUNKNOWN:
 		return true
 	case GetReportExport200JSONResponseBodyStatusUNSPECIFIED:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for DeleteReportScope200JSONResponseBodyOk.
-const (
-	DeleteReportScope200JSONResponseBodyOkTrue DeleteReportScope200JSONResponseBodyOk = true
-)
-
-// Valid indicates whether the value is a known member of the DeleteReportScope200JSONResponseBodyOk enum.
-func (e DeleteReportScope200JSONResponseBodyOk) Valid() bool {
-	switch e {
-	case DeleteReportScope200JSONResponseBodyOkTrue:
 		return true
 	default:
 		return false
@@ -4887,6 +4887,15 @@ type PentestScheduleGrayboxFrequency string
 // PentestScheduleWhiteboxFrequency ON_DEMAND runs only when started through /pentests/graybox or /pentests/whitebox; the others run on that schedule.
 type PentestScheduleWhiteboxFrequency string
 
+// PentestScope defines model for PentestScope.
+type PentestScope struct {
+	ApplicationIds []string `json:"applicationIds"`
+	CreatedAt      string   `json:"createdAt"`
+	Id             string   `json:"id"`
+	Name           string   `json:"name"`
+	RepositoryIds  []string `json:"repositoryIds"`
+}
+
 // PentestTimeWindow defines model for PentestTimeWindow.
 type PentestTimeWindow struct {
 	CreatedAt string `json:"createdAt"`
@@ -4956,7 +4965,7 @@ type Report struct {
 	ScopeApplicationId  *string          `json:"scopeApplicationId"`
 	ScopeApplicationIds *[]string        `json:"scopeApplicationIds"`
 
-	// ScopeName Name of the report scope this export was generated for.
+	// ScopeName Name of the pentest scope this export was generated for.
 	ScopeName *string      `json:"scopeName"`
 	Status    ReportStatus `json:"status"`
 	Title     string       `json:"title"`
@@ -4967,14 +4976,6 @@ type ReportReportType string
 
 // ReportStatus defines model for Report.Status.
 type ReportStatus string
-
-// ReportScope defines model for ReportScope.
-type ReportScope struct {
-	ApplicationIds []string `json:"applicationIds"`
-	CreatedAt      string   `json:"createdAt"`
-	Id             string   `json:"id"`
-	Name           string   `json:"name"`
-}
 
 // RequestLogEntry defines model for RequestLogEntry.
 type RequestLogEntry struct {
@@ -5755,6 +5756,29 @@ type UpdatePentestScheduleJSONBodyGrayboxFrequency string
 // UpdatePentestScheduleJSONBodyWhiteboxFrequency defines model for UpdatePentestScheduleJSONBody.WhiteboxFrequency.
 type UpdatePentestScheduleJSONBodyWhiteboxFrequency string
 
+// CreatePentestScopeJSONBody defines body for CreatePentestScope for application/json ContentType.
+type CreatePentestScopeJSONBody struct {
+	// ApplicationIds In-scope applications of this workspace.
+	ApplicationIds []openapi_types.UUID `json:"applicationIds"`
+	Name           string               `json:"name"`
+
+	// RepositoryIds Code review repositories of this workspace.
+	RepositoryIds []openapi_types.UUID `json:"repositoryIds"`
+}
+
+// DeletePentestScope200JSONResponseBodyOk defines model for DeletePentestScope200JSONResponseBody.Ok.
+type DeletePentestScope200JSONResponseBodyOk bool
+
+// UpdatePentestScopeJSONBody defines body for UpdatePentestScope for application/json ContentType.
+type UpdatePentestScopeJSONBody struct {
+	// ApplicationIds In-scope applications of this workspace.
+	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
+	Name           *string               `json:"name,omitempty"`
+
+	// RepositoryIds Code review repositories of this workspace.
+	RepositoryIds *[]openapi_types.UUID `json:"repositoryIds,omitempty"`
+}
+
 // CreatePentestTimeWindowJSONBody defines body for CreatePentestTimeWindow for application/json ContentType.
 type CreatePentestTimeWindowJSONBody struct {
 	// DayOfWeek Day of the week, 0 = Sunday to 6 = Saturday.
@@ -5786,21 +5810,6 @@ type ListPastProcessesParams struct {
 
 // GetReportExport200JSONResponseBodyStatus defines model for GetReportExport200JSONResponseBody.Status.
 type GetReportExport200JSONResponseBodyStatus string
-
-// CreateReportScopeJSONBody defines body for CreateReportScope for application/json ContentType.
-type CreateReportScopeJSONBody struct {
-	ApplicationIds []openapi_types.UUID `json:"applicationIds"`
-	Name           string               `json:"name"`
-}
-
-// DeleteReportScope200JSONResponseBodyOk defines model for DeleteReportScope200JSONResponseBody.Ok.
-type DeleteReportScope200JSONResponseBodyOk bool
-
-// UpdateReportScopeJSONBody defines body for UpdateReportScope for application/json ContentType.
-type UpdateReportScopeJSONBody struct {
-	ApplicationIds *[]openapi_types.UUID `json:"applicationIds,omitempty"`
-	Name           *string               `json:"name,omitempty"`
-}
 
 // ListReportsParams defines parameters for ListReports.
 type ListReportsParams struct {
@@ -6043,17 +6052,17 @@ type CompleteOnboardingJSONRequestBody CompleteOnboardingJSONBody
 // UpdatePentestScheduleJSONRequestBody defines body for UpdatePentestSchedule for application/json ContentType.
 type UpdatePentestScheduleJSONRequestBody UpdatePentestScheduleJSONBody
 
+// CreatePentestScopeJSONRequestBody defines body for CreatePentestScope for application/json ContentType.
+type CreatePentestScopeJSONRequestBody CreatePentestScopeJSONBody
+
+// UpdatePentestScopeJSONRequestBody defines body for UpdatePentestScope for application/json ContentType.
+type UpdatePentestScopeJSONRequestBody UpdatePentestScopeJSONBody
+
 // CreatePentestTimeWindowJSONRequestBody defines body for CreatePentestTimeWindow for application/json ContentType.
 type CreatePentestTimeWindowJSONRequestBody CreatePentestTimeWindowJSONBody
 
 // ReplacePentestTimeWindowsJSONRequestBody defines body for ReplacePentestTimeWindows for application/json ContentType.
 type ReplacePentestTimeWindowsJSONRequestBody ReplacePentestTimeWindowsJSONBody
-
-// CreateReportScopeJSONRequestBody defines body for CreateReportScope for application/json ContentType.
-type CreateReportScopeJSONRequestBody CreateReportScopeJSONBody
-
-// UpdateReportScopeJSONRequestBody defines body for UpdateReportScope for application/json ContentType.
-type UpdateReportScopeJSONRequestBody UpdateReportScopeJSONBody
 
 // GenerateReportJSONRequestBody defines body for GenerateReport for application/json ContentType.
 type GenerateReportJSONRequestBody GenerateReportJSONBody
@@ -7767,6 +7776,56 @@ type ClientInterface interface {
 	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestSchedule(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListPentestScopes List pentest scopes
+	//
+	// List named pentest scopes: sets of applications and repositories. When a workspace has pentest scopes, reports generated automatically after a pentest are produced once per scope.
+	//
+	// Corresponds with GET /pentest-scopes (the `ListPentestScopes` operationId).
+	ListPentestScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreatePentestScopeWithBody Create pentest scope
+	//
+	// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+	CreatePentestScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreatePentestScope Create pentest scope
+	//
+	// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+	CreatePentestScope(ctx context.Context, body CreatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeletePentestScope Delete pentest scope
+	//
+	// Delete a pentest scope. Requires Admin. Existing reports generated for it are kept.
+	//
+	// Corresponds with DELETE /pentest-scopes/{id} (the `DeletePentestScope` operationId).
+	DeletePentestScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdatePentestScopeWithBody Update pentest scope
+	//
+	// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+	UpdatePentestScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdatePentestScope Update pentest scope
+	//
+	// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+	UpdatePentestScope(ctx context.Context, id openapi_types.UUID, body UpdatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListPentestTimeWindows List pentest time windows
 	//
 	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
@@ -7872,56 +7931,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 	GetReportExport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListReportScopes List report scopes
-	//
-	// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
-	//
-	// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
-	ListReportScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateReportScopeWithBody Create report scope
-	//
-	// Create a named report scope from in-scope applications of this workspace.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-	CreateReportScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateReportScope Create report scope
-	//
-	// Create a named report scope from in-scope applications of this workspace.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-	CreateReportScope(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteReportScope Delete report scope
-	//
-	// Delete a report scope. Existing reports generated for it are kept.
-	//
-	// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
-	DeleteReportScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateReportScopeWithBody Update report scope
-	//
-	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-	UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateReportScope Update report scope
-	//
-	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-	UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListReports List reports
 	//
@@ -10179,6 +10188,116 @@ func (c *Client) UpdatePentestSchedule(ctx context.Context, body UpdatePentestSc
 	return c.Client.Do(req)
 }
 
+// ListPentestScopes List pentest scopes
+//
+// List named pentest scopes: sets of applications and repositories. When a workspace has pentest scopes, reports generated automatically after a pentest are produced once per scope.
+//
+// Corresponds with GET /pentest-scopes (the `ListPentestScopes` operationId).
+func (c *Client) ListPentestScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPentestScopesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePentestScopeWithBody Create pentest scope
+//
+// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+func (c *Client) CreatePentestScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePentestScopeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreatePentestScope Create pentest scope
+//
+// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+func (c *Client) CreatePentestScope(ctx context.Context, body CreatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreatePentestScopeRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeletePentestScope Delete pentest scope
+//
+// Delete a pentest scope. Requires Admin. Existing reports generated for it are kept.
+//
+// Corresponds with DELETE /pentest-scopes/{id} (the `DeletePentestScope` operationId).
+func (c *Client) DeletePentestScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeletePentestScopeRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdatePentestScopeWithBody Update pentest scope
+//
+// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+func (c *Client) UpdatePentestScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdatePentestScopeRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdatePentestScope Update pentest scope
+//
+// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+func (c *Client) UpdatePentestScope(ctx context.Context, id openapi_types.UUID, body UpdatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdatePentestScopeRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListPentestTimeWindows List pentest time windows
 //
 // List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
@@ -10415,116 +10534,6 @@ func (c *Client) ResumeProcessing(ctx context.Context, reqEditors ...RequestEdit
 // Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 func (c *Client) GetReportExport(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetReportExportRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListReportScopes List report scopes
-//
-// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
-//
-// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
-func (c *Client) ListReportScopes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListReportScopesRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateReportScopeWithBody Create report scope
-//
-// Create a named report scope from in-scope applications of this workspace.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-func (c *Client) CreateReportScopeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateReportScopeRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateReportScope Create report scope
-//
-// Create a named report scope from in-scope applications of this workspace.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-func (c *Client) CreateReportScope(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateReportScopeRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteReportScope Delete report scope
-//
-// Delete a report scope. Existing reports generated for it are kept.
-//
-// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
-func (c *Client) DeleteReportScope(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteReportScopeRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateReportScopeWithBody Update report scope
-//
-// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-func (c *Client) UpdateReportScopeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateReportScopeRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateReportScope Update report scope
-//
-// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-func (c *Client) UpdateReportScope(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateReportScopeRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -15042,6 +15051,154 @@ func NewUpdatePentestScheduleRequestWithBody(server string, contentType string, 
 	return req, nil
 }
 
+// NewListPentestScopesRequest constructs an http.Request for the ListPentestScopes method
+func NewListPentestScopesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreatePentestScopeRequest calls the generic CreatePentestScope builder with application/json body
+func NewCreatePentestScopeRequest(server string, body CreatePentestScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreatePentestScopeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreatePentestScopeRequestWithBody constructs an http.Request for the CreatePentestScope method, with any body, and a specified content type
+func NewCreatePentestScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-scopes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeletePentestScopeRequest constructs an http.Request for the DeletePentestScope method
+func NewDeletePentestScopeRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-scopes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdatePentestScopeRequest calls the generic UpdatePentestScope builder with application/json body
+func NewUpdatePentestScopeRequest(server string, id openapi_types.UUID, body UpdatePentestScopeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdatePentestScopeRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdatePentestScopeRequestWithBody constructs an http.Request for the UpdatePentestScope method, with any body, and a specified content type
+func NewUpdatePentestScopeRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/pentest-scopes/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListPentestTimeWindowsRequest constructs an http.Request for the ListPentestTimeWindows method
 func NewListPentestTimeWindowsRequest(server string) (*http.Request, error) {
 	var err error
@@ -15441,154 +15598,6 @@ func NewGetReportExportRequest(server string, id openapi_types.UUID) (*http.Requ
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewListReportScopesRequest constructs an http.Request for the ListReportScopes method
-func NewListReportScopesRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/report-scopes"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateReportScopeRequest calls the generic CreateReportScope builder with application/json body
-func NewCreateReportScopeRequest(server string, body CreateReportScopeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateReportScopeRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewCreateReportScopeRequestWithBody constructs an http.Request for the CreateReportScope method, with any body, and a specified content type
-func NewCreateReportScopeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/report-scopes"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteReportScopeRequest constructs an http.Request for the DeleteReportScope method
-func NewDeleteReportScopeRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/report-scopes/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateReportScopeRequest calls the generic UpdateReportScope builder with application/json body
-func NewUpdateReportScopeRequest(server string, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateReportScopeRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewUpdateReportScopeRequestWithBody constructs an http.Request for the UpdateReportScope method, with any body, and a specified content type
-func NewUpdateReportScopeRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/report-scopes/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -18096,6 +18105,60 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /pentest-schedule (the `UpdatePentestSchedule` operationId).
 	UpdatePentestScheduleWithResponse(ctx context.Context, body UpdatePentestScheduleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScheduleResponse, error)
 
+	// ListPentestScopesWithResponse List pentest scopes
+	//
+	// List named pentest scopes: sets of applications and repositories. When a workspace has pentest scopes, reports generated automatically after a pentest are produced once per scope.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /pentest-scopes (the `ListPentestScopes` operationId).
+	ListPentestScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestScopesResponse, error)
+
+	// CreatePentestScopeWithBodyWithResponse Create pentest scope
+	//
+	// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+	CreatePentestScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestScopeResponse, error)
+
+	// CreatePentestScopeWithResponse Create pentest scope
+	//
+	// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+	CreatePentestScopeWithResponse(ctx context.Context, body CreatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestScopeResponse, error)
+
+	// DeletePentestScopeWithResponse Delete pentest scope
+	//
+	// Delete a pentest scope. Requires Admin. Existing reports generated for it are kept.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /pentest-scopes/{id} (the `DeletePentestScope` operationId).
+	DeletePentestScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestScopeResponse, error)
+
+	// UpdatePentestScopeWithBodyWithResponse Update pentest scope
+	//
+	// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+	UpdatePentestScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScopeResponse, error)
+
+	// UpdatePentestScopeWithResponse Update pentest scope
+	//
+	// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+	UpdatePentestScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScopeResponse, error)
+
 	// ListPentestTimeWindowsWithResponse List pentest time windows
 	//
 	// List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
@@ -18221,60 +18284,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /report-exports/{id} (the `GetReportExport` operationId).
 	GetReportExportWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportExportResponse, error)
-
-	// ListReportScopesWithResponse List report scopes
-	//
-	// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
-	ListReportScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListReportScopesResponse, error)
-
-	// CreateReportScopeWithBodyWithResponse Create report scope
-	//
-	// Create a named report scope from in-scope applications of this workspace.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-	CreateReportScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error)
-
-	// CreateReportScopeWithResponse Create report scope
-	//
-	// Create a named report scope from in-scope applications of this workspace.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-	CreateReportScopeWithResponse(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error)
-
-	// DeleteReportScopeWithResponse Delete report scope
-	//
-	// Delete a report scope. Existing reports generated for it are kept.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
-	DeleteReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteReportScopeResponse, error)
-
-	// UpdateReportScopeWithBodyWithResponse Update report scope
-	//
-	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-	UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
-
-	// UpdateReportScopeWithResponse Update report scope
-	//
-	// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-	UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error)
 
 	// ListReportsWithResponse List reports
 	//
@@ -25133,6 +25142,314 @@ func (r UpdatePentestScheduleResponse) ContentType() string {
 	return ""
 }
 
+type ListPentestScopesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]PentestScope
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPentestScopesResponse) GetJSON200() *[]PentestScope {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListPentestScopesResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListPentestScopesResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListPentestScopesResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListPentestScopesResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListPentestScopesResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPentestScopesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPentestScopesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPentestScopesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPentestScopesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreatePentestScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *PentestScope
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON201() *PentestScope {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreatePentestScopeResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreatePentestScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreatePentestScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreatePentestScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreatePentestScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeletePentestScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ok DeletePentestScope200JSONResponseBodyOk `json:"ok"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON200() *struct {
+	Ok DeletePentestScope200JSONResponseBodyOk `json:"ok"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeletePentestScopeResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeletePentestScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePentestScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePentestScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePentestScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdatePentestScopeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PentestScope
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON200() *PentestScope {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON403() *Error {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpdatePentestScopeResponse) GetJSON500() *Error {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdatePentestScopeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdatePentestScopeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdatePentestScopeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdatePentestScopeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListPentestTimeWindowsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26098,314 +26415,6 @@ func (r GetReportExportResponse) ContentType() string {
 	return ""
 }
 
-type ListReportScopesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]ReportScope
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *Error
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *Error
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *Error
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *Error
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *Error
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListReportScopesResponse) GetJSON200() *[]ReportScope {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r ListReportScopesResponse) GetJSON400() *Error {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ListReportScopesResponse) GetJSON401() *Error {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r ListReportScopesResponse) GetJSON403() *Error {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ListReportScopesResponse) GetJSON404() *Error {
-	return r.JSON404
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListReportScopesResponse) GetJSON500() *Error {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ListReportScopesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListReportScopesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListReportScopesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListReportScopesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateReportScopeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *ReportScope
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *Error
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *Error
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *Error
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *Error
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *Error
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateReportScopeResponse) GetJSON201() *ReportScope {
-	return r.JSON201
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r CreateReportScopeResponse) GetJSON400() *Error {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r CreateReportScopeResponse) GetJSON401() *Error {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r CreateReportScopeResponse) GetJSON403() *Error {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r CreateReportScopeResponse) GetJSON404() *Error {
-	return r.JSON404
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r CreateReportScopeResponse) GetJSON500() *Error {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateReportScopeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateReportScopeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateReportScopeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateReportScopeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteReportScopeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Ok DeleteReportScope200JSONResponseBodyOk `json:"ok"`
-	}
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *Error
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *Error
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *Error
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *Error
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *Error
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON200() *struct {
-	Ok DeleteReportScope200JSONResponseBodyOk `json:"ok"`
-} {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON400() *Error {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON401() *Error {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON403() *Error {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON404() *Error {
-	return r.JSON404
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r DeleteReportScopeResponse) GetJSON500() *Error {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteReportScopeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteReportScopeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteReportScopeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteReportScopeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateReportScopeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ReportScope
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *Error
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *Error
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *Error
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *Error
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *Error
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON200() *ReportScope {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON400() *Error {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON401() *Error {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON403() *Error {
-	return r.JSON403
-}
-
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON404() *Error {
-	return r.JSON404
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r UpdateReportScopeResponse) GetJSON500() *Error {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateReportScopeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateReportScopeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateReportScopeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateReportScopeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListReportsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -26576,7 +26585,7 @@ type GetReportResponse struct {
 		ScopeApplicationId  *string                                `json:"scopeApplicationId"`
 		ScopeApplicationIds *[]string                              `json:"scopeApplicationIds"`
 
-		// ScopeName Name of the report scope this export was generated for.
+		// ScopeName Name of the pentest scope this export was generated for.
 		ScopeName *string                            `json:"scopeName"`
 		Status    GetReport200JSONResponseBodyStatus `json:"status"`
 		Title     string                             `json:"title"`
@@ -26607,7 +26616,7 @@ func (r GetReportResponse) GetJSON200() *struct {
 	ScopeApplicationId  *string                                `json:"scopeApplicationId"`
 	ScopeApplicationIds *[]string                              `json:"scopeApplicationIds"`
 
-	// ScopeName Name of the report scope this export was generated for.
+	// ScopeName Name of the pentest scope this export was generated for.
 	ScopeName *string                            `json:"scopeName"`
 	Status    GetReport200JSONResponseBodyStatus `json:"status"`
 	Title     string                             `json:"title"`
@@ -30509,6 +30518,96 @@ func (c *ClientWithResponses) UpdatePentestScheduleWithResponse(ctx context.Cont
 	return ParseUpdatePentestScheduleResponse(rsp)
 }
 
+// ListPentestScopesWithResponse List pentest scopes
+//
+// List named pentest scopes: sets of applications and repositories. When a workspace has pentest scopes, reports generated automatically after a pentest are produced once per scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /pentest-scopes (the `ListPentestScopes` operationId).
+func (c *ClientWithResponses) ListPentestScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListPentestScopesResponse, error) {
+	rsp, err := c.ListPentestScopes(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPentestScopesResponse(rsp)
+}
+
+// CreatePentestScopeWithBodyWithResponse Create pentest scope
+//
+// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+func (c *ClientWithResponses) CreatePentestScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreatePentestScopeResponse, error) {
+	rsp, err := c.CreatePentestScopeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePentestScopeResponse(rsp)
+}
+
+// CreatePentestScopeWithResponse Create pentest scope
+//
+// Create a named pentest scope from in-scope applications and code review repositories of this workspace. Requires Admin and at least one application or repository.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-scopes (the `CreatePentestScope` operationId).
+func (c *ClientWithResponses) CreatePentestScopeWithResponse(ctx context.Context, body CreatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePentestScopeResponse, error) {
+	rsp, err := c.CreatePentestScope(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreatePentestScopeResponse(rsp)
+}
+
+// DeletePentestScopeWithResponse Delete pentest scope
+//
+// Delete a pentest scope. Requires Admin. Existing reports generated for it are kept.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /pentest-scopes/{id} (the `DeletePentestScope` operationId).
+func (c *ClientWithResponses) DeletePentestScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeletePentestScopeResponse, error) {
+	rsp, err := c.DeletePentestScope(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeletePentestScopeResponse(rsp)
+}
+
+// UpdatePentestScopeWithBodyWithResponse Update pentest scope
+//
+// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+func (c *ClientWithResponses) UpdatePentestScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePentestScopeResponse, error) {
+	rsp, err := c.UpdatePentestScopeWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdatePentestScopeResponse(rsp)
+}
+
+// UpdatePentestScopeWithResponse Update pentest scope
+//
+// Change a pentest scope's name, applications or repositories. Requires Admin. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /pentest-scopes/{id} (the `UpdatePentestScope` operationId).
+func (c *ClientWithResponses) UpdatePentestScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdatePentestScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePentestScopeResponse, error) {
+	rsp, err := c.UpdatePentestScope(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdatePentestScopeResponse(rsp)
+}
+
 // ListPentestTimeWindowsWithResponse List pentest time windows
 //
 // List the weekly time windows in which pentests may start. Pentests start only inside a window; with no windows they may start at any time. Only one window may start at the same day and hour.
@@ -30717,96 +30816,6 @@ func (c *ClientWithResponses) GetReportExportWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseGetReportExportResponse(rsp)
-}
-
-// ListReportScopesWithResponse List report scopes
-//
-// List named report scopes. When a workspace has report scopes, reports generated automatically after a pentest are produced once per scope.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /report-scopes (the `ListReportScopes` operationId).
-func (c *ClientWithResponses) ListReportScopesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListReportScopesResponse, error) {
-	rsp, err := c.ListReportScopes(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListReportScopesResponse(rsp)
-}
-
-// CreateReportScopeWithBodyWithResponse Create report scope
-//
-// Create a named report scope from in-scope applications of this workspace.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-func (c *ClientWithResponses) CreateReportScopeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error) {
-	rsp, err := c.CreateReportScopeWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateReportScopeResponse(rsp)
-}
-
-// CreateReportScopeWithResponse Create report scope
-//
-// Create a named report scope from in-scope applications of this workspace.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /report-scopes (the `CreateReportScope` operationId).
-func (c *ClientWithResponses) CreateReportScopeWithResponse(ctx context.Context, body CreateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateReportScopeResponse, error) {
-	rsp, err := c.CreateReportScope(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateReportScopeResponse(rsp)
-}
-
-// DeleteReportScopeWithResponse Delete report scope
-//
-// Delete a report scope. Existing reports generated for it are kept.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /report-scopes/{id} (the `DeleteReportScope` operationId).
-func (c *ClientWithResponses) DeleteReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteReportScopeResponse, error) {
-	rsp, err := c.DeleteReportScope(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteReportScopeResponse(rsp)
-}
-
-// UpdateReportScopeWithBodyWithResponse Update report scope
-//
-// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-func (c *ClientWithResponses) UpdateReportScopeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
-	rsp, err := c.UpdateReportScopeWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateReportScopeResponse(rsp)
-}
-
-// UpdateReportScopeWithResponse Update report scope
-//
-// Change a report scope's name or applications. Omitted fields stay unchanged. Existing reports keep the scope name they were generated with.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /report-scopes/{id} (the `UpdateReportScope` operationId).
-func (c *ClientWithResponses) UpdateReportScopeWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateReportScopeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateReportScopeResponse, error) {
-	rsp, err := c.UpdateReportScope(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateReportScopeResponse(rsp)
 }
 
 // ListReportsWithResponse List reports
@@ -36497,6 +36506,252 @@ func ParseUpdatePentestScheduleResponse(rsp *http.Response) (*UpdatePentestSched
 	return response, nil
 }
 
+// ParseListPentestScopesResponse parses an HTTP response from a ListPentestScopesWithResponse call
+func ParseListPentestScopesResponse(rsp *http.Response) (*ListPentestScopesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPentestScopesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []PentestScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreatePentestScopeResponse parses an HTTP response from a CreatePentestScopeWithResponse call
+func ParseCreatePentestScopeResponse(rsp *http.Response) (*CreatePentestScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreatePentestScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PentestScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeletePentestScopeResponse parses an HTTP response from a DeletePentestScopeWithResponse call
+func ParseDeletePentestScopeResponse(rsp *http.Response) (*DeletePentestScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeletePentestScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ok DeletePentestScope200JSONResponseBodyOk `json:"ok"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdatePentestScopeResponse parses an HTTP response from a UpdatePentestScopeWithResponse call
+func ParseUpdatePentestScopeResponse(rsp *http.Response) (*UpdatePentestScopeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdatePentestScopeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PentestScope
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListPentestTimeWindowsResponse parses an HTTP response from a ListPentestTimeWindowsWithResponse call
 func ParseListPentestTimeWindowsResponse(rsp *http.Response) (*ListPentestTimeWindowsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37259,252 +37514,6 @@ func ParseGetReportExportResponse(rsp *http.Response) (*GetReportExportResponse,
 	return response, nil
 }
 
-// ParseListReportScopesResponse parses an HTTP response from a ListReportScopesWithResponse call
-func ParseListReportScopesResponse(rsp *http.Response) (*ListReportScopesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListReportScopesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []ReportScope
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateReportScopeResponse parses an HTTP response from a CreateReportScopeWithResponse call
-func ParseCreateReportScopeResponse(rsp *http.Response) (*CreateReportScopeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateReportScopeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest ReportScope
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteReportScopeResponse parses an HTTP response from a DeleteReportScopeWithResponse call
-func ParseDeleteReportScopeResponse(rsp *http.Response) (*DeleteReportScopeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteReportScopeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Ok DeleteReportScope200JSONResponseBodyOk `json:"ok"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateReportScopeResponse parses an HTTP response from a UpdateReportScopeWithResponse call
-func ParseUpdateReportScopeResponse(rsp *http.Response) (*UpdateReportScopeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateReportScopeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ReportScope
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest Error
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseListReportsResponse parses an HTTP response from a ListReportsWithResponse call
 func ParseListReportsResponse(rsp *http.Response) (*ListReportsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37653,7 +37662,7 @@ func ParseGetReportResponse(rsp *http.Response) (*GetReportResponse, error) {
 			ScopeApplicationId  *string                                `json:"scopeApplicationId"`
 			ScopeApplicationIds *[]string                              `json:"scopeApplicationIds"`
 
-			// ScopeName Name of the report scope this export was generated for.
+			// ScopeName Name of the pentest scope this export was generated for.
 			ScopeName *string                            `json:"scopeName"`
 			Status    GetReport200JSONResponseBodyStatus `json:"status"`
 			Title     string                             `json:"title"`

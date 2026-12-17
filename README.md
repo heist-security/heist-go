@@ -278,8 +278,7 @@ heist domains verify <id>                 # exit 3 if the domain isn't verified
 verifying require the Admin role. Pass `--json` to any domains command for the
 API's JSON response.
 
-`heist reports` lists, generates, and downloads PDF reports, and manages report
-scopes:
+`heist reports` lists, generates, and downloads PDF reports:
 
 ```sh
 heist reports list
@@ -288,8 +287,6 @@ heist reports generate --application <id>   # prints the export ID
 heist reports generate --wait               # waits, then prints the export status
 heist reports export-status <export-id>     # exit 3 if the export failed
 heist reports download -o report.pdf <id>   # default <id>.pdf; -o - for stdout
-heist reports scopes create --name Prod --application <id>,<id>
-heist reports scopes update --name Production <scope-id>   # keeps its applications
 ```
 
 `generate` includes all in-scope applications unless `--application` is
@@ -366,8 +363,9 @@ replaces both pattern lists, so a list that isn't given is cleared.
 `--limit` is given; `--vulnerable=false` lists packages without advisories.
 Without filters, it says so when no repository has been scanned yet.
 
-`heist pentests` starts on-demand pentests, shows their check results, and sets
-how often pentests run and the weekly time windows they may start in:
+`heist pentests` starts on-demand pentests, shows their check results, sets
+how often pentests run and the weekly time windows they may start in, and
+manages pentest scopes:
 
 ```sh
 heist pentests graybox                 # in-scope root applications; prints the workflow ID
@@ -381,6 +379,8 @@ heist pentests windows list
 heist pentests windows create --day mon --start 9 --end 17 --timezone Europe/Oslo
 heist pentests windows delete <id>
 heist pentests windows replace --file windows.json   # a JSON array; - for stdin
+heist pentests scopes create --name Prod --application <id>,<id> --repository <id>
+heist pentests scopes update --name Production <scope-id>   # keeps its applications and repositories
 ```
 
 `graybox` prints the running pentest's workflow ID if one is already running;
@@ -389,7 +389,9 @@ required coverage that hasn't been tested yet (`PENDING`), follows pagination,
 and prints every matching check unless `--limit` is given. `schedule set` keeps
 the current value of a frequency that isn't given. With no time windows,
 pentests may start at any time. `replace` accepts the output of `windows list
---json`, and an empty array removes every window.
+--json`, and an empty array removes every window. A pentest scope groups
+in-scope applications and code review repositories; when a workspace has
+scopes, reports generated after a pentest are produced once per scope.
 
 `heist processes` shows what Heist is running:
 

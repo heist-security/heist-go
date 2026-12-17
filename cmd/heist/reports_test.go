@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"io"
 	"net/http"
 	"os"
@@ -243,62 +242,6 @@ func TestReportsDownloadFailureLeavesNoFile(t *testing.T) {
 	}
 }
 
-const scopeJSON = `{"id":"` + scopeID + `","name":"Prod","applicationIds":["` + appID + `","` + app2ID + `"],"createdAt":"2026-11-01T00:00:00Z"}`
-
-func TestReportScopes(t *testing.T) {
-	var requests []string
-	record := func(status int, body string) http.HandlerFunc {
-		return func(w http.ResponseWriter, r *http.Request) {
-			b, _ := io.ReadAll(r.Body)
-			requests = append(requests, r.Method+" "+r.URL.Path+" "+strings.TrimSpace(string(b)))
-			respondJSON(status, body)(w, r)
-		}
-	}
-	reportsServer(t, map[string]http.HandlerFunc{
-		"GET /report-scopes":         record(http.StatusOK, "["+scopeJSON+"]"),
-		"POST /report-scopes":        record(http.StatusCreated, scopeJSON),
-		"POST /report-scopes/{id}":   record(http.StatusOK, scopeJSON),
-		"DELETE /report-scopes/{id}": record(http.StatusOK, `{"ok":true}`),
-	})
-
-	table := "ID                                    NAME  CREATED               APPLICATIONS\n" +
-		scopeID + "  Prod  2026-11-01T00:00:00Z  " + appID + "," + app2ID + "\n"
-	for _, tt := range []struct {
-		args   []string
-		stdout string
-	}{
-		{[]string{"list"}, table},
-		{[]string{"create", "--name", "Prod", "--application", appID, "--application", app2ID}, table},
-		{[]string{"update", "--name", "Prod", "--application", appID + "," + app2ID, scopeID}, table},
-		{[]string{"update", "--name", "Prod", scopeID}, table},
-		{[]string{"update", "--application", appID, scopeID}, table},
-		{[]string{"delete", scopeID}, ""},
-	} {
-		code, stdout, stderr := runCLI(t, append([]string{"reports", "scopes"}, tt.args...)...)
-		if code != 0 || stdout != tt.stdout {
-			t.Errorf("%v: exit %d, stderr %q, stdout =\n%s\nwant\n%s", tt.args, code, stderr, stdout, tt.stdout)
-		}
-	}
-	body := `{"applicationIds":["` + appID + `","` + app2ID + `"],"name":"Prod"}`
-	want := []string{
-		"GET /external/report-scopes ",
-		"POST /external/report-scopes " + body,
-		"POST /external/report-scopes/" + scopeID + " " + body,
-		"POST /external/report-scopes/" + scopeID + ` {"name":"Prod"}`,
-		"POST /external/report-scopes/" + scopeID + ` {"applicationIds":["` + appID + `"]}`,
-		"DELETE /external/report-scopes/" + scopeID + " ",
-	}
-	if strings.Join(requests, "\n") != strings.Join(want, "\n") {
-		t.Errorf("requests =\n%s\nwant\n%s", strings.Join(requests, "\n"), strings.Join(want, "\n"))
-	}
-
-	code, stdout, _ := runCLI(t, "reports", "scopes", "create", "--json", "--name", "Prod", "--application", appID)
-	var scope map[string]any
-	if code != 0 || json.Unmarshal([]byte(stdout), &scope) != nil || scope["id"] != scopeID {
-		t.Errorf("--json: exit %d, stdout %q", code, stdout)
-	}
-}
-
 func TestReportsUsageErrors(t *testing.T) {
 	t.Setenv("HEIST_CLIENT_ID", "")
 	for _, tt := range []struct {
@@ -315,12 +258,6 @@ func TestReportsUsageErrors(t *testing.T) {
 		{[]string{"reports", "generate", "--application", appID + ", "}, "empty ID"},
 		{[]string{"reports", "export-status"}, "heist reports export-status: expected one export ID"},
 		{[]string{"reports", "download", "--version", "x", reportID}, `heist reports download: --version: invalid ID "x"`},
-		{[]string{"reports", "scopes", "nope"}, `heist reports scopes: unknown command "nope"`},
-		{[]string{"reports", "scopes", "create", "--application", appID}, "heist reports scopes create: --name is required"},
-		{[]string{"reports", "scopes", "update", scopeID}, "heist reports scopes update: expected --name or --application"},
-		{[]string{"reports", "scopes", "update", "--name", " ", scopeID}, "heist reports scopes update: --name can't be empty"},
-		{[]string{"reports", "scopes", "update", "--name", "n", "--application", appID}, "heist reports scopes update: expected one scope ID"},
-		{[]string{"reports", "scopes", "delete"}, "heist reports scopes delete: expected one scope ID"},
 	} {
 		code, stdout, stderr := runCLI(t, tt.args...)
 		if code != 2 || stdout != "" || !strings.Contains(stderr, tt.msg) || !strings.Contains(stderr, "Usage:\n  heist reports") {
@@ -333,8 +270,6 @@ func TestReportsHelp(t *testing.T) {
 	for _, args := range [][]string{
 		{"reports", "-h"},
 		{"reports", "export-status", "-h"},
-		{"reports", "scopes", "--help"},
-		{"reports", "scopes", "update", "-h"},
 	} {
 		code, stdout, stderr := runCLI(t, args...)
 		if code != 0 || stderr != "" || !strings.Contains(stdout, "Usage:\n  heist reports") {

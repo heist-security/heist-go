@@ -38,14 +38,6 @@ to stdout. The path is relative to the API server URL, for example
 }
 
 func apiRequest(ctx context.Context, method, path, input string, stdin io.Reader, stdout io.Writer) error {
-	client, err := newClient()
-	if err != nil {
-		return err
-	}
-	// heist.New always wraps a *heist.Client, whose doer adds authentication
-	// and converts error responses into *heist.APIError.
-	raw := client.ClientInterface.(*heist.Client)
-
 	var body io.Reader
 	switch input {
 	case "":
@@ -59,19 +51,32 @@ func apiRequest(ctx context.Context, method, path, input string, stdin io.Reader
 		defer f.Close()
 		body = f
 	}
-	// The server URL ends with "/", so the request stays under it.
-	req, err := http.NewRequestWithContext(ctx, method, raw.Server+strings.TrimLeft(path, "/"), body)
-	if err != nil {
-		return err
-	}
-	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
-	}
-	resp, err := raw.Client.Do(req)
+	resp, err := sendAPI(ctx, method, path, body)
 	if err != nil {
 		return err
 	}
 	defer resp.Body.Close()
 	_, err = io.Copy(stdout, resp.Body)
 	return err
+}
+
+// sendAPI sends an authenticated request to path, relative to the API server
+// URL, with an optional JSON body. Error responses return *heist.APIError.
+func sendAPI(ctx context.Context, method, path string, body io.Reader) (*http.Response, error) {
+	client, err := newClient()
+	if err != nil {
+		return nil, err
+	}
+	// heist.New always wraps a *heist.Client, whose doer adds authentication
+	// and converts error responses into *heist.APIError.
+	raw := client.ClientInterface.(*heist.Client)
+	// The server URL ends with "/", so the request stays under it.
+	req, err := http.NewRequestWithContext(ctx, method, raw.Server+strings.TrimLeft(path, "/"), body)
+	if err != nil {
+		return nil, err
+	}
+	if body != nil {
+		req.Header.Set("Content-Type", "application/json")
+	}
+	return raw.Client.Do(req)
 }
