@@ -71,11 +71,7 @@ without.
 			}
 			filtered := params != heist.ListDependenciesParams{}
 			if cmd.Flags().Changed("vulnerable") {
-				var v heist.ListDependenciesParamsVulnerable
-				if err := v.FromListDependenciesParamsVulnerable1(heist.ListDependenciesParamsVulnerable1(strconv.FormatBool(vulnerable))); err != nil {
-					return err
-				}
-				params.Vulnerable = &v
+				setQueryBool(&params.Vulnerable, &vulnerable)
 				filtered = true
 			}
 			params.Size = pageSize(limit)

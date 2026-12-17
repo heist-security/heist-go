@@ -84,16 +84,16 @@ func newInboxRow(ctx context.Context, client *heist.ClientWithResponses, item he
 	}
 	row := inboxRow{inboxHeader: h, summary: summary}
 	switch h.Kind {
-	case string(heist.InboxItem0KindFinding):
-		v, err := item.AsInboxItem0()
+	case "finding":
+		v, err := decodeInboxFields(item)
 		if err != nil {
 			return row, err
 		}
 		row.open = func() tui.Screen {
 			return newFindingScreen(ctx, client, v.Finding.Id, v.Finding.Title)
 		}
-	case string(heist.Tickets):
-		v, err := item.AsInboxItem4()
+	case "tickets":
+		v, err := decodeInboxFields(item)
 		if err != nil {
 			return row, err
 		}

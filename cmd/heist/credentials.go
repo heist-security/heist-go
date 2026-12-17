@@ -275,11 +275,7 @@ it, and is - when every generated mailbox name is in use.
 				params.ApplicationIds = &ids
 			}
 			if crossWorkspace {
-				var v heist.CredentialCreationOptionsParamsCrossWorkspace
-				if err := v.FromCredentialCreationOptionsParamsCrossWorkspace0(true); err != nil {
-					return err
-				}
-				params.CrossWorkspace = &v
+				setQueryBool(&params.CrossWorkspace, &crossWorkspace)
 			}
 
 			client, err := newClient()

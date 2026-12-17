@@ -67,7 +67,7 @@ table or JSON. Archived routes are listed only with --archived.
 			if err != nil {
 				return err
 			}
-			params.InScope = (*heist.ListRoutesParamsInScope)(scope)
+			setQueryBool(&params.InScope, scope)
 			if len(types) > 0 {
 				t := make([]heist.ListRoutesParamsRouteTypes, len(types))
 				for i, v := range types {
@@ -93,8 +93,7 @@ table or JSON. Archived routes are listed only with --archived.
 				params.Search = &search
 			}
 			if archived {
-				v := heist.ListRoutesParamsArchived("true")
-				params.Archived = &v
+				setQueryBool(&params.Archived, &archived)
 			}
 			params.Size = pageSize(limit)
 
