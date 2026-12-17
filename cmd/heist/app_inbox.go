@@ -78,25 +78,19 @@ func newInboxRow(ctx context.Context, client *heist.ClientWithResponses, item he
 		return inboxRow{}, err
 	}
 	// Plain text: the row styles its cells itself.
-	summary, err := inboxSummary(styles{}, h.Kind, item)
+	summary, err := inboxSummary(styles{}, item)
 	if err != nil {
 		return inboxRow{}, err
 	}
 	row := inboxRow{inboxHeader: h, summary: summary}
-	switch h.Kind {
-	case "finding":
-		v, err := decodeInboxFields(item)
-		if err != nil {
-			return row, err
-		}
+	// inboxSummary already reported decode errors.
+	v, _ := item.ValueByDiscriminator()
+	switch v := v.(type) {
+	case heist.InboxFindingItem:
 		row.open = func() tui.Screen {
 			return newFindingScreen(ctx, client, v.Finding.Id, v.Finding.Title)
 		}
-	case "tickets":
-		v, err := decodeInboxFields(item)
-		if err != nil {
-			return row, err
-		}
+	case heist.InboxTicketsItem:
 		switch len(v.Tickets) {
 		case 0:
 		case 1:

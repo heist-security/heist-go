@@ -428,26 +428,17 @@ func newContextBlocksGetCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			res, err := listContextBlocks(cmd.Context(), client)
+			res, err := client.GetContextBlockWithResponse(cmd.Context(), heist.GetContextBlockParamsType(typ))
 			if err != nil {
 				return err
 			}
-			// The API has no operation for a single block, so pick it from
-			// the raw list to keep fields the SDK doesn't know.
-			var raw []json.RawMessage
-			if err := json.Unmarshal(res.Body, &raw); err != nil {
-				return err
+			if res.JSON200 == nil {
+				return fmt.Errorf("unexpected %s response", res.Status())
 			}
-			for i, b := range *res.JSON200 {
-				if string(b.Type) != typ {
-					continue
-				}
-				if asJSON {
-					return writeJSON(cmd.OutOrStdout(), raw[i])
-				}
-				return writeText(cmd.OutOrStdout(), b.Instructions)
+			if asJSON {
+				return writeJSON(cmd.OutOrStdout(), json.RawMessage(res.Body))
 			}
-			return fmt.Errorf("no context block of type %s", typ)
+			return writeText(cmd.OutOrStdout(), res.JSON200.Instructions)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "print the block's JSON from the API's response")

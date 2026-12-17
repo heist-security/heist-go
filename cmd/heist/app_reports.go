@@ -50,7 +50,7 @@ func listReportRows(ctx context.Context, client *heist.ClientWithResponses) ([]r
 	}
 	rows := make([]reportRow, len(*res.JSON200))
 	for i, r := range *res.JSON200 {
-		rows[i] = newReportRow(r.Id, string(r.ReportType), string(r.Status), r.ScopeName, r.CreatedAt, r.Title)
+		rows[i] = newReportRow(r)
 	}
 	return rows, nil
 }

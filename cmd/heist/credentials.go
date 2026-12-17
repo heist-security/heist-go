@@ -275,7 +275,7 @@ it, and is - when every generated mailbox name is in use.
 				params.ApplicationIds = &ids
 			}
 			if crossWorkspace {
-				setQueryBool(&params.CrossWorkspace, &crossWorkspace)
+				params.CrossWorkspace = &crossWorkspace
 			}
 
 			client, err := newClient()

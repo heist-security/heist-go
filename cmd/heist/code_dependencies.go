@@ -71,7 +71,7 @@ without.
 			}
 			filtered := params != heist.ListDependenciesParams{}
 			if cmd.Flags().Changed("vulnerable") {
-				setQueryBool(&params.Vulnerable, &vulnerable)
+				params.Vulnerable = &vulnerable
 				filtered = true
 			}
 			params.Size = pageSize(limit)

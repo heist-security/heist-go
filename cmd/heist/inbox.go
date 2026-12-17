@@ -92,33 +92,6 @@ func decodeInboxHeader(item heist.InboxItem) (inboxHeader, error) {
 	return h, err
 }
 
-// inboxFields holds the fields the CLI shows for each kind of inbox item.
-// Decoding them from JSON builds against SDK v0.16, whose inbox variants are
-// InboxItem0 to InboxItem7, and against later SDKs, which name them; use the
-// named variants once the CLI requires the newer SDK.
-type inboxFields struct {
-	Finding      heist.InboxFinding       `json:"finding"`
-	Findings     []heist.InboxFinding     `json:"findings"`
-	Applications []heist.InboxApplication `json:"applications"`
-	Domain       string                   `json:"domain"`
-	Tickets      []heist.InboxTicket      `json:"tickets"`
-	Repositories []struct {
-		Owner string `json:"owner"`
-		Name  string `json:"name"`
-	} `json:"repositories"`
-	BlockedBy *string `json:"blockedBy"`
-}
-
-func decodeInboxFields(item heist.InboxItem) (inboxFields, error) {
-	var f inboxFields
-	b, err := item.MarshalJSON()
-	if err != nil {
-		return f, err
-	}
-	err = json.Unmarshal(b, &f)
-	return f, err
-}
-
 func writeInboxTable(w io.Writer, s styles, items []heist.InboxItem) error {
 	rows := make([][]string, len(items))
 	for i, item := range items {
@@ -126,7 +99,7 @@ func writeInboxTable(w io.Writer, s styles, items []heist.InboxItem) error {
 		if err != nil {
 			return err
 		}
-		summary, err := inboxSummary(s, h.Kind, item)
+		summary, err := inboxSummary(s, item)
 		if err != nil {
 			return err
 		}
@@ -137,35 +110,29 @@ func writeInboxTable(w io.Writer, s styles, items []heist.InboxItem) error {
 
 // inboxSummary describes an inbox item in one line. Kinds added by later API
 // releases are summarized as "-". Styled output colors finding severities.
-func inboxSummary(s styles, kind string, item heist.InboxItem) (string, error) {
-	switch kind {
-	case "finding":
-		v, err := decodeInboxFields(item)
+func inboxSummary(s styles, item heist.InboxItem) (string, error) {
+	v, err := item.ValueByDiscriminator()
+	switch v := v.(type) {
+	case heist.InboxFindingItem:
 		return s.severity(string(v.Finding.Severity)) + " " + oneLine(v.Finding.Title), err
-	case "minor-findings":
-		v, err := decodeInboxFields(item)
+	case heist.InboxMinorFindingsItem:
 		return fmt.Sprintf("%d minor findings", len(v.Findings)), err
-	case "applications":
-		v, err := decodeInboxFields(item)
+	case heist.InboxApplicationsItem:
 		return fmt.Sprintf("%d applications to review", len(v.Applications)), err
-	case "domain-verification":
-		v, err := decodeInboxFields(item)
+	case heist.InboxDomainVerificationItem:
 		return "verify " + v.Domain, err
-	case "tickets":
-		v, err := decodeInboxFields(item)
+	case heist.InboxTicketsItem:
 		if len(v.Tickets) == 1 {
 			return oneLine(v.Tickets[0].Title), err
 		}
 		return fmt.Sprintf("%d agent tickets", len(v.Tickets)), err
-	case "github-access":
-		v, err := decodeInboxFields(item)
+	case heist.InboxGithubAccessItem:
 		repos := make([]string, len(v.Repositories))
 		for i, r := range v.Repositories {
 			repos[i] = r.Owner + "/" + r.Name
 		}
 		return "reconnect GitHub: " + strings.Join(repos, ", "), err
-	case "first-pentest":
-		v, err := decodeInboxFields(item)
+	case heist.InboxFirstPentestItem:
 		if v.BlockedBy != nil {
 			return "first pentest, blocked by " + string(*v.BlockedBy), err
 		}
