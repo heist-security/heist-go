@@ -675,6 +675,51 @@ func (e CreateStaticCookieCredentialType) Valid() bool {
 	}
 }
 
+// Defines values for CreatedCredentialType.
+const (
+	CreatedCredentialTypeAPIKEY                  CreatedCredentialType = "API_KEY"
+	CreatedCredentialTypeBANKID                  CreatedCredentialType = "BANK_ID"
+	CreatedCredentialTypeBASIC                   CreatedCredentialType = "BASIC"
+	CreatedCredentialTypeCUSTOM                  CreatedCredentialType = "CUSTOM"
+	CreatedCredentialTypeEMAIL                   CreatedCredentialType = "EMAIL"
+	CreatedCredentialTypeGOOGLE                  CreatedCredentialType = "GOOGLE"
+	CreatedCredentialTypeHTTPBASIC               CreatedCredentialType = "HTTP_BASIC"
+	CreatedCredentialTypeMICROSOFT               CreatedCredentialType = "MICROSOFT"
+	CreatedCredentialTypeOAUTH2CLIENTCREDENTIALS CreatedCredentialType = "OAUTH2_CLIENT_CREDENTIALS"
+	CreatedCredentialTypeSMS                     CreatedCredentialType = "SMS"
+	CreatedCredentialTypeSTATICCOOKIE            CreatedCredentialType = "STATIC_COOKIE"
+)
+
+// Valid indicates whether the value is a known member of the CreatedCredentialType enum.
+func (e CreatedCredentialType) Valid() bool {
+	switch e {
+	case CreatedCredentialTypeAPIKEY:
+		return true
+	case CreatedCredentialTypeBANKID:
+		return true
+	case CreatedCredentialTypeBASIC:
+		return true
+	case CreatedCredentialTypeCUSTOM:
+		return true
+	case CreatedCredentialTypeEMAIL:
+		return true
+	case CreatedCredentialTypeGOOGLE:
+		return true
+	case CreatedCredentialTypeHTTPBASIC:
+		return true
+	case CreatedCredentialTypeMICROSOFT:
+		return true
+	case CreatedCredentialTypeOAUTH2CLIENTCREDENTIALS:
+		return true
+	case CreatedCredentialTypeSMS:
+		return true
+	case CreatedCredentialTypeSTATICCOOKIE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CredentialType.
 const (
 	CredentialTypeAPIKEY                  CredentialType = "API_KEY"
@@ -714,6 +759,39 @@ func (e CredentialType) Valid() bool {
 	case CredentialTypeSMS:
 		return true
 	case CredentialTypeSTATICCOOKIE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DependencyLicenseCategory.
+const (
+	DependencyLicenseCategoryForbidden    DependencyLicenseCategory = "forbidden"
+	DependencyLicenseCategoryNotice       DependencyLicenseCategory = "notice"
+	DependencyLicenseCategoryPermissive   DependencyLicenseCategory = "permissive"
+	DependencyLicenseCategoryReciprocal   DependencyLicenseCategory = "reciprocal"
+	DependencyLicenseCategoryRestricted   DependencyLicenseCategory = "restricted"
+	DependencyLicenseCategoryUnencumbered DependencyLicenseCategory = "unencumbered"
+	DependencyLicenseCategoryUnknown      DependencyLicenseCategory = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the DependencyLicenseCategory enum.
+func (e DependencyLicenseCategory) Valid() bool {
+	switch e {
+	case DependencyLicenseCategoryForbidden:
+		return true
+	case DependencyLicenseCategoryNotice:
+		return true
+	case DependencyLicenseCategoryPermissive:
+		return true
+	case DependencyLicenseCategoryReciprocal:
+		return true
+	case DependencyLicenseCategoryRestricted:
+		return true
+	case DependencyLicenseCategoryUnencumbered:
+		return true
+	case DependencyLicenseCategoryUnknown:
 		return true
 	default:
 		return false
@@ -2691,6 +2769,39 @@ func (e ListDependenciesParamsSeverities) Valid() bool {
 	}
 }
 
+// Defines values for ListDependenciesParamsLicenseCategories.
+const (
+	ListDependenciesParamsLicenseCategoriesForbidden    ListDependenciesParamsLicenseCategories = "forbidden"
+	ListDependenciesParamsLicenseCategoriesNotice       ListDependenciesParamsLicenseCategories = "notice"
+	ListDependenciesParamsLicenseCategoriesPermissive   ListDependenciesParamsLicenseCategories = "permissive"
+	ListDependenciesParamsLicenseCategoriesReciprocal   ListDependenciesParamsLicenseCategories = "reciprocal"
+	ListDependenciesParamsLicenseCategoriesRestricted   ListDependenciesParamsLicenseCategories = "restricted"
+	ListDependenciesParamsLicenseCategoriesUnencumbered ListDependenciesParamsLicenseCategories = "unencumbered"
+	ListDependenciesParamsLicenseCategoriesUnknown      ListDependenciesParamsLicenseCategories = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ListDependenciesParamsLicenseCategories enum.
+func (e ListDependenciesParamsLicenseCategories) Valid() bool {
+	switch e {
+	case ListDependenciesParamsLicenseCategoriesForbidden:
+		return true
+	case ListDependenciesParamsLicenseCategoriesNotice:
+		return true
+	case ListDependenciesParamsLicenseCategoriesPermissive:
+		return true
+	case ListDependenciesParamsLicenseCategoriesReciprocal:
+		return true
+	case ListDependenciesParamsLicenseCategoriesRestricted:
+		return true
+	case ListDependenciesParamsLicenseCategoriesUnencumbered:
+		return true
+	case ListDependenciesParamsLicenseCategoriesUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubmitFeedback200JSONResponseBodyOk.
 const (
 	SubmitFeedback200JSONResponseBodyOkTrue SubmitFeedback200JSONResponseBodyOk = true
@@ -4018,6 +4129,50 @@ type CreateStaticCookieCredential struct {
 // CreateStaticCookieCredentialType defines model for CreateStaticCookieCredential.Type.
 type CreateStaticCookieCredentialType string
 
+// CreatedCredential defines model for CreatedCredential.
+type CreatedCredential struct {
+	AcceptedInvite bool `json:"acceptedInvite"`
+	Applications   []struct {
+		// EntityId Tenant lane. Links sharing an entityId are one tenant; lanes other than the main lane are separate tenants in no particular order.
+		EntityId string `json:"entityId"`
+		Id       string `json:"id"`
+
+		// IsPrimary Each application has one primary credential. Its lane is the application's main lane.
+		IsPrimary bool `json:"isPrimary"`
+
+		// RoleLevel Privilege within the lane; higher is more privileged. Null, on older links, ranks as least privileged.
+		RoleLevel *float32 `json:"roleLevel"`
+		Url       string   `json:"url"`
+	} `json:"applications"`
+	Hint struct {
+		ClientId       *string   `json:"clientId,omitempty"`
+		CookieName     *string   `json:"cookieName,omitempty"`
+		Email          *string   `json:"email,omitempty"`
+		HasMfa         *bool     `json:"hasMfa,omitempty"`
+		HeaderName     *string   `json:"headerName,omitempty"`
+		MaskedKey      *string   `json:"maskedKey,omitempty"`
+		OtpLength      *float32  `json:"otpLength,omitempty"`
+		PasswordLength *float32  `json:"passwordLength,omitempty"`
+		Phone          *string   `json:"phone"`
+		PhonePrefix    *string   `json:"phonePrefix"`
+		Scope          *string   `json:"scope"`
+		SecretNames    *[]string `json:"secretNames,omitempty"`
+		TokenUrl       *string   `json:"tokenUrl,omitempty"`
+		Username       *string   `json:"username"`
+	} `json:"hint"`
+	Id           string  `json:"id"`
+	Instructions *string `json:"instructions"`
+	LoginUrl     *string `json:"loginUrl"`
+	Test         *struct {
+		ApplicationId openapi_types.UUID `json:"applicationId"`
+		RunId         string             `json:"runId"`
+	} `json:"test"`
+	Type CreatedCredentialType `json:"type"`
+}
+
+// CreatedCredentialType defines model for CreatedCredential.Type.
+type CreatedCredentialType string
+
 // Credential defines model for Credential.
 type Credential struct {
 	AcceptedInvite bool `json:"acceptedInvite"`
@@ -4065,9 +4220,18 @@ type Dependency struct {
 	Ecosystem  string               `json:"ecosystem"`
 
 	// FindingsCount Published findings attached to the dependency's advisories.
-	FindingsCount      int                           `json:"findingsCount"`
-	Id                 string                        `json:"id"`
-	IsCurrent          bool                          `json:"isCurrent"`
+	FindingsCount int    `json:"findingsCount"`
+	Id            string `json:"id"`
+	IsCurrent     bool   `json:"isCurrent"`
+
+	// LicenseCategory Trivy's category for the most restrictive license, null without licenses.
+	LicenseCategory *DependencyLicenseCategory `json:"licenseCategory"`
+
+	// LicenseViolation True when licenseCategory is forbidden, restricted or unknown.
+	LicenseViolation bool `json:"licenseViolation"`
+
+	// Licenses License names read from the package metadata. Empty when the lockfile carries no license data.
+	Licenses           []string                      `json:"licenses"`
 	MaxFindingSeverity *DependencyMaxFindingSeverity `json:"maxFindingSeverity"`
 
 	// MaxFindingSeverityCount Number of published findings at maxFindingSeverity.
@@ -4081,6 +4245,9 @@ type Dependency struct {
 	Target                  string                 `json:"target"`
 	Version                 string                 `json:"version"`
 }
+
+// DependencyLicenseCategory defines model for Dependency.LicenseCategory.
+type DependencyLicenseCategory string
 
 // DependencyMaxFindingSeverity defines model for Dependency.MaxFindingSeverity.
 type DependencyMaxFindingSeverity string
@@ -5413,17 +5580,21 @@ type UnlinkCredentialJSONBody struct {
 
 // ListDependenciesParams defines parameters for ListDependencies.
 type ListDependenciesParams struct {
-	Page         *int                                `form:"page,omitempty" json:"page,omitempty"`
-	Size         *int                                `form:"size,omitempty" json:"size,omitempty"`
-	Search       *string                             `form:"search,omitempty" json:"search,omitempty"`
-	Repositories *[]string                           `form:"repositories,omitempty" json:"repositories,omitempty"`
-	Ecosystems   *[]string                           `form:"ecosystems,omitempty" json:"ecosystems,omitempty"`
-	Severities   *[]ListDependenciesParamsSeverities `form:"severities,omitempty" json:"severities,omitempty"`
-	Vulnerable   *bool                               `form:"vulnerable,omitempty" json:"vulnerable,omitempty"`
+	Page              *int                                       `form:"page,omitempty" json:"page,omitempty"`
+	Size              *int                                       `form:"size,omitempty" json:"size,omitempty"`
+	Search            *string                                    `form:"search,omitempty" json:"search,omitempty"`
+	Repositories      *[]string                                  `form:"repositories,omitempty" json:"repositories,omitempty"`
+	Ecosystems        *[]string                                  `form:"ecosystems,omitempty" json:"ecosystems,omitempty"`
+	Severities        *[]ListDependenciesParamsSeverities        `form:"severities,omitempty" json:"severities,omitempty"`
+	Vulnerable        *bool                                      `form:"vulnerable,omitempty" json:"vulnerable,omitempty"`
+	LicenseCategories *[]ListDependenciesParamsLicenseCategories `form:"licenseCategories,omitempty" json:"licenseCategories,omitempty"`
 }
 
 // ListDependenciesParamsSeverities defines parameters for ListDependencies.
 type ListDependenciesParamsSeverities string
+
+// ListDependenciesParamsLicenseCategories defines parameters for ListDependencies.
+type ListDependenciesParamsLicenseCategories string
 
 // UpdateDomainAutoIncludeJSONBody defines body for UpdateDomainAutoInclude for application/json ContentType.
 type UpdateDomainAutoIncludeJSONBody struct {
@@ -6951,7 +7122,7 @@ type ClientInterface interface {
 
 	// ApplicationSecuritySummary Application security summary
 	//
-	// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+	// Get the application's security summary from its agent-led pentest checks. resultsView is always agent-led.
 	//
 	// Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 	ApplicationSecuritySummary(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7104,7 +7275,7 @@ type ClientInterface interface {
 
 	// CreateCredentialWithBody Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7113,7 +7284,7 @@ type ClientInterface interface {
 
 	// CreateCredential Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7258,7 +7429,7 @@ type ClientInterface interface {
 
 	// ListDependencies List dependencies
 	//
-	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities/licenseCategories query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without; licenseCategories matches the most restrictive license category. repositories and ecosystems list the filter options across the whole inventory.
 	//
 	// Corresponds with GET /dependencies (the `ListDependencies` operationId).
 	ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8553,7 +8724,7 @@ func (c *Client) ApplicationScopeProcessing(ctx context.Context, id openapi_type
 
 // ApplicationSecuritySummary Application security summary
 //
-// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+// Get the application's security summary from its agent-led pentest checks. resultsView is always agent-led.
 //
 // Corresponds with GET /applications/{id}/security-summary (the `ApplicationSecuritySummary` operationId).
 func (c *Client) ApplicationSecuritySummary(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8896,7 +9067,7 @@ func (c *Client) ListCredentials(ctx context.Context, reqEditors ...RequestEdito
 
 // CreateCredentialWithBody Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8915,7 +9086,7 @@ func (c *Client) CreateCredentialWithBody(ctx context.Context, contentType strin
 
 // CreateCredential Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9230,7 +9401,7 @@ func (c *Client) UnlinkCredential(ctx context.Context, id openapi_types.UUID, bo
 
 // ListDependencies List dependencies
 //
-// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities/licenseCategories query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without; licenseCategories matches the most restrictive license category. repositories and ecosystems list the filter options across the whole inventory.
 //
 // Corresponds with GET /dependencies (the `ListDependencies` operationId).
 func (c *Client) ListDependencies(ctx context.Context, params *ListDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13224,6 +13395,18 @@ func NewListDependenciesRequest(server string, params *ListDependenciesParams) (
 
 		}
 
+		if params.LicenseCategories != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "licenseCategories", *params.LicenseCategories, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -17186,7 +17369,7 @@ type ClientWithResponsesInterface interface {
 
 	// ApplicationSecuritySummaryWithResponse Application security summary
 	//
-	// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+	// Get the application's security summary from its agent-led pentest checks. resultsView is always agent-led.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17357,7 +17540,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCredentialWithBodyWithResponse Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17366,7 +17549,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCredentialWithResponse Create credential
 	//
-	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+	// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17519,7 +17702,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListDependenciesWithResponse List dependencies
 	//
-	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+	// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities/licenseCategories query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without; licenseCategories matches the most restrictive license category. repositories and ecosystems list the filter options across the whole inventory.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -21165,7 +21348,7 @@ type CreateCredentialResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *Credential
+	JSON201 *CreatedCredential
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -21179,7 +21362,7 @@ type CreateCredentialResponse struct {
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateCredentialResponse) GetJSON201() *Credential {
+func (r CreateCredentialResponse) GetJSON201() *CreatedCredential {
 	return r.JSON201
 }
 
@@ -22043,12 +22226,15 @@ type ListDependenciesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		Ecosystems   []string     `json:"ecosystems"`
-		Items        []Dependency `json:"items"`
-		Page         int          `json:"page"`
-		Repositories []string     `json:"repositories"`
-		Size         int          `json:"size"`
-		Total        int          `json:"total"`
+		Ecosystems []string     `json:"ecosystems"`
+		Items      []Dependency `json:"items"`
+
+		// LicenseViolations Dependencies with a license violation across the whole inventory.
+		LicenseViolations int      `json:"licenseViolations"`
+		Page              int      `json:"page"`
+		Repositories      []string `json:"repositories"`
+		Size              int      `json:"size"`
+		Total             int      `json:"total"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error
@@ -22064,12 +22250,15 @@ type ListDependenciesResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListDependenciesResponse) GetJSON200() *struct {
-	Ecosystems   []string     `json:"ecosystems"`
-	Items        []Dependency `json:"items"`
-	Page         int          `json:"page"`
-	Repositories []string     `json:"repositories"`
-	Size         int          `json:"size"`
-	Total        int          `json:"total"`
+	Ecosystems []string     `json:"ecosystems"`
+	Items      []Dependency `json:"items"`
+
+	// LicenseViolations Dependencies with a license violation across the whole inventory.
+	LicenseViolations int      `json:"licenseViolations"`
+	Page              int      `json:"page"`
+	Repositories      []string `json:"repositories"`
+	Size              int      `json:"size"`
+	Total             int      `json:"total"`
 } {
 	return r.JSON200
 }
@@ -29107,7 +29296,7 @@ func (c *ClientWithResponses) ApplicationScopeProcessingWithResponse(ctx context
 
 // ApplicationSecuritySummaryWithResponse Application security summary
 //
-// Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.
+// Get the application's security summary from its agent-led pentest checks. resultsView is always agent-led.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29392,7 +29581,7 @@ func (c *ClientWithResponses) ListCredentialsWithResponse(ctx context.Context, r
 
 // CreateCredentialWithBodyWithResponse Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29407,7 +29596,7 @@ func (c *ClientWithResponses) CreateCredentialWithBodyWithResponse(ctx context.C
 
 // CreateCredentialWithResponse Create credential
 //
-// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.
+// Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29662,7 +29851,7 @@ func (c *ClientWithResponses) UnlinkCredentialWithResponse(ctx context.Context, 
 
 // ListDependenciesWithResponse List dependencies
 //
-// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.
+// List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities/licenseCategories query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without; licenseCategories matches the most restrictive license category. repositories and ecosystems list the filter options across the whole inventory.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -33351,7 +33540,7 @@ func ParseCreateCredentialResponse(rsp *http.Response) (*CreateCredentialRespons
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest Credential
+		var dest CreatedCredential
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -34047,12 +34236,15 @@ func ParseListDependenciesResponse(rsp *http.Response) (*ListDependenciesRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			Ecosystems   []string     `json:"ecosystems"`
-			Items        []Dependency `json:"items"`
-			Page         int          `json:"page"`
-			Repositories []string     `json:"repositories"`
-			Size         int          `json:"size"`
-			Total        int          `json:"total"`
+			Ecosystems []string     `json:"ecosystems"`
+			Items      []Dependency `json:"items"`
+
+			// LicenseViolations Dependencies with a license violation across the whole inventory.
+			LicenseViolations int      `json:"licenseViolations"`
+			Page              int      `json:"page"`
+			Repositories      []string `json:"repositories"`
+			Size              int      `json:"size"`
+			Total             int      `json:"total"`
 		}
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err

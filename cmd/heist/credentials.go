@@ -636,7 +636,13 @@ func createCredential(ctx context.Context, client *heist.ClientWithResponses, bo
 	if res.JSON201 == nil {
 		return nil, nil, fmt.Errorf("unexpected %s response", res.Status())
 	}
-	return res.Body, res.JSON201, nil
+	// Decode the body rather than JSON201, whose type changed to
+	// CreatedCredential after the SDK this CLI pins; drop with that pin.
+	var cred heist.Credential
+	if err := json.Unmarshal(res.Body, &cred); err != nil {
+		return nil, nil, err
+	}
+	return res.Body, &cred, nil
 }
 
 func newCredentialsUpdateCustomCmd() *cobra.Command {

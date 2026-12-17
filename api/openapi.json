@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Heist External API",
-    "version": "2026-12-16",
+    "version": "2026-12-17",
     "description": "Create an OAuth app in Settings → OAuth apps and send its access token in the Authorization: Bearer <token> header. Exchange the app's client ID and secret for access tokens at https://identity.heist.security/oauth2/token using the OAuth 2.0 client_credentials grant. Requests are scoped to the app's workspace and permissions. A user's access token from `heist login` in the Heist CLI is also accepted; it acts as that user in their active workspace, with their role."
   },
   "tags": [
@@ -1074,6 +1074,181 @@
         ],
         "additionalProperties": false
       },
+      "CreatedCredential": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "BASIC",
+              "HTTP_BASIC",
+              "EMAIL",
+              "SMS",
+              "BANK_ID",
+              "MICROSOFT",
+              "GOOGLE",
+              "API_KEY",
+              "OAUTH2_CLIENT_CREDENTIALS",
+              "CUSTOM",
+              "STATIC_COOKIE"
+            ]
+          },
+          "acceptedInvite": {
+            "type": "boolean"
+          },
+          "loginUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hint": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "phonePrefix": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "passwordLength": {
+                "type": "number"
+              },
+              "otpLength": {
+                "type": "number"
+              },
+              "hasMfa": {
+                "type": "boolean"
+              },
+              "maskedKey": {
+                "type": "string"
+              },
+              "headerName": {
+                "type": "string"
+              },
+              "clientId": {
+                "type": "string"
+              },
+              "tokenUrl": {
+                "type": "string"
+              },
+              "scope": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "secretNames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cookieName": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "applications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "isPrimary": {
+                  "type": "boolean",
+                  "description": "Each application has one primary credential. Its lane is the application's main lane."
+                },
+                "roleLevel": {
+                  "description": "Privilege within the lane; higher is more privileged. Null, on older links, ranks as least privileged.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "entityId": {
+                  "type": "string",
+                  "description": "Tenant lane. Links sharing an entityId are one tenant; lanes other than the main lane are separate tenants in no particular order."
+                }
+              },
+              "required": [
+                "id",
+                "url",
+                "isPrimary",
+                "roleLevel",
+                "entityId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "test": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "applicationId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "runId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "applicationId",
+                  "runId"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "acceptedInvite",
+          "loginUrl",
+          "instructions",
+          "hint",
+          "applications",
+          "test"
+        ],
+        "additionalProperties": false
+      },
       "CreateBasicCredential": {
         "type": "object",
         "properties": {
@@ -2011,6 +2186,37 @@
           "isCurrent": {
             "type": "boolean"
           },
+          "licenses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "License names read from the package metadata. Empty when the lockfile carries no license data."
+          },
+          "licenseCategory": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "forbidden",
+                  "restricted",
+                  "unknown",
+                  "reciprocal",
+                  "notice",
+                  "permissive",
+                  "unencumbered"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Trivy's category for the most restrictive license, null without licenses."
+          },
+          "licenseViolation": {
+            "type": "boolean",
+            "description": "True when licenseCategory is forbidden, restricted or unknown."
+          },
           "advisories": {
             "type": "array",
             "items": {
@@ -2065,6 +2271,9 @@
           "revision",
           "scannedAt",
           "isCurrent",
+          "licenses",
+          "licenseCategory",
+          "licenseViolation",
           "advisories",
           "occurrences",
           "findingsCount",
@@ -6336,7 +6545,7 @@
         "tags": [
           "Applications"
         ],
-        "description": "Get the application's displayed security summaries. Graybox/Combined use pentest checks; legacy workspaces use security checks from the last 30 days.",
+        "description": "Get the application's security summary from its agent-led pentest checks. resultsView is always agent-led.",
         "x-required-role": "VIEWER",
         "parameters": [
           {
@@ -9109,7 +9318,7 @@
         "tags": [
           "Credentials"
         ],
-        "description": "Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order.",
+        "description": "Create a credential using an existing sign-in method. When the login needs a secret the user knows (a password, API key, token or cookie), do not ask for it in chat; give the user a create_credential_entry_link link instead. Provide its matching payload. BASIC supports existing username/password accounts: basic.username may be a customer-owned email address and basic.password is the account password. Heist cannot read emails sent to addresses outside tester.heisthq.com. EMAIL is for email OTP or magic-link login and requires a Heist-controlled address on tester.heisthq.com. MICROSOFT uses a generated Heist email and SMS an available Heist phone, both from credential_creation_options. GOOGLE takes the same generated email, or omit google to have Heist assign one. CUSTOM is signed in by Heist's custom authentication agent following your instructions: omit custom.email and custom.phone to have Heist assign a generated email and, while one is free, an SMS number, which the response returns in hint so the user can set up the account. In CUSTOM instructions refer to these as @EMAIL and @PHONE and to secrets as @NAME; put secret values only in custom.secrets, never in instructions. Omit applicationIds to link all in-scope roots, or send [] to create unassigned. isCrossWorkspace creates a separate tenant lane; entityId joins an existing lane. New credentials are appended at the least privileged position; use reorder_application_credentials to change the order. A sign-in credential is tested on its first linked application right away; test holds that attempt's applicationId and runId for get_credential_test, or is null when no test started.",
         "x-required-role": "EDITOR",
         "parameters": [],
         "requestBody": {
@@ -9178,7 +9387,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Credential"
+                  "$ref": "#/components/schemas/CreatedCredential"
                 }
               }
             }
@@ -15506,7 +15715,7 @@
         "tags": [
           "Attack surface"
         ],
-        "description": "List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without. repositories and ecosystems list the filter options across the whole inventory.",
+        "description": "List the packages in the active workspace's scanned repositories, one item per repository, package and version: dependencies with findings first, then by highest advisory severity, then clean packages. Repeat repositories/ecosystems/severities/licenseCategories query parameters to filter on multiple values. severities matches the highest advisory severity; vulnerable=true keeps packages with advisories and false those without; licenseCategories matches the most restrictive license category. repositories and ecosystems list the filter options across the whole inventory.",
         "x-required-role": "VIEWER",
         "parameters": [
           {
@@ -15605,6 +15814,30 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "licenseCategories",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "description": "Dependencies without license data never match.",
+              "maxItems": 7,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "forbidden",
+                  "restricted",
+                  "unknown",
+                  "reciprocal",
+                  "notice",
+                  "permissive",
+                  "unencumbered"
+                ]
+              }
+            }
           }
         ],
         "responses": {
@@ -15647,6 +15880,12 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "licenseViolations": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "Dependencies with a license violation across the whole inventory."
                     }
                   },
                   "required": [
@@ -15655,7 +15894,8 @@
                     "page",
                     "size",
                     "repositories",
-                    "ecosystems"
+                    "ecosystems",
+                    "licenseViolations"
                   ],
                   "additionalProperties": false
                 }
