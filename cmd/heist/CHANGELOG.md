@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.0](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.17.0...cmd/heist/v0.18.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cli:** `heist reports scopes` is now `heist pentests scopes`, and the SDK's ReportScope types and methods are now PentestScope.
+
+### Features
+
+* **cli:** move scopes to `heist pentests scopes` and add repositories ([#90](https://github.com/heist-security/heist-go/issues/90)) ([454d7ea](https://github.com/heist-security/heist-go/commit/454d7ea9a570df089938b1a19d38bbf69c4e95d2))
+* **cli:** print the sign-in test started by credentials create ([#83](https://github.com/heist-security/heist-go/issues/83)) ([8fe9c15](https://github.com/heist-security/heist-go/commit/8fe9c153caedba74076c16c0f4cb089aa91a6409))
+
 ## [0.17.0](https://github.com/heist-security/heist-go/compare/cmd/heist/v0.16.0...cmd/heist/v0.17.0) (2026-12-17)
 
 
