@@ -279,7 +279,7 @@ left out; heist traffic network-events get shows them.
 			if err != nil {
 				return err
 			}
-			setQueryBool(&params.InScope, scope)
+			params.InScope = scope
 			if route != "" {
 				id, err := parseUUID(route)
 				if err != nil {

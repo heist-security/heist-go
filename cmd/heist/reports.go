@@ -88,18 +88,17 @@ func parseUUID(s string) (openapi_types.UUID, error) {
 	return id, nil
 }
 
-// reportRow is a report as shown in tables. The list and export responses
-// use different generated types for the same report fields.
+// reportRow is a report as shown in tables.
 type reportRow struct {
 	ID, Type, Status, Scope, Created, Title string
 }
 
-func newReportRow(id, reportType, status string, scopeName *string, created, title string) reportRow {
+func newReportRow(r heist.Report) reportRow {
 	scope := "-"
-	if scopeName != nil && *scopeName != "" {
-		scope = *scopeName
+	if r.ScopeName != nil && *r.ScopeName != "" {
+		scope = *r.ScopeName
 	}
-	return reportRow{ID: id, Type: reportType, Status: status, Scope: scope, Created: created, Title: oneLine(title)}
+	return reportRow{ID: r.Id, Type: string(r.ReportType), Status: string(r.Status), Scope: scope, Created: r.CreatedAt, Title: oneLine(r.Title)}
 }
 
 // writeReportsTable writes reports as a table. Styled output leads with the
@@ -160,7 +159,7 @@ func newReportsListCmd() *cobra.Command {
 			}
 			rows := make([]reportRow, len(*res.JSON200))
 			for i, r := range *res.JSON200 {
-				rows[i] = newReportRow(r.Id, string(r.ReportType), string(r.Status), r.ScopeName, r.CreatedAt, r.Title)
+				rows[i] = newReportRow(r)
 			}
 			return printStyled(cmd, func(w io.Writer, s styles) error {
 				return writeReportsTable(w, s, rows)
@@ -484,7 +483,7 @@ func writeExportStatus(w io.Writer, s styles, res *heist.GetReportExportResponse
 	}
 	rows := make([]reportRow, len(e.Reports))
 	for i, r := range e.Reports {
-		rows[i] = newReportRow(r.Id, string(r.ReportType), string(r.Status), r.ScopeName, r.CreatedAt, r.Title)
+		rows[i] = newReportRow(r)
 	}
 	if _, err := fmt.Fprintln(w); err != nil {
 		return err

@@ -81,23 +81,6 @@ func inScopeFlags(in, out bool) (*bool, error) {
 	return nil, nil
 }
 
-// setQueryBool sets the boolean query parameter *dst to v, or leaves it unset
-// when v is nil. SDK v0.16 types these parameters as "true"/"false" strings,
-// or a union with them, and later SDKs as bool; decoding the value from JSON
-// builds against both. Assign the *bool directly once the CLI requires the
-// newer SDK.
-func setQueryBool[T any](dst **T, v *bool) {
-	if v == nil {
-		return
-	}
-	s := strconv.FormatBool(*v)
-	var t T
-	if json.Unmarshal([]byte(strconv.Quote(s)), &t) != nil {
-		_ = json.Unmarshal([]byte(s), &t)
-	}
-	*dst = &t
-}
-
 // pageSize returns the page size for printing at most limit items, or nil
 // for the API's default when limit is 0.
 func pageSize(limit int) *int {
@@ -216,12 +199,12 @@ or JSON.
 			if err != nil {
 				return err
 			}
-			setQueryBool(&params.InScope, scope)
+			params.InScope = scope
 			if rootOnly {
-				setQueryBool(&params.RootOnly, &rootOnly)
+				params.RootOnly = &rootOnly
 			}
 			if requiresReview {
-				setQueryBool(&params.RequiresReview, &requiresReview)
+				params.RequiresReview = &requiresReview
 			}
 			if parent != "" {
 				id, err := parseUUID(parent)

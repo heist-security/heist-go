@@ -1,10 +1,8 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 
@@ -312,11 +310,6 @@ stays the same once issued. Requires the Admin role.
 				challenge, body = res.JSON200, res.Body
 				if challenge == nil {
 					return fmt.Errorf("unexpected %s response", res.Status())
-				}
-				// The API returns null when no challenge has been issued,
-				// which the SDK decodes as an empty challenge.
-				if bytes.Equal(bytes.TrimSpace(body), []byte("null")) {
-					return errors.New("no challenge has been issued; issue one with --create")
 				}
 			}
 

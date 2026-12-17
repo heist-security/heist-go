@@ -98,10 +98,8 @@ func (m overviewScreen) Init() tea.Cmd {
 				return nil, err
 			}
 			msg := overviewReportMsg{}
-			for i := range rows {
-				if msg.latest == nil || rows[i].Created > msg.latest.Created {
-					msg.latest = &rows[i]
-				}
+			if len(rows) > 0 { // the API lists reports newest first
+				msg.latest = &rows[0]
 			}
 			return msg, nil
 		}),

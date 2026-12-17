@@ -118,7 +118,7 @@ func TestDomainsChallenge(t *testing.T) {
 		"GET /domains/{id}/verification-challenge": func(w http.ResponseWriter, r *http.Request) {
 			requests = append(requests, "GET")
 			if !issued {
-				respondJSON(http.StatusOK, "null")(w, r)
+				respondJSON(http.StatusNotFound, `{"error":{"code":"NOT_FOUND","message":"No verification challenge has been issued"}}`)(w, r)
 				return
 			}
 			respondJSON(http.StatusOK, challengeJSON("false"))(w, r)
@@ -131,7 +131,7 @@ func TestDomainsChallenge(t *testing.T) {
 	})
 
 	code, stdout, stderr := runCLI(t, "domains", "challenge", domainID)
-	if code != 1 || stdout != "" || stderr != "heist domains challenge: no challenge has been issued; issue one with --create\n" {
+	if code != 1 || stdout != "" || stderr != "heist domains challenge: HTTP 404: NOT_FOUND: No verification challenge has been issued\n" {
 		t.Errorf("no challenge: exit %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 

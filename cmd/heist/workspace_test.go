@@ -124,6 +124,17 @@ func TestContextBlocks(t *testing.T) {
 	setType := ""
 	reportsServer(t, map[string]http.HandlerFunc{
 		"GET /context-blocks": respondJSON(http.StatusOK, contextBlocksJSON),
+		"GET /context-blocks/{type}": func(w http.ResponseWriter, r *http.Request) {
+			switch r.PathValue("type") {
+			case "AUTHENTICATION":
+				respondJSON(http.StatusOK, `{"type":"AUTHENTICATION","instructions":"Sign in with SSO.\n`+
+					"Use the admin account only for admin pages, and never change its password or MFA settings."+`"}`)(w, r)
+			case "CROSS_WORKSPACE_TESTING":
+				respondJSON(http.StatusOK, `{"type":"CROSS_WORKSPACE_TESTING","instructions":"","newField":"added later"}`)(w, r)
+			default:
+				respondJSON(http.StatusBadRequest, `{"error":{"code":"BAD_REQUEST","message":"Invalid request"}}`)(w, r)
+			}
+		},
 		"POST /context-blocks/{type}": func(w http.ResponseWriter, r *http.Request) {
 			setType = r.PathValue("type")
 			captureBody(&bodies, http.StatusOK, authBlockJSON)(w, r)
@@ -152,7 +163,7 @@ func TestContextBlocks(t *testing.T) {
 		t.Errorf("get --json: exit %d, stdout:\n%s", code, stdout)
 	}
 	code, stdout, stderr = runCLI(t, "workspace", "context-blocks", "get", "nope")
-	if code != 1 || stdout != "" || stderr != "heist workspace context-blocks get: no context block of type NOPE\n" {
+	if code != 1 || stdout != "" || stderr != "heist workspace context-blocks get: HTTP 400: BAD_REQUEST: Invalid request\n" {
 		t.Errorf("get unknown: exit %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 
